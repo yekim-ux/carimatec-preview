@@ -1,0 +1,89 @@
+/* 검토용 미리보기 전용: 아임웹이 그리는 상단 헤더·하단 푸터를 흉내 낸다.
+   아임웹에 올릴 때는 쓰지 않는다(아임웹 헤더·푸터 편집에서 만든다). */
+(function () {
+  var here = location.pathname.split('/').pop() || 'index.html';
+  var P = function (file) { return file; };   // 미리보기 안의 페이지
+  var SOON = '#soon';                            // 아직 시안이 없는 페이지
+
+  var MENU = [
+    { label: '제품', href: P('main.html#lineup'), cols: [
+      { title: '산업용', items: [['X1', 'x1.html'], ['DM400', 'dm400.html'], ['DM4K', 'dm4k.html'], ['DM4K Ultra', 'dm4k-ultra.html']] },
+      { title: '데스크탑', items: [['IML-16K', 'iml-16k.html'], ['IML-16K Ultra', 'iml-16k-ultra.html'], ['IMD-C', 'imd-c.html']] },
+      { title: '바이오', items: [['ZENESIS', 'zenesis.html']] },
+      { title: '후처리 · 기타', items: [['CL 후경화기', 'cl.html'], ['전체 제품 비교', SOON], ['핵심 기술', SOON], ['소프트웨어', SOON]] }
+    ] },
+    { label: '소재', href: SOON, cols: [{ items: [['소재 포트폴리오', SOON], ['소재 호환 규칙', SOON]] }] },
+    { label: '응용 분야', href: SOON, cols: [{ items: [['산업별 · 응용별', SOON], ['자주 묻는 질문', SOON]] }] },
+    { label: '리소스', href: SOON, cols: [{ items: [['실적 · 사례', SOON], ['기술 가이드', SOON], ['뉴스 · 뉴스레터', SOON], ['용어 사전', SOON]] }] },
+    { label: '회사소개', href: SOON, cols: [{ items: [['회사소개', SOON], ['CI · 로고', SOON]] }] }
+  ];
+
+  function link(t, h) {
+    var on = h === here ? ' aria-current="page"' : '';
+    var soon = h === SOON ? ' data-soon="1"' : '';
+    return '<a href="' + h + '"' + on + soon + '>' + t + '</a>';
+  }
+
+  var nav = MENU.map(function (m, i) {
+    var cols = m.cols.map(function (c) {
+      return '<div class="pvh-col">' + (c.title ? '<b>' + c.title + '</b>' : '') +
+        c.items.map(function (it) { return link(it[0], it[1]); }).join('') + '</div>';
+    }).join('');
+    return '<li class="pvh-item"><button type="button" class="pvh-top" aria-expanded="false">' + m.label +
+      '</button><div class="pvh-drop' + (m.cols.length > 1 ? ' is-wide' : '') + '">' + cols + '</div></li>';
+  }).join('');
+
+  var header =
+    '<header class="pvh" role="banner">' +
+      '<div class="pvh-in">' +
+        '<a class="pvh-logo" href="main.html" aria-label="캐리마텍 홈"><img src="site/logo.png" alt="CARIMATEC" width="150" height="31"></a>' +
+        '<nav class="pvh-nav" aria-label="주 메뉴"><ul>' + nav + '</ul></nav>' +
+        '<div class="pvh-btns"><a class="pvh-btn" href="' + SOON + '" data-soon="1">A/S 접수</a><a class="pvh-btn is-fill" href="' + SOON + '" data-soon="1">문의하기</a></div>' +
+        '<button type="button" class="pvh-burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +
+      '</div>' +
+    '</header>';
+
+  var footer =
+    '<footer class="pvf" role="contentinfo"><div class="pvf-in">' +
+      '<div class="pvf-top"><img src="site/logo.png" alt="CARIMATEC" width="130" height="27">' +
+        '<nav class="pvf-links"><a href="' + SOON + '" data-soon="1">개인정보처리방침</a><a href="' + SOON + '" data-soon="1">이용약관</a><a href="' + SOON + '" data-soon="1">A/S 접수</a><a href="' + SOON + '" data-soon="1">문의하기</a></nav></div>' +
+      '<p>상호명: ㈜캐리마텍 <i>|</i> 대표자: 이광민 <i>|</i> 사업자등록번호: 505-86-03049</p>' +
+      '<p>주소: 서울 강서구 양천로 551-17 (가양동, 한화비즈메트로1차) 1211호</p>' +
+      '<p>Tel. 02-3663-8877 <i>|</i> Fax. 02-3283-4466 <i>|</i> 이메일: sales@carima.co.kr</p>' +
+      '<p class="pvf-copy">Copyright ⓒ 2026 ㈜캐리마텍 All rights reserved.</p>' +
+    '</div></footer>';
+
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = 'site/chrome.css';
+  document.head.appendChild(css);
+
+  function mount() {
+    document.body.insertAdjacentHTML('afterbegin', header);
+    document.body.insertAdjacentHTML('beforeend', footer);
+    var h = document.querySelector('.pvh');
+    var burger = h.querySelector('.pvh-burger');
+    burger.addEventListener('click', function () {
+      var open = h.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+    h.querySelectorAll('.pvh-top').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var li = b.parentNode, open = !li.classList.contains('is-open');
+        h.querySelectorAll('.pvh-item').forEach(function (x) { x.classList.remove('is-open'); x.firstChild.setAttribute('aria-expanded', 'false'); });
+        if (open) { li.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-soon]');
+      if (a) { e.preventDefault(); toast(); }
+      if (!e.target.closest || !e.target.closest('.pvh')) h.querySelectorAll('.pvh-item').forEach(function (x) { x.classList.remove('is-open'); });
+    });
+  }
+  var t;
+  function toast() {
+    var el = document.querySelector('.pv-toast');
+    if (!el) { el = document.createElement('div'); el.className = 'pv-toast'; el.textContent = '이 페이지는 아직 시안 준비 중입니다.'; document.body.appendChild(el); }
+    el.classList.add('is-on'); clearTimeout(t); t = setTimeout(function () { el.classList.remove('is-on'); }, 1800);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
