@@ -440,6 +440,12 @@
 #x1 .x1-cl-person,#x1 .x1-cl-ph{bottom:.1%;height:84.9%}
 /* contrast: section labels on #0B0B0C use the lighter accent (4.86:1) */
 #x1 .x1-alt .x1-label{color:var(--x1-acc-text,#E04848)}
+/* real-size comparison (brochure line art) */
+#x1 .x1-scale{margin-top:72px;padding-top:48px;border-top:1px solid var(--x1-line);text-align:center}
+#x1 .x1-scale h3{font-family:var(--x1-kr,inherit);font-size:22px;font-weight:700;margin:0 0 8px;color:var(--x1-fg)}
+#x1 .x1-scale p{font-size:15px;color:var(--x1-gray);margin:0 0 28px}
+#x1 .x1-scale img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+@media (max-width:768px){#x1 .x1-scale{margin-top:48px;padding-top:32px}#x1 .x1-scale img{max-width:100%}}
 </style>
 
 <div id="x1">
@@ -778,6 +784,11 @@
             <tr><th scope="row">인증</th><td class="x1-tbc">[확인 필요]</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="x1-scale x1-rv">
+        <h3>실제 크기 비교</h3>
+        <p>사람 키 170cm 기준</p>
+        <img src="img/scale/scale-x1-white.png" alt="사람(170cm)과 X1 크기 비교" width="403" height="452" loading="lazy">
       </div>
     </div>
   </section>
@@ -1240,5 +1251,4 @@
 </script>
 <!-- ===== /X1 ===== -->
 
-<script src="site/chrome.js"></script>
 </body></html>

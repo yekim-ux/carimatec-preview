@@ -144,6 +144,12 @@
 #dm4k .dm4k-cc dd{font-family:var(--dm4k-en);font-size:21px;font-weight:600;color:var(--dm4k-fg);white-space:nowrap}
 #dm4k .dm4k-cc-act{margin-top:auto;padding-top:32px;min-height:84px}
 
+/* 실제 크기 비교 (종합브로셔 라인 그림) */
+#dm4k .dm4k-human{margin-top:64px;text-align:center}
+#dm4k .dm4k-human-t{font-family:var(--dm4k-en);font-weight:600;font-size:21px;color:var(--dm4k-accent);margin-bottom:8px}
+#dm4k .dm4k-human-note{font-size:15px;color:var(--dm4k-gray);margin-bottom:24px}
+#dm4k .dm4k-human img{display:block;margin:0 auto;width:100%;max-width:480px;height:auto}
+@media (max-width:768px){#dm4k .dm4k-human{margin-top:40px}#dm4k .dm4k-human-t{font-size:17px}}
 /* ---------- SIZE ---------- */
 #dm4k .dm4k-size{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:stretch}
 #dm4k .dm4k-scale{padding:36px 36px 28px;display:flex;flex-direction:column}
@@ -599,6 +605,11 @@
             </table>
           </div>
         </div>
+      </div>
+      <div class="dm4k-human dm4k-rv">
+        <h3 class="dm4k-human-t">실제 크기 비교</h3>
+        <p class="dm4k-human-note">사람 키 170cm 기준</p>
+        <img src="img/scale/scale-dm4k-white.png" alt="사람(170cm)과 DM4K 크기 비교" width="598" height="471" loading="lazy">
       </div>
     </div>
   </section>

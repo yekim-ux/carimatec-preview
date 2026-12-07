@@ -335,6 +335,12 @@
 /* product category (PRODUCTS · POST-PROCESSING) */
 #cl-line .cl-hero-eyebrow a{color:inherit}
 #cl-line .cl-hero-eyebrow a:hover{text-decoration:underline}
+/* size comparison (person 170cm) */
+#cl-line .cl-scale{margin:72px auto 0;max-width:640px;text-align:center}
+#cl-line .cl-scale-h{font-size:22px;font-weight:700;color:var(--cl-ink);margin-bottom:24px}
+#cl-line .cl-scale img{display:block;width:100%;height:auto}
+#cl-line .cl-scale figcaption{margin-top:14px;font-size:14px;color:var(--cl-sub)}
+@media (max-width:768px){#cl-line .cl-scale{margin-top:48px}#cl-line .cl-scale-h{font-size:18px;margin-bottom:16px}#cl-line .cl-scale figcaption{font-size:12px}}
 </style>
 
 
@@ -622,6 +628,11 @@
         </div>
       </div>
       <p class="cl-tbl-note cl-rv">단위 mm · 사양은 종합브로셔 2026.10 기준이며 제품 개선을 위해 바뀔 수 있습니다.</p>
+      <figure class="cl-scale cl-rv">
+        <h3 class="cl-scale-h">실제 크기 비교</h3>
+        <img src="img/scale/scale-cl-dark.png" width="1022" height="440" loading="lazy" alt="사람(170cm)과 CL 후경화기 4종 크기 비교">
+        <figcaption>사람 키 170cm, 책상 높이 72cm 기준</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -904,5 +915,4 @@
   ]
 }
 </script>
-<script src="site/chrome.js"></script>
 </body></html>
