@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMD-C 상세 (검토용)</title><style>html,body{margin:0;background:#fff}</style></head><body>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+#imd-c{--imdc-sticky-top:0px;--imdc-accent:#93255A;--imdc-accent-dk:#721843;--imdc-tint:#F9EBF2;--imdc-ink:#111;--imdc-sub:#5F6B66;--imdc-bg2:#F5F7F6;--imdc-line:#DDE2E0;--imdc-line2:#E8ECEA;
+  --imdc-kr:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--imdc-en:'Montserrat','Pretendard Variable',Pretendard,sans-serif;
+  background:#fff;color:var(--imdc-sub);font-family:var(--imdc-kr);line-height:1.6;overflow:hidden;width:100%;-webkit-font-smoothing:antialiased;word-break:keep-all}
+#imd-c *,#imd-c *::before,#imd-c *::after{box-sizing:border-box}
+#imd-c h1,#imd-c h2,#imd-c h3,#imd-c p,#imd-c ul,#imd-c figure{margin:0;padding:0}
+#imd-c ul{list-style:none}
+/* Imweb: keep headings off the site theme font */
+#imd-c h1,#imd-c h2,#imd-c h3,#imd-c h4{font-family:var(--imdc-kr)}
+#imd-c .imdc-hero-title{font-family:var(--imdc-en)}
+#imd-c img{display:block;max-width:100%;height:auto;border:0}
+#imd-c button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#imd-c a{color:inherit;text-decoration:none}
+#imd-c :focus-visible{outline:2px solid var(--imdc-accent);outline-offset:3px}
+#imd-c .imdc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#imd-c .imdc-wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
+#imd-c .imdc-sec{position:relative;padding:120px 0;background:#fff}
+#imd-c .imdc-sec.imdc-alt{background:var(--imdc-bg2)}
+#imd-c .imdc-en{font-family:var(--imdc-en)}
+
+/* ---------- common type ---------- */
+#imd-c .imdc-head{max-width:820px;margin-bottom:56px}
+#imd-c .imdc-label{display:block;font-family:var(--imdc-en);font-weight:600;font-size:21px;line-height:1.3;color:var(--imdc-accent);text-transform:uppercase;margin-bottom:14px}
+#imd-c .imdc-h2{font-size:48px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--imdc-ink)}
+#imd-c .imdc-p{font-size:21px;font-weight:400;line-height:1.6;color:var(--imdc-sub);margin-top:24px;max-width:760px;text-wrap:pretty}
+#imd-c .imdc-w{color:var(--imdc-ink);font-weight:500}
+#imd-c .imdc-nums{display:flex;flex-wrap:wrap;gap:40px 96px;border-top:1px solid var(--imdc-line);padding-top:40px}
+#imd-c .imdc-num b{display:block;font-family:var(--imdc-en);font-size:60px;font-weight:700;line-height:1.1;color:var(--imdc-ink);letter-spacing:-.02em;white-space:nowrap}
+#imd-c .imdc-num b i{font-style:normal;font-weight:400;color:#B4BCB8}
+#imd-c .imdc-num b em,#imd-c .imdc-kc-big em,#imd-c .imdc-spec-list b em{font-style:normal;font-size:24px;font-weight:600;color:var(--imdc-accent);margin-left:4px;letter-spacing:0}
+#imd-c em.imdc-kr{font-family:var(--imdc-kr)}
+#imd-c .imdc-num p{font-size:17px;color:var(--imdc-sub);margin-top:8px}
+#imd-c .imdc-card{background:#fff;border:1px solid var(--imdc-line2);border-radius:24px}
+#imd-c .imdc-sec:not(.imdc-alt) .imdc-card{background:var(--imdc-bg2);border-color:var(--imdc-line2)}
+
+/* buttons */
+#imd-c .imdc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;font-size:17px;font-weight:600;white-space:nowrap;transition:background .25s,border-color .25s,color .25s,transform .25s}
+#imd-c .imdc-btn-solid{background:var(--imdc-accent);color:#fff}
+#imd-c .imdc-btn-solid:hover{background:var(--imdc-accent-dk)}
+#imd-c .imdc-btn-ghost{border:1px solid rgba(17,17,17,.3);color:var(--imdc-ink)}
+#imd-c .imdc-btn-ghost:hover{border-color:var(--imdc-ink);background:rgba(17,17,17,.04)}
+
+/* reveal */
+#imd-c .imdc-rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+#imd-c .imdc-rv.imdc-in{opacity:1;transform:none}
+
+/* ---------- STICKY BAR ---------- */
+#imd-c .imdc-bar-top{position:fixed;left:0;right:0;top:var(--imdc-sticky-top);height:52px;z-index:999;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(17,17,17,.08);transform:translateY(calc(-100% - var(--imdc-bar-off, var(--imdc-sticky-top))));opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+#imd-c .imdc-bar-top.imdc-show{transform:none;opacity:1;pointer-events:auto}
+#imd-c .imdc-bar-top .imdc-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#imd-c .imdc-bar-name{font-family:var(--imdc-en);font-size:17px;font-weight:600;color:var(--imdc-ink);white-space:nowrap}
+#imd-c .imdc-bar-act{display:flex;align-items:center;gap:20px}
+#imd-c .imdc-bar-act a{font-size:14px;font-weight:500;color:var(--imdc-sub);white-space:nowrap;transition:color .2s}
+#imd-c .imdc-bar-act a:hover{color:var(--imdc-ink)}
+#imd-c .imdc-bar-act .imdc-btn{height:32px;padding:0 16px;font-size:14px;color:#fff}
+#imd-c .imdc-bar-act .imdc-btn:hover{color:#fff}
+
+/* ---------- HERO ---------- */
+#imd-c .imdc-hero{--imdc-floor:96px;position:relative;height:100vh;min-height:760px;overflow:hidden;background:#fff;display:grid;grid-template-rows:auto 1fr;padding-top:104px;text-align:center}
+#imd-c .imdc-hero-floor{position:absolute;left:0;right:0;bottom:0;height:var(--imdc-floor);background:linear-gradient(180deg,#F1F4F3 0%,#fff 100%);pointer-events:none}
+#imd-c .imdc-hero-floor::before{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(17,17,17,.1),transparent)}
+#imd-c .imdc-hero-copy{position:relative;z-index:3;padding:0 24px}
+#imd-c .imdc-hero-title{font-family:var(--imdc-en);font-weight:700;font-size:72px;line-height:1.05;letter-spacing:-.02em;color:var(--imdc-ink)}
+#imd-c .imdc-hero-sub{margin:14px auto 0;max-width:640px;font-size:21px;font-weight:400;color:var(--imdc-sub);letter-spacing:-.01em;text-wrap:balance}
+#imd-c .imdc-hero-cta{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+#imd-c .imdc-hero-fu{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#imd-c .imdc-hero-fu:nth-child(2){transition-delay:.12s}
+#imd-c .imdc-hero-fu:nth-child(3){transition-delay:.24s}
+#imd-c .imdc-hero.imdc-on .imdc-hero-fu{opacity:1;transform:none}
+#imd-c .imdc-hero-stagebox{position:relative;min-height:0;margin-top:24px}
+#imd-c .imdc-hero-prod{position:absolute;left:0;right:0;bottom:var(--imdc-floor);height:min(54vh,calc(100% - var(--imdc-floor)));display:flex;justify-content:center;transform-origin:50% 100%;will-change:transform}
+#imd-c .imdc-hero-fig{position:relative;height:100%;aspect-ratio:679/1024;max-width:420px;transform:translateY(6%)}
+#imd-c .imdc-hero-spot{position:absolute;left:50%;top:50%;width:320%;height:140%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 2.6s ease .7s;
+  background:radial-gradient(closest-side,rgba(95,107,102,.10) 0%,rgba(95,107,102,.04) 45%,rgba(95,107,102,0) 100%)}
+#imd-c .imdc-hero.imdc-on .imdc-hero-spot{opacity:1}
+#imd-c .imdc-hero-prod-in{position:absolute;inset:0;transform:translateY(40px) scale(.96);transform-origin:50% 100%;opacity:0;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .45s,opacity 1.2s ease .45s}
+#imd-c .imdc-hero.imdc-on .imdc-hero-prod-in{transform:none;opacity:1}
+#imd-c .imdc-hero-prod-in img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain}
+#imd-c .imdc-hero-prod-in .imdc-hero-refl{position:absolute;z-index:1;left:0;top:100%;transform:scaleY(-1);opacity:.07;-webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 22%);mask-image:linear-gradient(0deg,#000 0%,transparent 22%)}
+#imd-c .imdc-hero-prod-in::after{content:"";position:absolute;z-index:1;left:-4%;right:-4%;bottom:-2.4%;height:5%;background:radial-gradient(50% 50% at 50% 50%,rgba(17,17,17,.28),rgba(17,17,17,0) 75%);pointer-events:none}
+#imd-c .imdc-down{position:absolute;z-index:4;left:50%;bottom:28px;width:40px;height:40px;margin-left:-20px;border-radius:50%;border:1px solid rgba(17,17,17,.2);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1s ease 1.6s,border-color .25s,background .25s}
+#imd-c .imdc-hero.imdc-on .imdc-down{opacity:1}
+#imd-c .imdc-down:hover{border-color:var(--imdc-ink);background:rgba(17,17,17,.04)}
+#imd-c .imdc-down svg{animation:imdc-bounce 2.4s ease-in-out infinite}
+@keyframes imdc-bounce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+/* ---------- AT A GLANCE ---------- */
+#imd-c .imdc-glance{padding:96px 0}
+#imd-c .imdc-glance .imdc-nums{justify-content:space-between}
+
+/* ---------- KEY FEATURES ---------- */
+#imd-c .imdc-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#imd-c .imdc-kc{display:flex;flex-direction:column;gap:24px;padding:32px;background:#fff;border:1px solid var(--imdc-line2);border-radius:20px;opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+#imd-c .imdc-kc.imdc-show{opacity:1;transform:none}
+#imd-c .imdc-kc.imdc-settled{transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+#imd-c .imdc-kc.imdc-show:hover{border-color:var(--imdc-accent);transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(17,17,17,.25)}
+#imd-c .imdc-kc-big{font-family:var(--imdc-en);font-size:44px;font-weight:700;line-height:1.1;color:var(--imdc-ink);letter-spacing:-.02em;white-space:nowrap}
+#imd-c .imdc-kc-big.imdc-kr{font-family:var(--imdc-kr)}
+#imd-c .imdc-kc-big em{font-size:20px}
+#imd-c .imdc-kc h3{font-size:21px;font-weight:600;color:var(--imdc-ink);margin-top:10px;letter-spacing:-.02em;line-height:1.4}
+#imd-c .imdc-kc-desc{font-size:16px;line-height:1.6;color:var(--imdc-sub);text-wrap:pretty}
+#imd-c .imdc-kc-vis{position:relative;height:170px;border-radius:14px;overflow:hidden;background:var(--imdc-bg2);border:1px solid var(--imdc-line2);display:flex;align-items:center;justify-content:center}
+#imd-c .imdc-kc-vis svg{display:block;overflow:visible}
+#imd-c .imdc-vt{font-family:var(--imdc-en);font-size:10px;font-weight:600;fill:var(--imdc-sub);letter-spacing:.04em}
+/* v1 nested volumes */
+#imd-c .imdc-v1 rect{transform-box:fill-box;transform-origin:0 100%;transform:scale(0);transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+#imd-c .imdc-v1 rect:nth-of-type(2){transition-delay:.2s}
+#imd-c .imdc-v1 rect:nth-of-type(3){transition-delay:.4s}
+#imd-c .imdc-kc.imdc-active .imdc-v1 rect{transform:none}
+/* v2 heating */
+#imd-c .imdc-heat{width:72%;display:flex;flex-direction:column;gap:12px}
+#imd-c .imdc-heat-row{display:flex;justify-content:space-between;font-family:var(--imdc-en);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--imdc-sub)}
+#imd-c .imdc-heat-track{height:10px;border-radius:5px;background:#E3E8E6;overflow:hidden}
+#imd-c .imdc-heat-track i{display:block;height:100%;width:0;border-radius:5px;background:var(--imdc-accent);transition:width 1.8s cubic-bezier(.3,0,.2,1) .3s}
+#imd-c .imdc-kc.imdc-active .imdc-heat-track i{width:72%}
+#imd-c .imdc-heat-waves{display:flex;justify-content:center;gap:14px;height:36px}
+#imd-c .imdc-heat-waves span{width:2px;height:100%;border-radius:1px;background:linear-gradient(0deg,rgba(147,37,90,.6),rgba(147,37,90,0));opacity:0;animation:imdc-rise 2.2s ease-in-out infinite;animation-play-state:paused}
+#imd-c .imdc-heat-waves span:nth-child(2){animation-delay:.4s}
+#imd-c .imdc-heat-waves span:nth-child(3){animation-delay:.8s}
+#imd-c .imdc-heat-waves span:nth-child(4){animation-delay:1.2s}
+#imd-c .imdc-heat-waves span:nth-child(5){animation-delay:1.6s}
+#imd-c .imdc-kc.imdc-active .imdc-heat-waves span{animation-play-state:running}
+@keyframes imdc-rise{0%{transform:translateY(12px);opacity:0}40%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+/* v3 TFF */
+#imd-c .imdc-tff{width:80%;display:grid;gap:18px}
+#imd-c .imdc-tff-row{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px}
+#imd-c .imdc-tff-row b{font-family:var(--imdc-en);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--imdc-sub)}
+#imd-c .imdc-tff-row.imdc-on b{color:var(--imdc-accent)}
+#imd-c .imdc-tff-part{position:relative;height:30px}
+#imd-c .imdc-tff-part::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-radius:3px;background:#B9C1BD}
+#imd-c .imdc-tff-part::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#9AA49F}
+#imd-c .imdc-tff-full{position:absolute;left:0;right:0;top:14px;bottom:2px;background:repeating-linear-gradient(90deg,rgba(95,107,102,.35) 0 2px,transparent 2px 5px)}
+#imd-c .imdc-tff-dots{position:absolute;left:0;right:0;top:14px;bottom:2px;display:flex;justify-content:space-around}
+#imd-c .imdc-tff-dots i{width:3px;background:var(--imdc-accent);transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,0,.2,1)}
+#imd-c .imdc-kc.imdc-active .imdc-tff-dots i{transform:none}
+#imd-c .imdc-tff-force{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+#imd-c .imdc-tff-force > span{font-family:var(--imdc-en);font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--imdc-sub)}
+#imd-c .imdc-tff-bars{display:grid;gap:6px}
+#imd-c .imdc-tff-bars i{display:block;height:6px;border-radius:3px;background:#B9C1BD;width:100%}
+#imd-c .imdc-tff-bars i + i{background:var(--imdc-accent);width:100%;transition:width 1.4s cubic-bezier(.4,0,.2,1) .5s}
+#imd-c .imdc-kc.imdc-active .imdc-tff-bars i + i{width:10%}
+/* v4 open materials */
+#imd-c .imdc-mat{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+#imd-c .imdc-mat span{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--imdc-line);font-size:14px;font-weight:600;color:var(--imdc-ink);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,border-color .3s,color .3s}
+#imd-c .imdc-mat span.imdc-more{border-style:dashed;color:var(--imdc-sub);font-weight:500}
+#imd-c .imdc-kc.imdc-active .imdc-mat span{opacity:1;transform:none}
+#imd-c .imdc-mat span.imdc-hl{border-color:var(--imdc-accent);color:var(--imdc-accent)}
+/* v5 wavelength */
+#imd-c .imdc-wl{display:flex;gap:12px}
+#imd-c .imdc-wl span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border-radius:16px;background:#fff;border:1px solid var(--imdc-line);font-family:var(--imdc-en);font-weight:700;font-size:26px;color:#B4BCB8;line-height:1;transition:border-color .5s,color .5s,box-shadow .5s}
+#imd-c .imdc-wl span small{font-size:11px;font-weight:600;letter-spacing:.08em;margin-top:6px}
+#imd-c .imdc-wl span.imdc-on{border-color:var(--imdc-accent);color:var(--imdc-ink);box-shadow:0 0 0 4px rgba(147,37,90,.1)}
+#imd-c .imdc-wl span.imdc-on small{color:var(--imdc-accent)}
+#imd-c .imdc-wl-or{align-self:center;font-family:var(--imdc-en);font-size:12px;font-weight:600;color:var(--imdc-sub)}
+/* v6 custom */
+#imd-c .imdc-cus{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:82%}
+#imd-c .imdc-cus span{display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;border:1.5px dashed #B4BCB8;font-size:14px;font-weight:600;color:var(--imdc-sub);text-align:center;padding:0 8px;transition:border-color .6s,color .6s,background .6s}
+#imd-c .imdc-kc.imdc-active .imdc-cus span{border-style:solid;border-color:var(--imdc-ink);color:var(--imdc-ink);background:#fff}
+#imd-c .imdc-kc.imdc-active .imdc-cus span:nth-child(2){transition-delay:.35s}
+#imd-c .imdc-cus em{grid-column:1/-1;text-align:center;font-style:normal;font-family:var(--imdc-en);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--imdc-sub)}
+
+/* ---------- BUILD VOLUME ---------- */
+#imd-c .imdc-bv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#imd-c .imdc-bv{padding:32px;display:flex;flex-direction:column}
+#imd-c .imdc-bv-cap{font-family:var(--imdc-en);font-size:12px;letter-spacing:.12em;color:var(--imdc-sub);font-weight:600}
+#imd-c .imdc-bv-fig{margin:24px 0 28px;height:200px;border-radius:14px;background:#fff;border:1px solid var(--imdc-line2);display:flex;align-items:center;justify-content:center}
+#imd-c .imdc-bv-fig svg{width:86%;height:auto;overflow:visible}
+#imd-c .imdc-bv-plate{transform-box:fill-box;transform-origin:0 100%;transform:scale(0);transition:transform 1.2s cubic-bezier(.4,0,.2,1) .2s}
+#imd-c .imdc-bv-h{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.2s cubic-bezier(.4,0,.2,1) .5s}
+#imd-c .imdc-bv.imdc-in .imdc-bv-plate,#imd-c .imdc-bv.imdc-in .imdc-bv-h{transform:none}
+#imd-c .imdc-bv b{font-family:var(--imdc-en);font-size:30px;font-weight:700;line-height:1.2;color:var(--imdc-ink);letter-spacing:-.02em;white-space:nowrap}
+#imd-c .imdc-bv b em{font-style:normal;font-size:17px;font-weight:600;color:var(--imdc-accent);margin-left:4px}
+#imd-c .imdc-bv p{font-size:15px;color:var(--imdc-sub);margin-top:6px}
+#imd-c .imdc-bv-note{margin-top:40px;font-size:19px;color:var(--imdc-ink);font-weight:500;text-align:center}
+
+/* ---------- APPLICATION ---------- */
+#imd-c .imdc-app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#imd-c .imdc-app-card{overflow:hidden}
+#imd-c .imdc-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E3E8E6;display:flex;align-items:center;justify-content:center}
+#imd-c .imdc-ph span{font-size:14px;font-weight:500;color:var(--imdc-sub);letter-spacing:.02em}
+#imd-c .imdc-ph::before{content:"";position:absolute;inset:12px;border:1px dashed rgba(95,107,102,.35);border-radius:10px}
+#imd-c .imdc-app-txt{padding:22px 22px 26px}
+#imd-c .imdc-app-txt h3{font-size:24px;font-weight:600;color:var(--imdc-ink);letter-spacing:-.02em;line-height:1.3}
+
+/* ---------- SPEC ---------- */
+#imd-c .imdc-spec-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:center}
+#imd-c .imdc-spec-img{max-width:340px;justify-self:center;width:100%}
+#imd-c .imdc-spec-img img{width:100%;filter:drop-shadow(0 30px 40px rgba(17,17,17,.14))}
+#imd-c .imdc-spec-bar{border-left:4px solid var(--imdc-accent);padding:4px 0 4px 18px;font-family:var(--imdc-en);font-weight:700;font-size:21px;color:var(--imdc-ink);margin-bottom:20px;letter-spacing:.04em}
+#imd-c .imdc-spec-list li{padding:18px 22px;border-bottom:1px solid var(--imdc-line)}
+#imd-c .imdc-spec-list b{display:block;font-family:var(--imdc-en);font-size:28px;font-weight:700;color:var(--imdc-ink);line-height:1.3}
+#imd-c .imdc-spec-list b em{font-size:17px}
+#imd-c .imdc-spec-list li > span{display:block;font-size:17px;color:var(--imdc-sub);margin-top:4px}
+#imd-c .imdc-acc{margin-top:96px;border-top:1px solid #C9D0CD}
+#imd-c .imdc-acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:28px 4px;font-size:21px;font-weight:600;color:var(--imdc-ink)}
+#imd-c .imdc-acc-ic{width:36px;height:36px;border-radius:50%;border:1px solid rgba(17,17,17,.25);position:relative;transition:transform .4s,background .3s,border-color .3s;flex:none}
+#imd-c .imdc-acc-ic::before,#imd-c .imdc-acc-ic::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--imdc-ink);transform:translate(-50%,-50%);transition:background .3s}
+#imd-c .imdc-acc-ic::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .3s}
+#imd-c .imdc-acc.imdc-open .imdc-acc-ic{background:var(--imdc-accent);border-color:var(--imdc-accent);transform:rotate(180deg)}
+#imd-c .imdc-acc.imdc-open .imdc-acc-ic::before{background:#fff}
+#imd-c .imdc-acc.imdc-open .imdc-acc-ic::after{opacity:0}
+#imd-c .imdc-acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1)}
+#imd-c .imdc-acc.imdc-open .imdc-acc-panel{grid-template-rows:1fr}
+#imd-c .imdc-acc-inner{overflow:hidden}
+#imd-c .imdc-table{width:100%;border-collapse:collapse;font-size:17px;margin-bottom:24px}
+#imd-c .imdc-table th,#imd-c .imdc-table td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--imdc-line);vertical-align:top}
+#imd-c .imdc-table th{color:var(--imdc-sub);font-weight:500;width:26%}
+#imd-c .imdc-table td{color:var(--imdc-ink);font-family:var(--imdc-en);font-weight:500}
+#imd-c .imdc-table td small{font-family:var(--imdc-kr);font-size:15px;color:var(--imdc-sub);margin-left:6px}
+
+/* ---------- RELATED ---------- */
+#imd-c .imdc-rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#imd-c .imdc-rel{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:32px 36px;transition:border-color .3s,transform .3s,box-shadow .3s}
+#imd-c .imdc-rel:hover{border-color:var(--imdc-accent);transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(17,17,17,.25)}
+#imd-c .imdc-rel small{display:block;font-family:var(--imdc-en);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--imdc-accent)}
+#imd-c .imdc-rel b{display:block;font-size:24px;font-weight:700;color:var(--imdc-ink);margin-top:6px;letter-spacing:-.01em}
+#imd-c .imdc-rel b .imdc-en{font-weight:700}
+#imd-c .imdc-rel-arr{width:44px;height:44px;border-radius:50%;border:1px solid rgba(17,17,17,.2);display:flex;align-items:center;justify-content:center;flex:none;transition:background .3s,border-color .3s}
+#imd-c .imdc-rel:hover .imdc-rel-arr{background:var(--imdc-accent);border-color:var(--imdc-accent)}
+#imd-c .imdc-rel:hover .imdc-rel-arr svg{stroke:#fff}
+
+/* ---------- FINAL CTA ---------- */
+#imd-c .imdc-dl{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#imd-c .imdc-dl .imdc-btn{height:60px;padding:0 40px;font-weight:700}
+#imd-c .imdc-dl .imdc-btn-solid{font-family:var(--imdc-en)}
+#imd-c .imdc-final{padding:96px 0 120px}
+
+/* ---------- reduced motion ---------- */
+#imd-c.imdc-rm *,#imd-c.imdc-rm *::before,#imd-c.imdc-rm *::after{transition:none !important;animation:none !important}
+#imd-c.imdc-rm .imdc-rv,#imd-c.imdc-rm .imdc-kc,#imd-c.imdc-rm .imdc-hero-fu,#imd-c.imdc-rm .imdc-hero-prod-in,#imd-c.imdc-rm .imdc-down{opacity:1;transform:none}
+#imd-c.imdc-rm .imdc-hero-spot{opacity:1}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  #imd-c .imdc-nums{gap:36px 64px}
+}
+@media (max-width:1024px){
+  #imd-c .imdc-bento,#imd-c .imdc-app-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  #imd-c .imdc-wrap{padding:0 20px}
+  #imd-c .imdc-sec{padding:56px 0}
+  #imd-c .imdc-head{margin-bottom:28px}
+  #imd-c .imdc-label{font-size:15px;margin-bottom:10px}
+  #imd-c .imdc-h2{font-size:30px}
+  #imd-c .imdc-p{font-size:17px;margin-top:12px}
+  #imd-c .imdc-btn{height:46px;padding:0 22px;font-size:15px}
+  #imd-c .imdc-bar-name{font-size:15px}
+  #imd-c .imdc-bar-act{gap:12px}
+  #imd-c .imdc-bar-act a{font-size:13px}
+  #imd-c .imdc-bar-act .imdc-btn{height:30px;padding:0 12px;font-size:13px}
+  /* hero: name → copy → photo → CTA in one screen */
+  #imd-c .imdc-hero{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:72px 0 36px}
+  #imd-c .imdc-hero-copy{display:contents}
+  #imd-c .imdc-hero-title{order:1;padding:0 20px;font-size:44px}
+  #imd-c .imdc-hero-sub{order:2;padding:0 20px;font-size:16px;margin-top:10px}
+  #imd-c .imdc-hero-stagebox{order:3;flex:none;width:100%;height:min(48svh,400px);margin-top:20px}
+  #imd-c .imdc-hero-cta{order:4;margin-top:28px;padding:0 20px;gap:10px;position:relative;z-index:4}
+  #imd-c .imdc-hero-prod{top:0;bottom:0;height:auto}
+  #imd-c .imdc-hero-fig{height:100%;transform:none}
+  #imd-c .imdc-hero-floor,#imd-c .imdc-down{display:none}
+  /* glance */
+  #imd-c .imdc-glance{padding:40px 0 48px}
+  #imd-c .imdc-glance .imdc-nums{display:grid;grid-template-columns:1fr;gap:0;padding-top:0}
+  #imd-c .imdc-glance .imdc-num{padding:20px 0;border-bottom:1px solid var(--imdc-line)}
+  #imd-c .imdc-num b{font-size:40px}
+  #imd-c .imdc-num b em,#imd-c .imdc-kc-big em{font-size:17px}
+  #imd-c .imdc-num p{font-size:15px;margin-top:4px}
+  /* swipe rows */
+  #imd-c .imdc-bento,#imd-c .imdc-app-grid,#imd-c .imdc-bv-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #imd-c .imdc-bento::-webkit-scrollbar,#imd-c .imdc-app-grid::-webkit-scrollbar,#imd-c .imdc-bv-grid::-webkit-scrollbar{display:none}
+  #imd-c .imdc-bento > *,#imd-c .imdc-app-grid > *,#imd-c .imdc-bv-grid > *{flex:0 0 85%;min-width:0;scroll-snap-align:start}
+  #imd-c .imdc-mdots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px;height:6px}
+  #imd-c .imdc-mdots i{display:block;width:6px;height:6px;border-radius:3px;background:#C9D0CD;transition:width .3s,background .3s}
+  #imd-c .imdc-mdots i.imdc-on{width:18px;background:var(--imdc-ink)}
+  #imd-c .imdc-kc{padding:24px 20px 22px;gap:18px}
+  #imd-c .imdc-kc-big{font-size:34px}
+  #imd-c .imdc-kc h3{font-size:19px;margin-top:6px}
+  #imd-c .imdc-kc-desc{font-size:15px}
+  #imd-c .imdc-kc-vis{height:150px}
+  #imd-c .imdc-wl span{width:80px;height:80px;font-size:22px}
+  #imd-c .imdc-bv{padding:24px 20px}
+  #imd-c .imdc-bv-fig{height:170px;margin:18px 0 20px}
+  #imd-c .imdc-bv b{font-size:26px}
+  #imd-c .imdc-bv-note{font-size:16px;margin-top:24px;text-align:left}
+  #imd-c .imdc-app-txt{padding:18px 20px 22px}
+  #imd-c .imdc-app-txt h3{font-size:20px}
+  /* spec */
+  #imd-c .imdc-spec-grid{grid-template-columns:1fr;gap:20px}
+  #imd-c .imdc-spec-grid > *{min-width:0}
+  #imd-c .imdc-spec-img{max-width:150px}
+  #imd-c .imdc-spec-bar{font-size:17px;margin-bottom:14px}
+  #imd-c .imdc-spec-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #imd-c .imdc-spec-list li{padding:14px;border:1px solid var(--imdc-line2);border-radius:14px;background:var(--imdc-bg2)}
+  #imd-c .imdc-spec-list b{font-size:18px}
+  #imd-c .imdc-spec-list b em{font-size:13px}
+  #imd-c .imdc-spec-list li > span{font-size:13px}
+  #imd-c .imdc-acc{margin-top:28px}
+  #imd-c .imdc-acc-btn{font-size:17px;padding:20px 4px}
+  #imd-c .imdc-table{font-size:14px;table-layout:fixed}
+  #imd-c .imdc-table th,#imd-c .imdc-table td{padding:14px 8px}
+  #imd-c .imdc-table td{overflow-wrap:anywhere}
+  #imd-c .imdc-table td small{display:block;margin:2px 0 0;font-size:13px}
+  #imd-c .imdc-table th{width:34%}
+  /* related */
+  #imd-c .imdc-rel-grid{grid-template-columns:1fr;gap:12px}
+  #imd-c .imdc-rel{padding:22px 20px}
+  #imd-c .imdc-rel b{font-size:19px}
+  /* final */
+  #imd-c .imdc-final{padding:48px 0 64px}
+  #imd-c .imdc-dl{flex-direction:column;gap:12px}
+  #imd-c .imdc-dl .imdc-btn{width:100%;height:58px;font-size:17px}
+}
+@media (min-width:769px){#imd-c .imdc-mdots{display:none}}
+@media (max-width:420px){
+  #imd-c .imdc-bar-act a.imdc-bar-dl{display:none}
+}
+/* product category (산업용 · 데스크탑 · 바이오) */
+#imd-c .imdc-hero-cat{display:block;font-family:var(--imdc-en);font-size:14px;font-weight:600;letter-spacing:.12em;color:var(--imdc-accent);text-transform:uppercase;margin-bottom:14px}
+#imd-c .imdc-hero-cat a{color:inherit}
+#imd-c .imdc-hero-cat a:hover{text-decoration:underline}
+@media (max-width:768px){#imd-c .imdc-hero-cat{order:0;padding:0 20px;font-size:12px;margin-bottom:8px}}
+</style>
+
+<div id="imd-c">
+
+  <!-- 0. STICKY BAR -->
+  <div class="imdc-bar-top" aria-label="IMD-C 빠른 메뉴">
+    <div class="imdc-wrap">
+      <span class="imdc-bar-name">IMD-C</span>
+      <div class="imdc-bar-act">
+        <a class="imdc-bar-dl" href="#leaflet">리플렛 다운로드</a>
+        <a class="imdc-btn imdc-btn-solid" href="/Contact_Us">문의하기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. HERO -->
+  <section class="imdc-hero" data-imdc-sec>
+    <div class="imdc-hero-floor" aria-hidden="true"></div>
+    <div class="imdc-hero-copy">
+      <p class="imdc-hero-cat imdc-hero-fu"><a href="/3d-printers">PRODUCTS</a> · DESKTOP</p>
+      <h1 class="imdc-hero-title imdc-hero-fu">IMD-C</h1>
+      <p class="imdc-hero-sub imdc-hero-fu">소재 개발부터 공정 평가까지, 연구 목적에 맞춰 구성을 선택하는 데스크탑 DLP 프린터</p>
+      <div class="imdc-hero-cta imdc-hero-fu">
+        <a class="imdc-btn imdc-btn-solid" href="/Contact_Us">문의하기</a>
+        <a class="imdc-btn imdc-btn-ghost" href="#leaflet">리플렛 다운로드</a>
+      </div>
+    </div>
+    <div class="imdc-hero-stagebox">
+      <div class="imdc-hero-prod">
+        <div class="imdc-hero-fig">
+          <div class="imdc-hero-spot" aria-hidden="true"></div>
+          <div class="imdc-hero-prod-in">
+            <img src="img/imd-c/imd-c-front.png" alt="캐리마텍 IMD-C 데스크탑 DLP 3D 프린터 정면" width="679" height="1024">
+            <img class="imdc-hero-refl" src="img/imd-c/imd-c-front.png" alt="" aria-hidden="true" width="679" height="1024">
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="imdc-down" aria-label="주요 수치 보기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+  </section>
+
+  <!-- 2. AT A GLANCE -->
+  <section class="imdc-sec imdc-glance" id="imdc-glance" data-imdc-sec>
+    <div class="imdc-wrap">
+      <h2 class="imdc-sr">IMD-C 주요 수치</h2>
+      <div class="imdc-nums imdc-rv">
+        <div class="imdc-num"><b><span data-count="3">3</span><em class="imdc-kr">가지</em></b><p>출력 영역 중 택1</p></div>
+        <div class="imdc-num"><b><span data-count="30">30</span> <i>/</i> <span data-count="50">50</span> <i>/</i> <span data-count="65">65</span><em>µm</em></b><p>픽셀 크기</p></div>
+        <div class="imdc-num"><b><span data-count="90">90</span><em>%↓</em></b><p>TFF 이형력 · 일반 FEP 필름 대비</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KEY FEATURES -->
+  <section class="imdc-sec imdc-alt" id="imdc-key" data-imdc-sec>
+    <div class="imdc-wrap">
+      <div class="imdc-head">
+        <span class="imdc-label imdc-rv">KEY FEATURES</span>
+        <h2 class="imdc-h2 imdc-rv">이 장비는 무엇이 다른가요?</h2>
+      </div>
+      <div class="imdc-bento">
+
+        <article class="imdc-kc">
+          <div><p class="imdc-kc-big"><span data-count="3">3</span><em class="imdc-kr">가지</em></p><h3>연구 목적에 맞춘 구성 선택</h3></div>
+          <div class="imdc-kc-vis">
+            <svg class="imdc-v1" viewBox="0 0 150 92" width="78%" role="img" aria-label="출력 영역 3가지(124×70, 96×54, 57×32mm)를 같은 축척으로 겹쳐 비교한 평면도">
+              <rect x="8" y="10" width="124" height="70" fill="rgba(147,37,90,.08)" stroke="#93255A" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+              <rect x="8" y="26" width="96" height="54" fill="rgba(147,37,90,.1)" stroke="#93255A" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+              <rect x="8" y="48" width="57" height="32" fill="rgba(147,37,90,.14)" stroke="#111" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+              <text class="imdc-vt" x="128" y="20" text-anchor="end">124 × 70</text>
+              <text class="imdc-vt" x="100" y="36" text-anchor="end">96 × 54</text>
+              <text class="imdc-vt" x="61" y="58" text-anchor="end">57 × 32</text>
+            </svg>
+          </div>
+          <p class="imdc-kc-desc">출력 영역 3가지(124 × 70 × 140 / 96 × 54 × 140 / 57 × 32 × 100 mm)와 픽셀 크기 30·50·65 µm 중 연구 목적에 맞게 고릅니다.</p>
+        </article>
+
+        <article class="imdc-kc">
+          <div><p class="imdc-kc-big imdc-kr">히팅 기능</p><h3>세라믹 대응 DLP</h3></div>
+          <div class="imdc-kc-vis" aria-hidden="true">
+            <div class="imdc-heat">
+              <div class="imdc-heat-waves"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="imdc-heat-track"><i></i></div>
+              <div class="imdc-heat-row"><span>HEATING</span><span>HIGH VISCOSITY</span></div>
+            </div>
+          </div>
+          <p class="imdc-kc-desc">세라믹처럼 점도가 높은 소재 출력을 위한 히팅 기능을 갖춘 데스크탑 DLP입니다.</p>
+        </article>
+
+        <article class="imdc-kc">
+          <div><p class="imdc-kc-big"><span data-count="90">90</span><em>%↓</em></p><h3>TFF(Tension Free Film) 옵션</h3></div>
+          <div class="imdc-kc-vis" role="img" aria-label="일반 FEP 필름은 출력물과 면 전체로 붙고, TFF는 점 형태로만 붙어 이형력이 90% 줄어드는 비교 그림">
+            <div class="imdc-tff" aria-hidden="true">
+              <div class="imdc-tff-row"><b>FEP</b><div class="imdc-tff-part"><div class="imdc-tff-full"></div></div></div>
+              <div class="imdc-tff-row imdc-on"><b>TFF</b><div class="imdc-tff-part"><div class="imdc-tff-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+              <div class="imdc-tff-force"><span>FORCE</span><div class="imdc-tff-bars"><i></i><i></i></div></div>
+            </div>
+          </div>
+          <p class="imdc-kc-desc">출력물과 필름이 점 형태로만 접착되어 일반 FEP 필름 대비 이형력을 90% 줄입니다. 출력물에 가해지는 힘을 줄여 안정성을 높입니다.</p>
+        </article>
+
+        <article class="imdc-kc">
+          <div><p class="imdc-kc-big">OPEN</p><h3>오픈 소재</h3></div>
+          <div class="imdc-kc-vis" aria-hidden="true">
+            <div class="imdc-mat"><span>고점도</span><span>고강도</span><span>고내열</span><span class="imdc-more">다양한 광경화 소재</span></div>
+          </div>
+          <p class="imdc-kc-desc">특정 레진에 묶이지 않고 고점도·고강도·고내열 소재 등 다양한 광경화 소재를 시험할 수 있습니다.</p>
+        </article>
+
+        <article class="imdc-kc">
+          <div><p class="imdc-kc-big">385 <span style="font-weight:400;color:#B4BCB8">or</span> 405<em>nm</em></p><h3>UV LED · Full HD DLP 엔진</h3></div>
+          <div class="imdc-kc-vis" aria-hidden="true">
+            <div class="imdc-wl"><span class="imdc-on">385<small>nm</small></span><span class="imdc-wl-or">OR</span><span>405<small>nm</small></span></div>
+          </div>
+          <p class="imdc-kc-desc">소재에 맞춰 광원 파장을 고릅니다. Full HD DLP 엔진.</p>
+        </article>
+
+        <article class="imdc-kc">
+          <div><p class="imdc-kc-big imdc-kr">맞춤 제작</p><h3>요청에 따른 맞춤 구성</h3></div>
+          <div class="imdc-kc-vis" aria-hidden="true">
+            <div class="imdc-cus"><span>광학 엔진</span><span>빌드 플레이트 크기</span><em>CUSTOM CONFIGURATION</em></div>
+          </div>
+          <p class="imdc-kc-desc">고객 요청에 따라 광학 엔진, 빌드 플레이트 크기 등을 맞춤 구성할 수 있습니다.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BUILD VOLUME -->
+  <section class="imdc-sec" data-imdc-sec>
+    <div class="imdc-wrap">
+      <div class="imdc-head">
+        <span class="imdc-label imdc-rv">BUILD VOLUME</span>
+        <h2 class="imdc-h2 imdc-rv">출력 영역 3가지 비교</h2>
+      </div>
+      <div class="imdc-bv-grid">
+        <!-- viewBox: plate W×D drawn at true scale (1 unit = 1mm), height bar scaled 140mm → 70 units -->
+        <article class="imdc-card imdc-bv imdc-rv" data-bv>
+          <span class="imdc-bv-cap">OPTION 1</span>
+          <div class="imdc-bv-fig">
+            <svg viewBox="0 0 160 84" role="img" aria-label="124 × 70 mm 조형면과 140 mm 높이">
+              <rect x="4" y="7" width="124" height="70" fill="none" stroke="#C9D0CD" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+              <rect class="imdc-bv-plate" x="4" y="7" width="124" height="70" fill="rgba(147,37,90,.16)" stroke="#93255A" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+              <rect x="144" y="7" width="8" height="70" rx="2" fill="#E3E8E6"/>
+              <rect class="imdc-bv-h" x="144" y="7" width="8" height="70" rx="2" fill="#93255A"/>
+            </svg>
+          </div>
+          <b>124 × 70 × 140<em>mm</em></b>
+          <p>W × D × H</p>
+        </article>
+        <article class="imdc-card imdc-bv imdc-rv" data-bv>
+          <span class="imdc-bv-cap">OPTION 2</span>
+          <div class="imdc-bv-fig">
+            <svg viewBox="0 0 160 84" role="img" aria-label="96 × 54 mm 조형면과 140 mm 높이">
+              <rect x="4" y="7" width="124" height="70" fill="none" stroke="#C9D0CD" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+              <rect class="imdc-bv-plate" x="4" y="23" width="96" height="54" fill="rgba(147,37,90,.16)" stroke="#93255A" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+              <rect x="144" y="7" width="8" height="70" rx="2" fill="#E3E8E6"/>
+              <rect class="imdc-bv-h" x="144" y="7" width="8" height="70" rx="2" fill="#93255A"/>
+            </svg>
+          </div>
+          <b>96 × 54 × 140<em>mm</em></b>
+          <p>W × D × H</p>
+        </article>
+        <article class="imdc-card imdc-bv imdc-rv" data-bv>
+          <span class="imdc-bv-cap">OPTION 3</span>
+          <div class="imdc-bv-fig">
+            <svg viewBox="0 0 160 84" role="img" aria-label="57 × 32 mm 조형면과 100 mm 높이">
+              <rect x="4" y="7" width="124" height="70" fill="none" stroke="#C9D0CD" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+              <rect class="imdc-bv-plate" x="4" y="45" width="57" height="32" fill="rgba(147,37,90,.16)" stroke="#93255A" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+              <rect x="144" y="7" width="8" height="70" rx="2" fill="#E3E8E6"/>
+              <rect class="imdc-bv-h" x="144" y="27" width="8" height="50" rx="2" fill="#93255A"/>
+            </svg>
+          </div>
+          <b>57 × 32 × 100<em>mm</em></b>
+          <p>W × D × H</p>
+        </article>
+      </div>
+      <p class="imdc-bv-note imdc-rv">픽셀 크기가 작을수록 더 정밀하고, 클수록 더 넓게 출력합니다.</p>
+    </div>
+  </section>
+
+  <!-- 5. APPLICATION -->
+  <section class="imdc-sec imdc-alt" data-imdc-sec>
+    <div class="imdc-wrap">
+      <div class="imdc-head">
+        <span class="imdc-label imdc-rv">APPLICATION</span>
+        <h2 class="imdc-h2 imdc-rv">응용 분야</h2>
+      </div>
+      <div class="imdc-app-grid">
+        <article class="imdc-card imdc-app-card imdc-rv"><div class="imdc-ph" role="img" aria-label="세라믹 샘플 사진 준비 중"><span>사진 준비 중</span></div><div class="imdc-app-txt"><h3>세라믹 샘플</h3></div></article>
+        <article class="imdc-card imdc-app-card imdc-rv"><div class="imdc-ph" role="img" aria-label="마이크로 유체 디바이스 사진 준비 중"><span>사진 준비 중</span></div><div class="imdc-app-txt"><h3>마이크로 유체 디바이스</h3></div></article>
+        <article class="imdc-card imdc-app-card imdc-rv"><div class="imdc-ph" role="img" aria-label="안과 모델 사진 준비 중"><span>사진 준비 중</span></div><div class="imdc-app-txt"><h3>안과 모델</h3></div></article>
+        <article class="imdc-card imdc-app-card imdc-rv"><div class="imdc-ph" role="img" aria-label="소재 개발·평가 사진 준비 중"><span>사진 준비 중</span></div><div class="imdc-app-txt"><h3>소재 개발·평가</h3></div></article>
+        <article class="imdc-card imdc-app-card imdc-rv"><div class="imdc-ph" role="img" aria-label="쥬얼리 사진 준비 중"><span>사진 준비 중</span></div><div class="imdc-app-txt"><h3>쥬얼리</h3></div></article>
+        <article class="imdc-card imdc-app-card imdc-rv"><div class="imdc-ph" role="img" aria-label="정밀 산업 부품 사진 준비 중"><span>사진 준비 중</span></div><div class="imdc-app-txt"><h3>정밀 산업 부품</h3></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SPECIFICATION -->
+  <section class="imdc-sec" data-imdc-sec>
+    <div class="imdc-wrap">
+      <div class="imdc-spec-grid">
+        <div class="imdc-spec-img imdc-rv">
+          <img src="img/imd-c/imd-c-front.png" alt="IMD-C 제품 정면 이미지" width="679" height="1024" loading="lazy">
+        </div>
+        <div>
+          <h2 class="imdc-spec-bar imdc-rv">SPECIFICATION</h2>
+          <ul class="imdc-spec-list">
+            <li class="imdc-rv"><b><span data-count="124">124</span> × <span data-count="70">70</span> × <span data-count="140">140</span><em>mm</em></b><span>출력 영역 (최대, W × D × H)</span></li>
+            <li class="imdc-rv"><b><span data-count="30">30</span><em>µm</em><em class="imdc-kr">부터</em></b><span>픽셀 크기 (X·Y)</span></li>
+            <li class="imdc-rv"><b><span data-count="25">25</span>–<span data-count="150">150</span><em>µm</em></b><span>레이어 두께 (Z)</span></li>
+            <li class="imdc-rv"><b><span data-count="18.5" data-dec="1">18.5</span><em>kg</em></b><span>무게</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="imdc-acc imdc-rv">
+        <button type="button" class="imdc-acc-btn" aria-expanded="false" aria-controls="imdc-acc-panel">전체 사양 보기<span class="imdc-acc-ic" aria-hidden="true"></span></button>
+        <div class="imdc-acc-panel" id="imdc-acc-panel">
+          <div class="imdc-acc-inner">
+            <table class="imdc-table">
+              <caption class="imdc-sr">IMD-C 전체 사양</caption>
+              <tbody>
+                <tr><th scope="row">프린팅 방식</th><td>DLP</td></tr>
+                <tr><th scope="row">출력 영역</th><td>124 × 70 × 140 mm · 96 × 54 × 140 mm · 57 × 32 × 100 mm<small>(택1)</small></td></tr>
+                <tr><th scope="row">해상도</th><td>Full HD DLP</td></tr>
+                <tr><th scope="row">픽셀 크기 (X·Y)</th><td>30, 50, 65 µm</td></tr>
+                <tr><th scope="row">레이어 두께 (Z)</th><td>25 – 150 µm</td></tr>
+                <tr><th scope="row">광원</th><td>385 or 405 nm UV LED</td></tr>
+                <tr><th scope="row">필름</th><td>TFF<small>옵션</small></td></tr>
+                <tr><th scope="row">크기</th><td>391 × 405 × 589 mm</td></tr>
+                <tr><th scope="row">무게</th><td>18.5 kg</td></tr>
+                <tr><th scope="row">전기</th><td>DC 24V 5A<small>(어댑터)</small></td></tr>
+                <tr><th scope="row">소프트웨어</th><td>CARIMA Slicer V2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. RELATED -->
+  <section class="imdc-sec imdc-alt" data-imdc-sec>
+    <div class="imdc-wrap">
+      <div class="imdc-head">
+        <span class="imdc-label imdc-rv">WORKS WITH</span>
+        <h2 class="imdc-h2 imdc-rv">함께 쓰는 장비·소프트웨어</h2>
+      </div>
+      <div class="imdc-rel-grid">
+        <a class="imdc-card imdc-rel imdc-rv" href="/Carimatec_Slicer_V2">
+          <div><small>SOFTWARE</small><b class="imdc-en">CARIMA Slicer V2</b></div>
+          <span class="imdc-rel-arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="imdc-card imdc-rel imdc-rv" href="/CL300Pro">
+          <div><small>POST-CURING</small><b>후경화기 <span class="imdc-en">CL300Pro</span></b></div>
+          <span class="imdc-rel-arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FINAL CTA -->
+  <section class="imdc-sec imdc-final" data-imdc-sec>
+    <div class="imdc-wrap">
+      <div class="imdc-dl imdc-rv">
+        <a class="imdc-btn imdc-btn-solid" href="#leaflet">Download Leaflet
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+        </a>
+        <a class="imdc-btn imdc-btn-ghost" href="/Contact_Us">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('imd-c');
+  if(!root) return;
+  var $ = function(s,c){return (c||root).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||root).querySelectorAll(s));};
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  if(RM) root.classList.add('imdc-rm');
+
+  function fmt(n,dec){ var s = n.toFixed(dec||0), p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+  function countUp(el, dur, delay){
+    if(el.__imdcDone) return; el.__imdcDone = true;
+    var to = parseFloat(el.getAttribute('data-count')), dec = parseInt(el.getAttribute('data-dec')||'0',10);
+    if(RM){ el.textContent = fmt(to,dec); return; }
+    el.textContent = fmt(0,dec);
+    setTimeout(function(){
+      var t0 = null;
+      function step(t){ if(!t0) t0=t; var k=Math.min((t-t0)/dur,1), e=1-Math.pow(1-k,3);
+        el.textContent = fmt(to*e,dec); if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }, delay||0);
+  }
+  function onView(el, fn, opt){
+    if(!el) return;
+    if(!hasIO || RM){ fn(); return; }
+    var io = new IntersectionObserver(function(ents){ ents.forEach(function(en){ if(en.isIntersecting){ fn(); io.disconnect(); } }); }, opt||{threshold:.25});
+    io.observe(el);
+  }
+
+  /* reveal: label → title → body */
+  $$('[data-imdc-sec]').forEach(function(sec){
+    var items = $$('.imdc-rv', sec);
+    items.forEach(function(el,i){ el.style.transitionDelay = (Math.min(i,8)*0.1)+'s'; });
+    onView(sec, function(){ items.forEach(function(el){ el.classList.add('imdc-in'); }); }, {threshold:.12});
+  });
+
+  /* number row count-up */
+  $$('.imdc-nums').forEach(function(row){
+    onView(row, function(){
+      $$('.imdc-num', row).forEach(function(n,i){ $$('[data-count]', n).forEach(function(el){ countUp(el,1500, 400 + i*120); }); });
+    }, {threshold:.4});
+  });
+
+  /* hero */
+  var hero = $('.imdc-hero'), heroProd = $('.imdc-hero-prod');
+  requestAnimationFrame(function(){ setTimeout(function(){ hero.classList.add('imdc-on'); }, 60); });
+
+  /* sticky bar + hero parallax */
+  var bar = $('.imdc-bar-top');
+  var imdcHdrSel = '._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]', imdcLastTop = -1;
+  function stickyTop(){
+    /* follow the Imweb fixed header: lowest bottom edge of a fixed/sticky header element */
+    var h = 0;
+    document.querySelectorAll(imdcHdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs = getComputedStyle(el); if(cs.position !== 'fixed' && cs.position !== 'sticky') return;
+      if(cs.display === 'none' || cs.visibility === 'hidden') return;
+      var b = el.getBoundingClientRect(); if(b.height > 0 && b.top <= 1 && b.bottom > h && b.bottom < 260) h = b.bottom;
+    });
+    h = Math.round(h) || (parseFloat(getComputedStyle(root).getPropertyValue('--imdc-sticky-top')) || 0);
+    if(h !== imdcLastTop){ imdcLastTop = h; bar.style.top = h + 'px'; bar.style.setProperty('--imdc-bar-off', h + 'px'); }
+    return h;
+  }
+  var ticking = false, mqM = window.matchMedia('(max-width:768px)');
+  function onScroll(){
+    ticking = false;
+    var r = hero.getBoundingClientRect(), st = stickyTop();
+    if(!RM && !mqM.matches && r.bottom > 0 && r.top < window.innerHeight){
+      var p = Math.max(0, -r.top), k = Math.min(1, p / Math.max(1, r.height));
+      heroProd.style.transform = 'translate3d(0,'+(p*0.22)+'px,0) scale('+(1 + k*0.06).toFixed(4)+')';
+    } else if(mqM.matches){ heroProd.style.transform = ''; }
+    var rr = root.getBoundingClientRect();
+    bar.classList.toggle('imdc-show', r.bottom <= st + 52 && rr.bottom > st + 52);
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} }, {passive:true});
+  onScroll();
+
+  $('.imdc-down').addEventListener('click', function(){
+    var tgt = $('#imdc-glance');
+    var y = tgt.getBoundingClientRect().top + (window.pageYOffset||document.documentElement.scrollTop) - stickyTop();
+    window.scrollTo({top:y, behavior: RM ? 'auto' : 'smooth'});
+  });
+
+  /* key feature cards */
+  (function(){
+    var grid = $('.imdc-bento'), cards = $$('.imdc-kc', grid);
+    onView(grid, function(){
+      cards.forEach(function(c,i){
+        c.style.transitionDelay = (i*0.08)+'s'; c.classList.add('imdc-show');
+        setTimeout(function(){ c.style.transitionDelay = ''; c.classList.add('imdc-settled'); }, 900 + i*80);
+      });
+    }, {threshold:.1});
+    cards.forEach(function(c,i){
+      onView(c, function(){
+        setTimeout(function(){
+          c.classList.add('imdc-active');
+          $$('[data-count]', c).forEach(function(el){ countUp(el,1400,200); });
+          $$('.imdc-mat span', c).forEach(function(s,j){ s.style.transitionDelay = (j*0.12)+'s'; });
+          $$('.imdc-tff-dots i', c).forEach(function(d,j){ d.style.transitionDelay = (0.2 + j*0.06)+'s'; });
+        }, RM ? 0 : (i%3)*80);
+      }, {threshold:.35});
+    });
+    // wavelength + material highlight loops (only while visible)
+    function loop(el, fn, ms){
+      if(!el || RM) return; var id = 0;
+      function set(on){ clearInterval(id); if(on) id = setInterval(fn, ms); }
+      if(hasIO) new IntersectionObserver(function(e){ set(e[e.length-1].isIntersecting); }, {threshold:.3}).observe(el); else set(true);
+    }
+    var wl = $$('.imdc-wl span:not(.imdc-wl-or)'), wi = 0;
+    loop($('.imdc-wl'), function(){ wi = 1 - wi; wl.forEach(function(s,j){ s.classList.toggle('imdc-on', j === wi); }); }, 1800);
+    var mats = $$('.imdc-mat span:not(.imdc-more)'), mi = -1;
+    loop($('.imdc-mat'), function(){ mi = (mi + 1) % mats.length; mats.forEach(function(s,j){ s.classList.toggle('imdc-hl', j === mi); }); }, 1200);
+  })();
+
+  /* build volume cards */
+  $$('[data-bv]').forEach(function(c,i){
+    onView(c, function(){ setTimeout(function(){ c.classList.add('imdc-in'); }, RM ? 0 : 200 + i*150); }, {threshold:.35});
+  });
+
+  /* spec count-up */
+  var specList = $('.imdc-spec-list');
+  onView(specList, function(){
+    $$('li', specList).forEach(function(li,idx){ $$('[data-count]', li).forEach(function(el){ countUp(el,1400, 200 + idx*100); }); });
+  }, {threshold:.3});
+
+  /* mobile swipe dots (visible ≤768px via CSS) */
+  $$('.imdc-bento, .imdc-app-grid, .imdc-bv-grid').forEach(function(sc){
+    var dots = document.createElement('div'); dots.className = 'imdc-mdots'; dots.setAttribute('aria-hidden','true');
+    sc.parentNode.insertBefore(dots, sc.nextSibling);
+    var items = [], cur = -1;
+    function upd(){
+      if(!items.length) return;
+      var x = sc.scrollLeft, max = sc.scrollWidth - sc.clientWidth, idx = 0, best = 1e9;
+      if(max > 0 && x >= max - 2) idx = items.length - 1;
+      else items.forEach(function(it,i){ var d = Math.abs(it.offsetLeft - items[0].offsetLeft - x); if(d < best){ best = d; idx = i; } });
+      if(idx === cur) return; cur = idx;
+      Array.prototype.forEach.call(dots.children, function(d,i){ d.classList.toggle('imdc-on', i === idx); });
+    }
+    function build(){
+      items = Array.prototype.filter.call(sc.children, function(c){ return c.offsetWidth > 0; });
+      dots.innerHTML = items.map(function(){ return '<i></i>'; }).join(''); cur = -1; upd();
+    }
+    sc.addEventListener('scroll', function(){ requestAnimationFrame(upd); }, {passive:true});
+    window.addEventListener('resize', build); build();
+  });
+
+  /* accordion */
+  var acc = $('.imdc-acc'), accBtn = $('.imdc-acc-btn', acc);
+  accBtn.addEventListener('click', function(){
+    var open = !acc.classList.contains('imdc-open');
+    acc.classList.toggle('imdc-open', open);
+    accBtn.setAttribute('aria-expanded', open?'true':'false');
+  });
+})();
+</script>
+
+<script>
+(function(){
+  /* "#leaflet" 링크를 아임웹 파일 다운로드 버튼의 링크로 바꿈.
+     적용할 때: /IMD-C 페이지의 기존 리플렛 버튼 위젯 id를 아래 IMDC_LEAFLET에 넣고, 그 위젯은 CSS로 숨김. */
+  var IMDC_LEAFLET = '#IMDC_LEAFLET_WIDGET_ID';
+  function imdcLeaflet(){
+    var src = document.querySelector(IMDC_LEAFLET + ' a[href]');
+    var href = src && src.getAttribute('href');
+    if(!href || href === '#' || href.indexOf('javascript') === 0) return false;
+    document.querySelectorAll('#imd-c a[href="#leaflet"]').forEach(function(a){ a.setAttribute('href', href); });
+    return true;
+  }
+  if(!imdcLeaflet()){ var n = 0, t = setInterval(function(){ if(imdcLeaflet() || ++n > 20) clearInterval(t); }, 300); }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "IMD-C",
+  "description": "소재 개발부터 공정 평가까지, 연구 목적에 맞춰 구성을 선택하는 데스크탑 DLP 프린터",
+  "image": "img/imd-c/imd-c-front.png",
+  "url": "https://carimatec.co.kr/IMD-C",
+  "category": "데스크탑 DLP 3D 프린터",
+  "brand": {"@type": "Brand", "name": "캐리마텍"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "프린팅 방식", "value": "DLP"},
+    {"@type": "PropertyValue", "name": "출력 영역", "value": "124 × 70 × 140 mm · 96 × 54 × 140 mm · 57 × 32 × 100 mm (택1)"},
+    {"@type": "PropertyValue", "name": "해상도", "value": "Full HD DLP"},
+    {"@type": "PropertyValue", "name": "픽셀 크기(X·Y)", "value": "30, 50, 65 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께(Z)", "value": "25–150 µm"},
+    {"@type": "PropertyValue", "name": "광원", "value": "385 or 405 nm UV LED"},
+    {"@type": "PropertyValue", "name": "필름", "value": "TFF 옵션"},
+    {"@type": "PropertyValue", "name": "크기", "value": "391 × 405 × 589 mm"},
+    {"@type": "PropertyValue", "name": "무게", "value": "18.5 kg"},
+    {"@type": "PropertyValue", "name": "전기", "value": "DC 24V 5A (어댑터)"},
+    {"@type": "PropertyValue", "name": "소프트웨어", "value": "CARIMA Slicer V2"}
+  ]
+}
+</script>
+
+</body></html>

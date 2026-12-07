@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>첫 화면 시안 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<style>
+:root{--purple:#5E2A84;--purple-h:#7A2E9A;--tint:#C9A2E6;--gray:#D9D9D9;--black:#231F20;--muted:#6b6668;
+  --ko:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;--en:"Montserrat","Pretendard Variable",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--black);font-family:var(--ko);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* 시안 구분 띠 (검토용, 아임웹에는 안 들어감) */
+.tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px max(16px,calc((100% - 1200px)/2));background:#f3f1f4;border-top:1px solid var(--gray);font-size:15px}
+.tag b{font-family:var(--en);color:var(--purple);font-size:14px;letter-spacing:.04em}
+.tag span{color:var(--muted)}
+.top{padding:40px max(16px,calc((100% - 1200px)/2)) 28px}
+.top h1{margin:0 0 8px;font-size:28px;letter-spacing:-.02em}
+.top p{margin:0;color:var(--muted);line-height:1.6}
+
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;font-size:17px;font-weight:700;border:1px solid transparent;transition:background .2s}
+.btn-solid{background:var(--purple);color:#fff}.btn-solid:hover{background:var(--purple-h)}
+.btn-ghost{border-color:var(--gray);color:var(--black);background:#fff}
+.label{font-family:var(--en);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+
+/* ---------- A. 라인업 무대 ---------- */
+.ha{position:relative;overflow:hidden;background:linear-gradient(#fff 0%,#fff 55%,#f1eff2 100%);padding:88px 16px 0;text-align:center}
+.ha h2{margin:14px auto 0;font-size:clamp(34px,5.6vw,68px);line-height:1.15;letter-spacing:-.035em;font-weight:700;max-width:14em}
+.ha p{margin:20px auto 0;font-size:clamp(16px,1.6vw,20px);color:var(--muted);line-height:1.6;max-width:36em}
+.ha .cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stage{position:relative;max-width:1200px;margin:56px auto 0;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1.5vw,24px);height:clamp(260px,38vw,470px)}
+.stage::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:18%;background:radial-gradient(ellipse at 50% 100%,rgba(35,31,32,.16),transparent 70%);z-index:0}
+.mach{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.mach img{display:block;max-height:100%;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.12));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mach:hover img{transform:translateY(-8px)}
+.mach.s1{height:100%}.mach.s2{height:86%}.mach.s3{height:72%}.mach.s4{height:64%}
+.ha .names{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:clamp(12px,4vw,56px);padding:18px 0 40px;font-family:var(--en);font-weight:600;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.ha .names a:hover{color:var(--purple)}
+
+/* ---------- B. 풀스크린 사진 + 큰 한 줄 ---------- */
+.hb{position:relative;height:min(86vh,780px);min-height:520px;overflow:hidden;color:#fff;background:#111}
+.hb .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 7s linear}
+.hb .bg.on{opacity:1;transform:scale(1)}
+.hb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,28,.82) 0%,rgba(20,10,28,.45) 55%,rgba(20,10,28,.15) 100%)}
+.hb .in{position:relative;z-index:1;height:100%;max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;justify-content:center}
+.hb .label{color:var(--tint)}
+.hb h2{margin:16px 0 0;font-family:var(--en);font-size:clamp(40px,6.4vw,84px);line-height:1.04;letter-spacing:-.03em;font-weight:700;max-width:11em}
+.hb p{margin:22px 0 0;font-size:clamp(17px,1.7vw,21px);line-height:1.6;max-width:30em;color:rgba(255,255,255,.86)}
+.hb .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.hb .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.hb .cap{position:absolute;z-index:1;right:24px;bottom:24px;font-size:13px;color:rgba(255,255,255,.75);display:flex;gap:14px;align-items:center}
+.hb .dots{display:flex;gap:6px}.hb .dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.hb .dots i.on{background:#fff}
+
+/* ---------- C. 목적 선택형 ---------- */
+.hc{background:linear-gradient(135deg,#faf8fb 0%,#fff 60%);padding:80px 24px}
+.hc .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hc h2{margin:14px 0 0;font-size:clamp(34px,4.6vw,58px);line-height:1.15;letter-spacing:-.035em;font-weight:700}
+.hc .q{margin:30px 0 14px;font-size:17px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--gray);background:#fff;border-radius:999px;padding:11px 18px;font:inherit;font-size:15px;cursor:pointer;color:var(--black);transition:all .2s}
+.chip:hover{border-color:var(--purple)}
+.chip[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.hc .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.pick{position:relative;height:clamp(340px,40vw,520px);display:flex;align-items:flex-end;justify-content:center}
+.pick::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,162,230,.45),rgba(201,162,230,0) 68%);top:6%}
+.pick img{position:relative;max-height:86%;max-width:80%;filter:drop-shadow(0 22px 22px rgba(0,0,0,.14));transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.pick img.out{opacity:0;transform:translateY(14px)}
+.pick .info{position:absolute;left:0;bottom:4px;background:#fff;border:1px solid var(--gray);border-radius:16px;padding:14px 18px;min-width:200px}
+.pick .info b{display:block;font-family:var(--en);font-size:22px}
+.pick .info span{font-size:14px;color:var(--muted)}
+.pick .info a{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--purple)}
+
+@media (max-width:768px){
+  .ha{padding-top:56px}
+  .stage{gap:2px}.mach.s4{display:none}
+  .hc .in{grid-template-columns:1fr}
+  .pick .info{left:50%;transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>첫 화면 시안 3가지</h1>
+  <p>메인 페이지 맨 위(첫 화면)만 세 가지로 만들었습니다. 장비 사진은 드라이브에서 받은 실제 사진입니다. 마음에 드는 것을 골라 주시면 메인 시안에 넣습니다.</p>
+</div>
+
+<!-- ============ 시안 A ============ -->
+<div class="tag"><b>A</b> 라인업 무대 <span>· 큰 문구 아래 대표 장비 5종이 실제 크기 차이대로 나란히 섬. 애플 제품 페이지 같은 정돈된 느낌</span></div>
+<section class="ha">
+  <span class="label">Carimatec 3D Printers</span>
+  <h2>제조의 제약을 줄이고,<br>가능성을 넓힙니다.</h2>
+  <p>소재 연구부터 정밀 부품, 치과 몰드 생산까지. 목적에 맞는 장비와 소재를 함께 제안합니다.</p>
+  <div class="cta"><a class="btn btn-solid" href="#">문의하기</a><a class="btn btn-ghost" href="#">제품 보기</a></div>
+  <div class="stage">
+    <a class="mach s3" href="#"><img src="img/imd-c.png" alt="IMD-C"></a>
+    <a class="mach s2" href="#"><img src="img/x1.png" alt="X1"></a>
+    <a class="mach s1" href="#"><img src="img/dm400.png" alt="DM400"></a>
+    <a class="mach s2" href="#"><img src="img/zenesis.png" alt="ZENESIS"></a>
+    <a class="mach s4" href="#"><img src="img/iml-16k.png" alt="IML-16K"></a>
+  </div>
+  <div class="names"><a href="#">IMD-C</a><a href="#">X1</a><a href="#">DM400</a><a href="#">ZENESIS</a><a href="#">IML-16K</a></div>
+</section>
+
+<!-- ============ 시안 B ============ -->
+<div class="tag"><b>B</b> 풀스크린 사진 + 큰 한 줄 <span>· glucklab처럼 화면 전체를 현장 사진(나중엔 영상)이 채우고 천천히 바뀜. 지금은 ZENESIS 샘플 사진으로 임시 배치</span></div>
+<section class="hb" id="hb">
+  <div class="bg on" style="background-image:url(img/hero-1.jpg)"></div>
+  <div class="bg" style="background-image:url(img/hero-2.jpg)"></div>
+  <div class="bg" style="background-image:url(img/hero-3.jpg)"></div>
+  <div class="in">
+    <span class="label">From 3D printing to digital manufacturing</span>
+    <h2>Print what was impossible.</h2>
+    <p>제조의 제약을 줄이고, 가능성을 넓힙니다. 연구실의 첫 시제품부터 생산 라인까지 캐리마텍이 함께합니다.</p>
+    <div class="cta"><a class="btn btn-solid" href="#">문의하기</a><a class="btn btn-ghost" href="#">제품 보기</a></div>
+  </div>
+  <div class="cap"><span id="hbcap">ZENESIS · 오가노이드 연구</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
+</section>
+
+<!-- ============ 시안 C ============ -->
+<div class="tag"><b>C</b> 목적 선택형 <span>· 첫 화면에서 바로 "무엇을 만드시나요?"를 묻고, 고르면 맞는 장비로 바뀜. 장비를 모르는 방문자도 길을 찾기 쉬움</span></div>
+<section class="hc">
+  <div class="in">
+    <div>
+      <span class="label">Find your printer</span>
+      <h2>제조의 제약을 줄이고,<br>가능성을 넓힙니다.</h2>
+      <p class="q">무엇을 만드시나요?</p>
+      <div class="chips" id="chips">
+        <button class="chip" aria-pressed="true" data-i="0">치과 몰드 생산</button>
+        <button class="chip" aria-pressed="false" data-i="1">대형 부품 · 생산 자동화</button>
+        <button class="chip" aria-pressed="false" data-i="2">세라믹 소재 연구</button>
+        <button class="chip" aria-pressed="false" data-i="3">정밀 지그 · 소형 부품</button>
+        <button class="chip" aria-pressed="false" data-i="4">세포 · 오가노이드 연구</button>
+      </div>
+      <div class="cta"><a class="btn btn-solid" href="#">문의하기</a><a class="btn btn-ghost" href="#">전체 장비 보기</a></div>
+    </div>
+    <div class="pick">
+      <img id="pimg" src="img/dm400.png" alt="DM400">
+      <div class="info"><b id="pname">DM400</b><span id="pdesc">대면적 DLP · 치과 몰드</span><br><a href="#">자세히 보기 →</a></div>
+    </div>
+  </div>
+</section>
+
+<div style="height:60px"></div>
+
+<script>
+/* B: 배경 사진 6초마다 교체 */
+(function(){
+  var bgs=document.querySelectorAll('#hb .bg'),dots=document.querySelectorAll('#hb .dots i'),cap=document.getElementById('hbcap'),
+      caps=['ZENESIS · 오가노이드 연구','ZENESIS · 미세유체 연구','ZENESIS · 조직공학'],n=0;
+  setInterval(function(){bgs[n].classList.remove('on');dots[n].classList.remove('on');n=(n+1)%bgs.length;bgs[n].classList.add('on');dots[n].classList.add('on');cap.textContent=caps[n];},6000);
+})();
+/* C: 목적을 고르면 장비 교체 */
+(function(){
+  var d=[['dm400','DM400','대면적 DLP · 치과 몰드'],['x1','X1','연속 적층 · 대형 부품'],['imd-c','IMD-C','세라믹 · 소재 연구'],['iml-16k','IML-16K','고해상도 LCD · 정밀 부품'],['zenesis','ZENESIS','바이오 프린터 · 세포 연구']],
+      img=document.getElementById('pimg'),nm=document.getElementById('pname'),ds=document.getElementById('pdesc');
+  document.getElementById('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});
+    var r=d[b.dataset.i];img.classList.add('out');
+    setTimeout(function(){img.src='img/'+r[0]+'.png';img.alt=r[1];nm.textContent=r[1];ds.textContent=r[2];img.classList.remove('out');},250);
+  });
+})();
+</script>
+</body>
+</html>

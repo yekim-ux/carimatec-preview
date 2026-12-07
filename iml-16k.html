@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IML-16K 상세 (검토용)</title><style>html,body{margin:0;background:#000}</style></head><body>
+<div id="iml16k">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+#iml16k{--ik-bg:#0A0A0A;--ik-bg2:#000;--ik-fg:#FFFFFF;--ik-sub:#A0A0A0;--ik-or:#D9661F;--ik-or-dk:#B8501A;--ik-tint:#F6D9C4;--ik-on:#111;--ik-line:rgba(255,255,255,.1);
+  --ik-kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --ik-en:"Montserrat","Pretendard",sans-serif;
+  background:var(--ik-bg);color:var(--ik-fg);font-family:var(--ik-kr);line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#iml16k *{box-sizing:border-box;margin:0;padding:0}
+#iml16k img{display:block;max-width:100%;height:auto}
+#iml16k a{color:inherit;text-decoration:none}
+/* Imweb: keep headings off the site theme font */
+#iml16k h1,#iml16k h2,#iml16k h3{font-family:var(--ik-kr);color:inherit}
+#iml16k .ik-hero-title{font-family:var(--ik-en)}
+#iml16k .ik-hero-cat a:hover{color:#fff}
+#iml16k .ik-en{font-family:var(--ik-en)}
+#iml16k .ik-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#iml16k .ik-sec{position:relative;padding:140px 0;overflow-x:clip}
+
+/* sticky bar */
+#iml16k .ik-bar{position:sticky;top:var(--ik-bar-top,0px);z-index:50;background:var(--ik-or);color:var(--ik-on);transition:box-shadow .3s}
+#iml16k .ik-bar.ik-is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#iml16k .ik-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#iml16k .ik-bar-name{font-family:var(--ik-en);font-weight:800;font-size:18px;letter-spacing:.02em}
+#iml16k .ik-bar-btns{display:flex;gap:8px}
+#iml16k .ik-bar-btn{font-size:14px;font-weight:600;height:36px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(17,17,17,.75);color:var(--ik-on);transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+#iml16k .ik-bar-btn:hover{background:var(--ik-or-dk);border-color:var(--ik-or-dk);color:#fff}
+#iml16k .ik-bar-btn.ik-solid{background:var(--ik-on);color:var(--ik-or);border-color:var(--ik-on)}
+#iml16k .ik-bar-btn.ik-solid:hover{background:var(--ik-or-dk);color:#fff;border-color:var(--ik-or-dk)}
+
+/* common type */
+#iml16k .ik-label{font-family:var(--ik-en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--ik-or);text-transform:uppercase;margin-bottom:18px}
+#iml16k .ik-h2{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#iml16k .ik-h2 em{font-style:normal;color:var(--ik-or)}
+#iml16k .ik-desc{font-size:17px;color:var(--ik-sub);margin-top:24px;max-width:680px;text-wrap:pretty}
+#iml16k .ik-center{text-align:center}
+#iml16k .ik-center .ik-desc{margin-left:auto;margin-right:auto}
+
+/* buttons */
+#iml16k .ik-btns{display:flex;gap:12px;flex-wrap:wrap}
+#iml16k .ik-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .2s,background .2s,color .2s,border-color .2s}
+#iml16k .ik-btn:hover{transform:translateY(-2px)}
+#iml16k .ik-btn-or{background:var(--ik-or);color:var(--ik-on)}
+#iml16k .ik-btn-or:hover{background:var(--ik-or-dk);color:#fff}
+#iml16k .ik-btn-line{border:1px solid rgba(255,255,255,.35);color:#fff}
+#iml16k .ik-btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+#iml16k .ik-btn svg{width:16px;height:16px}
+
+/* placeholder */
+#iml16k .ik-ph{background:#1c1c1c;border:1px solid #2a2a2a;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#6a6a6a;font-size:15px;letter-spacing:.02em;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px)}
+
+/* HERO */
+#iml16k .ik-hero{position:relative;padding:120px 0 0;background:radial-gradient(ellipse 70% 60% at 72% 45%,rgba(217,102,31,.22),transparent 65%),linear-gradient(180deg,#141414 0%,#0A0A0A 60%,#000 100%);overflow-x:clip}
+#iml16k .ik-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+#iml16k .ik-hero-cat{font-family:var(--ik-en);font-size:13px;font-weight:600;letter-spacing:.25em;color:var(--ik-sub);display:flex;align-items:center;gap:12px}
+#iml16k .ik-hero-cat::before{content:"";width:28px;height:2px;background:var(--ik-or)}
+#iml16k .ik-hero-title{font-family:var(--ik-en);font-weight:800;font-size:116px;line-height:1;letter-spacing:-.02em;margin:22px 0 26px;
+  background:linear-gradient(180deg,#ffffff 0%,#d9d9d9 38%,#8c8c8c 52%,#e9e9e9 70%,#9a9a9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+#iml16k .ik-hero-sub{font-size:22px;font-weight:500;color:#e6e6e6;line-height:1.5;max-width:460px;margin-bottom:44px;text-wrap:pretty}
+#iml16k .ik-hero-visual{position:relative;display:flex;justify-content:center}
+#iml16k .ik-hero-visual::before{content:"";position:absolute;inset:8% 4% 2%;background:radial-gradient(closest-side,rgba(217,102,31,.55),rgba(217,102,31,.12) 60%,transparent);filter:blur(30px);z-index:0}
+#iml16k .ik-hero-visual img{position:relative;z-index:1;width:min(100%,440px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+#iml16k .ik-hero-floor{position:relative;height:160px;margin-top:-30px}
+#iml16k .ik-hero-floor::before{content:"";position:absolute;left:0;right:0;top:50%;height:110px;transform:translateY(-50%);
+  background:radial-gradient(ellipse 55% 100% at 50% 100%,rgba(217,102,31,.85),rgba(184,80,26,.45) 45%,transparent 75%)}
+#iml16k .ik-hero-floor::after{content:"";position:absolute;left:10%;right:10%;top:calc(50% + 54px);height:1px;background:linear-gradient(90deg,transparent,rgba(242,163,107,.9),transparent)}
+#iml16k .ik-down{position:absolute;left:50%;top:calc(50% + 54px);transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--ik-or);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(217,102,31,.18),0 10px 30px rgba(217,102,31,.5);z-index:2;animation:ik-bob 2.2s ease-in-out infinite}
+#iml16k .ik-down svg{width:22px;height:22px}
+@keyframes ik-bob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-38%)}}
+
+/* PRINTING */
+#iml16k .ik-printing{background:#000}
+#iml16k .ik-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--ik-line);border-bottom:1px solid var(--ik-line)}
+#iml16k .ik-stat{padding:48px 20px;text-align:center}
+#iml16k .ik-stat+.ik-stat{border-left:1px solid var(--ik-line)}
+#iml16k .ik-stat-num{font-family:var(--ik-en);font-weight:700;font-size:60px;line-height:1.1;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+#iml16k .ik-stat-num b{color:var(--ik-or);font-weight:700}
+#iml16k .ik-stat-num small{font-size:.42em;font-weight:600;color:var(--ik-sub);margin-left:6px}
+#iml16k .ik-stat-num i{font-style:normal;font-weight:500;color:var(--ik-sub);font-size:.6em;margin:0 .15em}
+#iml16k .ik-stat-cap{margin-top:12px;font-size:16px;color:var(--ik-sub)}
+
+/* AUTOMATION */
+#iml16k .ik-auto{background:radial-gradient(ellipse 50% 70% at 72% 55%,rgba(184,80,26,.35),transparent 70%),linear-gradient(180deg,#000,#0A0A0A 40%,#000)}
+#iml16k .ik-auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+#iml16k .ik-auto-visual{position:relative;display:flex;justify-content:center}
+#iml16k .ik-auto-visual::before{content:"";position:absolute;inset:10% 0 0;background:radial-gradient(closest-side,rgba(217,102,31,.6),rgba(217,102,31,.15) 55%,transparent);filter:blur(36px)}
+#iml16k .ik-auto-visual::after{content:"";position:absolute;left:8%;right:8%;bottom:-4%;height:40px;background:radial-gradient(ellipse at center,rgba(217,102,31,.55),transparent 70%);filter:blur(8px)}
+#iml16k .ik-auto-visual img{position:relative;z-index:1;width:min(100%,460px);border-radius:6px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+
+/* RESIN */
+#iml16k .ik-resin{background:radial-gradient(ellipse 80% 60% at 50% 0%,#1d1f22,transparent 70%),#0A0A0A}
+#iml16k .ik-resin-ph{margin-top:70px;aspect-ratio:2.2/1;width:100%;position:relative}
+#iml16k .ik-resin-ph::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
+
+/* SPEC */
+#iml16k .ik-spec{background:#000}
+#iml16k .ik-spec-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+#iml16k .ik-spec-visual{position:relative;display:flex;justify-content:center}
+#iml16k .ik-spec-visual::before{content:"";position:absolute;inset:6% 6% 0;background:radial-gradient(closest-side,rgba(217,102,31,.4),transparent);filter:blur(30px)}
+#iml16k .ik-spec-visual img{position:relative;width:min(100%,380px)}
+#iml16k .ik-spec-band{background:var(--ik-or);color:var(--ik-on);font-family:var(--ik-en);font-weight:700;font-size:20px;letter-spacing:.14em;padding:14px 22px}
+#iml16k .ik-table{width:100%;border-collapse:collapse}
+#iml16k .ik-table th,#iml16k .ik-table td{padding:17px 22px;border-bottom:1px solid var(--ik-line);text-align:left;vertical-align:top;font-size:16px}
+#iml16k .ik-table th{width:38%;font-weight:500;color:var(--ik-sub)}
+#iml16k .ik-table td{font-weight:600;color:#fff}
+#iml16k .ik-table td .ik-en{font-weight:600}
+#iml16k .ik-spec .ik-btns{margin-top:36px}
+
+/* SYSTEM */
+#iml16k .ik-system{background:#0A0A0A;padding-bottom:100px}
+#iml16k .ik-sys-head{position:relative}
+#iml16k .ik-gs{position:absolute;right:0;top:0;width:96px;height:96px;border-radius:50%;font-size:12px;text-align:center;line-height:1.4}
+#iml16k .ik-laptop{margin:70px auto 0;max-width:900px}
+#iml16k .ik-laptop-screen{background:#111;border:10px solid #1f1f1f;border-bottom-width:14px;border-radius:18px 18px 0 0;aspect-ratio:16/10;padding:0;position:relative;box-shadow:0 0 0 1px #333 inset}
+#iml16k .ik-laptop-screen .ik-ph{position:absolute;inset:0;border-radius:4px;border:0}
+#iml16k .ik-laptop-base{height:18px;background:linear-gradient(180deg,#cfcfcf,#8a8a8a);border-radius:0 0 18px 18px;margin:0 -5%;position:relative}
+#iml16k .ik-laptop-base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:16%;height:7px;background:#9a9a9a;border-radius:0 0 8px 8px}
+#iml16k .ik-feats{margin-top:140px;display:flex;flex-direction:column;gap:130px}
+#iml16k .ik-feat{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+#iml16k .ik-feat:nth-child(even) .ik-feat-txt{order:-1}
+#iml16k .ik-feat-ph{aspect-ratio:16/10}
+#iml16k .ik-feat-no{font-family:var(--ik-en);font-weight:700;font-size:14px;color:var(--ik-or);letter-spacing:.15em;margin-bottom:14px}
+#iml16k .ik-feat h3{font-size:28px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+#iml16k .ik-feat p{margin-top:18px;font-size:16px;color:var(--ik-sub);text-wrap:pretty}
+#iml16k .ik-roles{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+#iml16k .ik-roles span{font-family:var(--ik-en);font-size:12px;font-weight:700;letter-spacing:.1em;padding:6px 12px;border:1px solid rgba(217,102,31,.6);color:var(--ik-or);border-radius:999px}
+
+/* CTA */
+#iml16k .ik-cta{padding:130px 0;text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 120%,rgba(217,102,31,.45),transparent 70%),#000;border-top:1px solid var(--ik-line)}
+#iml16k .ik-cta h2{font-size:40px;font-weight:700;letter-spacing:-.02em}
+#iml16k .ik-cta .ik-btns{justify-content:center;margin-top:40px}
+
+/* reveal */
+#iml16k .ik-rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+#iml16k .ik-rv.ik-in{opacity:1;transform:none}
+#iml16k .ik-rv.ik-d1{transition-delay:.12s}#iml16k .ik-rv.ik-d2{transition-delay:.24s}#iml16k .ik-rv.ik-d3{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){#iml16k .ik-rv{opacity:1;transform:none;transition:none}#iml16k .ik-down{animation:none}}
+
+/* mobile */
+@media (max-width:900px){
+  #iml16k .ik-wrap,#iml16k .ik-bar-in{padding:0 20px}
+  #iml16k .ik-sec{padding:90px 0}
+  #iml16k .ik-bar-in{height:52px}
+  #iml16k .ik-bar-name{font-size:15px}
+  #iml16k .ik-bar-btn{font-size:12px;height:32px;padding:0 11px}
+  #iml16k .ik-h2{font-size:28px}
+  #iml16k .ik-desc{font-size:15px;margin-top:18px}
+  #iml16k .ik-label{font-size:11px;margin-bottom:12px}
+  #iml16k .ik-hero{padding-top:60px}
+  #iml16k .ik-hero-grid{grid-template-columns:1fr;gap:20px;text-align:center}
+  #iml16k .ik-hero-cat{justify-content:center;font-size:11px}
+  #iml16k .ik-hero-title{font-size:64px;margin:16px 0 18px}
+  #iml16k .ik-hero-sub{font-size:17px;margin:0 auto 30px}
+  #iml16k .ik-hero .ik-btns{justify-content:center}
+  #iml16k .ik-hero-visual img{width:72%}
+  #iml16k .ik-hero-floor{height:120px;margin-top:-20px}
+  #iml16k .ik-btn{height:48px;padding:0 22px;font-size:15px}
+  #iml16k .ik-stats{grid-template-columns:1fr;margin-top:50px}
+  #iml16k .ik-stat{padding:30px 10px}
+  #iml16k .ik-stat+.ik-stat{border-left:0;border-top:1px solid var(--ik-line)}
+  #iml16k .ik-stat-num{font-size:44px}
+  #iml16k .ik-auto-grid,#iml16k .ik-spec-grid,#iml16k .ik-feat{grid-template-columns:1fr;gap:40px}
+  #iml16k .ik-auto-visual img{width:82%}
+  #iml16k .ik-resin-ph{margin-top:44px;aspect-ratio:4/3}
+  #iml16k .ik-spec-visual img{width:62%}
+  #iml16k .ik-spec-band{font-size:16px;padding:12px 16px}
+  #iml16k .ik-table th,#iml16k .ik-table td{padding:13px 12px;font-size:14px}
+  #iml16k .ik-table th{width:40%}
+  #iml16k .ik-spec .ik-btns .ik-btn{width:100%}
+  #iml16k .ik-gs{position:static;margin:0 auto 24px;width:80px;height:80px;font-size:11px}
+  #iml16k .ik-laptop{margin-top:44px}
+  #iml16k .ik-laptop-screen{border-width:6px;border-bottom-width:9px;border-radius:10px 10px 0 0}
+  #iml16k .ik-laptop-base{height:11px}
+  #iml16k .ik-feats{margin-top:80px;gap:80px}
+  #iml16k .ik-feat:nth-child(even) .ik-feat-txt{order:0}
+  #iml16k .ik-feat h3{font-size:22px}
+  #iml16k .ik-feat p{font-size:15px}
+  #iml16k .ik-cta{padding:90px 0}
+  #iml16k .ik-cta h2{font-size:24px}
+  #iml16k .ik-cta .ik-btns{flex-direction:column;align-items:stretch}
+}
+/* images from the /78 source design */
+@media (min-width:901px){#iml16k .ik-auto-grid{grid-template-columns:.8fr 1.2fr}}
+#iml16k .ik-auto-visual::before,#iml16k .ik-auto-visual::after{display:none}
+#iml16k .ik-auto-visual img{width:100%;border-radius:12px;filter:none;box-shadow:0 30px 80px rgba(217,102,31,.22)}
+#iml16k .ik-resin-img{margin-top:60px;width:100%;border-radius:12px}
+#iml16k .ik-system{background:#000}
+#iml16k .ik-gs{width:150px;height:auto;border-radius:0;top:-20px}
+#iml16k .ik-laptop-img{display:block;margin:70px auto 0;width:100%;max-width:900px}
+#iml16k .ik-feat-img{width:100%;border-radius:12px}
+@media (max-width:900px){#iml16k .ik-gs{width:110px;height:auto;margin:0 auto 16px}#iml16k .ik-resin-img{margin-top:40px}#iml16k .ik-laptop-img{margin-top:40px}}
+</style>
+
+<!-- STICKY BAR -->
+<div class="ik-bar">
+  <div class="ik-bar-in">
+    <span class="ik-bar-name">IML-16K</span>
+    <div class="ik-bar-btns">
+      <a class="ik-bar-btn ik-leaflet" href="#leaflet">리플렛 다운로드</a>
+      <a class="ik-bar-btn ik-solid" href="/Contact_Us">문의하기</a>
+    </div>
+  </div>
+</div>
+
+<!-- 1. HERO -->
+<section class="ik-hero">
+  <div class="ik-wrap ik-hero-grid">
+    <div class="ik-hero-txt">
+      <p class="ik-hero-cat ik-rv"><span><a href="/3d-printers">PRODUCTS</a> · DESKTOP</span></p>
+      <h1 class="ik-hero-title ik-rv ik-d1">IML-16K</h1>
+      <p class="ik-hero-sub ik-rv ik-d2">16K 고해상도로 미세한 디테일까지 구현하는 정밀 LCD 프린터</p>
+      <div class="ik-btns ik-rv ik-d3">
+        <a class="ik-btn ik-btn-or" href="/Contact_Us">문의하기</a>
+        <a class="ik-btn ik-btn-line ik-leaflet" href="#leaflet">리플렛 다운로드
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v9M4 7l4 4 4-4M2.5 14h11"/></svg></a>
+      </div>
+    </div>
+    <div class="ik-hero-visual ik-rv ik-d1">
+      <img src="img/iml-16k/iml-16k-front.png" alt="IML-16K 16K LCD 3D 프린터 정면" width="712" height="1024">
+    </div>
+  </div>
+  <div class="ik-hero-floor">
+    <a class="ik-down" href="#ik-printing" aria-label="아래로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- 2. PRINTING -->
+<section class="ik-sec ik-printing" id="ik-printing">
+  <div class="ik-wrap ik-center">
+    <p class="ik-label ik-rv">Printing</p>
+    <h2 class="ik-h2 ik-rv ik-d1">초정밀 <em>프린팅</em>으로 결함 최소화</h2>
+    <p class="ik-desc ik-rv ik-d2"><span class="ik-en">15,120 × 6,230</span> 픽셀의 16K LCD가 조형면을 촘촘하게 나눠, 미세한 디테일까지 구현합니다. 이형 필름은 TFF(Tension Free Film)를 옵션으로 선택할 수 있습니다.</p>
+    <div class="ik-stats">
+      <div class="ik-stat ik-rv">
+        <div class="ik-stat-num"><b class="ik-count" data-to="16">16</b>K</div>
+        <p class="ik-stat-cap">LCD 해상도</p>
+      </div>
+      <div class="ik-stat ik-rv ik-d1">
+        <div class="ik-stat-num"><b class="ik-count" data-to="14">14</b><i>×</i><b class="ik-count" data-to="19">19</b><small>µm</small></div>
+        <p class="ik-stat-cap">픽셀 크기</p>
+      </div>
+      <div class="ik-stat ik-rv ik-d2">
+        <div class="ik-stat-num"><b class="ik-count" data-to="25">25</b><i>–</i><b class="ik-count" data-to="200">200</b><small>µm</small></div>
+        <p class="ik-stat-cap">레이어 두께</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. AUTOMATION -->
+<section class="ik-sec ik-auto">
+  <div class="ik-wrap ik-auto-grid">
+    <div>
+      <p class="ik-label ik-rv">Automation</p>
+      <h2 class="ik-h2 ik-rv ik-d1">멈춤 없는 생산성,<br><em>레진 자동 공급 &amp; 혼합</em></h2>
+      <p class="ik-desc ik-rv ik-d2">작업자의 번거로움을 덜어 줍니다. 레진 자동 공급 시스템과 균일한 교반 블레이드가 탑재되어, 레진 부족이나 침전 걱정 없이 안정적인 연속 출력을 지원합니다.</p>
+    </div>
+    <div class="ik-auto-visual ik-rv ik-d1">
+      <img src="img/iml-16k/automation.jpg" alt="레진 자동 공급과 교반 블레이드가 탑재된 IML-16K" width="2000" height="1117" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 4. RESIN -->
+<section class="ik-sec ik-resin">
+  <div class="ik-wrap ik-center">
+    <p class="ik-label ik-rv">Resin</p>
+    <h2 class="ik-h2 ik-rv ik-d1">타사 레진과 <em class="ik-en"><span class="ik-count" data-to="95">95</span>%</em> 호환</h2>
+    <p class="ik-desc ik-rv ik-d2">타사 레진과 95% 호환되어 폭넓은 소재 선택지를 제공합니다. 세라믹, 터프/리지드, HTR, FR, 엘라스토머 등 산업 현장에 필요한 다양한 특수 레진을 자유롭게 활용할 수 있습니다.</p>
+    <img class="ik-resin-img ik-rv ik-d2" src="img/iml-16k/resin.jpg" alt="IML-16K와 함께 쓰는 다양한 레진" width="2000" height="1205" loading="lazy">
+  </div>
+</section>
+
+<!-- 5. SPECIFICATION -->
+<section class="ik-sec ik-spec">
+  <div class="ik-wrap ik-spec-grid">
+    <div class="ik-spec-visual ik-rv">
+      <img src="img/iml-16k/spec-machine.png" alt="IML-16K 장비 사진" width="600" height="851" loading="lazy">
+    </div>
+    <div class="ik-rv ik-d1">
+      <div class="ik-spec-band">SPECIFICATION</div>
+      <table class="ik-table">
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">IML-16K 제품 사양</caption>
+        <tbody>
+          <tr><th scope="row">출력 영역(W×D×H)</th><td class="ik-en">212 × 119 × 200 mm</td></tr>
+          <tr><th scope="row">해상도</th><td><span class="ik-en">16K LCD (15,120 × 6,230)</span></td></tr>
+          <tr><th scope="row">픽셀 크기(X×Y)</th><td class="ik-en">14 × 19 µm</td></tr>
+          <tr><th scope="row">레이어 두께(Z)</th><td class="ik-en">25 – 200 µm</td></tr>
+          <tr><th scope="row">광원</th><td class="ik-en">385 nm</td></tr>
+          <tr><th scope="row">이형 필름</th><td><span class="ik-en">TFF</span> (옵션)</td></tr>
+          <tr><th scope="row">크기·무게</th><td class="ik-en">390 × 548 × 542 mm / 31 kg</td></tr>
+          <tr><th scope="row">전기 사양</th><td class="ik-en">100-240V AC 3A</td></tr>
+          <tr><th scope="row">소프트웨어</th><td class="ik-en">ChituBox Basic</td></tr>
+        </tbody>
+      </table>
+      <div class="ik-btns">
+        <a class="ik-btn ik-btn-or ik-en ik-leaflet" href="#leaflet">Download Leaflet
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v9M4 7l4 4 4-4M2.5 14h11"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SYSTEM -->
+<section class="ik-sec ik-system">
+  <div class="ik-wrap">
+    <div class="ik-sys-head ik-center">
+      <img class="ik-gs ik-rv" src="img/iml-16k/gs-mark.jpg" alt="GS 인증(Good Software) 마크" width="370" height="330" loading="lazy">
+      <p class="ik-label ik-rv">System</p>
+      <h2 class="ik-h2 ik-rv ik-d1">실시간 모니터링 시스템,<br><span class="ik-en" style="font-weight:800">C-HUB V2</span></h2>
+      <p class="ik-desc ik-rv ik-d2">별도 프로그램 설치 없이 표준 웹 브라우저만으로 언제 어디서나 3D 프린터의 상태를 확인하고 원격으로 제어하세요. 국가가 품질을 인정한 GS 인증 마크가 그 안정성을 증명합니다.</p>
+    </div>
+
+    <img class="ik-laptop-img ik-rv ik-d2" src="img/iml-16k/chub-dashboard.png" alt="C-HUB V2 상태 대시보드 화면" width="1400" height="849" loading="lazy">
+
+    <div class="ik-feats">
+      <div class="ik-feat">
+        <img class="ik-feat-img ik-rv" src="img/iml-16k/chub-remote.jpg" alt="IML-16K와 노트북을 잇는 원격 제어·파일 전송" width="1060" height="530" loading="lazy">
+        <div class="ik-feat-txt ik-rv ik-d1">
+          <p class="ik-feat-no">01</p>
+          <h3>원격 제어 및 파일 다이렉트 전송</h3>
+          <p>드래그 앤 드롭으로 슬라이스 파일(.SLICE)과 레시피 파일을 웹 브라우저에서 바로 업로드해 기기로 전송합니다. 파일 전송이 끝나면 원격으로 출력을 시작하고, 필요하면 바로 중단할 수 있어 생산성 관리가 쉽습니다.</p>
+        </div>
+      </div>
+      <div class="ik-feat">
+        <img class="ik-feat-img ik-rv" src="img/iml-16k/chub-video.jpg" alt="빌트인 카메라로 보는 출력 영상" width="1396" height="856" loading="lazy">
+        <div class="ik-feat-txt ik-rv ik-d1">
+          <p class="ik-feat-no">02</p>
+          <h3>실시간 모니터링 및 비디오 스트리밍</h3>
+          <p>장비의 작동 상태와 온도·수위 등 핵심 센서 데이터를 실시간으로 확인합니다. 빌트인 카메라가 장착된 모델은 타임랩스 형태의 실시간 영상으로 출력 상황을 직접 볼 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="ik-feat">
+        <img class="ik-feat-img ik-rv" src="img/iml-16k/chub-history.jpg" alt="센서 데이터 차트와 프린팅 이력 화면" width="1200" height="610" loading="lazy">
+        <div class="ik-feat-txt ik-rv ik-d1">
+          <p class="ik-feat-no">03</p>
+          <h3>철저한 이력 관리 및 로그 분석</h3>
+          <p>출력 소요 시간, 결과 등 지난 프린팅 기록을 보관하고 타임랩스 영상을 내려받을 수 있습니다. 최근 1시간 센서 데이터를 1분 간격 차트로 보여 줘 장비 상태를 진단합니다.</p>
+        </div>
+      </div>
+      <div class="ik-feat">
+        <img class="ik-feat-img ik-rv" src="img/iml-16k/chub-security.jpg" alt="장비 상태와 원격 제어 권한 화면" width="1300" height="720" loading="lazy">
+        <div class="ik-feat-txt ik-rv ik-d1">
+          <p class="ik-feat-no">04</p>
+          <h3>안전한 클라우드 보안 및 세분화된 권한 관리</h3>
+          <p>MASTER, OPERATOR, VIEWER 세 가지 권한으로 여러 작업자가 장비를 안전하게 함께 씁니다. 모든 작동 로그는 보안이 갖춰진 클라우드 서버에 저장됩니다.</p>
+          <div class="ik-roles"><span>MASTER</span><span>OPERATOR</span><span>VIEWER</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section class="ik-cta">
+  <div class="ik-wrap">
+    <h2 class="ik-rv">궁금한 점은 담당자에게 문의하세요.</h2>
+    <div class="ik-btns ik-rv ik-d1">
+      <a class="ik-btn ik-btn-or" href="/Contact_Us">문의하기</a>
+      <a class="ik-btn ik-btn-line ik-en ik-leaflet" href="#leaflet">Download Leaflet
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v9M4 7l4 4 4-4M2.5 14h11"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('iml16k'); if(!root) return;
+  // 리플렛 파일 주소: 아래 값만 바꾸면 모든 리플렛 버튼에 적용됩니다.
+  /* 적용할 때: /IML 페이지의 기존 리플렛 버튼 위젯 id를 IK_LEAFLET에 넣고, 그 위젯은 CSS로 숨김. 직접 주소를 쓰려면 LEAFLET_URL에 넣음. */
+  var IK_LEAFLET='#IML16K_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  var leafs=root.querySelectorAll('.ik-leaflet');
+  leafs.forEach(function(a){a.removeAttribute('download');a.addEventListener('click',function(e){ if(a.getAttribute('href')==='#leaflet') e.preventDefault(); });});
+  function setLeaflet(){
+    var href=LEAFLET_URL;
+    if(!href){ var src=document.querySelector(IK_LEAFLET+' a[href]'); href=src&&src.getAttribute('href'); }
+    if(!href || href==='#' || href.indexOf('javascript')===0) return false;
+    leafs.forEach(function(a){a.setAttribute('href',href);}); return true;
+  }
+  if(!setLeaflet()){ var ln=0, lt=setInterval(function(){ if(setLeaflet() || ++ln>20) clearInterval(lt); },300); }
+
+  // 아래 화살표 부드러운 이동
+  var down=root.querySelector('.ik-down');
+  if(down) down.addEventListener('click',function(e){
+    var t=root.querySelector('#ik-printing'); if(!t) return; e.preventDefault();
+    var bar=root.querySelector('.ik-bar'); var off=(bar?bar.offsetHeight:0)+(lastTop>0?lastTop:0);
+    window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
+  });
+
+  // sticky 바 그림자
+  var bar=root.querySelector('.ik-bar');
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]', lastTop=-1;
+  function headerH(){
+    /* follow the Imweb fixed header: lowest bottom edge of a fixed/sticky header element */
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed' && cs.position!=='sticky') return;
+      if(cs.display==='none' || cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0 && b.top<=1 && b.bottom>h && b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h);
+    if(h!==lastTop){ lastTop=h; root.style.setProperty('--ik-bar-top', h+'px'); }
+    return h;
+  }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('ik-is-stuck', bar.getBoundingClientRect().top<=h+1 && window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll);
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // 숫자 카운트업
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done='1';
+    var to=parseFloat(el.dataset.to), dur=1400, st=null;
+    function step(ts){ if(!st) st=ts; var p=Math.min((ts-st)/dur,1), e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(to*e).toLocaleString('en-US'); if(p<1) requestAnimationFrame(step); }
+    el.textContent='0'; requestAnimationFrame(step);
+  }
+
+  var rv=root.querySelectorAll('.ik-rv');
+  if(!('IntersectionObserver' in window)){ rv.forEach(function(el){el.classList.add('ik-in');}); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(!en.isIntersecting) return;
+      en.target.classList.add('ik-in');
+      en.target.querySelectorAll('.ik-count').forEach(countUp);
+      io.unobserve(en.target);
+    });
+  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  rv.forEach(function(el){io.observe(el);});
+  // 대비책: 등장 효과가 작동하지 않는 환경에서도 4초 뒤 모든 내용을 보이게 함
+  setTimeout(function(){ root.querySelectorAll('.ik-rv:not(.ik-in)').forEach(function(el){el.classList.add('ik-in');}); },4000);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "IML-16K",
+  "brand": {"@type": "Brand", "name": "캐리마텍"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "category": "데스크탑 LCD 3D 프린터",
+  "url": "https://carimatec.co.kr/IML",
+  "image": "img/iml-16k/iml-16k-front.png",
+  "description": "16K 고해상도로 미세한 디테일까지 구현하는 정밀 LCD 프린터",
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "출력 영역(W×D×H)", "value": "212 × 119 × 200 mm"},
+    {"@type": "PropertyValue", "name": "해상도", "value": "16K LCD (15,120 × 6,230)"},
+    {"@type": "PropertyValue", "name": "픽셀 크기(X×Y)", "value": "14 × 19 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께(Z)", "value": "25 – 200 µm"},
+    {"@type": "PropertyValue", "name": "광원", "value": "385 nm"},
+    {"@type": "PropertyValue", "name": "이형 필름", "value": "TFF (옵션)"},
+    {"@type": "PropertyValue", "name": "크기·무게", "value": "390 × 548 × 542 mm / 31 kg"},
+    {"@type": "PropertyValue", "name": "전기 사양", "value": "100-240V AC 3A"},
+    {"@type": "PropertyValue", "name": "소프트웨어", "value": "ChituBox Basic"}
+  ]
+}
+</script>
+</div>
+
+</body></html>
