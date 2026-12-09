@@ -215,32 +215,10 @@
   .cmi-in-b{top:12%}
 }
 
-/* 3. 응용 분야 확대 격자 */
-.cmi-apps{height:340vh;background:#fff}
-.cmi-tile{position:absolute;left:50%;top:50%;width:var(--tw);height:var(--th);margin:calc(var(--th) / -2) 0 0 calc(var(--tw) / -2);
-  border-radius:16px;overflow:hidden;will-change:transform,opacity;background:#ddd}
-.cmi-apps .cmi-stage{--tw:min(34vw,calc(var(--vh) * .5));--th:calc(var(--tw) * .62);--gap:24px}
-.cmi-tile img{width:100%;height:100%;object-fit:cover}
-.cmi-tile.is-center{z-index:2}
-.cmi-tile.is-center::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,16,.82) 0%,rgba(14,13,16,.45) 55%,rgba(14,13,16,.25) 100%);opacity:var(--dim,0)}
-.cmi-apps-txt{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;color:#fff;opacity:0;pointer-events:none}
-.cmi-apps-txt .cmi-eb{color:var(--tint)}
-.cmi-apps-txt h2{font-size:clamp(32px,4.6vw,68px);font-weight:700;line-height:1.18;letter-spacing:-.03em;color:#fff}
-.cmi-apps-txt p{margin-top:20px;font-size:clamp(16px,1.4vw,20px);color:rgba(255,255,255,.85);max-width:560px}
-.cmi-apps-txt .cmi-btn{margin-top:32px;pointer-events:auto}
-.cmi-apps-cap{position:absolute;left:var(--gutter);bottom:16px;z-index:3;font-size:12px;color:rgba(255,255,255,.6);opacity:0}
-.cmi-mq{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);z-index:3;overflow:hidden;opacity:0;pointer-events:none}
-.cmi-mq-track{display:flex;width:max-content;animation:cmi-mq 40s linear infinite}
-.cmi-mq-track span{font-family:var(--ko);font-weight:700;font-size:clamp(22px,2.4vw,36px);color:rgba(255,255,255,.9);padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
-.cmi-mq-track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--tint);margin-left:-28px}
 @keyframes cmi-mq{to{transform:translateX(-50%)}}
-@media (max-width:768px){
-  .cmi-apps{height:300vh}
-  .cmi-apps .cmi-stage{--tw:62vw;--gap:12px}
-}
 
 /* 스크롤 연출 끔(아임웹이 sticky 를 막거나, 움직임 줄이기) — 정지 화면 */
-.cmi.is-static .cmi-intro,.cmi.is-static .cmi-apps{height:auto}
+.cmi.is-static .cmi-intro{height:auto}
 .cmi.is-static .cmi-stage{position:relative;top:auto;height:auto;min-height:0;overflow:visible}
 .cmi.is-static .cmi-in-a{position:relative;top:auto;transform:none!important;opacity:1!important;padding:120px var(--gutter) 64px}
 .cmi.is-static .cmi-in-b{display:none}
@@ -249,15 +227,24 @@
 .cmi.is-static .cmi-in-card{--dk:1}
 .cmi.is-static .cmi-in-out{display:none}
 .cmi.is-static .cmi-in-final{opacity:1!important}
-.cmi.is-static .cmi-apps .cmi-stage{aspect-ratio:16/9;min-height:560px;overflow:hidden}
-.cmi.is-static .cmi-tile:not(.is-center){display:none}
-.cmi.is-static .cmi-tile.is-center{inset:0;width:auto;height:auto;margin:0;border-radius:0;transform:none!important;--dim:1!important}
-.cmi.is-static .cmi-apps-txt,.cmi.is-static .cmi-mq,.cmi.is-static .cmi-apps-cap{opacity:1!important}
-.cmi.is-static .cmi-apps-txt{pointer-events:auto}
 
 /* =====================================================================
    4. 무엇을 만드시나요?
    ===================================================================== */
+/* ---------- 첫 화면 바로 아래 얇은 띠: 소재·후경화기 ---------- */
+.cmi-ms{background:#fff;border-bottom:1px solid #ECE9EF}
+.cmi-ms .cmi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cmi-ms a{display:flex;align-items:center;gap:18px;padding:22px 8px;color:var(--black);transition:background .25s var(--ease)}
+.cmi-ms a+a{border-left:1px solid #ECE9EF;padding-left:32px}
+.cmi-ms a:hover{background:#FAF7FC}
+.cmi-ms i{flex:none;font-style:normal;font-family:var(--en);font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--purple)}
+.cmi-ms b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.cmi-ms small{display:block;font-size:14px;color:var(--text-2);margin-top:2px}
+.cmi-ms em{margin-left:auto;font-style:normal;font-size:20px;color:var(--purple);transition:transform .25s var(--ease)}
+.cmi-ms a:hover em{transform:translateX(5px)}
+@media (max-width:768px){.cmi-ms .cmi-wrap{grid-template-columns:1fr}.cmi-ms a{padding:16px 4px}.cmi-ms a+a{border-left:0;border-top:1px solid #ECE9EF;padding-left:4px}.cmi-ms b{font-size:16px}}
+.cmi-award{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 18px;border-radius:999px;background:#F6F0FA;color:var(--purple);font-size:14px;font-weight:600}
+.cmi-award i{font-style:normal;font-family:var(--en);font-size:11px;letter-spacing:.14em}
 .cmi-find{padding:140px 0 120px;background:#fff}
 .cmi-find-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
 .cmi-fd{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:8px}
@@ -526,6 +513,14 @@
     </div>
   </section>
 
+  <!-- 첫 화면 바로 아래 얇은 띠: 소재·후경화기로 이동 -->
+  <section class="cmi-ms" aria-label="소재와 후처리">
+    <div class="cmi-wrap">
+      <a href="/resin-materials"><i>RESIN</i><span><b>전용 레진·소재</b><small>장비에 맞춰 검증한 광중합 소재</small></span><em aria-hidden="true">→</em></a>
+      <a href="/Curing_Machine"><i>CURING</i><span><b>후경화기 CL 라인 4종</b><small>CL300Pro · CL300H · CL800 · CL1800</small></span><em aria-hidden="true">→</em></a>
+    </div>
+  </section>
+
   <!-- =================================================================
        2. 소개 무대 (스크롤 연출)
        ① 큰 문장 → ② "광중합 3D 프린팅 국내 제조사" + 작은 사진 카드 → ③ 카드가 화면 가득 → ④ 숫자 4칸
@@ -559,40 +554,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       3. 응용 분야 확대 격자 (스크롤 연출)
-       3×3 사진 격자 → 가운데 사진이 화면 가득 → 문장 + 분야 글자 흐름
-       ================================================================= -->
-  <section class="cmi-pin cmi-apps" aria-labelledby="cmi-apps-title" data-pin="apps">
-    <div class="cmi-stage">
-      <div class="cmi-tile" data-x="-1" data-y="-1"><img src="img/fd-bio.jpg" alt="" loading="lazy"></div>
-      <div class="cmi-tile" data-x="0"  data-y="-1"><img src="img/fd-precision.jpg" alt="" loading="lazy"></div>
-      <div class="cmi-tile" data-x="1"  data-y="-1"><img src="img/fd-ceramic.jpg" alt="" loading="lazy"></div>
-      <div class="cmi-tile" data-x="-1" data-y="0"><img src="img/fd-dental.jpg" alt="" loading="lazy"></div>
-      <div class="cmi-tile is-center" data-x="0" data-y="0"><img src="img/hero-v15.jpg" alt="빌드 플레이트에 매달린 산업용 레진 부품과 작업대 위 완성 부품" loading="lazy"></div>
-      <div class="cmi-tile" data-x="1"  data-y="0"><img src="img/fd-material.jpg" alt="" loading="lazy"></div>
-      <div class="cmi-tile" data-x="-1" data-y="1"><img src="img/use-bio.jpg" alt="" loading="lazy"></div>
-      <div class="cmi-tile" data-x="0"  data-y="1"><img src="img/fd-large.jpg" alt="" loading="lazy"></div>
-      <div class="cmi-tile" data-x="1"  data-y="1"><img src="img/eq/hero-output.jpg" alt="" loading="lazy"></div>
-
-      <div class="cmi-apps-txt">
-        <div class="cmi-wrap">
-          <span class="cmi-eb">Applications</span>
-          <h2 id="cmi-apps-title">연구실의 세포부터<br>공장의 대형 부품까지</h2>
-          <p>같은 광중합 원리로, 분야마다 맞는 장비와 소재를 고릅니다.</p>
-          <a class="cmi-btn is-solid" href="#cmi-find" data-scroll>분야별로 장비 찾기 ↓</a>
-        </div>
-      </div>
-      <div class="cmi-mq" aria-hidden="true">
-        <div class="cmi-mq-track">
-          <span>연구·교육</span><span>소재 개발</span><span>정밀 지그</span><span>세라믹</span><span>치과·투명교정</span><span>의료·바이오</span><span>오가노이드</span><span>자동차 부품</span><span>생산 자동화</span>
-          <span>연구·교육</span><span>소재 개발</span><span>정밀 지그</span><span>세라믹</span><span>치과·투명교정</span><span>의료·바이오</span><span>오가노이드</span><span>자동차 부품</span><span>생산 자동화</span>
-        </div>
-      </div>
-      <p class="cmi-apps-cap">광중합 3D 프린팅으로 출력한 산업용 부품 (연출 이미지)</p>
     </div>
   </section>
 
@@ -713,6 +674,7 @@
       <div class="cmi-head cmi-rv">
         <span class="cmi-eb">Trusted by</span>
         <h2 class="cmi-h2" id="cmi-logos-title">5,000곳 이상의 기관이<br>캐리마텍 장비를 씁니다</h2>
+        <p class="cmi-award"><i>AWARD</i>2022 나노코리아 수상 · 모회사 캐리마</p>
       </div>
     </div>
     <div class="cmi-logos cmi-rv">
@@ -878,7 +840,6 @@
 
   /* ---------- 2·3. 스크롤 무대 ---------- */
   var intro = root.querySelector('[data-pin="intro"]');
-  var apps = root.querySelector('[data-pin="apps"]');
   var hdr = function(){ return parseInt(getComputedStyle(root).getPropertyValue('--header'), 10) || 0; };
   var prog = function(sec){
     var st = sec.querySelector('.cmi-stage');
@@ -924,28 +885,6 @@
       if(Math.abs(sr.top - hdr()) > 8) makeStatic();
     }
   }
-  var tiles = apps.querySelectorAll('.cmi-tile'), center = apps.querySelector('.cmi-tile.is-center'),
-      atxt = apps.querySelector('.cmi-apps-txt'), mq = apps.querySelector('.cmi-mq'), cap = apps.querySelector('.cmi-apps-cap');
-  function drawApps(){
-    var p = prog(apps), st = apps.querySelector('.cmi-stage');
-    var W = st.clientWidth, H = st.clientHeight, tw = center.offsetWidth, th = center.offsetHeight;
-    var gap = parseFloat(getComputedStyle(st).getPropertyValue('--gap')) || 24;
-    var g = ease(seg(p,.06,.62));
-    var S = Math.max(W / tw, H / th) * 1.01;
-    tiles.forEach(function(t){
-      var x = +t.getAttribute('data-x'), y = +t.getAttribute('data-y');
-      if(t === center){ t.style.transform = 'scale(' + lerp(1, S, g) + ')'; t.style.borderRadius = lerp(16, 0, g) / lerp(1,S,g) + 'px'; t.style.setProperty('--dim', seg(p,.5,.66)); return; }
-      var bx = x * (tw + gap), by = y * (th + gap);
-      var push = lerp(1, S * .9, g);
-      t.style.transform = 'translate(' + bx * push + 'px,' + by * push + 'px) scale(' + lerp(1, 1.4, g) + ')';
-      t.style.opacity = 1 - seg(p,.3,.6);
-    });
-    var tIn = seg(p,.62,.74);
-    atxt.style.opacity = tIn; atxt.style.transform = 'translateY(' + (1 - tIn) * 30 + 'px)';
-    atxt.style.pointerEvents = tIn > .5 ? 'auto' : 'none';
-    mq.style.opacity = seg(p,.68,.8); cap.style.opacity = seg(p,.7,.8);
-  }
-
   /* 숫자 0 → 목표값 */
   function countUp(){
     var els = intro.querySelectorAll('[data-count]');
@@ -991,7 +930,7 @@
     requestAnimationFrame(function(){
       ticking = false;
       var hr = hero.getBoundingClientRect(); visible = hr.bottom > 0;
-      if(!isStatic){ drawIntro(); if(!isStatic) drawApps(); }
+      if(!isStatic){ drawIntro(); }
       if(!reduce) drawCt(); else lines.forEach(function(l){ l.classList.add('is-lit'); });
       drawFab();
     });
