@@ -6,7 +6,7 @@
   var SOON = '#soon';                            // 아직 시안이 없는 페이지
 
   var MENU = [
-    { label: '제품', href: P('main.html#lineup'), cols: [
+    { label: '제품', href: P('main-v7.html'), cols: [
       { title: '산업용', items: [['X1', 'x1.html'], ['DM400', 'dm400.html'], ['DM4K', 'dm4k.html'], ['DM4K Ultra', 'dm4k-ultra.html']] },
       { title: '데스크탑', items: [['IML-16K', 'iml-16k.html'], ['IML-16K Ultra', 'iml-16k-ultra.html'], ['IMD-C', 'imd-c.html']] },
       { title: '바이오', items: [['ZENESIS', 'zenesis.html']] },
@@ -36,7 +36,7 @@
   var header =
     '<header class="pvh" role="banner">' +
       '<div class="pvh-in">' +
-        '<a class="pvh-logo" href="main.html" aria-label="캐리마텍 홈"><img src="site/logo.png" alt="CARIMATEC" width="150" height="31"></a>' +
+        '<a class="pvh-logo" href="main-v7.html" aria-label="캐리마텍 홈"><img src="site/logo.png" alt="CARIMATEC" width="150" height="31"></a>' +
         '<nav class="pvh-nav" aria-label="주 메뉴"><ul>' + nav + '</ul></nav>' +
         '<div class="pvh-btns"><a class="pvh-btn" href="' + SOON + '" data-soon="1">A/S 접수</a><a class="pvh-btn is-fill" href="' + SOON + '" data-soon="1">문의하기</a></div>' +
         '<button type="button" class="pvh-burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +
