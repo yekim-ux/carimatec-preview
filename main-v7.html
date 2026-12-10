@@ -232,17 +232,24 @@
    4. 무엇을 만드시나요?
    ===================================================================== */
 /* ---------- 첫 화면 바로 아래 얇은 띠: 소재·후경화기 ---------- */
-.cmi-ms{background:#fff;border-bottom:1px solid #ECE9EF}
-.cmi-ms .cmi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.cmi-ms a{display:flex;align-items:center;gap:18px;padding:22px 8px;color:var(--black);transition:background .25s var(--ease)}
-.cmi-ms a+a{border-left:1px solid #ECE9EF;padding-left:32px}
-.cmi-ms a:hover{background:#FAF7FC}
-.cmi-ms i{flex:none;font-style:normal;font-family:var(--en);font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--purple)}
-.cmi-ms b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
-.cmi-ms small{display:block;font-size:14px;color:var(--text-2);margin-top:2px}
-.cmi-ms em{margin-left:auto;font-style:normal;font-size:20px;color:var(--purple);transition:transform .25s var(--ease)}
-.cmi-ms a:hover em{transform:translateX(5px)}
-@media (max-width:768px){.cmi-ms .cmi-wrap{grid-template-columns:1fr}.cmi-ms a{padding:16px 4px}.cmi-ms a+a{border-left:0;border-top:1px solid #ECE9EF;padding-left:4px}.cmi-ms b{font-size:16px}}
+.cmi-ms{background:#F4F1F7;padding:28px 0}
+.cmi-ms .cmi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cmi-ms a{position:relative;display:flex;align-items:center;min-height:200px;padding:32px 36px;border-radius:20px;overflow:hidden;color:#fff;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.cmi-ms a:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(94,42,132,.28)}
+.cmi-ms .is-resin{background:#1a0f24}
+.cmi-ms .is-resin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,8,32,.94) 0%,rgba(20,8,32,.62) 55%,rgba(20,8,32,.12) 100%)}
+.cmi-ms-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s var(--ease)}
+.cmi-ms a:hover .cmi-ms-bg{transform:scale(1.04)}
+.cmi-ms .is-cl{background:linear-gradient(120deg,var(--purple) 0%,var(--purple-h) 100%)}
+.cmi-ms-t{position:relative;max-width:58%}
+.cmi-ms i{display:block;font-style:normal;font-family:var(--en);font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--tint)}
+.cmi-ms b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-top:10px}
+.cmi-ms small{display:block;font-size:15px;color:rgba(255,255,255,.8);margin-top:6px}
+.cmi-ms em{display:inline-flex;align-items:center;margin-top:20px;height:40px;padding:0 20px;border-radius:999px;background:#fff;color:var(--purple);font-style:normal;font-size:14px;font-weight:700;transition:background .25s,color .25s}
+.cmi-ms a:hover em{background:var(--tint);color:#2a123b}
+.cmi-ms-cl{position:absolute;right:24px;bottom:14px;display:flex;align-items:flex-end;gap:6px;width:40%;z-index:-1}
+.cmi-ms-cl img{flex:1;min-width:0;height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+@media (max-width:768px){.cmi-ms{padding:20px 0}.cmi-ms .cmi-wrap{grid-template-columns:1fr;gap:14px}.cmi-ms a{min-height:170px;padding:24px 22px}.cmi-ms b{font-size:21px}.cmi-ms small{font-size:13px}.cmi-ms-t{max-width:62%}.cmi-ms em{height:36px;padding:0 16px;font-size:13px;margin-top:16px}.cmi-ms-cl{width:38%;right:14px}}
 .cmi-award{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 18px;border-radius:999px;background:#F6F0FA;color:var(--purple);font-size:14px;font-weight:600}
 .cmi-award i{font-style:normal;font-family:var(--en);font-size:11px;letter-spacing:.14em}
 .cmi-find{padding:140px 0 120px;background:#fff}
@@ -516,8 +523,8 @@
   <!-- 첫 화면 바로 아래 얇은 띠: 소재·후경화기로 이동 -->
   <section class="cmi-ms" aria-label="소재와 후처리">
     <div class="cmi-wrap">
-      <a href="/resin-materials"><i>RESIN</i><span><b>전용 레진·소재</b><small>장비에 맞춰 검증한 광중합 소재</small></span><em aria-hidden="true">→</em></a>
-      <a href="/Curing_Machine"><i>CURING</i><span><b>후경화기 CL 라인 4종</b><small>CL300Pro · CL300H · CL800 · CL1800</small></span><em aria-hidden="true">→</em></a>
+      <a class="is-resin" href="/resin-materials"><img class="cmi-ms-bg" src="img/fd-material.jpg" alt="" loading="lazy"><span class="cmi-ms-t"><i>RESIN</i><b>전용 레진·소재</b><small>장비에 맞춰 검증한 광중합 소재</small><em>소재 보기 →</em></span></a>
+      <a class="is-cl" href="/Curing_Machine"><span class="cmi-ms-t"><i>CURING</i><b>후경화기 CL 라인 4종</b><small>CL300Pro · CL300H · CL800 · CL1800</small><em>후경화기 보기 →</em></span><span class="cmi-ms-cl" aria-hidden="true"><img src="img/cl/cl300pro.png" alt="" loading="lazy"><img src="img/cl/cl300h.png" alt="" loading="lazy"><img src="img/cl/cl800.png" alt="" loading="lazy"><img src="img/cl/cl1800.png" alt="" loading="lazy"></span></a>
     </div>
   </section>
 
