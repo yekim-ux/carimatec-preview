@@ -2,7 +2,10 @@
    아임웹에 올릴 때는 쓰지 않는다(아임웹 헤더·푸터 편집에서 만든다). */
 (function () {
   var here = location.pathname.split('/').pop() || 'index.html';
-  var P = function (file) { return file; };   // 미리보기 안의 페이지
+  // 하위 폴더(v2/ 등)에서도 열리도록, 이 스크립트 위치를 기준으로 경로를 붙인다
+  var ME = document.currentScript && document.currentScript.getAttribute('src') || 'site/chrome.js';
+  var B = ME.replace(/site\/chrome\.js.*$/, '');
+  var P = function (file) { return B + file; };   // 미리보기 안의 페이지
   var SOON = '#soon';                            // 아직 시안이 없는 페이지
 
   var MENU = [
@@ -21,7 +24,7 @@
   function link(t, h) {
     var on = h === here ? ' aria-current="page"' : '';
     var soon = h === SOON ? ' data-soon="1"' : '';
-    return '<a href="' + h + '"' + on + soon + '>' + t + '</a>';
+    return '<a href="' + (h === SOON ? h : P(h)) + '"' + on + soon + '>' + t + '</a>';
   }
 
   var nav = MENU.map(function (m, i) {
@@ -36,7 +39,7 @@
   var header =
     '<header class="pvh" role="banner">' +
       '<div class="pvh-in">' +
-        '<a class="pvh-logo" href="main-v7.html" aria-label="캐리마텍 홈"><img src="site/logo.png" alt="CARIMATEC" width="150" height="31"></a>' +
+        '<a class="pvh-logo" href="' + P('main-v7.html') + '" aria-label="캐리마텍 홈"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="150" height="31"></a>' +
         '<nav class="pvh-nav" aria-label="주 메뉴"><ul>' + nav + '</ul></nav>' +
         '<div class="pvh-btns"><a class="pvh-btn" href="' + SOON + '" data-soon="1">A/S 접수</a><a class="pvh-btn is-fill" href="' + SOON + '" data-soon="1">문의하기</a></div>' +
         '<button type="button" class="pvh-burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +
@@ -45,7 +48,7 @@
 
   var footer =
     '<footer class="pvf" role="contentinfo"><div class="pvf-in">' +
-      '<div class="pvf-top"><img src="site/logo.png" alt="CARIMATEC" width="130" height="27">' +
+      '<div class="pvf-top"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="130" height="27">' +
         '<nav class="pvf-links"><a href="' + SOON + '" data-soon="1">개인정보처리방침</a><a href="' + SOON + '" data-soon="1">이용약관</a><a href="' + SOON + '" data-soon="1">A/S 접수</a><a href="' + SOON + '" data-soon="1">문의하기</a></nav></div>' +
       '<p>상호명: ㈜캐리마텍 <i>|</i> 대표자: 이광민 <i>|</i> 사업자등록번호: 505-86-03049</p>' +
       '<p>주소: 서울 강서구 양천로 551-17 (가양동, 한화비즈메트로1차) 1211호</p>' +
@@ -54,7 +57,7 @@
     '</div></footer>';
 
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = 'site/chrome.css';
+  css.rel = 'stylesheet'; css.href = P('site/chrome.css');
   document.head.appendChild(css);
 
   function mount() {
