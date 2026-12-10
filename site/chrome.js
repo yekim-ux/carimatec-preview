@@ -1,19 +1,37 @@
 /* 검토용 미리보기 전용: 아임웹이 그리는 상단 헤더·하단 푸터를 흉내 낸다.
    아임웹에 올릴 때는 쓰지 않는다(아임웹 헤더·푸터 편집에서 만든다). */
 (function () {
-  var here = location.pathname.split('/').pop() || 'index.html';
+  var here = location.pathname.split('/').slice(-2).join('/');  // 예: v2/x1.html, carimatec-preview/main-v7.html
   // 하위 폴더(v2/ 등)에서도 열리도록, 이 스크립트 위치를 기준으로 경로를 붙인다
   var ME = document.currentScript && document.currentScript.getAttribute('src') || 'site/chrome.js';
   var B = ME.replace(/site\/chrome\.js.*$/, '');
   var P = function (file) { return B + file; };   // 미리보기 안의 페이지
   var SOON = '#soon';                            // 아직 시안이 없는 페이지
 
+  // 아임웹 주소(/X1 등)를 미리보기 페이지로 연결 — 메인과 장비 v2 페이지가 서로 오갈 수 있게
+  var ROUTES = {
+    '/X1': 'v2/x1.html', '/DM400': 'v2/dm400.html', '/DM4K': 'v2/dm4k.html',
+    '/DM4K-Ultra': 'v2/dm4k-ultra.html', '/82': 'v2/dm4k-ultra.html',
+    '/IML-16K': 'v2/iml-16k.html', '/IML': 'v2/iml-16k.html', '/78': 'v2/iml-16k.html',
+    '/IML-16K-Ultra': 'v2/iml-16k-ultra.html', '/100': 'v2/iml-16k-ultra.html',
+    '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
+    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html',
+    '/': 'main-v7.html'
+  };
+  function route() {
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      var raw = a.getAttribute('href'), path = raw.split('#')[0].split('?')[0];
+      if (ROUTES[path]) a.setAttribute('href', P(ROUTES[path]));
+      else { a.setAttribute('data-soon', '1'); a.setAttribute('data-real-href', raw); }
+    });
+  }
+
   var MENU = [
     { label: '제품', href: P('main-v7.html'), cols: [
-      { title: '산업용', items: [['X1', 'x1.html'], ['DM400', 'dm400.html'], ['DM4K', 'dm4k.html'], ['DM4K Ultra', 'dm4k-ultra.html']] },
-      { title: '데스크탑', items: [['IML-16K', 'iml-16k.html'], ['IML-16K Ultra', 'iml-16k-ultra.html'], ['IMD-C', 'imd-c.html']] },
-      { title: '바이오', items: [['ZENESIS', 'zenesis.html']] },
-      { title: '후처리 · 기타', items: [['CL 후경화기', 'cl.html'], ['전체 제품 비교', SOON], ['핵심 기술', SOON], ['소프트웨어', SOON]] }
+      { title: '산업용', items: [['X1', 'v2/x1.html'], ['DM400', 'v2/dm400.html'], ['DM4K', 'v2/dm4k.html'], ['DM4K Ultra', 'v2/dm4k-ultra.html']] },
+      { title: '데스크탑', items: [['IML-16K', 'v2/iml-16k.html'], ['IML-16K Ultra', 'v2/iml-16k-ultra.html'], ['IMD-C', 'v2/imd-c.html']] },
+      { title: '바이오', items: [['ZENESIS', 'v2/zenesis.html']] },
+      { title: '후처리 · 기타', items: [['CL 후경화기', 'v2/cl.html'], ['전체 제품 비교', SOON], ['핵심 기술', SOON], ['소프트웨어', SOON]] }
     ] },
     { label: '소재', href: SOON, cols: [{ items: [['소재 포트폴리오', SOON], ['소재 호환 규칙', SOON]] }] },
     { label: '응용 분야', href: SOON, cols: [{ items: [['산업별 · 응용별', SOON], ['자주 묻는 질문', SOON]] }] },
@@ -22,7 +40,7 @@
   ];
 
   function link(t, h) {
-    var on = h === here ? ' aria-current="page"' : '';
+    var on = (here === h || here.slice(-h.length - 1) === '/' + h) ? ' aria-current="page"' : '';
     var soon = h === SOON ? ' data-soon="1"' : '';
     return '<a href="' + (h === SOON ? h : P(h)) + '"' + on + soon + '>' + t + '</a>';
   }
@@ -63,6 +81,7 @@
   function mount() {
     document.body.insertAdjacentHTML('afterbegin', header);
     document.body.insertAdjacentHTML('beforeend', footer);
+    route();
     var h = document.querySelector('.pvh');
     var burger = h.querySelector('.pvh-burger');
     burger.addEventListener('click', function () {
