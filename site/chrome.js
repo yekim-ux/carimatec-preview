@@ -31,9 +31,10 @@
       { title: '산업용', items: [['X1', 'v2/x1.html'], ['DM400', 'v2/dm400.html'], ['DM4K', 'v2/dm4k.html'], ['DM4K Ultra', 'v2/dm4k-ultra.html']] },
       { title: '데스크탑', items: [['IML-16K', 'v2/iml-16k.html'], ['IML-16K Ultra', 'v2/iml-16k-ultra.html'], ['IMD-C', 'v2/imd-c.html']] },
       { title: '바이오', items: [['ZENESIS', 'v2/zenesis.html']] },
-      { title: '후처리 · 기타', items: [['CL 후경화기', 'v2/cl.html'], ['전체 제품 비교', SOON], ['핵심 기술', SOON], ['소프트웨어', SOON]] }
+      { title: '후처리 · 기타', items: [['CL 후경화기', 'v2/cl.html'], ['전체 제품 비교', SOON], ['핵심 기술', SOON]] }
     ] },
     { label: '소재', href: SOON, cols: [{ items: [['소재 포트폴리오', SOON], ['소재 호환 규칙', SOON]] }] },
+    { label: '소프트웨어', href: SOON, cols: [{ items: [['CARIMA Slicer V2', SOON], ['C-HUB V2 원격 모니터링', SOON]] }] },
     { label: '응용 분야', href: SOON, cols: [{ items: [['산업별 · 응용별', SOON], ['자주 묻는 질문', SOON]] }] },
     { label: '리소스', href: SOON, cols: [{ items: [['실적 · 사례', SOON], ['기술 가이드', SOON], ['뉴스 · 뉴스레터', SOON], ['용어 사전', SOON]] }] },
     { label: '회사소개', href: SOON, cols: [{ items: [['회사소개', SOON], ['CI · 로고', SOON]] }] }
