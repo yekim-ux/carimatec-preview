@@ -261,12 +261,17 @@
 @media (max-width:768px){#imlu2 .iu2-top,#imlu2 .iu2-ops-2{grid-template-columns:1fr}#imlu2 .iu2-tag{font-size:10px;padding:3px 7px}#imlu2 .iu2-tsec{padding:64px 0}#imlu2 .iu2-tlist{grid-template-columns:1fr;border-left:0}#imlu2 .iu2-tlist li{padding:16px 0;border-right:0;border-top:1px solid var(--line)}#imlu2 .iu2-tlist b{font-size:28px}#imlu2 .iu2-with{grid-template-columns:1fr}#imlu2 .iu2-hval{font-size:40px}#imlu2 .iu2-ratio b{font-size:22px}#imlu2 .iu2-hfig{padding:16px 8px 6px}}
 @media (max-width:480px){#imlu2 .iu2-cases{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#imlu2 .iu2-obj,#imlu2 .iu2-obj-over{transition:none}#imlu2 .iu2-flow,#imlu2 .iu2-blade{animation:none}}
+#imlu2 .iu2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#imlu2 .iu2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
+#imlu2 .iu2-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
+#imlu2 .iu2-bar-home svg{flex:none}
+@media (max-width:768px){#imlu2 .iu2-bar-lead{gap:10px}#imlu2 .iu2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
 </style>
 
 <!-- 상단 고정 띠 -->
 <div class="iu2-bar">
   <div class="iu2-bar-in">
-    <span class="iu2-bar-name">IML-16K Ultra</span>
+    <span class="iu2-bar-lead"><a class="iu2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="iu2-bar-name">IML-16K Ultra</span></span>
     <nav class="iu2-bar-nav" aria-label="IML-16K Ultra 페이지 안 이동">
       <a href="#iu2-h">높이 비교</a><a href="#iu2-px">정밀도</a><a href="#iu2-case">출력 사례</a><a href="#iu2-ops">운영</a><a href="#iu2-fit">적합성</a><a href="#iu2-spec">사양</a><a href="#iu2-faq">FAQ</a>
     </nav>

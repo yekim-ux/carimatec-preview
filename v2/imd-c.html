@@ -256,12 +256,17 @@
 @media (max-width:1024px){#imdc2 .ic2-out{position:static}#imdc2 .ic2-cfg,#imdc2 .ic2-px,#imdc2 .ic2-tff,#imdc2 .ic2-tools{grid-template-columns:1fr}#imdc2 .ic2-apps{grid-template-columns:1fr 1fr}#imdc2 .ic2-hero-img img{max-height:420px}}
 @media (max-width:768px){#imdc2 .ic2-apps,#imdc2 .ic2-opts-3{grid-template-columns:1fr}#imdc2 .ic2-tff-row,#imdc2 .ic2-px-rows li{grid-template-columns:96px 1fr 56px;font-size:13px}#imdc2 .ic2-hero-img img{max-height:320px}#imdc2 .ic2-step,#imdc2 .ic2-out{padding:20px}#imdc2 .ic2-px,#imdc2 .ic2-tff{padding:24px 20px;gap:24px}#imdc2 .ic2-with{grid-template-columns:1fr}#imdc2 .ic2-tff h3{font-size:22px}}
 @media (prefers-reduced-motion:reduce){#imdc2 .ic2-tff-track i{transform:none;transition:none}}
+#imdc2 .ic2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#imdc2 .ic2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
+#imdc2 .ic2-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
+#imdc2 .ic2-bar-home svg{flex:none}
+@media (max-width:768px){#imdc2 .ic2-bar-lead{gap:10px}#imdc2 .ic2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
 </style>
 
 <!-- 상단 고정 띠 -->
 <div class="ic2-bar">
   <div class="ic2-bar-in">
-    <span class="ic2-bar-name">IMD-C</span>
+    <span class="ic2-bar-lead"><a class="ic2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="ic2-bar-name">IMD-C</span></span>
     <nav class="ic2-bar-nav" aria-label="IMD-C 페이지 안 이동">
       <a href="#ic2-cfg">구성 고르기</a><a href="#ic2-tools">연구 기능</a><a href="#ic2-app">응용</a><a href="#ic2-fit">적합성</a><a href="#ic2-cmp">비교</a><a href="#ic2-spec">사양</a><a href="#ic2-faq">FAQ</a>
     </nav>

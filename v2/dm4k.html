@@ -224,12 +224,17 @@
 @media (max-width:560px){#dm4k2 .d4k2-tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:768px){#dm4k2 .d4k2-tsec{padding:64px 0}#dm4k2 .d4k2-tlist{grid-template-columns:1fr;border-left:0}#dm4k2 .d4k2-tlist li{padding:16px 0;border-right:0;border-top:1px solid var(--line)}#dm4k2 .d4k2-tlist b{font-size:28px}#dm4k2 .d4k2-cases,#dm4k2 .d4k2-with{grid-template-columns:1fr}#dm4k2 .d4k2-tile{min-height:110px;padding:18px}#dm4k2 .d4k2-tile b{font-size:18px}#dm4k2 .d4k2-tile-out{flex-direction:column;align-items:flex-start}#dm4k2 .d4k2-mp{padding:22px 18px}#dm4k2 .d4k2-chips li{grid-template-columns:1fr;gap:2px}}
 #dm4k2 .d4k2-cimg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:18px;background:#000}
+#dm4k2 .d4k2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#dm4k2 .d4k2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
+#dm4k2 .d4k2-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
+#dm4k2 .d4k2-bar-home svg{flex:none}
+@media (max-width:768px){#dm4k2 .d4k2-bar-lead{gap:10px}#dm4k2 .d4k2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
 </style>
 
 <!-- 상단 고정 띠 -->
 <div class="d4k2-bar">
   <div class="d4k2-bar-in">
-    <span class="d4k2-bar-name">DM4K</span>
+    <span class="d4k2-bar-lead"><a class="d4k2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="d4k2-bar-name">DM4K</span></span>
     <nav class="d4k2-bar-nav" aria-label="DM4K 페이지 안 이동">
       <a href="#d4k2-map">소재 지도</a><a href="#d4k2-tech">기술</a><a href="#d4k2-case">출력 사례</a><a href="#d4k2-cmp">비교</a><a href="#d4k2-fit">적합성</a><a href="#d4k2-spec">사양</a><a href="#d4k2-faq">FAQ</a>
     </nav>

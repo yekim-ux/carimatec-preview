@@ -259,12 +259,17 @@
   #cl2 .cl2-model{padding:18px 14px}#cl2 .cl2-model img{height:120px}#cl2 .cl2-model h3{font-size:19px}
   #cl2 .cl2-steps li{padding:16px 14px}
 }
+#cl2 .cl2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#cl2 .cl2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
+#cl2 .cl2-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
+#cl2 .cl2-bar-home svg{flex:none}
+@media (max-width:768px){#cl2 .cl2-bar-lead{gap:10px}#cl2 .cl2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
 </style>
 
 <!-- 상단 고정 띠 -->
 <div class="cl2-bar">
   <div class="cl2-bar-in">
-    <span class="cl2-bar-name">CL Series</span>
+    <span class="cl2-bar-lead"><a class="cl2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="cl2-bar-name">CL Series</span></span>
     <nav class="cl2-bar-nav" aria-label="CL Series 페이지 안 이동">
       <a href="#cl2-pick">크기로 고르기</a><a href="#cl2-why">후경화</a><a href="#cl2-line">기종</a><a href="#cl2-cmp">비교</a><a href="#cl2-flow">작업 흐름</a><a href="#cl2-faq">FAQ</a>
     </nav>

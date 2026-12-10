@@ -255,12 +255,17 @@
 #x1v2 .x1v-top svg{display:block;width:100%;height:auto}
 #x1v2 .x1v-top figcaption{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sub);text-align:center;margin-top:4px}
 #x1v2 .x1v-cimg{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:#000}
+#x1v2 .x1v-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#x1v2 .x1v-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
+#x1v2 .x1v-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
+#x1v2 .x1v-bar-home svg{flex:none}
+@media (max-width:768px){#x1v2 .x1v-bar-lead{gap:10px}#x1v2 .x1v-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
 </style>
 
 <!-- 상단 고정 띠 -->
 <div class="x1v-bar">
   <div class="x1v-bar-in">
-    <span class="x1v-bar-name">X1</span>
+    <span class="x1v-bar-lead"><a class="x1v-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="x1v-bar-name">X1</span></span>
     <nav class="x1v-bar-nav" aria-label="X1 페이지 안 이동">
       <a href="#x1v-speed">속도</a><a href="#x1v-vol">출력 크기</a><a href="#x1v-case">출력 사례</a><a href="#x1v-mat">소재</a><a href="#x1v-cmp">비교</a><a href="#x1v-fit">적합성</a><a href="#x1v-spec">사양</a><a href="#x1v-faq">FAQ</a>
     </nav>
