@@ -232,24 +232,38 @@
    4. 무엇을 만드시나요?
    ===================================================================== */
 /* ---------- 첫 화면 바로 아래 얇은 띠: 소재·후경화기 ---------- */
-.cmi-ms{background:#F4F1F7;padding:28px 0}
-.cmi-ms .cmi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.cmi-ms a{position:relative;display:flex;align-items:center;min-height:200px;padding:32px 36px;border-radius:20px;overflow:hidden;color:#fff;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.cmi-ms a:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(94,42,132,.28)}
-.cmi-ms .is-resin{background:#1a0f24}
-.cmi-ms .is-resin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,8,32,.94) 0%,rgba(20,8,32,.62) 55%,rgba(20,8,32,.12) 100%)}
-.cmi-ms-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s var(--ease)}
-.cmi-ms a:hover .cmi-ms-bg{transform:scale(1.04)}
-.cmi-ms .is-cl{background:linear-gradient(120deg,var(--purple) 0%,var(--purple-h) 100%)}
-.cmi-ms-t{position:relative;max-width:58%}
-.cmi-ms i{display:block;font-style:normal;font-family:var(--en);font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--tint)}
-.cmi-ms b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-top:10px}
-.cmi-ms small{display:block;font-size:15px;color:rgba(255,255,255,.8);margin-top:6px}
-.cmi-ms em{display:inline-flex;align-items:center;margin-top:20px;height:40px;padding:0 20px;border-radius:999px;background:#fff;color:var(--purple);font-style:normal;font-size:14px;font-weight:700;transition:background .25s,color .25s}
-.cmi-ms a:hover em{background:var(--tint);color:#2a123b}
-.cmi-ms-cl{position:absolute;right:24px;bottom:14px;display:flex;align-items:flex-end;gap:6px;width:40%;z-index:-1}
-.cmi-ms-cl img{flex:1;min-width:0;height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
-@media (max-width:768px){.cmi-ms{padding:20px 0}.cmi-ms .cmi-wrap{grid-template-columns:1fr;gap:14px}.cmi-ms a{min-height:170px;padding:24px 22px}.cmi-ms b{font-size:21px}.cmi-ms small{font-size:13px}.cmi-ms-t{max-width:62%}.cmi-ms em{height:36px;padding:0 16px;font-size:13px;margin-top:16px}.cmi-ms-cl{width:38%;right:14px}}
+.cmi-ms{background:#fff;padding:24px 0 8px}
+.cmi-ms .cmi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmi-ms a{position:relative;display:block;height:460px;border-radius:24px;overflow:hidden;text-align:center;isolation:isolate}
+.cmi-ms-t{position:relative;z-index:2;display:block;padding:44px 32px 0}
+.cmi-ms i{display:block;font-style:normal;font-family:var(--en);font-size:13px;letter-spacing:.18em;font-weight:600}
+.cmi-ms b{display:block;font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.25;margin-top:12px}
+.cmi-ms small{display:block;font-size:16px;margin-top:10px}
+.cmi-ms em{display:inline-block;margin-top:18px;font-style:normal;font-size:16px;font-weight:600}
+.cmi-ms em::after{content:" ›";display:inline-block;transition:transform .25s var(--ease)}
+.cmi-ms a:hover em::after{transform:translateX(4px)}
+.cmi-ms a:hover em{text-decoration:underline;text-underline-offset:4px}
+/* 레진: 실제 제품 사진 */
+.cmi-ms .is-resin{background:#0d0e11;color:#fff}
+.cmi-ms .is-resin i{color:var(--tint)}
+.cmi-ms .is-resin small{color:rgba(255,255,255,.72)}
+.cmi-ms .is-resin em{color:#fff}
+.cmi-ms-bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:68%;object-fit:cover;object-position:center 45%;transition:transform .8s var(--ease)}
+.cmi-ms .is-resin::after{content:"";position:absolute;left:0;right:0;top:32%;height:80px;background:linear-gradient(#0d0e11,rgba(13,14,17,0));z-index:1}
+.cmi-ms a:hover .cmi-ms-bg{transform:scale(1.03)}
+/* 후경화기: 밝은 바탕에 4종 나란히 */
+.cmi-ms .is-cl{background:#F5F5F7;color:var(--black)}
+.cmi-ms .is-cl i{color:var(--purple)}
+.cmi-ms .is-cl small{color:var(--text-2)}
+.cmi-ms .is-cl em{color:var(--purple)}
+.cmi-ms-cl{position:absolute;left:6%;right:6%;bottom:28px;display:flex;align-items:flex-end;justify-content:center;gap:4%}
+.cmi-ms-cl span{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0}
+.cmi-ms-cl img{display:block;width:100%;height:auto;object-fit:contain;transition:transform .5s var(--ease)}
+.cmi-ms-cl span:nth-child(1) img{max-height:110px}.cmi-ms-cl span:nth-child(2) img{max-height:135px}.cmi-ms-cl span:nth-child(3) img{max-height:120px}.cmi-ms-cl span:nth-child(4) img{max-height:190px}
+.cmi-ms-cl u{text-decoration:none;font-family:var(--en);font-size:12px;font-weight:600;color:var(--text-2);margin-top:10px;white-space:nowrap}
+.cmi-ms a.is-cl:hover .cmi-ms-cl img{transform:translateY(-4px)}
+@media (max-width:1024px){.cmi-ms a{height:400px}.cmi-ms b{font-size:26px}}
+@media (max-width:768px){.cmi-ms{padding:16px 0 4px}.cmi-ms .cmi-wrap{grid-template-columns:1fr;gap:12px}.cmi-ms a{height:380px;border-radius:20px}.cmi-ms-t{padding:32px 20px 0}.cmi-ms b{font-size:24px}.cmi-ms small{font-size:14px}.cmi-ms em{font-size:15px}.cmi-ms-cl{bottom:20px;left:4%;right:4%}.cmi-ms-cl u{font-size:10px}.cmi-ms-cl span:nth-child(4) img{max-height:160px}}
 .cmi-award{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 18px;border-radius:999px;background:#F6F0FA;color:var(--purple);font-size:14px;font-weight:600}
 .cmi-award i{font-style:normal;font-family:var(--en);font-size:11px;letter-spacing:.14em}
 .cmi-find{padding:140px 0 120px;background:#fff}
@@ -523,8 +537,8 @@
   <!-- 첫 화면 바로 아래 얇은 띠: 소재·후경화기로 이동 -->
   <section class="cmi-ms" aria-label="소재와 후처리">
     <div class="cmi-wrap">
-      <a class="is-resin" href="/resin-materials"><img class="cmi-ms-bg" src="img/fd-material.jpg" alt="" loading="lazy"><span class="cmi-ms-t"><i>RESIN</i><b>전용 레진·소재</b><small>장비에 맞춰 검증한 광중합 소재</small><em>소재 보기 →</em></span></a>
-      <a class="is-cl" href="/Curing_Machine"><span class="cmi-ms-t"><i>CURING</i><b>후경화기 CL 라인 4종</b><small>CL300Pro · CL300H · CL800 · CL1800</small><em>후경화기 보기 →</em></span><span class="cmi-ms-cl" aria-hidden="true"><img src="img/cl/cl300pro.png" alt="" loading="lazy"><img src="img/cl/cl300h.png" alt="" loading="lazy"><img src="img/cl/cl800.png" alt="" loading="lazy"><img src="img/cl/cl1800.png" alt="" loading="lazy"></span></a>
+      <a class="is-resin" href="/resin-materials"><span class="cmi-ms-t"><i>MATERIALS</i><b>장비에 맞춰 검증한<br>전용 레진</b><small>General · Engineering · Dental · Elasto</small><em>소재 보기</em></span><img class="cmi-ms-bg" src="img/resin-bottles.jpg" alt="캐리마텍 전용 레진 병들: Tough Black, HTR Yellow, Non-toxic 6색, Rigid Black, Elasto 70" width="1400" height="677" loading="lazy"></a>
+      <a class="is-cl" href="/Curing_Machine"><span class="cmi-ms-t"><i>POST-CURING</i><b>출력 다음은,<br>후경화기 CL 라인</b><small>출력물 크기에 맞춰 고르는 4종</small><em>후경화기 보기</em></span><span class="cmi-ms-cl" aria-hidden="true"><span><img src="img/cl/cl300pro.png" alt="" loading="lazy"><u>CL300Pro</u></span><span><img src="img/cl/cl300h.png" alt="" loading="lazy"><u>CL300H</u></span><span><img src="img/cl/cl800.png" alt="" loading="lazy"><u>CL800</u></span><span><img src="img/cl/cl1800.png" alt="" loading="lazy"><u>CL1800</u></span></span></a>
     </div>
   </section>
 
