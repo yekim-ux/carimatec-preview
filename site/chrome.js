@@ -15,7 +15,7 @@
     '/IML-16K': 'v2/iml-16k.html', '/IML': 'v2/iml-16k.html', '/78': 'v2/iml-16k.html',
     '/IML-16K-Ultra': 'v2/iml-16k-ultra.html', '/100': 'v2/iml-16k-ultra.html',
     '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
-    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html',
+    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html', '/resin-materials': 'v2/materials.html', '/General': 'v2/materials.html#general', '/Functional': 'v2/materials.html#functional', '/DentalResin': 'v2/materials.html#dental', '/Enginnering': 'v2/materials.html#engineering', '/ceramic': 'v2/materials.html#ceramic',
     '/': 'main-v7.html'
   };
   function route() {
@@ -33,7 +33,7 @@
       { title: '바이오', items: [['ZENESIS', 'v2/zenesis.html']] },
       { title: '후처리 · 기타', items: [['CL 후경화기', 'v2/cl.html'], ['전체 제품 비교', SOON], ['핵심 기술', SOON]] }
     ] },
-    { label: '소재', href: SOON, cols: [{ items: [['소재 포트폴리오', SOON], ['소재 호환 규칙', SOON]] }] },
+    { label: '소재', href: P('v2/materials.html'), cols: [{ items: [['용도로 고르기', 'v2/materials.html#mt2-need'], ['전체 물성표', 'v2/materials.html#mt2-list'], ['구매 · 자료', 'v2/materials.html#mt2-info']] }] },
     { label: '소프트웨어', href: P('v2/software.html'), cols: [{ items: [['CARIMA Slicer V2', 'v2/software.html#sw2-slicer'], ['CHITUBOX Pro', 'v2/software.html#sw2-chitu']] }] },
     { label: '응용 분야', href: SOON, cols: [{ items: [['산업별 · 응용별', SOON], ['자주 묻는 질문', SOON]] }] },
     { label: '리소스', href: SOON, cols: [{ items: [['실적 · 사례', SOON], ['기술 가이드', SOON], ['뉴스 · 뉴스레터', SOON], ['용어 사전', SOON]] }] },
