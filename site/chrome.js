@@ -15,7 +15,7 @@
     '/IML-16K': 'v2/iml-16k.html', '/IML': 'v2/iml-16k.html', '/78': 'v2/iml-16k.html',
     '/IML-16K-Ultra': 'v2/iml-16k-ultra.html', '/100': 'v2/iml-16k-ultra.html',
     '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
-    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html',
+    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html',
     '/': 'main-v7.html'
   };
   function route() {

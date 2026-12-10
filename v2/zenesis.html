@@ -10,8 +10,8 @@
      - 적용 전 할 일
        ① img/… 사진(장비 1 + 소재 2 + 응용 8 + scale 1)을 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함)
        ② 리플렛: ZN2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
-     - v1에서 살린 것: 첫 화면 숫자 3개, 일반 5단계 vs On-Slide 3단계 비교, 핵심 기술, 소재 2종 사진, 연구 응용 8개 사진, 프린팅 준비 5단계
-     - 순서: 1 첫 화면 → 2 한 장의 슬라이드 흐름(대표 구간, 준비 5단계 접기) → 3 핵심 기술 3가지 → 4 소재
+     - v1에서 살린 것: 첫 화면 숫자 3개, 일반 5단계 vs On-Slide 3단계 비교, 핵심 기술, 소재 2종 사진, 연구 응용 8개 사진, 프린팅 준비 6단계
+     - 순서: 1 첫 화면 → 2 한 장의 슬라이드 흐름(대표 구간, 준비 6단계) → 3 핵심 기술 3가지 → 4 소재
              → 5 연구 응용 8 → 6 우리 연구에 맞나요? → 7 사양 + 실제 크기 → 8 FAQ → 9 문의
      ===================================================================== -->
 <div id="zn2">
@@ -248,12 +248,12 @@
 #zn2 .zn2-vs-hd .is-me{color:var(--or)}
 #zn2 .zn2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* 워크플로우 */
-#zn2 .zn2-wf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-#zn2 .zn2-wf-ph{aspect-ratio:4/3;border-radius:14px;border:1.5px dashed #c5ccc9;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8a948f;background:var(--card);margin-bottom:14px}
+#zn2 .zn2-wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+#zn2 .zn2-wf-img{aspect-ratio:16/10;border-radius:16px;background:#fff;border:1px solid var(--line,#e3e7e5);display:flex;align-items:center;justify-content:center;padding:18px;margin-bottom:16px;overflow:hidden}#zn2 .zn2-wf-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 #zn2 .zn2-wf i{display:block;font-family:var(--en);font-style:normal;font-size:13px;font-weight:800;color:var(--or)}
 #zn2 .zn2-wf b{display:block;font-size:16px;margin-top:4px}
 #zn2 .zn2-wf span{display:block;font-size:14px;line-height:1.55;color:var(--sub);margin-top:6px}
-@media (max-width:1024px){#zn2 .zn2-wf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1024px){#zn2 .zn2-wf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:768px){#zn2 .zn2-vs-row{grid-template-columns:1fr 1fr}#zn2 .zn2-vs-row>span{grid-column:1/-1;padding-bottom:0;background:var(--bg2)}#zn2 .zn2-vs-hd>span{display:none}#zn2 .zn2-vs-row>p{border-top:0;font-size:14px;padding:12px 14px}#zn2 .zn2-vs-row>span{padding:12px 14px 8px}#zn2 .zn2-wf{grid-template-columns:1fr 1fr}}
 #zn2 .zn2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
 #zn2 .zn2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
@@ -316,19 +316,20 @@
   </div>
 </section>
 
-<!-- 워크플로우 (이미지는 받는 대로 .zn2-wf-ph 를 <img> 로 교체) -->
+<!-- 워크플로우 6단계 (이미지: 사용자 제공 Group 742.svg 에서 잘라 냄, 2026-12-10) -->
 <section class="zn2-sec zn2-alt" id="zn2-wf" aria-labelledby="zn2-wf-title">
   <div class="zn2-wrap">
     <div class="zn2-head">
       <p class="zn2-label zn2-rv">Workflow</p>
-      <h2 class="zn2-h2 zn2-rv" id="zn2-wf-title">프린팅까지, <em>5단계</em></h2>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-wf-title">프린팅까지, <em>6단계</em></h2>
     </div>
     <ol class="zn2-wf">
-      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>01</i><b>세포 배양 배지 준비</b><span>페놀 레드가 없는 배지 3 ml 소분</span></li>
-      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>02</i><b>프리바이오잉크 용해</b><span>EZ-preBioink Pack을 36 °C 워터배스에서 24시간</span></li>
-      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>03</i><b>바이오잉크 제조</b><span>세포를 원심분리하고 펠렛에 프리바이오잉크 첨가</span></li>
-      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>04</i><b>장비 세팅</b><span>진공으로 슬라이드를 부착하고 VAT에 잉크 주입</span></li>
-      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>05</i><b>프린팅</b><span>히팅 후 잉크와 출력 데이터를 골라 출력</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-img"><img src="../img/zn/wf-01.webp" alt="슬라이싱" loading="lazy" decoding="async"></div><i>01</i><b>슬라이싱</b><span>챔버 가이드로 쉽게 슬라이싱하고 출력 파일 준비</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-img"><img src="../img/zn/wf-02.webp" alt="세포 배양 배지 준비" loading="lazy" decoding="async"></div><i>02</i><b>세포 배양 배지 준비</b><span>페놀 레드가 없는 배지 3 ml 소분</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-img"><img src="../img/zn/wf-03.webp" alt="프리바이오잉크 준비" loading="lazy" decoding="async"></div><i>03</i><b>프리바이오잉크 준비</b><span>EZ-preBioink Pack으로 복잡한 과정 없이 간편하게 준비</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-img"><img src="../img/zn/wf-04.webp" alt="바이오잉크 준비" loading="lazy" decoding="async"></div><i>04</i><b>바이오잉크 준비</b><span>세포 현탁액을 원심분리한 뒤, 세포 펠릿에 프리바이오잉크 첨가</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-img"><img src="../img/zn/wf-05.webp" alt="장비 세팅" loading="lazy" decoding="async"></div><i>05</i><b>장비 세팅</b><span>진공을 켜 슬라이드를 붙이고, 36 °C로 예열한 VAT에 잉크 로딩</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-img"><img src="../img/zn/wf-06.webp" alt="프린터 세팅" loading="lazy" decoding="async"></div><i>06</i><b>프린터 세팅</b><span>히팅, 잉크·데이터 선택 후 출력 준비 완료</span></li>
     </ol>
   </div>
 </section>
