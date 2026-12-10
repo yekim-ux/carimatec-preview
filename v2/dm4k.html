@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DM4K 상세 v2 (검토용)</title>
+<style>html,body{margin:0;background:#000}</style>
+</head><body>
+<!-- =====================================================================
+     DM4K 장비 상세 v2 (/DM4K) — 아임웹 코드 위젯용 본문
+     2026-12-10 재설계: 상세페이지_재설계_분석.md 4절 "DM4K — 소재 폭이 주인공"
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "d4k2-" 접두어, 토큰은 #dm4k2 범위에만 선언. 다크 테마.
+     - 적용 전 할 일
+       ① img/… 사진(dm4k-front 1장 + scale 1장)을 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함)
+       ② 리플렛: D4K2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
+       ③ 출력 사례 3칸은 사진 확보 후 .d4k2-ph 를 <img> 로 교체
+     - DM4K Ultra 주소는 v1과 같이 /82 (확정 전)
+     - 순서: 1 첫 화면 → 2 소재 지도(대표 구간) → 3 핵심 기술 3가지(TFF·히팅·광원) → 4 출력 사례
+             → 5 DM4K vs Ultra → 6 우리 작업에 맞나요? → 7 사양 + 크기 + 함께 쓰는 것 → 8 FAQ → 9 문의
+     ===================================================================== -->
+<div id="dm4k2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+#dm4k2{--bg:#000;--bg2:#0B0B0C;--card:#171717;--fg:#fff;--sub:#A3A3A3;--or:#EB200A;--or-dk:#C41A08;--tint:#F8B4AB;--on:#111;--line:rgba(255,255,255,.1);
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Montserrat","Pretendard",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#dm4k2 *{box-sizing:border-box;margin:0;padding:0}
+#dm4k2 img{display:block;max-width:100%;height:auto}
+#dm4k2 a{color:inherit;text-decoration:none}
+#dm4k2 ul,#dm4k2 ol{list-style:none}
+#dm4k2 h1,#dm4k2 h2,#dm4k2 h3{font-family:var(--kr);color:inherit}
+#dm4k2 .d4k2-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#dm4k2 .d4k2-sec{padding:130px 0;position:relative;overflow-x:clip}
+#dm4k2 .d4k2-alt{background:var(--bg2)}
+#dm4k2 .d4k2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--or);text-transform:uppercase;margin-bottom:16px}
+#dm4k2 .d4k2-h2{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#dm4k2 .d4k2-h2 em{font-style:normal;color:var(--or)}
+#dm4k2 .d4k2-desc{font-size:17px;color:var(--sub);margin-top:20px;max-width:680px}
+#dm4k2 .d4k2-head{margin-bottom:56px}
+#dm4k2 .d4k2-center{text-align:center}
+#dm4k2 .d4k2-center .d4k2-desc{margin-left:auto;margin-right:auto}
+
+/* 버튼 */
+#dm4k2 .d4k2-btns{display:flex;gap:12px;flex-wrap:wrap}
+#dm4k2 .d4k2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+#dm4k2 .d4k2-btn:hover{transform:translateY(-2px)}
+#dm4k2 .d4k2-btn-or{background:var(--or);color:var(--on)}
+#dm4k2 .d4k2-btn-or:hover{background:var(--or-dk);color:#fff}
+#dm4k2 .d4k2-btn-line{border:1px solid rgba(255,255,255,.35);color:#fff}
+#dm4k2 .d4k2-btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* 상단 고정 띠 */
+#dm4k2 .d4k2-bar{position:sticky;top:var(--d4k2-top,0px);z-index:50;background:var(--or);color:var(--on);transition:box-shadow .3s}
+#dm4k2 .d4k2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#dm4k2 .d4k2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#dm4k2 .d4k2-bar-name{font-family:var(--en);font-weight:800;font-size:18px;letter-spacing:.02em}
+#dm4k2 .d4k2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#dm4k2 .d4k2-bar-nav a{opacity:.75}
+#dm4k2 .d4k2-bar-nav a:hover{opacity:1}
+#dm4k2 .d4k2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:var(--on);color:var(--or)}
+#dm4k2 .d4k2-bar-btn:hover{background:var(--or-dk);color:#fff}
+
+/* 1 첫 화면 */
+#dm4k2 .d4k2-hero{padding:110px 0 90px;background:radial-gradient(ellipse 65% 60% at 75% 45%,rgba(235,32,10,.24),transparent 65%),linear-gradient(180deg,#151515,#0A0A0A)}
+#dm4k2 .d4k2-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+#dm4k2 .d4k2-cat{font-family:var(--en);font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--sub);display:flex;align-items:center;gap:12px}
+#dm4k2 .d4k2-cat::before{content:"";width:28px;height:2px;background:var(--or)}
+#dm4k2 .d4k2-name{font-family:var(--en);font-weight:800;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em;margin-top:22px}
+#dm4k2 .d4k2-claim{font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.35;letter-spacing:-.02em;margin-top:26px}
+#dm4k2 .d4k2-claim em{font-style:normal;color:var(--or)}
+#dm4k2 .d4k2-sub{font-size:17px;color:var(--sub);margin-top:16px}
+#dm4k2 .d4k2-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#dm4k2 .d4k2-proof li{padding:22px 18px 20px 0}
+#dm4k2 .d4k2-proof li+li{padding-left:22px;border-left:1px solid var(--line)}
+#dm4k2 .d4k2-proof b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.1;color:#fff;white-space:nowrap}
+#dm4k2 .d4k2-proof b small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--tint)}
+#dm4k2 .d4k2-proof span{display:block;font-size:14px;color:var(--sub);margin-top:8px;line-height:1.45}
+#dm4k2 .d4k2-hero-img{position:relative}
+#dm4k2 .d4k2-hero-img img{margin:0 auto;max-height:640px;width:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+
+/* 카드 공통 */
+#dm4k2 .d4k2-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm4k2 .d4k2-op{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#dm4k2 .d4k2-op-img{aspect-ratio:4/3;overflow:hidden;background:#0d0d0d}
+#dm4k2 .d4k2-op-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+#dm4k2 .d4k2-op:hover .d4k2-op-img img{transform:scale(1.04)}
+#dm4k2 .d4k2-op-body{padding:28px 28px 32px}
+#dm4k2 .d4k2-op-k{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--or)}
+#dm4k2 .d4k2-op h3{font-size:22px;font-weight:700;line-height:1.35;margin-top:10px}
+#dm4k2 .d4k2-op p{font-size:15px;color:var(--sub);margin-top:12px}
+
+/* 6 우리 작업에 맞나요? */
+#dm4k2 .d4k2-fit{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm4k2 .d4k2-fit-col{border-radius:20px;padding:32px 30px;background:var(--card);border:1px solid var(--line)}
+#dm4k2 .d4k2-fit-col h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+#dm4k2 .d4k2-fit-col h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:14px;font-weight:800}
+#dm4k2 .d4k2-fit-ok h3 i{background:var(--or);color:var(--on)}
+#dm4k2 .d4k2-fit-chk h3 i{background:#fff;color:var(--on)}
+#dm4k2 .d4k2-fit-ask h3 i{border:1px solid rgba(255,255,255,.4);color:#fff}
+#dm4k2 .d4k2-fit-ok{border-color:rgba(235,32,10,.5)}
+#dm4k2 .d4k2-fit-col ul{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+#dm4k2 .d4k2-fit-col li{font-size:15px;color:#d4d4d4;padding-left:16px;position:relative;line-height:1.55}
+#dm4k2 .d4k2-fit-col li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+#dm4k2 .d4k2-fit-col li a{color:var(--tint);text-decoration:underline;text-underline-offset:3px}
+
+/* 7 비교 */
+#dm4k2 .d4k2-cmp{width:100%;border-collapse:collapse;font-size:15px}
+#dm4k2 .d4k2-cmp th,#dm4k2 .d4k2-cmp td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#dm4k2 .d4k2-cmp thead th{font-family:var(--en);font-size:18px;font-weight:700;border-bottom:2px solid var(--line)}
+#dm4k2 .d4k2-cmp thead th.is-me{color:var(--or)}
+#dm4k2 .d4k2-cmp tbody th{color:var(--sub);font-weight:500;width:22%}
+#dm4k2 .d4k2-cmp td.is-me{color:#fff;font-weight:600;background:rgba(235,32,10,.06)}
+#dm4k2 .d4k2-cmp td{color:#bdbdbd}
+#dm4k2 .d4k2-cmp-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap}
+#dm4k2 .d4k2-cmp-foot p{font-size:15px;color:var(--sub)}
+#dm4k2 .d4k2-scroll{overflow-x:auto}
+
+/* 8 사양 */
+#dm4k2 .d4k2-spec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+#dm4k2 .d4k2-spec dl{display:grid;grid-template-columns:38% 62%;border-top:1px solid var(--line)}
+#dm4k2 .d4k2-spec dt,#dm4k2 .d4k2-spec dd{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+#dm4k2 .d4k2-spec dt{color:var(--sub)}
+#dm4k2 .d4k2-spec dd{color:#fff;font-weight:600}
+#dm4k2 .d4k2-scale{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#dm4k2 .d4k2-scale p{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
+#dm4k2 .d4k2-spec-img{margin-top:24px}
+#dm4k2 .d4k2-spec-img img{max-height:280px;width:auto;margin:0 auto}
+
+/* 9 자주 묻는 질문 */
+#dm4k2 .d4k2-faq{max-width:900px;margin:0 auto;border-top:1px solid var(--line)}
+#dm4k2 .d4k2-faq details{border-bottom:1px solid var(--line)}
+#dm4k2 .d4k2-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:18px;font-weight:600}
+#dm4k2 .d4k2-faq summary::-webkit-details-marker{display:none}
+#dm4k2 .d4k2-faq summary::after{content:"+";font-family:var(--en);font-size:26px;font-weight:500;color:var(--or);transition:transform .25s}
+#dm4k2 .d4k2-faq details[open] summary::after{transform:rotate(45deg)}
+#dm4k2 .d4k2-faq details p{padding:0 4px 26px;font-size:16px;color:var(--sub);max-width:780px}
+
+/* 10 문의 */
+#dm4k2 .d4k2-cta{padding:140px 0;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(235,32,10,.28),transparent 70%),#0A0A0A}
+#dm4k2 .d4k2-cta .d4k2-btns{justify-content:center;margin-top:40px}
+
+/* 나타나기 */
+#dm4k2 .d4k2-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#dm4k2 .d4k2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#dm4k2 .d4k2-rv{opacity:1;transform:none;transition:none}}
+
+/* 반응형 */
+@media (max-width:1024px){
+  #dm4k2 .d4k2-hero-grid,#dm4k2 .d4k2-spec,#dm4k2 .d4k2-map{grid-template-columns:1fr;gap:40px}
+  #dm4k2 .d4k2-hero-img{order:-1}
+  #dm4k2 .d4k2-hero-img img{max-height:420px}
+  #dm4k2 .d4k2-ops,#dm4k2 .d4k2-fit,#dm4k2 .d4k2-techs{grid-template-columns:1fr}
+  #dm4k2 .d4k2-bar-nav{display:none}
+}
+@media (max-width:768px){
+  #dm4k2{font-size:16px}
+  #dm4k2 .d4k2-wrap,#dm4k2 .d4k2-bar-in{padding:0 20px}
+  #dm4k2 .d4k2-sec{padding:88px 0}
+  #dm4k2 .d4k2-hero{padding:56px 0 64px}
+  #dm4k2 .d4k2-h2{font-size:30px}
+  #dm4k2 .d4k2-head{margin-bottom:36px}
+  #dm4k2 .d4k2-proof{grid-template-columns:1fr}
+  #dm4k2 .d4k2-proof li,#dm4k2 .d4k2-proof li+li{padding:16px 0;border-left:0}
+  #dm4k2 .d4k2-proof li+li{border-top:1px solid var(--line)}
+  #dm4k2 .d4k2-btn{height:50px;padding:0 24px;font-size:15px}
+  #dm4k2 .d4k2-cmp{font-size:14px;min-width:520px}
+  #dm4k2 .d4k2-cmp th,#dm4k2 .d4k2-cmp td{padding:14px 12px}
+  #dm4k2 .d4k2-faq summary{font-size:16px;padding:20px 2px}
+  #dm4k2 .d4k2-cta{padding:96px 0}
+}
+
+/* DM4K 전용 */
+#dm4k2 .d4k2-note{font-size:13px;color:#777;margin-top:18px}
+/* 2 소재 지도 */
+#dm4k2 .d4k2-map{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+#dm4k2 .d4k2-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#dm4k2 .d4k2-tile{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:22px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);transition:border-color .25s,background .25s,transform .25s var(--ease)}
+#dm4k2 .d4k2-tile:hover{border-color:rgba(235,32,10,.6);transform:translateY(-2px)}
+#dm4k2 .d4k2-tile b{font-size:22px;font-weight:700;line-height:1.3}
+#dm4k2 .d4k2-tile span{font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--sub);margin-top:6px}
+#dm4k2 .d4k2-tile[aria-selected="true"]{border-color:var(--or);background:radial-gradient(ellipse 90% 90% at 100% 0%,rgba(235,32,10,.32),transparent 70%),var(--card)}
+#dm4k2 .d4k2-tile[aria-selected="true"] span{color:var(--tint)}
+#dm4k2 .d4k2-tile:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+#dm4k2 .d4k2-tile-out{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-style:dashed;background:transparent}
+#dm4k2 .d4k2-tile-out b{font-size:16px}
+#dm4k2 .d4k2-tile-out span{margin:0;letter-spacing:0;font-family:var(--kr);font-size:14px;font-weight:600;color:var(--tint)}
+#dm4k2 .d4k2-mp{border-radius:22px;border:1.5px solid rgba(235,32,10,.5);background:var(--card);padding:30px}
+#dm4k2 .d4k2-mp-k,#dm4k2 .d4k2-mp-k2{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--or);text-transform:uppercase}
+#dm4k2 .d4k2-mp-k2{font-family:var(--kr);letter-spacing:0;font-size:14px;color:var(--fg);margin-top:24px}
+#dm4k2 .d4k2-mp h3{font-size:32px;font-weight:700;margin-top:6px}
+#dm4k2 .d4k2-mp-need{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);font-size:15px;color:#d4d4d4}
+#dm4k2 .d4k2-mp-need b{display:block;font-size:12px;color:var(--sub);font-weight:600;margin-bottom:2px}
+#dm4k2 .d4k2-chips{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#dm4k2 .d4k2-chips li{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;border:1px solid var(--line);opacity:.35;transition:opacity .3s,border-color .3s,background .3s}
+#dm4k2 .d4k2-chips li.is-on{opacity:1;border-color:var(--or);background:rgba(235,32,10,.10)}
+#dm4k2 .d4k2-chips b{font-size:15px;font-weight:700}
+#dm4k2 .d4k2-chips li.is-on b{color:var(--tint)}
+#dm4k2 .d4k2-chips span{font-size:14px;color:#cfcfcf}
+#dm4k2 .d4k2-map-foot{display:flex;justify-content:flex-end;margin-top:28px}
+/* 3 기술 */
+#dm4k2 .d4k2-techs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm4k2 .d4k2-tech{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#dm4k2 .d4k2-tech-fig{background:#0d0d0d;border-radius:14px;padding:14px;margin-bottom:22px}
+#dm4k2 .d4k2-tech-fig svg{display:block;width:100%;height:auto}
+#dm4k2 .d4k2-tech h3{font-size:21px;font-weight:700;margin-top:8px;line-height:1.35}
+#dm4k2 .d4k2-tech p:not(.d4k2-op-k){font-size:15px;color:var(--sub);margin-top:12px}
+/* 4 출력 사례 */
+#dm4k2 .d4k2-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm4k2 .d4k2-ph{aspect-ratio:4/3;border-radius:18px;border:1.5px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:14px;color:#666;background:#0d0d0d}
+#dm4k2 .d4k2-cases b{display:block;font-size:18px;font-weight:700;margin-top:14px}
+/* 7 함께 쓰는 것 */
+#dm4k2 .d4k2-with{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+#dm4k2 .d4k2-with a{display:block;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .25s}
+#dm4k2 .d4k2-with a:hover{border-color:var(--or)}
+#dm4k2 .d4k2-with span{display:block;font-size:12px;color:var(--sub)}
+#dm4k2 .d4k2-with b{display:block;font-size:15px;margin-top:4px}
+#dm4k2 .d4k2-cmp-foot{justify-content:flex-end}
+@media (max-width:1024px){#dm4k2 .d4k2-map,#dm4k2 .d4k2-techs{grid-template-columns:1fr}}
+@media (max-width:768px){#dm4k2 .d4k2-cases,#dm4k2 .d4k2-with{grid-template-columns:1fr}#dm4k2 .d4k2-tile{min-height:110px;padding:18px}#dm4k2 .d4k2-tile b{font-size:18px}#dm4k2 .d4k2-tile-out{flex-direction:column;align-items:flex-start}#dm4k2 .d4k2-mp{padding:22px 18px}#dm4k2 .d4k2-chips li{grid-template-columns:1fr;gap:2px}}
+</style>
+
+<!-- 상단 고정 띠 -->
+<div class="d4k2-bar">
+  <div class="d4k2-bar-in">
+    <span class="d4k2-bar-name">DM4K</span>
+    <nav class="d4k2-bar-nav" aria-label="DM4K 페이지 안 이동">
+      <a href="#d4k2-map">소재 지도</a><a href="#d4k2-tech">기술</a><a href="#d4k2-case">출력 사례</a><a href="#d4k2-cmp">비교</a><a href="#d4k2-fit">적합성</a><a href="#d4k2-spec">사양</a><a href="#d4k2-faq">FAQ</a>
+    </nav>
+    <a class="d4k2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="d4k2-hero" aria-labelledby="d4k2-title">
+  <div class="d4k2-wrap d4k2-hero-grid">
+    <div>
+      <p class="d4k2-cat d4k2-rv">INDUSTRIAL · 4K DLP</p>
+      <h1 class="d4k2-name d4k2-rv" id="d4k2-title">DM4K</h1>
+      <p class="d4k2-claim d4k2-rv">정밀 부품부터 세라믹까지,<br><em>한 대로.</em></p>
+      <p class="d4k2-sub d4k2-rv">4K UV LED 엔진과 특허 받은 무장력 필름(TFF)으로 세라믹·고강도·고내열·난연 같은 고기능성 소재를 폭넓게 출력하는 중형 DLP 프린터</p>
+      <ul class="d4k2-proof d4k2-rv">
+        <li><b>65<small>µm</small></b><span>픽셀 크기</span></li>
+        <li><b>250×140<small>×350mm</small></b><span>출력 영역</span></li>
+        <li><b>385·405<small>nm</small></b><span>광원 선택</span></li>
+      </ul>
+      <div class="d4k2-btns d4k2-rv">
+        <a class="d4k2-btn d4k2-btn-or" href="/Contact_Us">문의하기</a>
+        <a class="d4k2-btn d4k2-btn-line" href="#d4k2-spec">사양 보기</a>
+      </div>
+    </div>
+    <div class="d4k2-hero-img d4k2-rv">
+      <img src="../img/dm4k/dm4k-front.png" alt="캐리마텍 DM4K 중형 4K DLP 3D 프린터 정면" width="900" height="1000">
+    </div>
+  </div>
+</section>
+
+<!-- 2 소재 지도 (대표 구간) -->
+<section class="d4k2-sec" id="d4k2-map" aria-labelledby="d4k2-map-title">
+  <div class="d4k2-wrap">
+    <div class="d4k2-head">
+      <p class="d4k2-label d4k2-rv">Material map</p>
+      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-map-title">쓰려는 소재를 고르면,<br><em>DM4K가 무엇으로 받쳐 주는지</em></h2>
+      <p class="d4k2-desc d4k2-rv">특정 레진에 묶이지 않는 오픈 소재 구조입니다. 소재마다 까다로운 점이 다르고, DM4K는 그에 맞는 장치를 갖췄습니다.</p>
+    </div>
+    <div class="d4k2-map d4k2-rv">
+      <div class="d4k2-tiles" role="tablist" aria-label="소재 선택">
+        <button type="button" role="tab" class="d4k2-tile" id="d4k2-m-cer" aria-controls="d4k2-mp" aria-selected="true" data-m="cer"><b>세라믹</b><span>CERAMIC</span></button>
+        <button type="button" role="tab" class="d4k2-tile" id="d4k2-m-str" aria-controls="d4k2-mp" aria-selected="false" tabindex="-1" data-m="str"><b>고강도</b><span>HIGH STRENGTH</span></button>
+        <button type="button" role="tab" class="d4k2-tile" id="d4k2-m-heat" aria-controls="d4k2-mp" aria-selected="false" tabindex="-1" data-m="heat"><b>고내열 · 난연</b><span>HEAT · FLAME</span></button>
+        <button type="button" role="tab" class="d4k2-tile" id="d4k2-m-vis" aria-controls="d4k2-mp" aria-selected="false" tabindex="-1" data-m="vis"><b>고점도</b><span>HIGH VISCOSITY</span></button>
+        <a class="d4k2-tile d4k2-tile-out" href="/82"><b>탄성 소재 대량 생산</b><span>→ DM4K Ultra가 맞습니다</span></a>
+      </div>
+      <div class="d4k2-mp" id="d4k2-mp" role="tabpanel" aria-live="polite">
+        <p class="d4k2-mp-k">선택한 소재</p>
+        <h3 data-mo="name">세라믹</h3>
+        <p class="d4k2-mp-need"><b>까다로운 점</b><span data-mo="need">점도가 높고 무거워, 층마다 고르게 펴지고 떨어지지 않아야 합니다.</span></p>
+        <p class="d4k2-mp-k2">DM4K가 받쳐 주는 장치</p>
+        <ul class="d4k2-chips">
+          <li data-c="heat"><b>히팅</b><span>소재를 최대 40 ℃까지 데워 점도를 낮춤</span></li>
+          <li data-c="tff"><b>TFF 무장력 필름</b><span>이형 에너지를 줄여 출력 안정성 향상</span></li>
+          <li data-c="nm"><b>385 / 405 nm</b><span>소재 권장 파장에 맞춰 광원 선택</span></li>
+          <li data-c="px"><b>4K · 65 µm</b><span>한 층을 한 번에, 정밀하게 경화</span></li>
+          <li data-c="feed"><b>자동 공급</b><span>출력 중 소재가 모자라 멈추는 일 방지</span></li>
+        </ul>
+        <p class="d4k2-note">소재별 출력 조건은 쓰려는 소재를 알려 주시면 함께 확인합니다.</p>
+      </div>
+    </div>
+    <div class="d4k2-map-foot d4k2-rv">
+      <a class="d4k2-btn d4k2-btn-line" href="/resin-materials">레진·소재 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 핵심 기술 3가지 -->
+<section class="d4k2-sec d4k2-alt" id="d4k2-tech" aria-labelledby="d4k2-tech-title">
+  <div class="d4k2-wrap">
+    <div class="d4k2-head">
+      <p class="d4k2-label d4k2-rv">Key technology</p>
+      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-tech-title">어려운 소재를 <em>안정적으로</em></h2>
+    </div>
+    <div class="d4k2-techs">
+      <article class="d4k2-tech d4k2-rv">
+        <div class="d4k2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="30" y="78" width="180" height="8" rx="3" fill="#444"/><path d="M60 78 v-6 M90 78 v-6 M120 78 v-6 M150 78 v-6 M180 78 v-6" stroke="#EB200A" stroke-width="3"/><rect x="50" y="36" width="140" height="30" rx="4" fill="rgba(235,32,10,.25)" stroke="#EB200A" stroke-width="2"/><path d="M120 30 V10 M112 18 L120 8 L128 18" fill="none" stroke="#bbb" stroke-width="2"/><text x="120" y="106" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">TENSION FREE FILM</text></svg></div>
+        <p class="d4k2-op-k">TFF · 특허</p>
+        <h3>무장력 필름</h3>
+        <p>한 층을 올릴 때 출력물과 필름이 떨어지는 힘(이형 에너지)을 줄여, 출력 안정성을 높입니다.</p>
+      </article>
+      <article class="d4k2-tech d4k2-rv">
+        <div class="d4k2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="40" y="40" width="160" height="56" rx="6" fill="rgba(235,32,10,.18)" stroke="#555" stroke-width="2"/><path d="M60 100 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#EB200A" stroke-width="3"/><text x="120" y="74" fill="#fff" font-size="22" font-weight="700" font-family="Montserrat" text-anchor="middle">40 ℃</text><text x="120" y="28" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">HEATING</text></svg></div>
+        <p class="d4k2-op-k">HEATING</p>
+        <h3>최대 40 ℃ 히팅</h3>
+        <p>소재 온도를 최대 40 ℃까지 데워, 점도가 높은 소재도 안정적으로 출력합니다.</p>
+      </article>
+      <article class="d4k2-tech d4k2-rv">
+        <div class="d4k2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="36" y="30" width="72" height="60" rx="8" fill="rgba(235,32,10,.3)" stroke="#EB200A" stroke-width="2"/><rect x="132" y="30" width="72" height="60" rx="8" fill="rgba(235,32,10,.12)" stroke="#777" stroke-width="2"/><text x="72" y="66" fill="#fff" font-size="18" font-weight="700" font-family="Montserrat" text-anchor="middle">385</text><text x="168" y="66" fill="#fff" font-size="18" font-weight="700" font-family="Montserrat" text-anchor="middle">405</text><text x="120" y="110" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">nm · UV LED</text></svg></div>
+        <p class="d4k2-op-k">385 / 405 nm</p>
+        <h3>소재에 맞춘 광원 선택</h3>
+        <p>쓰려는 소재에 맞춰 385 nm 또는 405 nm UV LED 광원을 고릅니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 출력 사례 -->
+<section class="d4k2-sec" id="d4k2-case" aria-labelledby="d4k2-case-title">
+  <div class="d4k2-wrap">
+    <div class="d4k2-head">
+      <p class="d4k2-label d4k2-rv">Application</p>
+      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-case-title">시제품부터 <em>최종 사용 부품까지</em></h2>
+    </div>
+    <ul class="d4k2-cases">
+      <li class="d4k2-rv"><div class="d4k2-ph" aria-hidden="true">사진 준비 중</div><b>미드솔 · 신발</b></li>
+      <li class="d4k2-rv"><div class="d4k2-ph" aria-hidden="true">사진 준비 중</div><b>선글라스</b></li>
+      <li class="d4k2-rv"><div class="d4k2-ph" aria-hidden="true">사진 준비 중</div><b>램프 커버</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 DM4K vs DM4K Ultra -->
+<section class="d4k2-sec d4k2-alt" id="d4k2-cmp" aria-labelledby="d4k2-cmp-title">
+  <div class="d4k2-wrap">
+    <div class="d4k2-head">
+      <p class="d4k2-label d4k2-rv">Compare</p>
+      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-cmp-title">여러 소재는 DM4K,<br><em>탄성 소재 대량 생산은 Ultra</em></h2>
+      <p class="d4k2-desc d4k2-rv">같은 4K UV LED 엔진 플랫폼입니다. 소재 폭이 필요한지, 큰 탄성 부품을 많이 만드는지가 기준입니다.</p>
+    </div>
+    <div class="d4k2-scroll d4k2-rv">
+      <table class="d4k2-cmp">
+        <thead><tr><th scope="col">항목</th><th scope="col" class="is-me">DM4K</th><th scope="col">DM4K Ultra</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">출력 영역</th><td class="is-me">250 × 140 × 350 mm</td><td>384 × 216 × 400 mm</td></tr>
+          <tr><th scope="row">픽셀 크기</th><td class="is-me">65 µm</td><td>100 µm</td></tr>
+          <tr><th scope="row">레이어 두께</th><td class="is-me">30 – 150 µm</td><td>100 – 200 µm</td></tr>
+          <tr><th scope="row">광원</th><td class="is-me">385 or 405 nm UV LED</td><td>385 or 405 nm UV LED</td></tr>
+          <tr><th scope="row">크기 · 무게</th><td class="is-me">650 × 620 × 1,735 mm / 150 kg</td><td>750 × 547 × 1,700 mm / 175 kg</td></tr>
+          <tr><th scope="row">이럴 때</th><td class="is-me">고기능성 소재로 정밀 부품을 범용 생산</td><td>탄성 소재 부품을 크게, 대량으로</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d4k2-cmp-foot d4k2-rv">
+      <a class="d4k2-btn d4k2-btn-line" href="/82">DM4K Ultra 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 우리 작업에 맞나요? -->
+<section class="d4k2-sec" id="d4k2-fit" aria-labelledby="d4k2-fit-title">
+  <div class="d4k2-wrap">
+    <div class="d4k2-head d4k2-center">
+      <p class="d4k2-label d4k2-rv">Is it for you?</p>
+      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-fit-title">우리 작업에 맞는 <em>DM4K</em>인가요?</h2>
+    </div>
+    <div class="d4k2-fit">
+      <div class="d4k2-fit-col d4k2-fit-ok d4k2-rv">
+        <h3><i>✓</i>이런 작업에 맞습니다</h3>
+        <ul>
+          <li>세라믹·고강도·고내열·난연 등 여러 소재를 번갈아 쓰는 제조·연구</li>
+          <li>중형 크기의 정밀 부품 (65 µm, 최대 250 × 140 × 350 mm)</li>
+          <li>점도가 높은 소재를 안정적으로 출력해야 하는 작업</li>
+          <li>시제품과 최종 사용 부품을 한 장비로</li>
+        </ul>
+      </div>
+      <div class="d4k2-fit-col d4k2-fit-chk d4k2-rv">
+        <h3><i>!</i>먼저 확인하세요</h3>
+        <ul>
+          <li>장비 크기 650 × 620 × 1,735 mm, 무게 150 kg입니다.</li>
+          <li>전기는 AC100-220V 50-60Hz 10A입니다.</li>
+          <li>탄성 부품을 크게 대량으로 만든다면 <a href="/82">DM4K Ultra</a>가 맞습니다.</li>
+          <li>더 큰 출력물이나 하루 수백 개 생산이라면 <a href="/DM400">DM400</a>, <a href="/X1">X1</a>도 보세요.</li>
+        </ul>
+      </div>
+      <div class="d4k2-fit-col d4k2-fit-ask d4k2-rv">
+        <h3><i>?</i>상담 때 알려 주시면 빨라요</h3>
+        <ul>
+          <li>쓰려는 소재 (제조사, 권장 파장, 점도)</li>
+          <li>출력물의 크기와 필요한 정밀도</li>
+          <li>한 번에, 또는 한 달에 만들 수량</li>
+          <li>시제품용인지 최종 부품용인지</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 사양 + 실제 크기 + 함께 쓰는 것 -->
+<section class="d4k2-sec d4k2-alt" id="d4k2-spec" aria-labelledby="d4k2-spec-title">
+  <div class="d4k2-wrap">
+    <div class="d4k2-head">
+      <p class="d4k2-label d4k2-rv">Specification</p>
+      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-spec-title">DM4K 제품 사양</h2>
+    </div>
+    <div class="d4k2-spec">
+      <dl class="d4k2-rv">
+        <dt>출력 영역</dt><dd>250 × 140 × 350 mm</dd>
+        <dt>해상도 · 엔진</dt><dd>4K UV LED DLP</dd>
+        <dt>픽셀 크기</dt><dd>65 µm</dd>
+        <dt>레이어 두께</dt><dd>30 – 150 µm</dd>
+        <dt>엔진 광원</dt><dd>385 or 405 nm UV LED</dd>
+        <dt>이형 필름</dt><dd>TFF 무장력 필름 (특허)</dd>
+        <dt>히팅</dt><dd>최대 40 ℃</dd>
+        <dt>소재 공급</dt><dd>자동 공급 장치</dd>
+        <dt>크기</dt><dd>650 × 620 × 1,735 mm</dd>
+        <dt>무게</dt><dd>150 kg</dd>
+        <dt>전기 사양</dt><dd>AC100-220V 50-60Hz 10A</dd>
+        <dt>소프트웨어</dt><dd>CARIMA Slicer V2 · ChituBox Pro(옵션)</dd>
+      </dl>
+      <div class="d4k2-rv">
+        <div class="d4k2-scale">
+          <img src="../img/scale/scale-dm4k-white.png" alt="사람(170cm)과 DM4K 크기 비교" loading="lazy">
+          <p>실제 크기 비교 · 사람 키 170cm 기준</p>
+        </div>
+        <div class="d4k2-with">
+          <a href="/Carimatec_Slicer_V2"><span>소프트웨어</span><b>CARIMA Slicer V2 →</b></a>
+          <a href="/Curing_Machine"><span>출력물 후경화</span><b>CL 라인 후경화기 →</b></a>
+        </div>
+        <div class="d4k2-btns" style="margin-top:20px">
+          <a class="d4k2-btn d4k2-btn-line" href="#" data-d4k2-leaflet>리플렛 다운로드</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 자주 묻는 질문 -->
+<section class="d4k2-sec" id="d4k2-faq" aria-labelledby="d4k2-faq-title">
+  <div class="d4k2-wrap">
+    <div class="d4k2-head d4k2-center">
+      <p class="d4k2-label d4k2-rv">FAQ</p>
+      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="d4k2-faq d4k2-rv">
+      <details><summary>어떤 소재를 쓸 수 있나요?</summary><p>세라믹, 고강도, 고내열·난연, 고점도 소재 등 다양한 광중합 소재를 쓸 수 있는 오픈 소재 구조입니다. 쓰려는 소재를 알려 주시면 출력 조건을 함께 확인해 드립니다.</p></details>
+      <details><summary>캐리마텍 소재가 아니어도 되나요?</summary><p>네. 특정 레진에 묶이지 않는 오픈 소재 구조입니다. 소재의 권장 파장과 점도를 알려 주시면 맞는지 확인해 드립니다.</p></details>
+      <details><summary>385 nm와 405 nm 중 무엇을 고르나요?</summary><p>쓰려는 소재의 권장 파장에 맞춥니다. 주로 쓰실 소재를 상담 때 알려 주세요.</p></details>
+      <details><summary>히팅 기능은 왜 필요한가요?</summary><p>세라믹처럼 점도가 높은 소재는 차가우면 고르게 펴지지 않습니다. DM4K는 소재를 최대 40 ℃까지 데워 점도를 낮춘 뒤 출력합니다.</p></details>
+      <details><summary>TFF 무장력 필름은 무엇인가요?</summary><p>캐리마텍이 특허 받은 이형 필름입니다. 한 층을 올릴 때 출력물과 필름이 떨어지는 힘을 줄여 출력 안정성을 높입니다.</p></details>
+      <details><summary>DM4K Ultra와 무엇이 다른가요?</summary><p>DM4K는 65 µm로 여러 고기능성 소재의 정밀 부품을 만드는 범용기이고, DM4K Ultra는 384 × 216 × 400 mm 영역에서 탄성 소재 부품을 대량 생산하는 장비입니다.</p></details>
+      <details><summary>설치하려면 무엇이 필요한가요?</summary><p>장비 크기 650 × 620 × 1,735 mm, 무게 150 kg이고 전기는 AC100-220V 50-60Hz 10A입니다. 소프트웨어는 CARIMA Slicer V2이며, ChituBox Pro는 옵션입니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 문의 -->
+<section class="d4k2-cta" aria-labelledby="d4k2-cta-title">
+  <div class="d4k2-wrap">
+    <p class="d4k2-label d4k2-rv">Contact</p>
+    <h2 class="d4k2-h2 d4k2-rv" id="d4k2-cta-title">쓰려는 소재부터 알려 주세요</h2>
+    <p class="d4k2-desc d4k2-rv" style="margin-left:auto;margin-right:auto">소재, 출력물 크기, 수량을 알려 주시면 맞는 구성과 출력 조건을 안내해 드립니다.</p>
+    <div class="d4k2-btns d4k2-rv">
+      <a class="d4k2-btn d4k2-btn-or" href="/Contact_Us">문의하기</a>
+      <a class="d4k2-btn d4k2-btn-line" href="#" data-d4k2-leaflet>리플렛 다운로드</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('dm4k2'); if(!root) return;
+  /* 리플렛: 기존 /DM4K 페이지의 리플렛 버튼 위젯 id 또는 직접 주소 */
+  var D4K2_LEAFLET='#DM4K_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  root.querySelectorAll('[data-d4k2-leaflet]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(D4K2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
+      if(href) window.open(href,'_blank','noopener'); else location.href='/Contact_Us';
+    });
+  });
+  /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */
+  var bar=root.querySelector('.d4k2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--d4k2-top',h+'px'); } return h;
+  }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#d4k2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'});
+    });
+  });
+  /* 소재 지도 */
+  var M={
+    cer:{n:'세라믹',need:'점도가 높고 무거워, 층마다 고르게 펴지고 필름에서 무리 없이 떨어져야 합니다.',c:['heat','tff','nm']},
+    str:{n:'고강도',need:'단단한 기능 부품이라 형상과 치수가 정밀해야 합니다.',c:['px','nm','tff']},
+    heat:{n:'고내열 · 난연',need:'소재마다 권장 파장과 조건이 달라, 소재에 장비를 맞춰야 합니다.',c:['nm','px','feed']},
+    vis:{n:'고점도',need:'잘 흐르지 않아 고르게 펴기 어렵고, 출력 중 소재가 모자라기 쉽습니다.',c:['heat','tff','feed']}
+  };
+  var tabs=[].slice.call(root.querySelectorAll('.d4k2-tiles [role="tab"]')), panel=root.querySelector('#d4k2-mp');
+  function sel(t){
+    tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; });
+    var d=M[t.getAttribute('data-m')]; panel.setAttribute('aria-labelledby',t.id);
+    panel.querySelector('[data-mo="name"]').textContent=d.n; panel.querySelector('[data-mo="need"]').textContent=d.need;
+    panel.querySelectorAll('.d4k2-chips li').forEach(function(li){ li.classList.toggle('is-on',d.c.indexOf(li.getAttribute('data-c'))>-1); });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; sel(n); n.focus(); e.preventDefault(); } });
+  });
+  if(tabs[0]) sel(tabs[0]);
+  /* 나타나기 */
+  var rv=root.querySelectorAll('.d4k2-rv');
+  if(!('IntersectionObserver' in window)){ rv.forEach(function(el){el.classList.add('is-in');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "DM4K",
+  "brand": {"@type": "Brand", "name": "CARIMATEC"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "description": "4K UV LED 엔진과 특허 받은 무장력 필름(TFF)으로 세라믹·고강도·고내열·난연·고점도 소재를 폭넓게 출력하는 중형 DLP 3D 프린터. 픽셀 65 µm, 출력 영역 250×140×350mm, 385/405 nm 광원 선택, 최대 40℃ 히팅.",
+  "image": "../img/dm4k/dm4k-front.png",
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "출력 영역", "value": "250 × 140 × 350 mm"},
+    {"@type": "PropertyValue", "name": "해상도 · 픽셀 크기", "value": "4K DLP · 65 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께", "value": "30 – 150 µm"},
+    {"@type": "PropertyValue", "name": "엔진 광원", "value": "385 or 405 nm UV LED"},
+    {"@type": "PropertyValue", "name": "크기", "value": "650 × 620 × 1,735 mm"},
+    {"@type": "PropertyValue", "name": "무게", "value": "150 kg"},
+    {"@type": "PropertyValue", "name": "전기 사양", "value": "AC100-220V 50-60Hz 10A"},
+    {"@type": "PropertyValue", "name": "소프트웨어", "value": "CARIMA Slicer V2 · ChituBox Pro(옵션)"}
+  ]
+}
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+</body></html>
