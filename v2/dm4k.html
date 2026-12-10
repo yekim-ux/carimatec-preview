@@ -12,8 +12,8 @@
        ② 리플렛: D4K2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
        ③ 출력 사례 3칸은 사진 확보 후 .d4k2-ph 를 <img> 로 교체
      - DM4K Ultra 주소는 v1과 같이 /82 (확정 전)
-     - 순서: 1 첫 화면 → 2 소재 지도(대표 구간, 기술 설명 포함) → 3 출력 사례
-             → 4 DM4K vs Ultra → 5 우리 작업에 맞나요? → 6 사양 + 크기 + 함께 쓰는 것 → 7 FAQ → 8 문의
+     - 순서: 1 첫 화면 → 2 소재 지도(대표 구간) → 3 핵심 기술(짧은 띠) → 4 출력 사례
+             → 5 DM4K vs Ultra → 6 우리 작업에 맞나요? → 7 사양 + 크기 + 함께 쓰는 것 → 8 FAQ → 9 문의
      ===================================================================== -->
 <div id="dm4k2">
 <style>
@@ -198,6 +198,17 @@
 #dm4k2 .d4k2-chips li.is-on b{color:var(--tint)}
 #dm4k2 .d4k2-chips span{font-size:14px;color:#cfcfcf}
 #dm4k2 .d4k2-map-foot{display:flex;justify-content:flex-end;margin-top:28px}
+/* 3 핵심 기술 (짧게) */
+#dm4k2 .d4k2-tsec{padding:80px 0}
+#dm4k2 .d4k2-tgrid{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center}
+#dm4k2 .d4k2-th{font-size:30px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#dm4k2 .d4k2-th em{font-style:normal;color:var(--or)}
+#dm4k2 .d4k2-tlist{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:1px solid var(--line)}
+#dm4k2 .d4k2-tlist li{padding:6px 28px;border-right:1px solid var(--line)}
+#dm4k2 .d4k2-tlist b{display:block;font-family:var(--en);font-size:34px;font-weight:700;line-height:1.1;color:var(--or);white-space:nowrap}
+#dm4k2 .d4k2-tlist b small{font-size:.5em;margin:0 2px;color:var(--tint)}
+#dm4k2 .d4k2-tlist span{display:block;font-size:16px;font-weight:700;margin-top:10px}
+#dm4k2 .d4k2-tlist p{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5}
 /* 4 출력 사례 */
 #dm4k2 .d4k2-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 #dm4k2 .d4k2-ph{aspect-ratio:4/3;border-radius:18px;border:1.5px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:14px;color:#666;background:#0d0d0d}
@@ -209,8 +220,8 @@
 #dm4k2 .d4k2-with span{display:block;font-size:12px;color:var(--sub)}
 #dm4k2 .d4k2-with b{display:block;font-size:15px;margin-top:4px}
 #dm4k2 .d4k2-cmp-foot{justify-content:flex-end}
-@media (max-width:1024px){#dm4k2 .d4k2-tiles{grid-template-columns:1fr 1fr}#dm4k2 .d4k2-mp{grid-template-columns:1fr;gap:20px}}
-@media (max-width:768px){#dm4k2 .d4k2-cases,#dm4k2 .d4k2-with{grid-template-columns:1fr}#dm4k2 .d4k2-tile{min-height:110px;padding:18px}#dm4k2 .d4k2-tile b{font-size:18px}#dm4k2 .d4k2-tile-out{flex-direction:column;align-items:flex-start}#dm4k2 .d4k2-mp{padding:22px 18px}#dm4k2 .d4k2-chips li{grid-template-columns:1fr;gap:2px}}
+@media (max-width:1024px){#dm4k2 .d4k2-tgrid{grid-template-columns:1fr;gap:24px}#dm4k2 .d4k2-tiles{grid-template-columns:1fr 1fr}#dm4k2 .d4k2-mp{grid-template-columns:1fr;gap:20px}}
+@media (max-width:768px){#dm4k2 .d4k2-tsec{padding:64px 0}#dm4k2 .d4k2-tlist{grid-template-columns:1fr;border-left:0}#dm4k2 .d4k2-tlist li{padding:16px 0;border-right:0;border-top:1px solid var(--line)}#dm4k2 .d4k2-tlist b{font-size:28px}#dm4k2 .d4k2-cases,#dm4k2 .d4k2-with{grid-template-columns:1fr}#dm4k2 .d4k2-tile{min-height:110px;padding:18px}#dm4k2 .d4k2-tile b{font-size:18px}#dm4k2 .d4k2-tile-out{flex-direction:column;align-items:flex-start}#dm4k2 .d4k2-mp{padding:22px 18px}#dm4k2 .d4k2-chips li{grid-template-columns:1fr;gap:2px}}
 </style>
 
 <!-- 상단 고정 띠 -->
@@ -218,7 +229,7 @@
   <div class="d4k2-bar-in">
     <span class="d4k2-bar-name">DM4K</span>
     <nav class="d4k2-bar-nav" aria-label="DM4K 페이지 안 이동">
-      <a href="#d4k2-map">소재 지도</a><a href="#d4k2-case">출력 사례</a><a href="#d4k2-cmp">비교</a><a href="#d4k2-fit">적합성</a><a href="#d4k2-spec">사양</a><a href="#d4k2-faq">FAQ</a>
+      <a href="#d4k2-map">소재 지도</a><a href="#d4k2-tech">기술</a><a href="#d4k2-case">출력 사례</a><a href="#d4k2-cmp">비교</a><a href="#d4k2-fit">적합성</a><a href="#d4k2-spec">사양</a><a href="#d4k2-faq">FAQ</a>
     </nav>
     <a class="d4k2-bar-btn" href="/Contact_Us">문의하기</a>
   </div>
@@ -289,8 +300,23 @@
   </div>
 </section>
 
+<!-- 3 핵심 기술 (짧게) -->
+<section class="d4k2-sec d4k2-alt d4k2-tsec" id="d4k2-tech" aria-labelledby="d4k2-tech-title">
+  <div class="d4k2-wrap d4k2-tgrid">
+    <div class="d4k2-rv">
+      <p class="d4k2-label">Key technology</p>
+      <h2 class="d4k2-th" id="d4k2-tech-title">어려운 소재를<br><em>안정적으로</em></h2>
+    </div>
+    <ul class="d4k2-tlist">
+      <li class="d4k2-rv"><b>TFF</b><span>특허 무장력 필름</span><p>이형 에너지를 줄여 출력 안정성을 높입니다.</p></li>
+      <li class="d4k2-rv"><b>40<small>℃</small></b><span>히팅</span><p>소재를 데워 고점도 소재도 안정적으로.</p></li>
+      <li class="d4k2-rv"><b>385<small>/</small>405<small>nm</small></b><span>광원 선택</span><p>소재 권장 파장에 맞춰 고릅니다.</p></li>
+    </ul>
+  </div>
+</section>
+
 <!-- 4 출력 사례 -->
-<section class="d4k2-sec d4k2-alt" id="d4k2-case" aria-labelledby="d4k2-case-title">
+<section class="d4k2-sec" id="d4k2-case" aria-labelledby="d4k2-case-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head">
       <p class="d4k2-label d4k2-rv">Application</p>
@@ -305,7 +331,7 @@
 </section>
 
 <!-- 5 DM4K vs DM4K Ultra -->
-<section class="d4k2-sec" id="d4k2-cmp" aria-labelledby="d4k2-cmp-title">
+<section class="d4k2-sec d4k2-alt" id="d4k2-cmp" aria-labelledby="d4k2-cmp-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head">
       <p class="d4k2-label d4k2-rv">Compare</p>
@@ -332,7 +358,7 @@
 </section>
 
 <!-- 6 우리 작업에 맞나요? -->
-<section class="d4k2-sec d4k2-alt" id="d4k2-fit" aria-labelledby="d4k2-fit-title">
+<section class="d4k2-sec" id="d4k2-fit" aria-labelledby="d4k2-fit-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head d4k2-center">
       <p class="d4k2-label d4k2-rv">Is it for you?</p>
@@ -371,7 +397,7 @@
 </section>
 
 <!-- 7 사양 + 실제 크기 + 함께 쓰는 것 -->
-<section class="d4k2-sec" id="d4k2-spec" aria-labelledby="d4k2-spec-title">
+<section class="d4k2-sec d4k2-alt" id="d4k2-spec" aria-labelledby="d4k2-spec-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head">
       <p class="d4k2-label d4k2-rv">Specification</p>
@@ -410,7 +436,7 @@
 </section>
 
 <!-- 8 자주 묻는 질문 -->
-<section class="d4k2-sec d4k2-alt" id="d4k2-faq" aria-labelledby="d4k2-faq-title">
+<section class="d4k2-sec" id="d4k2-faq" aria-labelledby="d4k2-faq-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head d4k2-center">
       <p class="d4k2-label d4k2-rv">FAQ</p>
