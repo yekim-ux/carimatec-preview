@@ -222,6 +222,45 @@
 #iml16k2 .ik2-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
 #iml16k2 .ik2-bar-home svg{flex:none}
 @media (max-width:768px){#iml16k2 .ik2-bar-lead{gap:10px}#iml16k2 .ik2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
+
+/* ===== 실제 크기 비교 (사람·장비 + 출력 영역·A4) — 공통 부품 szc ===== */
+.szc{--szc-fg:#fff;--szc-sub:#A3A3A3;--szc-line:rgba(255,255,255,.14);--szc-card:rgba(255,255,255,.04);margin-top:56px;color:var(--szc-fg)}
+.szc.is-light{--szc-fg:#111;--szc-sub:#5F6B66;--szc-line:#DDE2E0;--szc-card:#F7F8F8}
+.szc-h{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 18px}
+.szc-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.szc-card{border-radius:20px;background:var(--szc-card);border:1px solid var(--szc-line);padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.szc-k{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--szc-sub);margin:0}
+.szc-card svg{display:block;width:100%;height:auto}
+.szc-grid line{stroke:var(--szc-line);stroke-width:4}
+.szc-grid text{fill:var(--szc-sub);font-weight:600;font-size:54px}
+.szc-ground{stroke:var(--szc-sub);stroke-width:6}
+.szc-person{fill:none;stroke:var(--szc-sub);stroke-width:1.4;stroke-linejoin:round;opacity:.9}
+.szc-door{fill:none;stroke:var(--szc-sub);stroke-width:8;stroke-dasharray:28 20;opacity:.8}
+.szc-desk{fill:var(--szc-sub);opacity:.35}
+.szc-lbl{fill:var(--szc-sub);font-weight:600;font-size:58px;text-anchor:middle}
+.szc-dim{stroke:var(--szc-acc);stroke-width:8}
+.szc-dimt{fill:var(--szc-acc);font-weight:800;font-size:70px}
+.szc-eq{transition:opacity .35s}
+.szc-eq.is-out{opacity:0}
+.szc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.szc-chips button{font:inherit;font-size:12.5px;font-weight:700;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--szc-line);background:transparent;color:var(--szc-sub);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.szc-chips button:hover{color:var(--szc-fg)}
+.szc-chips button[aria-pressed="true"]{background:var(--szc-acc);border-color:var(--szc-acc);color:#fff}
+.szc-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.szc-dl dt{color:var(--szc-sub)}
+.szc-dl dd{margin:0;font-weight:600}
+.szc-door-ok{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:13.5px;line-height:1.6}
+.szc-door-ok b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--szc-acc);color:#fff;font-size:12px;margin-top:1px}
+.szc-door-ok.is-warn b{background:#b07a12}
+.szc-a4 rect.a4,.szc-a4 circle.a4{fill:none;stroke:var(--szc-sub);stroke-dasharray:6 5}
+.szc-a4 .bv{fill:var(--szc-acc);fill-opacity:.2;stroke:var(--szc-acc)}
+.szc-a4 text{font-weight:700}
+.szc-a4 .t-a4{fill:var(--szc-sub)}
+.szc-a4 .t-bv{fill:var(--szc-acc)}
+.szc-sum{margin:0;font-size:15px;font-weight:700;line-height:1.5}
+.szc-sum span{display:block;font-size:13px;font-weight:500;color:var(--szc-sub);margin-top:2px}
+.szc-note{font-size:12px;color:var(--szc-sub);line-height:1.6;margin:14px 0 0}
+@media (max-width:900px){.szc-row{grid-template-columns:1fr}.szc{margin-top:40px}.szc-card{padding:18px 14px}}
 </style>
 
 <!-- 상단 고정 띠 -->
@@ -464,14 +503,18 @@
         <dt>소프트웨어</dt><dd>ChituBox Basic</dd>
       </dl>
       <div class="ik2-rv">
-        <div class="ik2-scale">
-          <img src="../img/scale/scale-iml-imdc-white.png" alt="사람(170cm)과 IML-16K 크기 비교" loading="lazy">
-          <p>실제 크기 비교 · 사람 키 170cm, 책상 높이 72cm 기준</p>
-        </div>
         <div class="ik2-btns" style="margin-top:24px">
           <a class="ik2-btn ik2-btn-line" href="#" data-ik2-leaflet>리플렛 다운로드</a>
         </div>
       </div>
+    </div>
+    <div class="szc" data-szc="iml-16k" style="--szc-acc:#D9661F">
+      <h3 class="szc-h">실제 크기 비교</h3>
+      <div class="szc-row">
+        <div class="szc-card"><p class="szc-k">사람 · 장비 크기</p><svg class="szc-man" viewBox="0 0 3400 2380" role="img"><title></title></svg><div class="szc-chips" role="group" aria-label="비교할 장비"></div><dl class="szc-dl"><dt>크기 (W×D×H)</dt><dd data-k="size"></dd><dt>무게</dt><dd data-k="kg"></dd><dt>놓는 곳</dt><dd data-k="on"></dd></dl><p class="szc-door-ok"><b>✓</b><span></span></p></div>
+        <div class="szc-card"><p class="szc-k">출력 영역 · A4 용지 (위에서 본 모습)</p><svg class="szc-a4" role="img"><title></title></svg><div class="szc-chips szc-achips" role="group" aria-label="출력 영역 선택"></div><p class="szc-sum"></p></div>
+      </div>
+      <p class="szc-note">사람·문·책상·장비, 출력 영역·A4 용지를 각각 같은 축척으로 그렸습니다. 장비 사진은 비스듬히 찍은 사진이 있어 보이는 폭이 실제와 조금 다를 수 있습니다. 문 통과는 문 유효 폭 850 mm 기준이며, 운반 포장 크기는 따로 확인해 드립니다.</p>
     </div>
   </div>
 </section>
@@ -593,4 +636,95 @@
 </div>
 
 <script src="../site/chrome.js"></script>
+<script>
+/* 실제 크기 비교 (szc): 사람·장비는 1 mm = 1 SVG 단위, 출력 영역·A4도 mm 단위 */
+(function(){
+  var IMG='../img/';
+  var EQ={
+    'x1':{n:'X1',w:1050,d:710,h:1975,kg:'500 kg',on:'floor',img:'eq/x1.png',ar:680/1400,area:[[330,300,500]]},
+    'dm400':{n:'DM400',w:1010,d:1134,h:1930,kg:'1,000 kg',on:'floor',img:'eq/dm400-front.png',ar:628/1107,area:[[420,380,400]]},
+    'dm4k':{n:'DM4K',w:650,d:620,h:1735,kg:'150 kg',on:'floor',img:'eq/dm4k.png',ar:466/1400,area:[[250,140,350]]},
+    'dm4k-ultra':{n:'DM4K Ultra',w:750,d:547,h:1700,kg:'175 kg',on:'floor',img:'eq/dm4k-ultra.png',ar:664/1400,area:[[384,216,400]]},
+    'iml-16k':{n:'IML-16K',w:390,d:548,h:542,kg:'31 kg',on:'desk',img:'eq/iml-16k.png',ar:972/1398,area:[[212,119,200]]},
+    'iml-16k-ultra':{n:'IML-16K Ultra',w:605,d:450,h:812,kg:'68 kg',on:'desk',img:'eq/iml-16k-ultra.png',ar:885/1196,area:[[302,162,400]]},
+    'imd-c':{n:'IMD-C',w:391,d:405,h:589,kg:'18.5 kg',on:'desk',img:'eq/imd-c.png',ar:929/1400,area:[[124,70,140,'65 µm'],[96,54,140,'50 µm'],[57,32,100,'30 µm']]},
+    'zenesis':{n:'ZENESIS',w:391,d:405,h:589,kg:'18.5 kg',on:'desk',img:'eq/zenesis.png',ar:925/1400,area:[[75,25,100,'슬라이드 글라스']]},
+    'cl300pro':{n:'CL300Pro',w:283,d:283,h:337,kg:'10 kg',on:'desk',img:'eq/cl300pro.png',ar:743/900,round:[150,110]},
+    'cl300h':{n:'CL300H',w:445,d:445,h:515,kg:'24 kg',on:'desk',img:'eq/cl300h.png',ar:762/900,round:[400,400]},
+    'cl800':{n:'CL800',w:635,d:517,h:718,kg:'68 kg',on:'desk',img:'eq/cl800.png',ar:884/664,round:[250,250]},
+    'cl1800':{n:'CL1800',w:850,d:650,h:880,kg:'89 kg',on:'desk',img:'eq/cl1800.png',ar:726/810,round:[450,600]}
+  };
+  var SETS={printers:['x1','dm400','dm4k','dm4k-ultra','iml-16k','iml-16k-ultra','imd-c','zenesis'],cl:['cl300pro','cl300h','cl800','cl1800']};
+  var G=2250, DESK=720, DOOR=850, A4W=297, A4D=210;
+  var NS='http://www.w3.org/2000/svg';
+  function f(n){ return n.toLocaleString('ko-KR'); }
+  function el(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+  function tx(p,a,s){ var t=el('text',a,p); t.textContent=s; return t; }
+  document.querySelectorAll('.szc[data-szc]').forEach(function(box){
+    var cur=box.getAttribute('data-szc'), set=SETS[box.getAttribute('data-set')||'printers'];
+    var svg=box.querySelector('.szc-man'), chips=box.querySelector('.szc-chips'), a4=box.querySelector('.szc-a4'), achips=box.querySelector('.szc-achips');
+    var g=el('g',{'class':'szc-grid'},svg);
+    [0,500,1000,1500,2000].forEach(function(v){ var y=G-v; el('line',{x1:150,y1:y,x2:3380,y2:y},g); tx(g,{x:10,y:y+18},v===0?'0':f(v)); });
+    tx(g,{x:10,y:G-2160},'mm');
+    el('line',{'class':'szc-ground',x1:150,y1:G,x2:3380,y2:G},svg);
+    var px=430, ps=5.8439, p=el('g',{'class':'szc-person',transform:'translate('+(px-39.8*ps)+' '+(G-290.9*ps)+') scale('+ps+')'},svg);
+    el('path',{d:'M36.3,4c-1.5.2-3.2.7-4.7,1.2-1.5.5-3,1.1-4.2,1.9-1.2.8-2.1,1.9-2.8,3-.7,1.1-1.1,2.1-1.4,3.4-.3,1.3-.3,3.1-.2,4.3.1,1.1.7,1.1.9,2.6.2,1.5,0,4.4.1,6.1.2,1.7.5,3.1,1,4.3.5,1.2,1.4,1.6,1.9,2.8.5,1.1.6,2.8,1.4,4.1.8,1.3,2.7,2.7,3.3,3.6.6.9.5,1,.4,1.7-.1.7-.1,1.4-1.2,2.5-1.1,1.1-2.5,2.7-5.3,4.1-2.8,1.4-9.4,3.5-11.6,4.5-2.2,1-1,.3-1.6,1.8-.6,1.5-1.2,3.5-2.1,6.9-.9,3.4-2.6,10.7-3.1,13.4-.5,2.7,0,2-.2,2.9-.2.9-.6,1.5-.8,2.6-.2,1.1,0,2.8-.2,3.8-.2,1-.6,1.4-.8,2.4-.2,1,0,2.5-.2,3.6-.2,1.1-.8,1.7-.9,3.1-.1,1.4,0,4,.1,5.3.2,1.3.6,1.7.8,2.5.2.8,0,1.6.2,2.5.2.9.7,2.1,1.2,2.8.5.7.1,1,1.6,1.2,1.5.2,5.8,0,7.1.2,1.3.2.8.4.8,1s-.7,1-.8,2.7c-.1,1.7.2,5.7,0,7.5-.2,1.8-.8,2-1,3.2-.2,1.2,0,3.2-.1,4.2-.1,1-.6.9-.8,1.9-.2,1,0,3.1,0,4.4s-.9,2.4-1.1,3.6c-.2,1.2-.2,2.6,0,3.5.2.9.8,0,1,1.7.2,1.7,0,5.5.1,8.6.2,3.1.8,7,.9,10.1s-.2,6.1,0,8.7c.2,2.6.8,4.7,1,6.9.2,2.2-.1,4.3,0,6.2.1,1.8.7,3,.9,4.9.2,1.9,0,4.9.2,6.7.2,1.8.7,2.5.9,4.3.2,1.8,0,4.4.1,6.4.2,2,.8,2.9.9,5.4s-.2,6.4,0,9.5.8,5.8,1,9-.1,7.5,0,10.4c.1,2.9.4,2.9.6,6.9.2,4,0,14.1.3,17.2.2,3.1,1,1.1,1.1,1.7.1.6.5.3-.5,1.7-1,1.4-3.8,5-5.3,6.5-1.5,1.5-2.1,1.9-3.6,2.8-1.5.9-4.4,2.1-5.5,2.7-1.1.6-.7.7-.9,1.1-.2.4-.2.8,0,1.2,0,.4,0,1,.7,1.3.7.3.8.6,3.4.6,2.6,0,9,0,12.4-.7,3.4-.8,5.2-3.3,8-4,2.8-.7,3.6.6,5.1.5,1.5,0,3.6.5,4-1,1.3-4.9.2-7,0-8.9,0-1.9-.9-1-.8-2.5.3-6.4,0-29.3-.1-36.1-.2-6.8-.7-2.6-.9-4.6-.2-2,0-5.3-.1-7.3-.2-2-.9.6-1-4.8-.1-5.4,0-21.9.2-27.4.2-5.5.6-2.5.8-5.4.2-2.9,0-9.5.1-12,.1-2.5.6-1.7.7-2.7.2-1.1,0-2.8.2-3.6.1-.7.4-.7.6-.9.2-.1.3-.1.5,0s-.3-2,.8.8c1.1,2.8,4,10,6,15.9,2,5.9,5.1,15.5,6.1,19.3,1,3.8,0,2.7.2,3.7.2,1,.6,1.4.8,2.4.2,1,0,2.6.2,3.8.2,1.2.7,2.4.9,3.6.2,1.2,0,2.5.1,3.6.1,1.1.6,1.5.8,2.7.2,1.2,0,3.2.2,4.4.2,1.2.6,1.6.8,2.8.2,1.2,0,3,.2,4.4.2,1.4.8,2.7.9,4.1.1,1.4-.1,2.8,0,4.5.1,1.7.7,3.1.9,5.9.2,2.8.5,7,.5,10.9,0,3.9-.4,10.4-.4,12.7s0,.8.5,1.2c.4.4,1.6.9,2,1.2.4.3.4-.1.5.7,0,.8.2,3,0,4.2s-.9.9-1,2.8c-.1,1.8-3.2,6-3.1,7.5.2,1.5,2.2,1.5,4.2,1.6,2,.1,8.6.2,10.9,0s2.2-.7,2.8-1.5c.6-.8.8-2.3.8-3.3,0-1,0-1-.7-2.7-.8-1.7-3.4-6-4-7.6-.6-1.6,0-1.4.6-1.7.5-.4,2.1-.1,2.6-.4.5-.3.6-.5.7-1.2,0-.7,0-1.7-.1-2.9-.1-1.2-1-.3-.8-4.1.3-6.1.2-26.7,0-32.6-.2-5.9-.7-1.4-.9-3-.2-1.6,0-5.1-.1-6.7-.2-1.6-.7-1.8-.9-2.9s0-2.7-.1-3.9c-.2-1.2-.7-2.3-.9-3.4s0-2.3-.1-3.3c-.2-1-.6-1.5-.8-2.5-.2-1.1,0-2.7-.2-3.8-.2-1.1-.6-1.7-.8-2.7-.2-1.1,0-2.3-.2-3.6-.2-1.3-.7-1.2-.9-4.2-.2-3,0-9.9-.1-14.1-.2-4.2-.6-6.8-.8-11.1-.2-4.3-.4-11.8-.2-14.7.2-2.9,3,2,3.2-2.8.2-4.8-.6-16.7-.7-21.3,0-4.5-1.6-6.7-1.6-7.4s.4-.4,0-1.7c-.2-1.3-1.6-3.5-1.9-4.6-.3-1.1-.4-1.3,0-2.1.2-.8,1.1-1.4,1.8-2.7.7-1.3,1.4-3.1,2.1-4.9.7-1.8,1.5-4.2,2-6,.5-1.8.9-3.5,1.1-4.8.2-1.3,0-1.8.1-3.1.2-1.3.7-2.5.9-4.8.2-2.3,0-6.3.1-9.1.1-2.8.6-5.5.7-7.5.1-2,.1-2.5,0-4.5-.1-2-.5-5.8-.8-7.4-.3-1.6-.7-1.5-1.1-2-.4-.5,0-.6-1.5-1.2-1.6-.6-5.8-1.5-7.9-2.2-2.1-.7-2.9-.8-4.7-1.9-1.8-1.1-4.2-3-5.9-4.4-1.7-1.4-3.6-3-4.4-3.9-.8-.9-.4-.4-.5-1.4,0-1-.2-3.4.1-4.6.3-1.2,1.4-1.5,1.9-2.4.5-.9,1-1.9,1.2-2.9.2-1,0-2.4,0-3.4,0-1-.5-1.8-.5-2.8,0-1,.3-1.4.3-3.1,0-1.7,0-5.7-.2-7.2-.2-1.5-.5-1.1-1-1.7-.5-.6-.8-1.1-1.8-1.8-1-.7-2.9-1.8-4.1-2.3-1.2-.5-2-.8-3.3-1C39.2,3.9,37.8,3.8,36.3,4Z'},p);
+    tx(svg,{'class':'szc-lbl',x:px,y:G-1750},'사람 170 cm');
+    el('rect',{'class':'szc-door',x:2380,y:G-2100,width:900,height:2100},svg);
+    tx(svg,{'class':'szc-lbl',x:2830,y:G-2140},'표준 문 900 × 2,100');
+    var desk=el('g',{},svg);
+    el('rect',{'class':'szc-desk',x:880,y:G-DESK,width:1200,height:44,rx:10},desk);
+    el('rect',{'class':'szc-desk',x:930,y:G-DESK+44,width:44,height:DESK-44},desk);
+    el('rect',{'class':'szc-desk',x:1986,y:G-DESK+44,width:44,height:DESK-44},desk);
+    tx(desk,{'class':'szc-lbl',x:1480,y:G-30},'책상 높이 720 mm');
+    var eq=el('image',{'class':'szc-eq',preserveAspectRatio:'xMidYMax meet'},svg);
+    var dim=el('g',{},svg), dimL=el('line',{'class':'szc-dim'},dim), dimT1=el('line',{'class':'szc-dim'},dim), dimT2=el('line',{'class':'szc-dim'},dim), dimTx=el('text',{'class':'szc-dimt'},dim);
+    function drawA4(e,i){
+      while(a4.lastChild && a4.lastChild.tagName!=='title') a4.removeChild(a4.lastChild);
+      var r=e.round, ar=e.area&&e.area[i], bw=r?r[0]:ar[0], bd=r?r[0]:ar[1], bh=r?r[1]:ar[2];
+      var W=Math.max(bw,A4W), D=Math.max(bd,A4D), pad=Math.max(W,D)*.09, fs=Math.max(W,D)*.042, sw=Math.max(W,D)*.006;
+      var VW=W+pad*2, VH=D+pad*2+fs*1.6, cx=VW/2, cy=pad+fs*1.6+D/2;
+      a4.setAttribute('viewBox','0 0 '+VW.toFixed(1)+' '+VH.toFixed(1));
+      el('rect',{'class':'a4',x:cx-A4W/2,y:cy-A4D/2,width:A4W,height:A4D,'stroke-width':sw},a4);
+      if(r) el('circle',{'class':'bv',cx:cx,cy:cy,r:bw/2,'stroke-width':sw*1.4},a4);
+      else el('rect',{'class':'bv',x:cx-bw/2,y:cy-bd/2,width:bw,height:bd,rx:sw,'stroke-width':sw*1.4},a4);
+      var ty=Math.min(cy-A4D/2,cy-bd/2)-fs*.55;
+      var t1=tx(a4,{'class':'t-bv',x:cx-Math.max(bw,A4W)/2,y:ty,'font-size':fs},(r?'Ø'+f(bw):f(bw)+' × '+f(bd))+' mm');
+      tx(a4,{'class':'t-a4',x:cx-A4W/2+fs*.45,y:cy-A4D/2+fs*1.15,'font-size':fs*.85},'A4 297 × 210');
+      var sq=r?Math.PI*bw*bw/4:bw*bd, k=sq/(A4W*A4D), s;
+      s=k>=1.05?'A4 용지 약 '+(Math.round(k*10)/10)+'장 넓이':(k>=.95?'A4 용지와 거의 같은 넓이':'A4 용지의 약 '+Math.max(1,Math.round(k*100))+'% 넓이');
+      box.querySelector('.szc-sum').innerHTML=(r?'경화 영역 Ø'+f(bw)+' × 높이 '+f(bh)+' mm':'출력 영역 '+f(bw)+' × '+f(bd)+' × '+f(bh)+' mm')+'<span>'+s+(ar&&ar[3]?' · '+ar[3]:'')+'</span>';
+      a4.querySelector('title').textContent='위에서 본 '+e.n+(r?' 경화 영역':' 출력 영역')+'과 A4 용지(297 × 210 mm)를 같은 축척으로 비교한 그림';
+      achips.querySelectorAll('button').forEach(function(b,j){ b.setAttribute('aria-pressed',j===i); });
+    }
+    function draw(k){
+      var e=EQ[k], base=e.on==='desk'?G-DESK:G, h=e.h, w=h*e.ar, cx=1480, x=cx-w/2, top=base-h;
+      desk.style.display=e.on==='desk'?'':'none';
+      eq.classList.add('is-out');
+      setTimeout(function(){
+        eq.setAttribute('href',IMG+e.img); eq.setAttribute('x',x); eq.setAttribute('y',top); eq.setAttribute('width',w); eq.setAttribute('height',h);
+        var dx=x+w+70; dimL.setAttribute('x1',dx); dimL.setAttribute('x2',dx); dimL.setAttribute('y1',top); dimL.setAttribute('y2',base);
+        [[dimT1,top],[dimT2,base]].forEach(function(a){ a[0].setAttribute('x1',dx-34); a[0].setAttribute('x2',dx+34); a[0].setAttribute('y1',a[1]); a[0].setAttribute('y2',a[1]); });
+        dimTx.setAttribute('x',dx+50); dimTx.setAttribute('y',top+(base-top)/2+24); dimTx.textContent=f(h);
+        eq.classList.remove('is-out');
+      },180);
+      svg.querySelector('title').textContent='사람 170 cm, 표준 문과 '+e.n+'(높이 '+f(h)+' mm)을 같은 축척으로 비교한 그림';
+      box.querySelector('[data-k=size]').textContent=f(e.w)+' × '+f(e.d)+' × '+f(e.h)+' mm';
+      box.querySelector('[data-k=kg]').textContent=e.kg;
+      box.querySelector('[data-k=on]').textContent=e.on==='desk'?'책상 위':'바닥 (독립형)';
+      var narrow=Math.min(e.w,e.d), ok=narrow<=DOOR, d=box.querySelector('.szc-door-ok');
+      d.classList.toggle('is-warn',!ok); d.querySelector('b').textContent=ok?'✓':'!';
+      d.querySelector('span').textContent=ok?('표준 문으로 들어갑니다. 좁은 쪽 '+f(narrow)+' mm가 문 폭보다 좁습니다.'):('좁은 쪽도 '+f(narrow)+' mm로 표준 문보다 넓습니다. 반입 경로는 설치 전에 함께 확인해 드립니다.');
+      chips.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.k===k); });
+      achips.innerHTML='';
+      var list=e.area||[];
+      if(list.length>1) list.forEach(function(a,j){ var b=document.createElement('button'); b.type='button'; b.textContent=a[3]+' · '+a[0]+' × '+a[1]; b.addEventListener('click',function(){ drawA4(e,j); }); achips.appendChild(b); });
+      achips.style.display=list.length>1?'':'none';
+      drawA4(e,0);
+    }
+    set.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.textContent=EQ[k].n+(k===cur&&box.getAttribute('data-set')!=='cl'?' (이 장비)':''); b.addEventListener('click',function(){ draw(k); }); chips.appendChild(b); });
+    draw(cur);
+  });
+})();
+</script>
 </body></html>
