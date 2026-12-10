@@ -8,6 +8,8 @@
      2026-12-10 작성. 내용 출처: 종합브로셔(2026.10) p2 COMPANY(숫자·주요 사업·연혁), 기존 /company-intro(CI 의미), 브로셔 뒤표지(연락처).
      - 헤더·푸터는 아임웹 공용. 모든 클래스는 "co2-" 접두어. 다크 첫 화면 + 밝은 본문.
      - 주소(안): /company (기존 /CARIMATEC, /company-intro, /CompanyOverview 는 이 페이지로 연결)
+     - CI 파일(img/ci/…: PNG·SVG·PDF 3종, ZIP)도 아임웹 파일 관리에 올려 주소 교체. 원본: Desktop/에이빙 뉴스/Carimatec_logo_전달용.ai
+     - 지도: Google 지도 퍼가기(키 없음). 네이버·카카오 지도 링크 함께 제공.
      - 확인 필요: 숫자(120+, 69+, 20+, 5,000+)는 브로셔 기준. 설립자 이름은 넣지 않음(기존 페이지 '이병극 대표' ↔ 현재 대표자 표기 확인 필요).
      ===================================================================== -->
 <div id="co2">
@@ -94,6 +96,24 @@
 #co2 .co2-loc small{display:block;font-family:var(--en);font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--or);margin-bottom:8px}
 #co2 .co2-loc p{font-size:16px}
 #co2 .co2-loc a{font-weight:700}
+#co2 .co2-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+#co2 .co2-dl li{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#co2 .co2-dl .pv{aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;padding:18px 24px!important;border-bottom:1px solid var(--line)}
+#co2 .co2-dl .pv.is-dark{background:#1c1a1f}
+#co2 .co2-dl .pv img{max-height:100%;width:auto}
+#co2 .co2-dl .tx{padding:16px 18px!important;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#co2 .co2-dl b{font-size:15px}
+#co2 .co2-dl .fm{display:flex;gap:6px}
+#co2 .co2-dl .fm a{font-family:var(--en);font-size:12px;font-weight:700;padding:6px 10px!important;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+#co2 .co2-dl .fm a:hover{border-color:var(--or);color:var(--or)}
+#co2 .co2-dlall{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+#co2 .co2-dlall small{font-size:13.5px;color:var(--sub)}
+#co2 .co2-map{margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#e9e7ee;height:420px}
+#co2 .co2-map iframe{display:block;width:100%;height:100%;border:0}
+#co2 .co2-maplinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#co2 .co2-maplinks a{font-size:14px;font-weight:700;padding:10px 16px!important;border-radius:999px;background:#fff;border:1px solid var(--line)}
+#co2 .co2-maplinks a:hover{border-color:var(--or);color:var(--or)}
+@media (max-width:768px){#co2 .co2-dl{grid-template-columns:1fr}#co2 .co2-map{height:300px}}
 #co2 .co2-cta{text-align:center;padding:110px 0!important;background:#0d0e11;color:#fff}
 #co2 .co2-cta .co2-desc{margin:14px auto 30px;color:#B9B4C2}
 #co2 .co2-cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -201,14 +221,22 @@
 
 <!-- 5 CI -->
 <section class="co2-sec" id="co2-ci" aria-labelledby="co2-ci-t">
-  <div class="co2-wrap co2-ci">
-    <div class="co2-ci-logo co2-rv"><img src="../img/logo.png" alt="캐리마텍 로고" loading="lazy"></div>
-    <div class="co2-rv">
-      <p class="co2-label">CI</p>
-      <h2 class="co2-h2" id="co2-ci-t">상상을 현실로 이끄는 이름</h2>
-      <p class="co2-ci-word"><em>CAR</em>RY + <em>IMA</em>GINE</p>
-      <p class="co2-desc">"3D 프린터로 상상을 이끈다"는 뜻을 담았습니다. 캐리마텍이 가진 자체 기술로 상상을 현실로 만드는 가능성을 로고에 담았습니다.</p>
+  <div class="co2-wrap">
+    <div class="co2-ci">
+      <div class="co2-ci-logo co2-rv"><img src="../img/logo.png" alt="캐리마텍 로고" loading="lazy"></div>
+      <div class="co2-rv">
+        <p class="co2-label">CI</p>
+        <h2 class="co2-h2" id="co2-ci-t">상상을 현실로 이끄는 이름</h2>
+        <p class="co2-ci-word"><em>CAR</em>RY + <em>IMA</em>GINE</p>
+        <p class="co2-desc">"3D 프린터로 상상을 이끈다"는 뜻을 담았습니다. 캐리마텍이 가진 자체 기술로 상상을 현실로 만드는 가능성을 로고에 담았습니다.</p>
+      </div>
     </div>
+    <ul class="co2-dl" aria-label="CI 파일 내려받기">
+        <li><div class="pv"><img src="../img/ci/thumb-0.png" alt="캐리마텍 로고 컬러" loading="lazy"></div><div class="tx"><b>컬러</b><span class="fm"><a href="../img/ci/carimatec_logo_color.png" download>PNG</a><a href="../img/ci/carimatec_logo_color.svg" download>SVG</a><a href="../img/ci/carimatec_logo_color.pdf" download>PDF</a></span></div></li>
+        <li><div class="pv is-dark"><img src="../img/ci/thumb-1.png" alt="캐리마텍 로고 화이트 (어두운 배경)" loading="lazy"></div><div class="tx"><b>화이트 (어두운 배경)</b><span class="fm"><a href="../img/ci/carimatec_logo_white.png" download>PNG</a><a href="../img/ci/carimatec_logo_white.svg" download>SVG</a><a href="../img/ci/carimatec_logo_white.pdf" download>PDF</a></span></div></li>
+        <li><div class="pv"><img src="../img/ci/thumb-2.png" alt="캐리마텍 로고 블랙 (단색)" loading="lazy"></div><div class="tx"><b>블랙 (단색)</b><span class="fm"><a href="../img/ci/carimatec_logo_black.png" download>PNG</a><a href="../img/ci/carimatec_logo_black.svg" download>SVG</a><a href="../img/ci/carimatec_logo_black.pdf" download>PDF</a></span></div></li>
+    </ul>
+    <div class="co2-dlall"><a class="co2-btn" href="../img/ci/carimatec_CI.zip" download>CI 전체 내려받기 (ZIP)</a><small>AI · PDF · SVG · PNG 3종, 약 3.7 MB. 로고 비율과 색을 바꾸지 말고 사용해 주세요.</small></div>
   </div>
 </section>
 
@@ -221,6 +249,8 @@
       <li><small>CONTACT</small><p>T. <a href="tel:02-3663-8877">02-3663-8877</a><br>F. 02-3283-4466</p></li>
       <li><small>E-MAIL</small><p><a href="mailto:sales@carima.co.kr">sales@carima.co.kr</a></p></li>
     </ul>
+    <div class="co2-map"><iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%96%91%EC%B2%9C%EB%A1%9C%20551-17&z=16&hl=ko&output=embed" title="캐리마텍 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <p class="co2-maplinks"><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%96%91%EC%B2%9C%EB%A1%9C%20551-17" target="_blank" rel="noopener">네이버 지도로 보기 ↗</a><a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EC%96%91%EC%B2%9C%EB%A1%9C%20551-17" target="_blank" rel="noopener">카카오맵으로 보기 ↗</a></p>
   </div>
 </section>
 
