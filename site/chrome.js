@@ -15,7 +15,7 @@
     '/IML-16K': 'v2/iml-16k.html', '/IML': 'v2/iml-16k.html', '/78': 'v2/iml-16k.html',
     '/IML-16K-Ultra': 'v2/iml-16k-ultra.html', '/100': 'v2/iml-16k-ultra.html',
     '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
-    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html', '/resin-materials': 'v2/materials.html', '/General': 'v2/materials.html#general', '/Functional': 'v2/materials.html#functional', '/DentalResin': 'v2/materials.html#dental', '/Enginnering': 'v2/materials.html#engineering', '/ceramic': 'v2/materials.html#ceramic',
+    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html', '/resin-materials': 'v2/materials.html', '/company': 'v2/company.html', '/CARIMATEC': 'v2/company.html', '/company-intro': 'v2/company.html', '/CompanyOverview': 'v2/company.html', '/General': 'v2/materials.html#general', '/Functional': 'v2/materials.html#functional', '/DentalResin': 'v2/materials.html#dental', '/Enginnering': 'v2/materials.html#engineering', '/ceramic': 'v2/materials.html#ceramic',
     '/': 'main-v7.html'
   };
   function route() {
@@ -37,7 +37,7 @@
     { label: '소프트웨어', href: P('v2/software.html'), cols: [{ items: [['CARIMA Slicer V2', 'v2/software.html#sw2-slicer'], ['CHITUBOX Pro', 'v2/software.html#sw2-chitu']] }] },
     { label: '응용 분야', href: SOON, cols: [{ items: [['산업별 · 응용별', SOON], ['자주 묻는 질문', SOON]] }] },
     { label: '리소스', href: SOON, cols: [{ items: [['실적 · 사례', SOON], ['기술 가이드', SOON], ['뉴스 · 뉴스레터', SOON], ['용어 사전', SOON]] }] },
-    { label: '회사소개', href: SOON, cols: [{ items: [['회사소개', SOON], ['CI · 로고', SOON]] }] }
+    { label: '회사소개', href: P('v2/company.html'), cols: [{ items: [['회사소개', 'v2/company.html'], ['연혁', 'v2/company.html#co2-history'], ['CI · 로고', 'v2/company.html#co2-ci'], ['오시는 길', 'v2/company.html#co2-loc']] }] }
   ];
 
   function link(t, h) {
