@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IML-16K Ultra 상세 v2 (검토용)</title>
+<style>html,body{margin:0;background:#000}</style>
+</head><body>
+<!-- =====================================================================
+     IML-16K Ultra 장비 상세 v2 (/100, 주소 확정 전) — 아임웹 코드 위젯용 본문
+     2026-12-10 재설계: 상세페이지_재설계_분석.md 4절 "IML-16K Ultra — 높이가 주인공"
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "iu2-" 접두어, 토큰은 #imlu2 범위에만 선언. 다크 테마.
+     - 적용 전 할 일
+       ① img/eq/iml-16k-ultra.png 를 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함).
+          출력 사례·운영 사진은 현재 /100 페이지에 쓰는 아임웹 CDN 주소를 그대로 씁니다.
+       ② 리플렛: IU2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
+     - 순서: 1 첫 화면 → 2 높이 비교(대표 구간, 높이 슬라이더) → 3 16K 정밀도(짧은 띠) → 4 출력 사례
+             → 5 운영(공급·광원·호환) → 6 우리 작업에 맞나요? → 7 IML-16K와 비교 → 8 사양 + 크기 → 9 FAQ → 10 문의
+     ===================================================================== -->
+<div id="imlu2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+#imlu2{--bg:#000;--bg2:#0B0B0C;--card:#171717;--fg:#fff;--sub:#A3A3A3;--or:#E0262B;--or-dk:#B81D22;--tint:#F6B3B5;--on:#111;--line:rgba(255,255,255,.1);
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Montserrat","Pretendard",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#imlu2 *{box-sizing:border-box;margin:0;padding:0}
+#imlu2 img{display:block;max-width:100%;height:auto}
+#imlu2 a{color:inherit;text-decoration:none}
+#imlu2 ul,#imlu2 ol{list-style:none}
+#imlu2 h1,#imlu2 h2,#imlu2 h3{font-family:var(--kr);color:inherit}
+#imlu2 .iu2-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#imlu2 .iu2-sec{padding:130px 0;position:relative;overflow-x:clip}
+#imlu2 .iu2-alt{background:var(--bg2)}
+#imlu2 .iu2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--or);text-transform:uppercase;margin-bottom:16px}
+#imlu2 .iu2-h2{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#imlu2 .iu2-h2 em{font-style:normal;color:var(--or)}
+#imlu2 .iu2-desc{font-size:17px;color:var(--sub);margin-top:20px;max-width:680px}
+#imlu2 .iu2-head{margin-bottom:56px}
+#imlu2 .iu2-center{text-align:center}
+#imlu2 .iu2-center .iu2-desc{margin-left:auto;margin-right:auto}
+
+/* 버튼 */
+#imlu2 .iu2-btns{display:flex;gap:12px;flex-wrap:wrap}
+#imlu2 .iu2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+#imlu2 .iu2-btn:hover{transform:translateY(-2px)}
+#imlu2 .iu2-btn-or{background:var(--or);color:var(--on)}
+#imlu2 .iu2-btn-or:hover{background:var(--or-dk);color:#fff}
+#imlu2 .iu2-btn-line{border:1px solid rgba(255,255,255,.35);color:#fff}
+#imlu2 .iu2-btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* 상단 고정 띠 */
+#imlu2 .iu2-bar{position:sticky;top:var(--iu2-top,0px);z-index:50;background:var(--or);color:var(--on);transition:box-shadow .3s}
+#imlu2 .iu2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#imlu2 .iu2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#imlu2 .iu2-bar-name{font-family:var(--en);font-weight:800;font-size:18px;letter-spacing:.02em}
+#imlu2 .iu2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#imlu2 .iu2-bar-nav a{opacity:.75}
+#imlu2 .iu2-bar-nav a:hover{opacity:1}
+#imlu2 .iu2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:var(--on);color:var(--or)}
+#imlu2 .iu2-bar-btn:hover{background:var(--or-dk);color:#fff}
+
+/* 1 첫 화면 */
+#imlu2 .iu2-hero{padding:110px 0 90px;background:radial-gradient(ellipse 65% 60% at 75% 45%,rgba(224,38,43,.24),transparent 65%),linear-gradient(180deg,#151515,#0A0A0A)}
+#imlu2 .iu2-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+#imlu2 .iu2-cat{font-family:var(--en);font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--sub);display:flex;align-items:center;gap:12px}
+#imlu2 .iu2-cat::before{content:"";width:28px;height:2px;background:var(--or)}
+#imlu2 .iu2-name{font-family:var(--en);font-weight:800;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em;margin-top:22px}
+#imlu2 .iu2-claim{font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.35;letter-spacing:-.02em;margin-top:26px}
+#imlu2 .iu2-claim em{font-style:normal;color:var(--or)}
+#imlu2 .iu2-sub{font-size:17px;color:var(--sub);margin-top:16px}
+#imlu2 .iu2-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#imlu2 .iu2-proof li{padding:22px 18px 20px 0}
+#imlu2 .iu2-proof li+li{padding-left:22px;border-left:1px solid var(--line)}
+#imlu2 .iu2-proof b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.1;color:#fff;white-space:nowrap}
+#imlu2 .iu2-proof b small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--tint)}
+#imlu2 .iu2-proof span{display:block;font-size:14px;color:var(--sub);margin-top:8px;line-height:1.45}
+#imlu2 .iu2-hero-img{position:relative}
+#imlu2 .iu2-hero-img img{margin:0 auto;max-height:640px;width:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+
+/* 카드 공통 */
+#imlu2 .iu2-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#imlu2 .iu2-op{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#imlu2 .iu2-op-img{aspect-ratio:4/3;overflow:hidden;background:#0d0d0d}
+#imlu2 .iu2-op-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+#imlu2 .iu2-op:hover .iu2-op-img img{transform:scale(1.04)}
+#imlu2 .iu2-op-body{padding:28px 28px 32px}
+#imlu2 .iu2-op-k{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--or)}
+#imlu2 .iu2-op h3{font-size:22px;font-weight:700;line-height:1.35;margin-top:10px}
+#imlu2 .iu2-op p{font-size:15px;color:var(--sub);margin-top:12px}
+
+/* 6 우리 작업에 맞나요? */
+#imlu2 .iu2-fit{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#imlu2 .iu2-fit-col{border-radius:20px;padding:32px 30px;background:var(--card);border:1px solid var(--line)}
+#imlu2 .iu2-fit-col h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+#imlu2 .iu2-fit-col h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:14px;font-weight:800}
+#imlu2 .iu2-fit-ok h3 i{background:var(--or);color:var(--on)}
+#imlu2 .iu2-fit-chk h3 i{background:#fff;color:var(--on)}
+#imlu2 .iu2-fit-ask h3 i{border:1px solid rgba(255,255,255,.4);color:#fff}
+#imlu2 .iu2-fit-ok{border-color:rgba(224,38,43,.5)}
+#imlu2 .iu2-fit-col ul{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+#imlu2 .iu2-fit-col li{font-size:15px;color:#d4d4d4;padding-left:16px;position:relative;line-height:1.55}
+#imlu2 .iu2-fit-col li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+#imlu2 .iu2-fit-col li a{color:var(--tint);text-decoration:underline;text-underline-offset:3px}
+
+/* 7 비교 */
+#imlu2 .iu2-cmp{width:100%;border-collapse:collapse;font-size:15px}
+#imlu2 .iu2-cmp th,#imlu2 .iu2-cmp td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#imlu2 .iu2-cmp thead th{font-family:var(--en);font-size:18px;font-weight:700;border-bottom:2px solid var(--line)}
+#imlu2 .iu2-cmp thead th.is-me{color:var(--or)}
+#imlu2 .iu2-cmp tbody th{color:var(--sub);font-weight:500;width:22%}
+#imlu2 .iu2-cmp td.is-me{color:#fff;font-weight:600;background:rgba(224,38,43,.06)}
+#imlu2 .iu2-cmp td{color:#bdbdbd}
+#imlu2 .iu2-cmp-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap}
+#imlu2 .iu2-cmp-foot p{font-size:15px;color:var(--sub)}
+#imlu2 .iu2-scroll{overflow-x:auto}
+
+/* 8 사양 */
+#imlu2 .iu2-spec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+#imlu2 .iu2-spec dl{display:grid;grid-template-columns:38% 62%;border-top:1px solid var(--line)}
+#imlu2 .iu2-spec dt,#imlu2 .iu2-spec dd{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+#imlu2 .iu2-spec dt{color:var(--sub)}
+#imlu2 .iu2-spec dd{color:#fff;font-weight:600}
+#imlu2 .iu2-scale{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#imlu2 .iu2-scale p{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
+#imlu2 .iu2-spec-img{margin-top:24px}
+#imlu2 .iu2-spec-img img{max-height:280px;width:auto;margin:0 auto}
+
+/* 9 자주 묻는 질문 */
+#imlu2 .iu2-faq{max-width:900px;margin:0 auto;border-top:1px solid var(--line)}
+#imlu2 .iu2-faq details{border-bottom:1px solid var(--line)}
+#imlu2 .iu2-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:18px;font-weight:600}
+#imlu2 .iu2-faq summary::-webkit-details-marker{display:none}
+#imlu2 .iu2-faq summary::after{content:"+";font-family:var(--en);font-size:26px;font-weight:500;color:var(--or);transition:transform .25s}
+#imlu2 .iu2-faq details[open] summary::after{transform:rotate(45deg)}
+#imlu2 .iu2-faq details p{padding:0 4px 26px;font-size:16px;color:var(--sub);max-width:780px}
+
+/* 10 문의 */
+#imlu2 .iu2-cta{padding:140px 0;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(224,38,43,.28),transparent 70%),#0A0A0A}
+#imlu2 .iu2-cta .iu2-btns{justify-content:center;margin-top:40px}
+
+/* 나타나기 */
+#imlu2 .iu2-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#imlu2 .iu2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#imlu2 .iu2-rv{opacity:1;transform:none;transition:none}}
+
+/* 반응형 */
+@media (max-width:1024px){
+  #imlu2 .iu2-hero-grid,#imlu2 .iu2-spec,#imlu2 .iu2-hcmp{grid-template-columns:1fr;gap:40px}
+  #imlu2 .iu2-hero-img{order:-1}
+  #imlu2 .iu2-hero-img img{max-height:420px}
+  #imlu2 .iu2-ops,#imlu2 .iu2-fit{grid-template-columns:1fr}
+  #imlu2 .iu2-bar-nav{display:none}
+}
+@media (max-width:768px){
+  #imlu2{font-size:16px}
+  #imlu2 .iu2-wrap,#imlu2 .iu2-bar-in{padding:0 20px}
+  #imlu2 .iu2-sec{padding:88px 0}
+  #imlu2 .iu2-hero{padding:56px 0 64px}
+  #imlu2 .iu2-h2{font-size:30px}
+  #imlu2 .iu2-head{margin-bottom:36px}
+  #imlu2 .iu2-proof{grid-template-columns:1fr}
+  #imlu2 .iu2-proof li,#imlu2 .iu2-proof li+li{padding:16px 0;border-left:0}
+  #imlu2 .iu2-proof li+li{border-top:1px solid var(--line)}
+  #imlu2 .iu2-btn{height:50px;padding:0 24px;font-size:15px}
+  #imlu2 .iu2-cmp{font-size:14px;min-width:520px}
+  #imlu2 .iu2-cmp th,#imlu2 .iu2-cmp td{padding:14px 12px}
+  #imlu2 .iu2-faq summary{font-size:16px;padding:20px 2px}
+  #imlu2 .iu2-cta{padding:96px 0}
+}
+
+/* IML-16K Ultra 전용 */
+#imlu2 .iu2-note{font-size:13px;color:#777;margin-top:18px}
+#imlu2 .iu2-name span{color:var(--or)}
+/* 2 높이 비교 */
+#imlu2 .iu2-hcmp{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+#imlu2 .iu2-hfig{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 18px 10px}
+#imlu2 .iu2-hfig svg{display:block;width:100%;height:auto}
+#imlu2 .iu2-ruler line{stroke:#444;stroke-width:1.5}
+#imlu2 .iu2-ruler text{fill:#777;font-family:var(--en);font-size:12px;text-anchor:end}
+#imlu2 .iu2-ground{stroke:#555;stroke-width:2}
+#imlu2 .iu2-vol{fill:rgba(255,255,255,.03);stroke:#666;stroke-width:2;stroke-dasharray:6 5}
+#imlu2 .iu2-vol.is-me{fill:rgba(224,38,43,.06);stroke:var(--or);stroke-dasharray:none}
+#imlu2 .iu2-obj{fill:#9a9a9a;transition:y .35s var(--ease),height .35s var(--ease)}
+#imlu2 .iu2-obj.is-me{fill:var(--or)}
+#imlu2 .iu2-obj-over{fill:none;stroke:#9a9a9a;stroke-width:2;stroke-dasharray:5 4;transition:y .35s var(--ease),height .35s var(--ease)}
+#imlu2 .iu2-cut{stroke:var(--or);stroke-width:3;stroke-dasharray:8 5;opacity:0;transition:opacity .3s}
+#imlu2 .iu2-cut.is-on{opacity:1}
+#imlu2 .iu2-vname{fill:#aaa;font-size:14px;font-weight:600;font-family:var(--kr)}
+#imlu2 .iu2-vname.is-me{fill:#fff}
+#imlu2 .iu2-hlabel{display:block;font-size:15px;color:var(--sub)}
+#imlu2 .iu2-hval{display:block;font-family:var(--en);font-size:52px;font-weight:700;line-height:1.1;color:#fff;margin-top:4px}
+#imlu2 .iu2-range{width:100%;margin:18px 0 6px;accent-color:var(--or);height:28px;cursor:pointer}
+#imlu2 .iu2-hres{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#imlu2 .iu2-hres div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+#imlu2 .iu2-hres div.is-me{border-color:rgba(224,38,43,.6)}
+#imlu2 .iu2-hres span{font-size:14px;color:var(--sub)}
+#imlu2 .iu2-hres b{font-size:16px;font-weight:700}
+#imlu2 .iu2-hres b.is-split{color:var(--tint)}
+#imlu2 .iu2-ratio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+#imlu2 .iu2-ratio b{display:block;font-family:var(--en);font-size:28px;font-weight:700;color:var(--or);line-height:1.1}
+#imlu2 .iu2-ratio b small{font-size:.5em;margin-left:2px;color:var(--tint);font-family:var(--kr)}
+#imlu2 .iu2-ratio span{display:block;font-size:12px;color:var(--sub);margin-top:6px;line-height:1.4}
+/* 3 정밀도 띠 */
+#imlu2 .iu2-tsec{padding:80px 0}
+#imlu2 .iu2-tgrid{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center}
+#imlu2 .iu2-th{font-size:30px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#imlu2 .iu2-th em{font-style:normal;color:var(--or)}
+#imlu2 .iu2-tlist{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line)}
+#imlu2 .iu2-tlist li{padding:6px 28px;border-right:1px solid var(--line)}
+#imlu2 .iu2-tlist b{display:block;font-family:var(--en);font-size:34px;font-weight:700;line-height:1.1;color:var(--or);white-space:nowrap}
+#imlu2 .iu2-tlist b small{font-size:.5em;margin-left:3px;color:var(--tint)}
+#imlu2 .iu2-tlist span{display:block;font-size:16px;font-weight:700;margin-top:10px}
+#imlu2 .iu2-tlist p{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5}
+/* 4 출력 사례 */
+#imlu2 .iu2-cases{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#imlu2 .iu2-cimg{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#111;border:1px solid var(--line)}
+#imlu2 .iu2-cimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+#imlu2 .iu2-cases li:hover .iu2-cimg img{transform:scale(1.04)}
+#imlu2 .iu2-cases b{display:block;font-size:18px;font-weight:700;margin-top:14px}
+#imlu2 .iu2-cases span{display:block;font-size:14px;color:var(--sub);margin-top:4px}
+/* 5 운영 */
+#imlu2 .iu2-op-fig{display:flex;align-items:center;justify-content:center;padding:18px}
+#imlu2 .iu2-op-fig svg{width:100%;height:auto}
+/* 8 크기 · 함께 쓰는 것 */
+#imlu2 .iu2-scale svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+#imlu2 .iu2-with{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+#imlu2 .iu2-with a{display:block;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .25s}
+#imlu2 .iu2-with a:hover{border-color:var(--or)}
+#imlu2 .iu2-with span{display:block;font-size:12px;color:var(--sub)}
+#imlu2 .iu2-with b{display:block;font-size:15px;margin-top:4px}
+#imlu2 .iu2-cmp-foot{justify-content:flex-end}
+@media (max-width:1024px){#imlu2 .iu2-hcmp{grid-template-columns:1fr;gap:28px}#imlu2 .iu2-tgrid{grid-template-columns:1fr;gap:24px}#imlu2 .iu2-cases{grid-template-columns:1fr 1fr}}
+@media (max-width:768px){#imlu2 .iu2-tsec{padding:64px 0}#imlu2 .iu2-tlist{grid-template-columns:1fr;border-left:0}#imlu2 .iu2-tlist li{padding:16px 0;border-right:0;border-top:1px solid var(--line)}#imlu2 .iu2-tlist b{font-size:28px}#imlu2 .iu2-with{grid-template-columns:1fr}#imlu2 .iu2-hval{font-size:40px}#imlu2 .iu2-ratio b{font-size:22px}#imlu2 .iu2-hfig{padding:16px 8px 6px}}
+@media (max-width:480px){#imlu2 .iu2-cases{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#imlu2 .iu2-obj,#imlu2 .iu2-obj-over{transition:none}}
+</style>
+
+<!-- 상단 고정 띠 -->
+<div class="iu2-bar">
+  <div class="iu2-bar-in">
+    <span class="iu2-bar-name">IML-16K Ultra</span>
+    <nav class="iu2-bar-nav" aria-label="IML-16K Ultra 페이지 안 이동">
+      <a href="#iu2-h">높이 비교</a><a href="#iu2-px">정밀도</a><a href="#iu2-case">출력 사례</a><a href="#iu2-ops">운영</a><a href="#iu2-fit">적합성</a><a href="#iu2-spec">사양</a><a href="#iu2-faq">FAQ</a>
+    </nav>
+    <a class="iu2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="iu2-hero" aria-labelledby="iu2-title">
+  <div class="iu2-wrap iu2-hero-grid">
+    <div>
+      <p class="iu2-cat iu2-rv">DESKTOP · LARGE 16K LCD</p>
+      <h1 class="iu2-name iu2-rv" id="iu2-title">IML-16K <span>Ultra</span></h1>
+      <p class="iu2-claim iu2-rv">16K 정밀도 그대로,<br><em>400 mm까지.</em></p>
+      <p class="iu2-sub iu2-rv">큰 출력물을 나누지 않고 한 번에 뽑는 대형 빌드 16K LCD 3D 프린터</p>
+      <ul class="iu2-proof iu2-rv">
+        <li><b>400<small>mm</small></b><span>최대 출력 높이<br>(IML-16K의 2배)</span></li>
+        <li><b>3.9<small>배</small></b><span>출력 부피<br>(IML-16K 대비)</span></li>
+        <li><b>16<small>K</small></b><span>LCD 해상도<br>15,120 × 6,230</span></li>
+      </ul>
+      <div class="iu2-btns iu2-rv">
+        <a class="iu2-btn iu2-btn-or" href="/Contact_Us">문의하기</a>
+        <a class="iu2-btn iu2-btn-line" href="#iu2-spec">사양 보기</a>
+      </div>
+    </div>
+    <div class="iu2-hero-img iu2-rv">
+      <img src="../img/eq/iml-16k-ultra.png" alt="캐리마텍 IML-16K Ultra 대형 16K LCD 3D 프린터 정면" width="885" height="1196">
+    </div>
+  </div>
+</section>
+
+<!-- 2 높이 비교 (대표 구간) -->
+<section class="iu2-sec" id="iu2-h" aria-labelledby="iu2-h-title">
+  <div class="iu2-wrap">
+    <div class="iu2-head">
+      <p class="iu2-label iu2-rv">Build height</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-h-title">IML-16K는 나눠서,<br><em>Ultra는 한 번에</em></h2>
+      <p class="iu2-desc iu2-rv">만들려는 출력물의 높이를 움직여 보세요. 두 장비의 출력 공간을 같은 축척으로 세웠습니다.</p>
+    </div>
+    <div class="iu2-hcmp iu2-rv">
+      <div class="iu2-hfig">
+        <svg viewBox="0 0 640 470" role="img" aria-labelledby="iu2-hfig-t">
+          <title id="iu2-hfig-t">IML-16K(높이 200 mm)와 IML-16K Ultra(높이 400 mm)의 출력 공간을 앞에서 본 그림, 같은 축척</title>
+          <g class="iu2-ruler">
+            <line x1="56" y1="30" x2="56" y2="430"/>
+            <g><line x1="50" y1="430" x2="62" y2="430"/><text x="44" y="434">0</text></g>
+            <g><line x1="50" y1="330" x2="62" y2="330"/><text x="44" y="334">100</text></g>
+            <g><line x1="50" y1="230" x2="62" y2="230"/><text x="44" y="234">200</text></g>
+            <g><line x1="50" y1="130" x2="62" y2="130"/><text x="44" y="134">300</text></g>
+            <g><line x1="50" y1="30" x2="62" y2="30"/><text x="44" y="34">400</text></g>
+            <text x="44" y="16">mm</text>
+          </g>
+          <line class="iu2-ground" x1="56" y1="430" x2="620" y2="430"/>
+          <!-- IML-16K: 폭 212, 높이 200 -->
+          <rect class="iu2-vol" x="90" y="230" width="212" height="200"/>
+          <rect class="iu2-obj" id="iu2-o1" x="136" y="430" width="120" height="0"/>
+          <rect class="iu2-obj-over" id="iu2-o1x" x="136" y="230" width="120" height="0"/>
+          <line class="iu2-cut" id="iu2-cut" x1="124" y1="230" x2="268" y2="230"/>
+          <text class="iu2-vname" x="196" y="456" text-anchor="middle">IML-16K · 200 mm</text>
+          <!-- Ultra: 폭 302, 높이 400 -->
+          <rect class="iu2-vol is-me" x="316" y="30" width="302" height="400"/>
+          <rect class="iu2-obj is-me" id="iu2-o2" x="407" y="430" width="120" height="0"/>
+          <text class="iu2-vname is-me" x="467" y="456" text-anchor="middle">IML-16K Ultra · 400 mm</text>
+        </svg>
+      </div>
+      <div class="iu2-hctl">
+        <label class="iu2-hlabel" for="iu2-range">출력물 높이</label>
+        <output class="iu2-hval" id="iu2-hval" for="iu2-range">320 mm</output>
+        <input class="iu2-range" id="iu2-range" type="range" min="40" max="400" step="10" value="320">
+        <div class="iu2-hres" aria-live="polite">
+          <div><span>IML-16K</span><b id="iu2-r1">2조각으로 나눠 출력</b></div>
+          <div class="is-me"><span>IML-16K Ultra</span><b id="iu2-r2">한 번에 출력</b></div>
+        </div>
+        <ul class="iu2-ratio">
+          <li><b>2<small>배</small></b><span>출력 높이</span></li>
+          <li><b>1.9<small>배</small></b><span>조형판 면적</span></li>
+          <li><b>3.9<small>배</small></b><span>출력 부피</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="iu2-note iu2-rv">그림은 출력 공간을 앞에서 본 모습입니다. 실제 분할 수는 출력물 모양과 배치에 따라 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- 3 대형에 담은 16K 정밀도 (짧게) -->
+<section class="iu2-sec iu2-alt iu2-tsec" id="iu2-px" aria-labelledby="iu2-px-title">
+  <div class="iu2-wrap iu2-tgrid">
+    <div class="iu2-rv">
+      <p class="iu2-label">16K precision</p>
+      <h2 class="iu2-th" id="iu2-px-title">커져도,<br><em>촘촘하게</em></h2>
+    </div>
+    <ul class="iu2-tlist">
+      <li class="iu2-rv"><b>16<small>K</small></b><span>14인치 LCD</span><p>15,120 × 6,230 픽셀로 조형면을 나눕니다.</p></li>
+      <li class="iu2-rv"><b>20×26<small>µm</small></b><span>픽셀 크기</span><p>큰 출력물에서도 미세한 디테일을 살립니다.</p></li>
+      <li class="iu2-rv"><b>25–200<small>µm</small></b><span>레이어 두께</span><p>정밀도와 속도에 맞춰 고릅니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 출력 사례 -->
+<section class="iu2-sec" id="iu2-case" aria-labelledby="iu2-case-title">
+  <div class="iu2-wrap">
+    <div class="iu2-head">
+      <p class="iu2-label iu2-rv">Application</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-case-title">크기와 정밀도가 <em>둘 다</em> 필요할 때</h2>
+    </div>
+    <ul class="iu2-cases">
+      <li class="iu2-rv"><div class="iu2-cimg"><img src="https://cdn.imweb.me/upload/S20250729eaf1937565cca/ce826dbd3c070.png" alt="IML-16K Ultra로 분할 없이 한 번에 출력한 대형 출력물" loading="lazy"></div><b>대형 단일 출력물</b><span>나누지 않고 한 번에</span></li>
+      <li class="iu2-rv"><div class="iu2-cimg"><img src="https://cdn.imweb.me/upload/S20250729eaf1937565cca/c90358782465e.png" alt="16K 해상도로 표현한 정밀 디테일 출력물" loading="lazy"></div><b>정밀 디테일</b><span>16K 해상도로 미세 표현</span></li>
+      <li class="iu2-rv"><div class="iu2-cimg"><img src="https://cdn.imweb.me/upload/S20250729eaf1937565cca/d959d495b3efe.png" alt="넓은 조형판에 여러 개를 한 번에 올린 대량 일괄 출력" loading="lazy"></div><b>대량 일괄 출력</b><span>넓은 조형판으로 한 번에 더 많이</span></li>
+      <li class="iu2-rv"><div class="iu2-cimg"><img src="https://cdn.imweb.me/upload/S20250729eaf1937565cca/e0983ea9e73c4.png" alt="엔지니어링·엘라스토머 등 특수 레진 출력물" loading="lazy"></div><b>다양한 소재</b><span>엔지니어링·엘라스토머 등 특수 레진</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 운영 (공급·광원·호환을 한 구간으로) -->
+<section class="iu2-sec iu2-alt" id="iu2-ops" aria-labelledby="iu2-ops-title">
+  <div class="iu2-wrap">
+    <div class="iu2-head">
+      <p class="iu2-label iu2-rv">Operation</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-ops-title">큰 출력도 <em>끊기지 않게</em></h2>
+      <p class="iu2-desc iu2-rv">높이 400 mm를 출력하려면 시간이 길고 레진도 많이 듭니다. 긴 출력을 안정적으로 이어 가는 장치를 갖췄습니다.</p>
+    </div>
+    <div class="iu2-ops">
+      <article class="iu2-op iu2-rv">
+        <div class="iu2-op-img"><img src="https://cdn.imweb.me/upload/S20250729eaf1937565cca/29a314f1d0c6d.png" alt="레진 충진 용기, 자동 공급, 교반 블레이드 구성" loading="lazy"></div>
+        <div class="iu2-op-body"><p class="iu2-op-k">AUTOMATION</p><h3>레진 자동 공급 · 교반</h3><p>출력 중 레진이 부족해지면 자동으로 채우고, 교반 블레이드가 침전 없이 고르게 섞습니다.</p></div>
+      </article>
+      <article class="iu2-op iu2-rv">
+        <div class="iu2-op-img iu2-op-fig" aria-hidden="true"><svg viewBox="0 0 320 240"><rect x="40" y="40" width="240" height="26" rx="6" fill="rgba(224,38,43,.35)" stroke="#E0262B" stroke-width="2"/><g stroke="#E0262B" stroke-width="2" opacity=".7"><line x1="70" y1="72" x2="70" y2="150"/><line x1="110" y1="72" x2="110" y2="150"/><line x1="150" y1="72" x2="150" y2="150"/><line x1="190" y1="72" x2="190" y2="150"/><line x1="230" y1="72" x2="230" y2="150"/><line x1="250" y1="72" x2="250" y2="150"/></g><rect x="40" y="156" width="240" height="40" rx="6" fill="#1d1d1d" stroke="#555" stroke-width="2"/><path d="M70 214 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#E0262B" stroke-width="3"/><text x="160" y="30" fill="#bbb" font-size="13" font-family="Montserrat" text-anchor="middle">385 / 405 nm UV ARRAY</text></svg></div>
+        <div class="iu2-op-body"><p class="iu2-op-k">LIGHT &amp; HEAT</p><h3>균일한 광원 · 히팅</h3><p>385/405 nm UV 어레이가 넓은 조형면 전체에 고르게 빛을 보내고, 히팅 기능이 점도 높은 레진도 안정적으로 출력하게 합니다.</p></div>
+      </article>
+      <article class="iu2-op iu2-rv">
+        <div class="iu2-op-img"><img src="https://cdn.imweb.me/upload/S20250729eaf1937565cca/2b4d3133624f0.jpg" alt="IML-16K Ultra에 쓰는 여러 종류의 레진" loading="lazy"></div>
+        <div class="iu2-op-body"><p class="iu2-op-k">RESIN</p><h3>타사 레진 95% 호환</h3><p>터프/리지드, HTR, FR, 엘라스토머 등 산업 현장에 필요한 특수 레진을 골라 씁니다.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 우리 작업에 맞나요? -->
+<section class="iu2-sec" id="iu2-fit" aria-labelledby="iu2-fit-title">
+  <div class="iu2-wrap">
+    <div class="iu2-head iu2-center">
+      <p class="iu2-label iu2-rv">Is it for you?</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-fit-title">우리 작업에 맞는 <em>Ultra</em>인가요?</h2>
+    </div>
+    <div class="iu2-fit">
+      <div class="iu2-fit-col iu2-fit-ok iu2-rv">
+        <h3><i>✓</i>이런 작업에 맞습니다</h3>
+        <ul>
+          <li>높이 200 mm가 넘는 출력물을 나누지 않고 뽑아야 할 때 (최대 400 mm)</li>
+          <li>큰 출력물에서도 세밀한 표면이 필요할 때</li>
+          <li>작은 부품을 넓은 조형판에 한 번에 많이 올릴 때</li>
+          <li>엔지니어링·엘라스토머 등 특수 레진을 쓸 때</li>
+        </ul>
+      </div>
+      <div class="iu2-fit-col iu2-fit-chk iu2-rv">
+        <h3><i>!</i>먼저 확인하세요</h3>
+        <ul>
+          <li>장비 크기 605 × 450 × 812 mm, 무게 68 kg입니다.</li>
+          <li>전기는 220V AC 60Hz 3A입니다.</li>
+          <li>이형 필름은 NFEP입니다. TFF 옵션은 IML-16K에 있습니다.</li>
+          <li>출력물이 작고 더 작은 픽셀(14 × 19 µm)이 중요하다면 <a href="/IML">IML-16K</a>가 맞습니다.</li>
+        </ul>
+      </div>
+      <div class="iu2-fit-col iu2-fit-ask iu2-rv">
+        <h3><i>?</i>상담 때 알려 주시면 빨라요</h3>
+        <ul>
+          <li>가장 큰 출력물의 크기 (특히 높이)</li>
+          <li>필요한 표면 정밀도</li>
+          <li>한 번에 만들 수량</li>
+          <li>쓰려는 레진</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 IML-16K와 비교 -->
+<section class="iu2-sec iu2-alt" id="iu2-cmp" aria-labelledby="iu2-cmp-title">
+  <div class="iu2-wrap">
+    <div class="iu2-head">
+      <p class="iu2-label iu2-rv">Compare</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-cmp-title"><em>큰 출력물은 Ultra,</em><br>더 작은 픽셀은 IML-16K</h2>
+    </div>
+    <div class="iu2-scroll iu2-rv">
+      <table class="iu2-cmp">
+        <thead><tr><th scope="col">항목</th><th scope="col" class="is-me">IML-16K Ultra</th><th scope="col">IML-16K</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">출력 영역</th><td class="is-me">302 × 162 × 400 mm</td><td>212 × 119 × 200 mm</td></tr>
+          <tr><th scope="row">픽셀 크기</th><td class="is-me">20 × 26 µm</td><td>14 × 19 µm</td></tr>
+          <tr><th scope="row">해상도</th><td class="is-me">14인치 16K LCD (15,120 × 6,230)</td><td>16K LCD (15,120 × 6,230)</td></tr>
+          <tr><th scope="row">광원</th><td class="is-me">385 / 405 nm UV 어레이</td><td>385 nm</td></tr>
+          <tr><th scope="row">이형 필름</th><td class="is-me">NFEP</td><td>TFF (옵션)</td></tr>
+          <tr><th scope="row">크기 · 무게</th><td class="is-me">605 × 450 × 812 mm / 68 kg</td><td>390 × 548 × 542 mm / 31 kg</td></tr>
+          <tr><th scope="row">이럴 때</th><td class="is-me">큰 출력물을 나누지 않고 한 번에</td><td>더 작은 픽셀, 책상 위 정밀 출력</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="iu2-cmp-foot iu2-rv">
+      <a class="iu2-btn iu2-btn-line" href="/IML">IML-16K 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 사양 + 실제 크기 -->
+<section class="iu2-sec" id="iu2-spec" aria-labelledby="iu2-spec-title">
+  <div class="iu2-wrap">
+    <div class="iu2-head">
+      <p class="iu2-label iu2-rv">Specification</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-spec-title">IML-16K Ultra 제품 사양</h2>
+    </div>
+    <div class="iu2-spec">
+      <dl class="iu2-rv">
+        <dt>출력 영역 (W×D×H)</dt><dd>302 × 162 × 400 mm</dd>
+        <dt>해상도</dt><dd>14인치 16K LCD (15,120 × 6,230)</dd>
+        <dt>픽셀 크기 (X×Y)</dt><dd>20 × 26 µm</dd>
+        <dt>레이어 두께 (Z)</dt><dd>25 – 200 µm</dd>
+        <dt>엔진 광원</dt><dd>385 / 405 nm UV 어레이</dd>
+        <dt>이형 필름</dt><dd>NFEP</dd>
+        <dt>레진 공급</dt><dd>자동 공급 · 교반 블레이드</dd>
+        <dt>크기 · 무게</dt><dd>605 × 450 × 812 mm / 68 kg</dd>
+        <dt>전기 사양</dt><dd>220V AC, 60Hz 3A</dd>
+        <dt>소프트웨어</dt><dd>ChituBox Basic</dd>
+      </dl>
+      <div class="iu2-rv">
+        <div class="iu2-scale">
+          <svg viewBox="0 0 400 300" role="img" aria-labelledby="iu2-scale-t">
+            <title id="iu2-scale-t">사람 키 170 cm와 IML-16K Ultra 장비 높이 81 cm를 같은 축척으로 비교</title>
+            <line x1="20" y1="280" x2="380" y2="280" stroke="#444" stroke-width="2"/>
+            <g fill="#3a3a3a"><circle cx="110" cy="56" r="17"/><rect x="92" y="76" width="36" height="96" rx="14"/><rect x="94" y="164" width="14" height="116" rx="6"/><rect x="112" y="164" width="14" height="116" rx="6"/></g>
+            <rect x="200" y="165" width="86" height="115" rx="6" fill="rgba(224,38,43,.22)" stroke="#E0262B" stroke-width="2"/>
+            <rect x="212" y="180" width="62" height="50" rx="3" fill="rgba(224,38,43,.45)"/>
+            <text x="110" y="28" fill="#aaa" font-size="13" text-anchor="middle" font-family="Montserrat">170 cm</text>
+            <text x="243" y="154" fill="#F6B3B5" font-size="13" text-anchor="middle" font-family="Montserrat">81 cm</text>
+          </svg>
+          <p>실제 크기 비교 · 사람 키 170 cm, 장비 605 × 450 × 812 mm (같은 축척)</p>
+        </div>
+        <div class="iu2-with">
+          <a href="/Curing_Machine"><span>큰 출력물 후경화</span><b>CL 라인 후경화기 →</b></a>
+          <a href="/resin-materials"><span>소재</span><b>레진·소재 보기 →</b></a>
+        </div>
+        <div class="iu2-btns" style="margin-top:20px">
+          <a class="iu2-btn iu2-btn-line" href="#" data-iu2-leaflet>리플렛 다운로드</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 자주 묻는 질문 -->
+<section class="iu2-sec iu2-alt" id="iu2-faq" aria-labelledby="iu2-faq-title">
+  <div class="iu2-wrap">
+    <div class="iu2-head iu2-center">
+      <p class="iu2-label iu2-rv">FAQ</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="iu2-faq iu2-rv">
+      <details><summary>IML-16K와 무엇이 다른가요?</summary><p>출력 높이가 200 mm에서 400 mm로 2배, 출력 부피는 약 3.9배입니다. 같은 15,120 × 6,230 픽셀을 더 넓은 면에 펼치므로 픽셀은 20 × 26 µm로 IML-16K(14 × 19 µm)보다 조금 큽니다.</p></details>
+      <details><summary>출력 부피 3.9배는 어떻게 계산했나요?</summary><p>출력 영역을 곱한 값입니다. IML-16K는 212 × 119 × 200 mm, Ultra는 302 × 162 × 400 mm로 약 3.9배입니다.</p></details>
+      <details><summary>큰 출력물에서도 정밀한가요?</summary><p>14인치 16K LCD가 조형면을 15,120 × 6,230 픽셀로 나눠, 큰 출력물에서도 20 × 26 µm 픽셀로 미세한 디테일을 표현합니다.</p></details>
+      <details><summary>다른 회사 레진도 쓸 수 있나요?</summary><p>타사 레진과 95% 호환됩니다. 터프/리지드, HTR, FR, 엘라스토머 등 특수 레진을 쓸 수 있으니, 쓰려는 레진을 알려 주시면 확인해 드립니다.</p></details>
+      <details><summary>긴 출력 중에 레진이 모자라면요?</summary><p>레진 자동 공급 장치가 부족한 만큼 채우고, 교반 블레이드가 침전 없이 섞어 연속 출력을 이어 갑니다.</p></details>
+      <details><summary>설치하려면 무엇이 필요한가요?</summary><p>장비 크기 605 × 450 × 812 mm, 무게 68 kg이고 전기는 220V AC 60Hz 3A입니다. 놓을 자리를 상담 때 함께 봐 드립니다.</p></details>
+      <details><summary>어떤 소프트웨어를 쓰나요?</summary><p>ChituBox Basic을 씁니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 문의 -->
+<section class="iu2-cta" aria-labelledby="iu2-cta-title">
+  <div class="iu2-wrap">
+    <p class="iu2-label iu2-rv">Contact</p>
+    <h2 class="iu2-h2 iu2-rv" id="iu2-cta-title">가장 큰 출력물부터 알려 주세요</h2>
+    <p class="iu2-desc iu2-rv" style="margin-left:auto;margin-right:auto">출력물 크기, 필요한 정밀도, 쓰려는 레진을 알려 주시면 맞는 장비를 안내해 드립니다.</p>
+    <div class="iu2-btns iu2-rv">
+      <a class="iu2-btn iu2-btn-or" href="/Contact_Us">문의하기</a>
+      <a class="iu2-btn iu2-btn-line" href="#" data-iu2-leaflet>리플렛 다운로드</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('imlu2'); if(!root) return;
+  /* 리플렛: 기존 /100 페이지의 리플렛 버튼 위젯 id 또는 직접 주소 */
+  var IU2_LEAFLET='#IMLU_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  root.querySelectorAll('[data-iu2-leaflet]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(IU2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
+      if(href) window.open(href,'_blank','noopener'); else location.href='/Contact_Us';
+    });
+  });
+  /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */
+  var bar=root.querySelector('.iu2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--iu2-top',h+'px'); } return h;
+  }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#iu2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'});
+    });
+  });
+  /* 높이 비교: 1 mm = 1 px, 바닥 y=430 */
+  var rg=root.querySelector('#iu2-range'), val=root.querySelector('#iu2-hval'),
+      o1=root.querySelector('#iu2-o1'), o1x=root.querySelector('#iu2-o1x'), o2=root.querySelector('#iu2-o2'),
+      cut=root.querySelector('#iu2-cut'), r1=root.querySelector('#iu2-r1'), r2=root.querySelector('#iu2-r2');
+  function set(el,h,base){ el.setAttribute('y',base-h); el.setAttribute('height',h); }
+  function upd(){
+    var h=+rg.value, in1=Math.min(h,200), over=Math.max(h-200,0), n=Math.ceil(h/200);
+    val.textContent=h+' mm';
+    set(o1,in1,430); set(o1x,over,230); set(o2,h,430);
+    cut.classList.toggle('is-on',over>0);
+    r1.textContent=over>0?(n+'조각으로 나눠 출력'):'한 번에 출력'; r1.classList.toggle('is-split',over>0);
+    r2.textContent='한 번에 출력';
+    rg.setAttribute('aria-valuetext',h+' mm, IML-16K '+r1.textContent+', Ultra 한 번에 출력');
+  }
+  if(rg){ rg.addEventListener('input',upd); upd(); }
+  /* 나타나기 */
+  var rv=root.querySelectorAll('.iu2-rv');
+  if(!('IntersectionObserver' in window)){ rv.forEach(function(el){el.classList.add('is-in');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "IML-16K Ultra",
+  "brand": {"@type": "Brand", "name": "CARIMATEC"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "description": "큰 출력물을 나누지 않고 한 번에 출력하는 대형 빌드 16K LCD 3D 프린터. 출력 영역 302×162×400mm(IML-16K 대비 부피 약 3.9배), 14인치 16K LCD 20×26µm, 레진 자동 공급·교반, 385/405nm UV 어레이.",
+  "image": "../img/eq/iml-16k-ultra.png",
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "출력 영역", "value": "302 × 162 × 400 mm"},
+    {"@type": "PropertyValue", "name": "해상도", "value": "14인치 16K LCD (15,120 × 6,230)"},
+    {"@type": "PropertyValue", "name": "픽셀 크기", "value": "20 × 26 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께", "value": "25 – 200 µm"},
+    {"@type": "PropertyValue", "name": "엔진 광원", "value": "385 / 405 nm UV 어레이"},
+    {"@type": "PropertyValue", "name": "이형 필름", "value": "NFEP"},
+    {"@type": "PropertyValue", "name": "크기 · 무게", "value": "605 × 450 × 812 mm / 68 kg"},
+    {"@type": "PropertyValue", "name": "전기 사양", "value": "220V AC, 60Hz 3A"},
+    {"@type": "PropertyValue", "name": "소프트웨어", "value": "ChituBox Basic"}
+  ]
+}
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+</body></html>
