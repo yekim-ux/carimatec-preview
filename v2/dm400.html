@@ -266,6 +266,13 @@
 #dm400v2 .dm2-zlist em{display:inline-block;font-style:normal;font-family:var(--en);font-size:13px;font-weight:700;color:var(--or);margin-top:10px}
 #dm400v2 .dm2-tl-steps li.is-on b{color:var(--or)}
 @media (max-width:768px){#dm400v2 .dm2-zlist{grid-template-columns:1fr}#dm400v2 .dm2-zone span{font-size:11px;padding:4px 8px 4px 4px;bottom:6px}#dm400v2 .dm2-zone i{width:18px;height:18px;font-size:10px}#dm400v2 .dm2-zone{border-radius:8px}}
+#dm400v2 .dm2-zph{display:flex;gap:12px;margin-top:16px}
+#dm400v2 .dm2-zph>span{flex:1;min-width:0;text-align:center}
+#dm400v2 .dm2-zph img{display:block;width:100%;max-width:150px;aspect-ratio:1;margin:0 auto;border-radius:50%;object-fit:cover;opacity:.55;transition:opacity .35s,transform .35s}
+#dm400v2 .dm2-zlist button.is-on .dm2-zph img,#dm400v2 .dm2-zlist button:hover .dm2-zph img{opacity:1}
+#dm400v2 .dm2-zlist button.is-on .dm2-zph img{transform:scale(1.04)}
+#dm400v2 .dm2-zph small{display:block;margin-top:8px;font-size:13px;font-weight:600;color:#d4d4d4}
+@media (max-width:768px){#dm400v2 .dm2-zph img{max-width:120px}#dm400v2 .dm2-zph img{opacity:1}}
 </style>
 
 <!-- 상단 고정 띠 -->
@@ -319,9 +326,9 @@
         <button type="button" class="dm2-zone" data-z="2" style="left:69%;width:30%" aria-pressed="false" aria-label="3단계 건조 · 수집 보기"><span><i>3</i>건조 · 수집</span></button>
     </div></div>
     <ol class="dm2-zlist dm2-rv" aria-label="장비별 작업">
-      <li><button type="button" data-z="0" aria-pressed="false"><small>왼쪽 장비 · DM400 프린터</small><b><i>1</i>출력 → 제거</b><p>치아 모델 50개를 한 번에 출력하고, 다 된 출력물을 조형판에서 떼어 냅니다.</p><em>100분 + 5분</em></button></li>
-      <li><button type="button" data-z="1" aria-pressed="false"><small>가운데 장비 · 자동 후처리</small><b><i>2</i>세척 → 수중 경화</b><p>남은 레진을 씻어 내고, 물속에서 UV로 단단하게 굳힙니다.</p><em>10분 + 15분</em></button></li>
-      <li><button type="button" data-z="2" aria-pressed="false"><small>오른쪽 장비 · 건조 · 수집</small><b><i>3</i>건조 → 수집</b><p>물기를 말린 출력물을 수집함에 차례로 모아 둡니다.</p><em>5분 + 1분</em></button></li>
+      <li><button type="button" data-z="0" aria-pressed="false"><small>왼쪽 장비 · DM400 프린터</small><b><i>1</i>출력 → 제거</b><span class="dm2-zph"><span><img src="../img/dm400/line-print.webp" alt="출력 단계 사진" width="360" height="360" loading="lazy"><small>출력</small></span><span><img src="../img/dm400/line-remove.webp" alt="제거 단계 사진" width="360" height="360" loading="lazy"><small>제거</small></span></span><p>치아 모델 50개를 한 번에 출력하고, 다 된 출력물을 조형판에서 떼어 냅니다.</p><em>100분 + 5분</em></button></li>
+      <li><button type="button" data-z="1" aria-pressed="false"><small>가운데 장비 · 자동 후처리</small><b><i>2</i>세척 → 수중 경화</b><span class="dm2-zph"><span><img src="../img/dm400/line-wash.webp" alt="세척 단계 사진" width="360" height="360" loading="lazy"><small>세척</small></span><span><img src="../img/dm400/line-cure.webp" alt="수중 경화 단계 사진" width="360" height="360" loading="lazy"><small>수중 경화</small></span></span><p>남은 레진을 씻어 내고, 물속에서 UV로 단단하게 굳힙니다.</p><em>10분 + 15분</em></button></li>
+      <li><button type="button" data-z="2" aria-pressed="false"><small>오른쪽 장비 · 건조 · 수집</small><b><i>3</i>건조 → 수집</b><span class="dm2-zph"><span><img src="../img/dm400/line-dry.webp" alt="건조 단계 사진" width="360" height="360" loading="lazy"><small>건조</small></span><span><img src="../img/dm400/line-collect.webp" alt="수집 단계 사진" width="360" height="360" loading="lazy"><small>수집</small></span></span><p>물기를 말린 출력물을 수집함에 차례로 모아 둡니다.</p><em>5분 + 1분</em></button></li>
     </ol>
     <div class="dm2-tl dm2-rv" role="list" aria-label="1회 생산 흐름, 단위 분">
       <div class="dm2-tl-bar" aria-hidden="true">
