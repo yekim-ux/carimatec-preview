@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZENESIS 상세 v2 (검토용)</title>
+<style>html,body{margin:0;background:#fff}</style>
+</head><body>
+<!-- =====================================================================
+     ZENESIS 장비 상세 v2 (제안 주소 /ZENESIS, 지금 /bioprinting) — 아임웹 코드 위젯용 본문
+     2026-12-10 재설계: 상세페이지_재설계_분석.md 4절 "ZENESIS — 출력부터 관찰까지 한 장"
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "zn2-" 접두어, 토큰은 #zn2 범위에만 선언. 라이트 테마.
+     - 적용 전 할 일
+       ① img/… 사진(장비 1 + 소재 2 + 응용 8 + scale 1)을 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함)
+       ② 리플렛: ZN2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
+     - v1에서 살린 것: 첫 화면 숫자 3개, 일반 5단계 vs On-Slide 3단계 비교, 핵심 기술, 소재 2종 사진, 연구 응용 8개 사진, 프린팅 준비 5단계
+     - 순서: 1 첫 화면 → 2 한 장의 슬라이드 흐름(대표 구간, 준비 5단계 접기) → 3 핵심 기술 3가지 → 4 소재
+             → 5 연구 응용 8 → 6 우리 연구에 맞나요? → 7 사양 + 실제 크기 → 8 FAQ → 9 문의
+     ===================================================================== -->
+<div id="zn2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+#zn2{--bg:#fff;--bg2:#F5F7F6;--card:#fff;--fg:#111;--sub:#5F6B66;--or:#277744;--or-dk:#1D5C34;--tint:#277744;--pale:#E8F3EC;--on:#fff;--line:#DDE2E0;
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Montserrat","Pretendard",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#zn2 *{box-sizing:border-box;margin:0;padding:0}
+#zn2 img{display:block;max-width:100%;height:auto}
+#zn2 a{color:inherit;text-decoration:none}
+#zn2 ul,#zn2 ol{list-style:none}
+#zn2 h1,#zn2 h2,#zn2 h3{font-family:var(--kr);color:inherit}
+#zn2 .zn2-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#zn2 .zn2-sec{padding:130px 0;position:relative;overflow-x:clip}
+#zn2 .zn2-alt{background:var(--bg2)}
+#zn2 .zn2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--or);text-transform:uppercase;margin-bottom:16px}
+#zn2 .zn2-h2{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#zn2 .zn2-h2 em{font-style:normal;color:var(--or)}
+#zn2 .zn2-desc{font-size:17px;color:var(--sub);margin-top:20px;max-width:680px}
+#zn2 .zn2-head{margin-bottom:56px}
+#zn2 .zn2-center{text-align:center}
+#zn2 .zn2-center .zn2-desc{margin-left:auto;margin-right:auto}
+
+/* 버튼 */
+#zn2 .zn2-btns{display:flex;gap:12px;flex-wrap:wrap}
+#zn2 .zn2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+#zn2 .zn2-btn:hover{transform:translateY(-2px)}
+#zn2 .zn2-btn-or{background:var(--or);color:var(--on)}
+#zn2 .zn2-btn-or:hover{background:var(--or-dk);color:#fff}
+#zn2 .zn2-btn-line{border:1px solid rgba(17,17,17,.25);color:var(--fg);background:#fff}
+#zn2 .zn2-btn-line:hover{border-color:var(--or);color:var(--or)}
+
+/* 상단 고정 띠 */
+#zn2 .zn2-bar{position:sticky;top:var(--zn2-top,0px);z-index:50;background:var(--or);color:var(--on);transition:box-shadow .3s}
+#zn2 .zn2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.14)}
+#zn2 .zn2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#zn2 .zn2-bar-name{font-family:var(--en);font-weight:800;font-size:18px;letter-spacing:.02em}
+#zn2 .zn2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#zn2 .zn2-bar-nav a{opacity:.75}
+#zn2 .zn2-bar-nav a:hover{opacity:1}
+#zn2 .zn2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:var(--on);color:var(--or)}
+#zn2 .zn2-bar-btn:hover{background:var(--or-dk);color:#fff}
+
+/* 1 첫 화면 */
+#zn2 .zn2-hero{padding:110px 0 90px;background:radial-gradient(ellipse 60% 60% at 75% 45%,rgba(39,119,68,.10),transparent 65%),linear-gradient(180deg,#fff,#F5F7F6)}
+#zn2 .zn2-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+#zn2 .zn2-cat{font-family:var(--en);font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--sub);display:flex;align-items:center;gap:12px}
+#zn2 .zn2-cat::before{content:"";width:28px;height:2px;background:var(--or)}
+#zn2 .zn2-name{font-family:var(--en);font-weight:800;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em;margin-top:22px}
+#zn2 .zn2-claim{font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.35;letter-spacing:-.02em;margin-top:26px}
+#zn2 .zn2-claim em{font-style:normal;color:var(--or)}
+#zn2 .zn2-sub{font-size:17px;color:var(--sub);margin-top:16px}
+#zn2 .zn2-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#zn2 .zn2-proof li{padding:22px 18px 20px 0}
+#zn2 .zn2-proof li+li{padding-left:22px;border-left:1px solid var(--line)}
+#zn2 .zn2-proof b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.1;color:var(--fg);white-space:nowrap}
+#zn2 .zn2-proof b small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--tint)}
+#zn2 .zn2-proof span{display:block;font-size:14px;color:var(--sub);margin-top:8px;line-height:1.45}
+#zn2 .zn2-hero-img{position:relative}
+#zn2 .zn2-hero-img img{margin:0 auto;max-height:640px;width:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.16))}
+
+/* 카드 공통 */
+#zn2 .zn2-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#zn2 .zn2-op{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#zn2 .zn2-op-img{aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
+#zn2 .zn2-op-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+#zn2 .zn2-op:hover .zn2-op-img img{transform:scale(1.04)}
+#zn2 .zn2-op-body{padding:28px 28px 32px}
+#zn2 .zn2-op-k{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--or)}
+#zn2 .zn2-op h3{font-size:22px;font-weight:700;line-height:1.35;margin-top:10px}
+#zn2 .zn2-op p{font-size:15px;color:var(--sub);margin-top:12px}
+
+/* 6 우리 작업에 맞나요? */
+#zn2 .zn2-fit{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#zn2 .zn2-fit-col{border-radius:20px;padding:32px 30px;background:var(--card);border:1px solid var(--line)}
+#zn2 .zn2-fit-col h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+#zn2 .zn2-fit-col h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:14px;font-weight:800}
+#zn2 .zn2-fit-ok h3 i{background:var(--or);color:var(--on)}
+#zn2 .zn2-fit-chk h3 i{background:var(--fg);color:#fff}
+#zn2 .zn2-fit-ask h3 i{border:1px solid rgba(17,17,17,.35);color:var(--fg)}
+#zn2 .zn2-fit-ok{border-color:rgba(39,119,68,.5)}
+#zn2 .zn2-fit-col ul{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+#zn2 .zn2-fit-col li{font-size:15px;color:#333;padding-left:16px;position:relative;line-height:1.55}
+#zn2 .zn2-fit-col li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+#zn2 .zn2-fit-col li a{color:var(--or);text-decoration:underline;text-underline-offset:3px}
+
+/* 7 비교 */
+#zn2 .zn2-cmp{width:100%;border-collapse:collapse;font-size:15px}
+#zn2 .zn2-cmp th,#zn2 .zn2-cmp td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#zn2 .zn2-cmp thead th{font-family:var(--en);font-size:18px;font-weight:700;border-bottom:2px solid var(--line)}
+#zn2 .zn2-cmp thead th.is-me{color:var(--or)}
+#zn2 .zn2-cmp tbody th{color:var(--sub);font-weight:500;width:22%}
+#zn2 .zn2-cmp td.is-me{color:var(--fg);font-weight:600;background:var(--pale)}
+#zn2 .zn2-cmp td{color:#444}
+#zn2 .zn2-cmp-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap}
+#zn2 .zn2-cmp-foot p{font-size:15px;color:var(--sub)}
+#zn2 .zn2-scroll{overflow-x:auto}
+
+/* 8 사양 */
+#zn2 .zn2-spec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+#zn2 .zn2-spec dl{display:grid;grid-template-columns:38% 62%;border-top:1px solid var(--line)}
+#zn2 .zn2-spec dt,#zn2 .zn2-spec dd{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+#zn2 .zn2-spec dt{color:var(--sub)}
+#zn2 .zn2-spec dd{color:var(--fg);font-weight:600}
+#zn2 .zn2-scale{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#zn2 .zn2-scale p{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
+#zn2 .zn2-spec-img{margin-top:24px}
+#zn2 .zn2-spec-img img{max-height:280px;width:auto;margin:0 auto}
+
+/* 9 자주 묻는 질문 */
+#zn2 .zn2-faq{max-width:900px;margin:0 auto;border-top:1px solid var(--line)}
+#zn2 .zn2-faq details{border-bottom:1px solid var(--line)}
+#zn2 .zn2-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:18px;font-weight:600}
+#zn2 .zn2-faq summary::-webkit-details-marker{display:none}
+#zn2 .zn2-faq summary::after{content:"+";font-family:var(--en);font-size:26px;font-weight:500;color:var(--or);transition:transform .25s}
+#zn2 .zn2-faq details[open] summary::after{transform:rotate(45deg)}
+#zn2 .zn2-faq details p{padding:0 4px 26px;font-size:16px;color:var(--sub);max-width:780px}
+
+/* 10 문의 */
+#zn2 .zn2-cta{padding:140px 0;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(39,119,68,.14),transparent 70%),#fff}
+#zn2 .zn2-cta .zn2-btns{justify-content:center;margin-top:40px}
+
+/* 나타나기 */
+#zn2 .zn2-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#zn2 .zn2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#zn2 .zn2-rv{opacity:1;transform:none;transition:none}}
+
+/* 반응형 */
+@media (max-width:1024px){
+  #zn2 .zn2-hero-grid,#zn2 .zn2-spec,#zn2 .zn2-mats{grid-template-columns:1fr;gap:40px}
+  #zn2 .zn2-hero-img{order:-1}
+  #zn2 .zn2-hero-img img{max-height:420px}
+  #zn2 .zn2-fit,#zn2 .zn2-techs{grid-template-columns:1fr}
+  #zn2 .zn2-apps{grid-template-columns:repeat(3,1fr)}
+  #zn2 .zn2-bar-nav{display:none}
+}
+@media (max-width:768px){
+  #zn2{font-size:16px}
+  #zn2 .zn2-wrap,#zn2 .zn2-bar-in{padding:0 20px}
+  #zn2 .zn2-sec{padding:88px 0}
+  #zn2 .zn2-hero{padding:56px 0 64px}
+  #zn2 .zn2-h2{font-size:30px}
+  #zn2 .zn2-head{margin-bottom:36px}
+  #zn2 .zn2-proof{grid-template-columns:1fr}
+  #zn2 .zn2-proof li,#zn2 .zn2-proof li+li{padding:16px 0;border-left:0}
+  #zn2 .zn2-proof li+li{border-top:1px solid var(--line)}
+  #zn2 .zn2-apps{grid-template-columns:1fr 1fr}
+  #zn2 .zn2-btn{height:50px;padding:0 24px;font-size:15px}
+  #zn2 .zn2-cmp{font-size:14px;min-width:520px}
+  #zn2 .zn2-cmp th,#zn2 .zn2-cmp td{padding:14px 12px}
+  #zn2 .zn2-faq summary{font-size:16px;padding:20px 2px}
+  #zn2 .zn2-cta{padding:96px 0}
+}
+
+/* ZENESIS 전용 */
+#zn2 .zn2-note{font-size:14px;color:#7a837f;margin-top:18px}
+#zn2 .zn2-note a{color:var(--or);text-decoration:underline;text-underline-offset:3px}
+#zn2 .zn2-hero-img img{max-height:560px}
+/* 2 흐름 */
+#zn2 .zn2-flow{display:flex;flex-direction:column;gap:14px}
+#zn2 .zn2-flow-row{display:grid;grid-template-columns:170px repeat(5,1fr);gap:10px;align-items:stretch}
+#zn2 .zn2-flow-k{display:flex;flex-direction:column;justify-content:center}
+#zn2 .zn2-flow-k b{font-size:18px;font-weight:700}
+#zn2 .zn2-flow-k span{font-size:13px;color:var(--sub);margin-top:2px}
+#zn2 .zn2-flow-row.is-me .zn2-flow-k b{color:var(--or)}
+#zn2 .zn2-fs{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:14px 10px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;text-align:center}
+#zn2 .zn2-fs i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--bg2);color:var(--sub);display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:12px;font-weight:700}
+#zn2 .zn2-fs.is-extra{background:#FFF4F2;border-color:#F2C6BF;color:#A2382A}
+#zn2 .zn2-fs.is-extra i{background:#F2C6BF;color:#A2382A}
+#zn2 .zn2-flow-row.is-me .zn2-fs:not(.is-skip){background:var(--pale);border-color:var(--or)}
+#zn2 .zn2-flow-row.is-me .zn2-fs:not(.is-skip) i{background:var(--or);color:#fff}
+#zn2 .zn2-fs svg{width:60px;height:24px;fill:rgba(39,119,68,.18);stroke:var(--or);stroke-width:1.5}
+#zn2 .zn2-fs.is-skip{border:1.5px dashed #C9D1CD;background:transparent;color:#9AA39F;font-size:13px;font-weight:500}
+#zn2 .zn2-fs.is-skip::before{content:"";position:absolute;left:-10px;right:-10px;top:50%;border-top:2px dashed rgba(39,119,68,.45);z-index:-1}
+#zn2 .zn2-flow-sum{margin-top:24px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--sub)}
+#zn2 .zn2-flow-sum b{font-family:var(--en);font-size:28px;font-weight:800;color:var(--or)}
+#zn2 .zn2-proto{margin-top:26px;border-top:1px solid var(--line)}
+#zn2 .zn2-proto summary{cursor:pointer;padding:16px 2px;font-size:15px;font-weight:600}
+#zn2 .zn2-proto ol{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding-bottom:8px}
+#zn2 .zn2-proto li{padding:16px 14px;border-radius:14px;background:var(--bg2)}
+#zn2 .zn2-proto i{font-style:normal;display:block;font-family:var(--en);font-size:12px;font-weight:700;color:var(--or)}
+#zn2 .zn2-proto b{display:block;font-size:15px;margin-top:4px}
+#zn2 .zn2-proto span{display:block;font-size:13px;color:var(--sub);margin-top:4px;line-height:1.45}
+/* 3 기술 */
+#zn2 .zn2-techs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#zn2 .zn2-tech{padding:30px 28px;border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+#zn2 .zn2-tech-k{font-family:var(--en);font-size:22px;font-weight:800;color:var(--or)}
+#zn2 .zn2-tech h3{font-size:19px;font-weight:700;margin-top:8px}
+#zn2 .zn2-tech>p:not(.zn2-tech-k){font-size:15px;color:var(--sub);margin-top:8px;flex:1}
+#zn2 .zn2-nm{display:flex;gap:8px;margin-top:20px}
+#zn2 .zn2-nm span{flex:1;text-align:center;padding:9px 0;border-radius:10px;border:1px solid var(--line);font-family:var(--en);font-size:13px;font-weight:700;color:var(--sub)}
+#zn2 .zn2-nm span.is-on{background:var(--or);border-color:var(--or);color:#fff}
+#zn2 .zn2-wells{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:20px;padding:8px;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+#zn2 .zn2-wells i{aspect-ratio:1;border-radius:3px;border:1.5px solid var(--or);background:rgba(39,119,68,.12)}
+#zn2 .zn2-temp{display:flex;align-items:center;gap:10px;margin-top:20px;font-family:var(--en);font-size:13px;font-weight:700;color:var(--sub)}
+#zn2 .zn2-temp i{flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,#9cc8ab,var(--or))}
+/* 4 소재 */
+#zn2 .zn2-mats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#zn2 .zn2-mat{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:24px;border-radius:22px;background:var(--bg2)}
+#zn2 .zn2-mat img{width:100%;height:180px;object-fit:contain}
+#zn2 .zn2-mat span{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--or)}
+#zn2 .zn2-mat h3{font-family:var(--en);font-size:22px;font-weight:700;margin-top:6px}
+#zn2 .zn2-mat p{font-size:15px;color:var(--sub);margin-top:6px}
+/* 5 응용 */
+#zn2 .zn2-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#zn2 .zn2-apps li{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+#zn2 .zn2-apps img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#zn2 .zn2-apps b{display:block;padding:14px 16px;font-size:15px;font-weight:700}
+@media (max-width:1024px){#zn2 .zn2-flow-row{grid-template-columns:120px repeat(5,1fr)}#zn2 .zn2-fs{font-size:13px;min-height:96px}#zn2 .zn2-proto ol{grid-template-columns:1fr 1fr}#zn2 .zn2-mats,#zn2 .zn2-techs{grid-template-columns:1fr}#zn2 .zn2-apps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:768px){
+  #zn2 .zn2-flow{flex-direction:row;gap:10px}
+  #zn2 .zn2-flow-row{flex:1;grid-template-columns:1fr;gap:8px}
+  #zn2 .zn2-flow-k{min-height:52px;text-align:center}
+  #zn2 .zn2-flow-k b{font-size:15px}#zn2 .zn2-flow-k span{font-size:11px}
+  #zn2 .zn2-fs{min-height:74px;padding:10px 6px;font-size:13px;gap:5px}
+  #zn2 .zn2-fs svg{width:48px;height:18px}
+  #zn2 .zn2-fs.is-skip::before{left:50%;right:auto;top:-8px;bottom:-8px;border-top:0;border-left:2px dashed rgba(39,119,68,.45)}
+  #zn2 .zn2-proto ol{grid-template-columns:1fr}
+  #zn2 .zn2-mat{grid-template-columns:110px 1fr;gap:16px;padding:18px}#zn2 .zn2-mat img{height:110px}#zn2 .zn2-mat h3{font-size:18px}
+  #zn2 .zn2-tech{padding:24px 20px}#zn2 .zn2-apps{grid-template-columns:1fr 1fr;gap:10px}
+}
+</style>
+
+<!-- 상단 고정 띠 -->
+<div class="zn2-bar">
+  <div class="zn2-bar-in">
+    <span class="zn2-bar-name">ZENESIS</span>
+    <nav class="zn2-bar-nav" aria-label="ZENESIS 페이지 안 이동">
+      <a href="#zn2-flow">On-Slide</a><a href="#zn2-tech">핵심 기술</a><a href="#zn2-mat">소재</a><a href="#zn2-app">연구 응용</a><a href="#zn2-fit">적합성</a><a href="#zn2-spec">사양</a><a href="#zn2-faq">FAQ</a>
+    </nav>
+    <a class="zn2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="zn2-hero" aria-labelledby="zn2-title">
+  <div class="zn2-wrap zn2-hero-grid">
+    <div>
+      <p class="zn2-cat zn2-rv">BIO DLP BIOPRINTER</p>
+      <h1 class="zn2-name zn2-rv" id="zn2-title">ZENESIS</h1>
+      <p class="zn2-claim zn2-rv">슬라이드 한 장 위에서,<br><em>출력부터 관찰까지.</em></p>
+      <p class="zn2-sub zn2-rv">세계 최초, 슬라이드 글라스에 직접 출력해 배양·관찰까지 잇는 무압력 DLP 바이오프린터</p>
+      <ul class="zn2-proof zn2-rv">
+        <li><b>90<small>%+</small></b><span>세포 생존율<br>(자체 평가 기준)</span></li>
+        <li><b>3<small>분 이내</small></b><span>샘플 3,000개 출력</span></li>
+        <li><b>11<small>건</small></b><span>관련 특허<br>(출원·등록)</span></li>
+      </ul>
+      <div class="zn2-btns zn2-rv">
+        <a class="zn2-btn zn2-btn-or" href="/Contact_Us">문의하기</a>
+        <a class="zn2-btn zn2-btn-line" href="#zn2-spec">사양 보기</a>
+      </div>
+    </div>
+    <div class="zn2-hero-img zn2-rv">
+      <img src="../img/zn/zenesis-front.png" alt="캐리마텍 ZENESIS 바이오 DLP 3D 프린터 정면" width="900" height="1000">
+    </div>
+  </div>
+</section>
+
+<!-- 2 한 장의 슬라이드 흐름 (대표 구간) -->
+<section class="zn2-sec" id="zn2-flow" aria-labelledby="zn2-flow-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head">
+      <p class="zn2-label zn2-rv">Direct printing on slide glass</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-flow-title">떼어 내지 않고, <em>그대로 봅니다</em></h2>
+      <p class="zn2-desc zn2-rv">압력을 가하지 않는 DLP 방식으로 슬라이드 글라스 위에 직접 출력합니다. 출력물을 떼어 옮기는 과정이 사라집니다.</p>
+    </div>
+    <div class="zn2-flow zn2-rv" role="table" aria-label="일반 출력과 ZENESIS 출력 단계 비교">
+      <div class="zn2-flow-row" role="row">
+        <div class="zn2-flow-k" role="rowheader"><b>일반 출력</b><span>5단계</span></div>
+        <div class="zn2-fs" role="cell"><i>1</i>출력</div>
+        <div class="zn2-fs is-extra" role="cell"><i>2</i>떼어 내기</div>
+        <div class="zn2-fs is-extra" role="cell"><i>3</i>다른 용기로 옮기기</div>
+        <div class="zn2-fs" role="cell"><i>4</i>배양</div>
+        <div class="zn2-fs" role="cell"><i>5</i>관찰</div>
+      </div>
+      <div class="zn2-flow-row is-me" role="row">
+        <div class="zn2-flow-k" role="rowheader"><b>ZENESIS</b><span>3단계 · 같은 슬라이드</span></div>
+        <div class="zn2-fs" role="cell"><svg viewBox="0 0 60 24" aria-hidden="true"><rect x="1" y="6" width="58" height="12" rx="2"/><path d="M22 6 v-4 h16 v4"/></svg><i>1</i>출력</div>
+        <div class="zn2-fs is-skip" role="cell" aria-label="떼어 내기 필요 없음"><span>필요 없음</span></div>
+        <div class="zn2-fs is-skip" role="cell" aria-label="옮기기 필요 없음"><span>필요 없음</span></div>
+        <div class="zn2-fs" role="cell"><svg viewBox="0 0 60 24" aria-hidden="true"><rect x="1" y="6" width="58" height="12" rx="2"/><circle cx="24" cy="12" r="3"/><circle cx="34" cy="12" r="3"/></svg><i>2</i>배양</div>
+        <div class="zn2-fs" role="cell"><svg viewBox="0 0 60 24" aria-hidden="true"><rect x="1" y="6" width="58" height="12" rx="2"/><circle cx="30" cy="12" r="8" fill="none"/></svg><i>3</i>관찰</div>
+      </div>
+    </div>
+    <p class="zn2-flow-sum zn2-rv"><b>5단계 → 3단계</b>떼어 내기·옮기기 없이, 출력한 슬라이드 그대로 배양하고 현미경으로 관찰합니다.</p>
+    <details class="zn2-proto zn2-rv">
+      <summary>실제 프린팅 준비 순서 5단계 보기</summary>
+      <ol>
+        <li><i>01</i><b>세포 배양 배지 준비</b><span>페놀 레드가 없는 배지 3 ml 소분</span></li>
+        <li><i>02</i><b>프리바이오잉크 용해</b><span>EZ-preBioink Pack을 36 °C 워터배스에서 24시간</span></li>
+        <li><i>03</i><b>바이오잉크 제조</b><span>세포를 원심분리하고 펠렛에 프리바이오잉크 첨가</span></li>
+        <li><i>04</i><b>장비 세팅</b><span>진공으로 슬라이드를 부착하고 VAT에 잉크 주입</span></li>
+        <li><i>05</i><b>프린팅</b><span>히팅 후 잉크와 출력 데이터를 골라 출력</span></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<!-- 3 핵심 기술 -->
+<section class="zn2-sec zn2-alt" id="zn2-tech" aria-labelledby="zn2-tech-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head">
+      <p class="zn2-label zn2-rv">Key technology</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-tech-title">세포를 위해 <em>설계했습니다</em></h2>
+    </div>
+    <div class="zn2-techs">
+      <div class="zn2-tech zn2-rv">
+        <p class="zn2-tech-k">385 nm</p>
+        <h3>바이오 광학계</h3>
+        <p>세포 생존을 고려해 기본 385 nm 광원을 씁니다. 405 nm도 고를 수 있습니다.</p>
+        <div class="zn2-nm" aria-hidden="true"><span class="is-on">385 기본</span><span>405 선택</span></div>
+      </div>
+      <div class="zn2-tech zn2-rv">
+        <p class="zn2-tech-k">Well chamber</p>
+        <h3>웰 챔버 지원 소프트웨어</h3>
+        <p>CARIMA Slicer V2에서 여러 웰 챔버 규격을 지원해, 한 슬라이드에 여러 조건을 나눠 출력합니다.</p>
+        <div class="zn2-wells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="zn2-tech zn2-rv">
+        <p class="zn2-tech-k">RT ~ 50 °C · UV-C</p>
+        <h3>온도 조절 · 살균</h3>
+        <p>작동 온도를 상온부터 50 °C까지 맞추고, UV-C 260 nm로 살균합니다.</p>
+        <div class="zn2-temp" aria-hidden="true"><span>RT</span><i></i><span>50 °C</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 소재 -->
+<section class="zn2-sec" id="zn2-mat" aria-labelledby="zn2-mat-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head">
+      <p class="zn2-label zn2-rv">Materials</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-mat-title">전용 바이오잉크와, <em>슬라이드 글라스</em></h2>
+      <p class="zn2-desc zn2-rv">기본 소재는 EZ-preBioink Pack과 PSG Slide Glass입니다. 오픈 소재 방식이라 다른 바이오잉크도 쓸 수 있습니다.</p>
+    </div>
+    <div class="zn2-mats">
+      <div class="zn2-mat zn2-rv"><img src="../img/zn/ez-prebioink-pack.png" alt="EZ-preBioink Pack 프리바이오잉크 패키지" loading="lazy"><div><span>PRE-BIOINK</span><h3>EZ-preBioink Pack</h3><p>오염 차단 · 신속한 실험 준비</p></div></div>
+      <div class="zn2-mat zn2-rv"><img src="../img/zn/psg-slide-glass.png" alt="PSG Slide Glass 바이오프린팅용 슬라이드 글라스" loading="lazy"><div><span>SLIDE GLASS</span><h3>PSG Slide Glass</h3><p>독자 코팅으로 부착력을 높였습니다</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 연구 응용 -->
+<section class="zn2-sec zn2-alt" id="zn2-app" aria-labelledby="zn2-app-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head">
+      <p class="zn2-label zn2-rv">Applications</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-app-title">연구 응용 분야</h2>
+    </div>
+    <ul class="zn2-apps">
+      <li class="zn2-rv"><img src="../img/zn/app-organoid.webp" alt="" loading="lazy"><b>오가노이드</b></li>
+      <li class="zn2-rv"><img src="../img/zn/app-tissue-engineering.webp" alt="" loading="lazy"><b>조직 공학</b></li>
+      <li class="zn2-rv"><img src="../img/zn/app-cell-cultured-meat-2.webp" alt="" loading="lazy"><b>세포배양육</b></li>
+      <li class="zn2-rv"><img src="../img/zn/app-microfluidics.webp" alt="" loading="lazy"><b>미세유체학 연구</b></li>
+      <li class="zn2-rv"><img src="../img/zn/app-vascular.webp" alt="" loading="lazy"><b>혈관 연구</b></li>
+      <li class="zn2-rv"><img src="../img/zn/app-microneedle.webp" alt="" loading="lazy"><b>마이크로니들</b></li>
+      <li class="zn2-rv"><img src="../img/zn/app-drug-screening.webp" alt="" loading="lazy"><b>약물 스크리닝</b></li>
+      <li class="zn2-rv"><img src="../img/zn/app-cornea-lens.webp" alt="" loading="lazy"><b>각막·수정체 연구</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 우리 연구에 맞나요? -->
+<section class="zn2-sec" id="zn2-fit" aria-labelledby="zn2-fit-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head zn2-center">
+      <p class="zn2-label zn2-rv">Is it for you?</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-fit-title">우리 연구에 맞는 <em>ZENESIS</em>인가요?</h2>
+    </div>
+    <div class="zn2-fit">
+      <div class="zn2-fit-col zn2-fit-ok zn2-rv">
+        <h3><i>✓</i>이런 연구에 맞습니다</h3>
+        <ul>
+          <li>슬라이드 위에서 출력부터 배양·관찰까지 이어 가는 연구</li>
+          <li>출력물을 떼어 옮기지 않고 현미경 관찰까지 이어야 하는 실험</li>
+          <li>한 슬라이드에 여러 조건을 나눠 비교하는 실험</li>
+        </ul>
+      </div>
+      <div class="zn2-fit-col zn2-fit-chk zn2-rv">
+        <h3><i>!</i>먼저 확인하세요</h3>
+        <ul>
+          <li>출력 영역은 슬라이드 글라스 기준 75 × 25 × 100 mm입니다.</li>
+          <li>기본 소재는 EZ-preBioink Pack과 PSG Slide Glass입니다.</li>
+          <li>크기 391 × 405 × 589 mm, 18.5 kg으로 실험대 위에 올려 씁니다.</li>
+        </ul>
+      </div>
+      <div class="zn2-fit-col zn2-fit-ask zn2-rv">
+        <h3><i>?</i>상담 때 알려 주시면 빨라요</h3>
+        <ul>
+          <li>다루는 세포 종류</li>
+          <li>실험 목적</li>
+          <li>한 번에 필요한 샘플 수</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 사양 + 실제 크기 -->
+<section class="zn2-sec zn2-alt" id="zn2-spec" aria-labelledby="zn2-spec-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head">
+      <p class="zn2-label zn2-rv">Specification</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-spec-title">ZENESIS 제품 사양</h2>
+    </div>
+    <div class="zn2-spec">
+      <dl class="zn2-rv">
+        <dt>프린팅 방식</dt><dd>DLP · 흡착식 On Slide Glass</dd>
+        <dt>출력 영역</dt><dd>75 × 25 × 100 mm<br><small>Slide Glass Type</small></dd>
+        <dt>해상도 · 픽셀 크기</dt><dd>Full HD DLP · 50 µm</dd>
+        <dt>레이어 두께</dt><dd>25 – 150 µm</dd>
+        <dt>엔진 광원</dt><dd>385 or 405 nm UV LED (기본 385 nm)</dd>
+        <dt>작동 온도</dt><dd>RT ~ 50 °C</dd>
+        <dt>살균</dt><dd>UV-C 260 nm</dd>
+        <dt>크기</dt><dd>391 × 405 × 589 mm</dd>
+        <dt>무게</dt><dd>18.5 kg</dd>
+        <dt>전기 사양</dt><dd>DC 24V 5A</dd>
+        <dt>소프트웨어</dt><dd>CARIMA Slicer V2</dd>
+      </dl>
+      <div class="zn2-rv">
+        <div class="zn2-scale">
+          <img src="../img/scale/scale-zenesis-dark.png" alt="사람(170cm), 책상(72cm) 위에 놓인 ZENESIS 크기 비교" loading="lazy">
+          <p>실제 크기 비교 · 사람 키 170cm, 책상 높이 72cm 기준</p>
+        </div>
+        <div class="zn2-btns" style="margin-top:20px">
+          <a class="zn2-btn zn2-btn-line" href="#" data-zn2-leaflet>리플렛 다운로드</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 자주 묻는 질문 -->
+<section class="zn2-sec" id="zn2-faq" aria-labelledby="zn2-faq-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head zn2-center">
+      <p class="zn2-label zn2-rv">FAQ</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="zn2-faq zn2-rv">
+      <details><summary>슬라이드 글라스에 직접 출력하면 무엇이 좋나요?</summary><p>출력물을 떼어 내 다른 용기로 옮기는 과정이 없어, 출력한 슬라이드 그대로 배양하고 현미경으로 관찰할 수 있습니다. 일반 출력의 5단계가 3단계로 줄어듭니다.</p></details>
+      <details><summary>세포 생존율은 어느 정도인가요?</summary><p>자체 평가 기준으로 출력 후 세포 생존율 90% 이상입니다. 세포 종류와 실험 조건에 따라 다를 수 있습니다.</p></details>
+      <details><summary>얼마나 빨리 출력하나요?</summary><p>3분 이내에 샘플 3,000개를 출력할 수 있습니다(종합브로셔 기준).</p></details>
+      <details><summary>어떤 바이오잉크를 쓸 수 있나요?</summary><p>기본 소재는 EZ-preBioink Pack이고, 오픈 소재 방식이라 다른 바이오잉크도 쓸 수 있습니다. 쓰려는 잉크는 상담 때 알려 주세요.</p></details>
+      <details><summary>광원은 어떤 것을 쓰나요?</summary><p>기본은 385 nm UV LED이고 405 nm를 선택할 수 있습니다.</p></details>
+      <details><summary>설치 공간은 얼마나 필요한가요?</summary><p>391 × 405 × 589 mm, 18.5 kg으로 실험대 위에 올려 쓸 수 있습니다. 전기는 DC 24V 5A입니다.</p></details>
+      <details><summary>프린팅 준비는 어떻게 하나요?</summary><p>배지 준비 → 프리바이오잉크 용해(36 °C, 24시간) → 바이오잉크 제조 → 진공으로 슬라이드 부착·잉크 주입 → 히팅 후 출력 순서입니다. 처음 도입할 때 함께 안내해 드립니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 문의 -->
+<section class="zn2-cta" aria-labelledby="zn2-cta-title">
+  <div class="zn2-wrap">
+    <p class="zn2-label zn2-rv">Contact</p>
+    <h2 class="zn2-h2 zn2-rv" id="zn2-cta-title">연구 조건부터 알려 주세요</h2>
+    <p class="zn2-desc zn2-rv" style="margin-left:auto;margin-right:auto">다루는 세포, 실험 목적, 필요한 샘플 수를 알려 주시면 맞는 소재와 구성을 안내해 드립니다.</p>
+    <div class="zn2-btns zn2-rv">
+      <a class="zn2-btn zn2-btn-or" href="/Contact_Us">문의하기</a>
+      <a class="zn2-btn zn2-btn-line" href="#" data-zn2-leaflet>리플렛 다운로드</a>
+    </div>
+    <p class="zn2-note zn2-rv">이미 사용 중이신가요? <a href="/AS">A/S 접수 →</a></p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('zn2'); if(!root) return;
+  /* 리플렛: 기존 /bioprinting 페이지의 리플렛 버튼 위젯 id 또는 직접 주소 */
+  var ZN2_LEAFLET='#ZENESIS_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  root.querySelectorAll('[data-zn2-leaflet]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(ZN2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
+      if(href) window.open(href,'_blank','noopener'); else location.href='/Contact_Us';
+    });
+  });
+  /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */
+  var bar=root.querySelector('.zn2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--zn2-top',h+'px'); } return h;
+  }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#zn2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'});
+    });
+  });
+  /* 나타나기 */
+  var rv=root.querySelectorAll('.zn2-rv');
+  if(!('IntersectionObserver' in window)){ rv.forEach(function(el){el.classList.add('is-in');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "ZENESIS",
+  "brand": {"@type": "Brand", "name": "CARIMATEC"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "description": "슬라이드 글라스에 직접 출력해 배양·관찰까지 잇는 무압력 DLP 바이오프린터. 세포 생존율 90% 이상(자체 평가 기준), 3분 이내 샘플 3,000개 출력, 385 nm 바이오 광학계.",
+  "image": "../img/zn/zenesis-front.png",
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "프린팅 방식", "value": "DLP · 흡착식 On Slide Glass"},
+    {"@type": "PropertyValue", "name": "출력 영역", "value": "75 × 25 × 100 mm (Slide Glass Type)"},
+    {"@type": "PropertyValue", "name": "해상도 · 픽셀 크기", "value": "Full HD DLP · 50 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께", "value": "25 – 150 µm"},
+    {"@type": "PropertyValue", "name": "엔진 광원", "value": "385 or 405 nm UV LED (기본 385 nm)"},
+    {"@type": "PropertyValue", "name": "작동 온도", "value": "RT ~ 50 °C"},
+    {"@type": "PropertyValue", "name": "살균", "value": "UV-C 260 nm"},
+    {"@type": "PropertyValue", "name": "크기", "value": "391 × 405 × 589 mm"},
+    {"@type": "PropertyValue", "name": "무게", "value": "18.5 kg"},
+    {"@type": "PropertyValue", "name": "전기 사양", "value": "DC 24V 5A"}
+  ]
+}
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+</body></html>
