@@ -15,7 +15,7 @@
     '/IML-16K': 'v2/iml-16k.html', '/IML': 'v2/iml-16k.html', '/78': 'v2/iml-16k.html',
     '/IML-16K-Ultra': 'v2/iml-16k-ultra.html', '/100': 'v2/iml-16k-ultra.html',
     '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
-    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html',
+    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html',
     '/': 'main-v7.html'
   };
   function route() {
@@ -34,7 +34,7 @@
       { title: '후처리 · 기타', items: [['CL 후경화기', 'v2/cl.html'], ['전체 제품 비교', SOON], ['핵심 기술', SOON]] }
     ] },
     { label: '소재', href: SOON, cols: [{ items: [['소재 포트폴리오', SOON], ['소재 호환 규칙', SOON]] }] },
-    { label: '소프트웨어', href: SOON, cols: [{ items: [['CARIMA Slicer V2', SOON], ['C-HUB V2 원격 모니터링', SOON]] }] },
+    { label: '소프트웨어', href: P('v2/software.html'), cols: [{ items: [['CARIMA Slicer V2', 'v2/software.html#sw2-slicer'], ['CHITUBOX Pro', 'v2/software.html#sw2-chitu']] }] },
     { label: '응용 분야', href: SOON, cols: [{ items: [['산업별 · 응용별', SOON], ['자주 묻는 질문', SOON]] }] },
     { label: '리소스', href: SOON, cols: [{ items: [['실적 · 사례', SOON], ['기술 가이드', SOON], ['뉴스 · 뉴스레터', SOON], ['용어 사전', SOON]] }] },
     { label: '회사소개', href: SOON, cols: [{ items: [['회사소개', SOON], ['CI · 로고', SOON]] }] }
