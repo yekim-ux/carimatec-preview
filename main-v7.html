@@ -26,7 +26,7 @@
          4 무엇을 만드시나요? 분야 6가지 → 맞는 장비
          5 NEWS: 왼쪽 제목 · 오른쪽 겹친 카드 넘기기 01 / 05     (is-soft: ISSOFT News 카드 덱)
          6 Trusted by 도입 기관 로고 흐름 (v6 그대로)
-         7 문의: 흩어진 사진 사이 가운데 문장 + contact 원형 버튼  (is-soft: 마지막 contact 화면)
+         7 문의: 왼쪽 문장 + 오른쪽 할 일 3가지(문의 · A/S · 소재)  (is-soft: 마지막 contact 화면)
          + 오른쪽 아래 회전 글자 "CONTACT" 떠 있는 버튼           (is-soft: ISSOFT CONTACT 원형 버튼)
      - 스크롤 연출(2·3)은 position:sticky 를 씁니다. 아임웹 섹션이 sticky 를 막으면
        스크립트가 알아채고 연출 없는 정지 화면으로 자동 전환합니다. 움직임 줄이기 설정에서도 정지 화면.
@@ -343,26 +343,34 @@
 @media (max-width:768px){.cmi-logo{width:140px;height:72px}.cmi-logo img{max-width:100px;max-height:36px}.cmi-trust{padding:88px 0 72px}}
 
 /* =====================================================================
-   7. 문의 — 흩어진 사진 + 가운데 문장
+   7. 문의 — 왼쪽 문장 + 오른쪽 할 일 3가지 (사진 없음)
    ===================================================================== */
-.cmi-ct{position:relative;min-height:max(var(--vh),760px);background:#fff;overflow:hidden;display:grid;place-items:center;padding:120px 0}
-.cmi-fl{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.12);will-change:transform,filter}
-.cmi-fl img{width:100%;height:100%;object-fit:cover}
-.cmi-ct-in{position:relative;z-index:2;text-align:center;padding:0 var(--gutter);max-width:880px}
+.cmi-ct{position:relative;background:#fff;padding:140px 0}
+.cmi-ct-wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:72px;align-items:center}
 .cmi-ct-in .cmi-eb{color:#C77D16;letter-spacing:.04em;text-transform:none;font-family:var(--ko);font-size:15px}
-.cmi-ct-in h2{font-size:clamp(30px,4.2vw,60px);font-weight:700;line-height:1.25;letter-spacing:-.03em;color:var(--black)}
+.cmi-ct-in h2{font-size:clamp(30px,3.8vw,56px);font-weight:700;line-height:1.25;letter-spacing:-.03em;color:var(--black)}
 .cmi-ct-in h2 span{display:block;color:#b9b6bb;transition:color .5s}
 .cmi-ct-in h2 span.is-lit{color:var(--black)}
-.cmi-ct-go{display:inline-flex;flex-direction:column;align-items:center;margin-top:48px;color:var(--black)}
-.cmi-ct-go b{font-family:var(--en);font-weight:600;font-size:15px;letter-spacing:.04em}
-.cmi-ct-go i{width:1px;height:64px;background:#cfcbd2;margin:14px 0}
-.cmi-ct-go span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff;box-shadow:0 0 0 10px rgba(94,42,132,.12);transition:transform .3s var(--ease),background .3s}
-.cmi-ct-go:hover span{transform:scale(1.08);background:var(--purple-h)}
-.cmi-ct-go svg{width:26px;height:26px}
-.cmi-ct-as{margin-top:28px;font-size:15px}
-.cmi-ct-as a{color:var(--purple);font-weight:600}
-.cmi-ct-as i{margin:0 10px;color:#ccc;font-style:normal}
-@media (max-width:768px){.cmi-fl.is-hide-mo{display:none}}
+.cmi-ct-txt{margin-top:22px;font-size:17px;color:#6b6670;max-width:520px}
+.cmi-ct-info{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;padding-top:24px;border-top:1px solid #e8e5ea;font-size:15px;color:#6b6670}
+.cmi-ct-info b{display:block;font-family:var(--en);font-size:12px;letter-spacing:.14em;color:var(--purple);margin-bottom:4px}
+.cmi-ct-info a{color:var(--black);font-weight:600}
+.cmi-ct-acts{display:grid;gap:14px}
+.cmi-ct-act{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 28px;border-radius:20px;border:1px solid #e8e5ea;background:#faf9fb;color:var(--black);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.cmi-ct-act:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:0 14px 32px rgba(94,42,132,.1)}
+.cmi-ct-act b{display:block;font-size:20px;font-weight:700}
+.cmi-ct-act small{display:block;font-size:14.5px;color:#6b6670;margin-top:4px}
+.cmi-ct-act span{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #d8d3dc;color:var(--purple);transition:background .3s,color .3s,border-color .3s}
+.cmi-ct-act svg{width:22px;height:22px}
+.cmi-ct-act:hover span{background:var(--purple);border-color:var(--purple);color:#fff}
+.cmi-ct-act.is-main{background:var(--purple);border-color:var(--purple);color:#fff;padding:34px 28px}
+.cmi-ct-act.is-main b{font-size:24px}
+.cmi-ct-act.is-main small{color:rgba(255,255,255,.75)}
+.cmi-ct-act.is-main span{width:64px;height:64px;background:#fff;border-color:#fff;color:var(--purple);box-shadow:0 0 0 8px rgba(255,255,255,.14)}
+.cmi-ct-act.is-main:hover{background:var(--purple-h);border-color:var(--purple-h)}
+.cmi-ct-act.is-main:hover span{background:#fff;color:var(--purple)}
+@media (max-width:1024px){.cmi-ct-wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:768px){.cmi-ct{padding:88px 0}.cmi-ct-act{padding:20px 20px}.cmi-ct-act.is-main{padding:26px 20px}.cmi-ct-act b{font-size:18px}.cmi-ct-act.is-main b{font-size:20px}}
 
 /* 떠 있는 원형 CONTACT 버튼 */
 .cmi-fab{position:fixed;right:24px;bottom:28px;z-index:900;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);
@@ -761,27 +769,21 @@
   </section>
 
   <!-- =================================================================
-       7. 문의 — 흩어진 사진 사이 가운데 문장 (스크롤하면 사진이 또렷해지고 천천히 움직임)
+       7. 문의 — 왼쪽 문장(스크롤하면 차례로 진해짐) + 오른쪽 문의하기 · A/S 접수 · 소재 주문
        ================================================================= -->
   <section class="cmi-ct" aria-labelledby="cmi-ct-title" data-ct>
-    <figure class="cmi-fl" data-fl="-.5" style="left:7%;top:10%;width:12vw;aspect-ratio:4/3"><img src="img/fd-dental.jpg" alt="" loading="lazy"></figure>
-    <figure class="cmi-fl" data-fl=".6"  style="left:30%;top:4%;width:9vw;aspect-ratio:4/3"><img src="img/fd-precision.jpg" alt="" loading="lazy"></figure>
-    <figure class="cmi-fl" data-fl="-.3" style="right:9%;top:12%;width:11vw;aspect-ratio:4/3"><img src="img/eq/hero-output.jpg" alt="" loading="lazy"></figure>
-    <figure class="cmi-fl" data-fl=".4"  style="left:2%;top:52%;width:14vw;aspect-ratio:4/3"><img src="img/fd-large.jpg" alt="" loading="lazy"></figure>
-    <figure class="cmi-fl" data-fl="-.6" style="right:3%;top:48%;width:13vw;aspect-ratio:4/3"><img src="img/fd-bio.jpg" alt="" loading="lazy"></figure>
-    <figure class="cmi-fl is-hide-mo" data-fl=".3" style="left:22%;bottom:6%;width:10vw;aspect-ratio:4/3"><img src="img/fd-ceramic.jpg" alt="" loading="lazy"></figure>
-    <figure class="cmi-fl is-hide-mo" data-fl="-.4" style="right:24%;bottom:4%;width:12vw;aspect-ratio:4/3"><img src="img/news-2026-10-16.jpg" alt="" loading="lazy"></figure>
-    <figure class="cmi-fl is-hide-mo" data-fl=".5" style="right:30%;top:3%;width:8vw;aspect-ratio:4/3"><img src="img/fd-material.jpg" alt="" loading="lazy"></figure>
-
-    <div class="cmi-ct-in">
-      <span class="cmi-eb">맞는 장비와 소재로 현장의 고민을 함께 풉니다.</span>
-      <h2 id="cmi-ct-title"><span>만들고 싶은 부품부터</span><span>캐리마텍과 함께 출력해 보세요.</span></h2>
-      <a class="cmi-ct-go" href="/Contact_Us">
-        <b>contact</b><i aria-hidden="true"></i>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <em class="cmi-sr">샘플 출력·데모 신청</em>
-      </a>
-      <p class="cmi-ct-as">이미 사용 중이신가요? <a href="/AS">A/S 접수 →</a><i>·</i><a href="/resin-materials">소재 주문 →</a></p>
+    <div class="cmi-ct-wrap">
+      <div class="cmi-ct-in">
+        <span class="cmi-eb">맞는 장비와 소재로 현장의 고민을 함께 풉니다.</span>
+        <h2 id="cmi-ct-title"><span>만들고 싶은 부품부터</span><span>캐리마텍과 함께</span><span>출력해 보세요.</span></h2>
+        <p class="cmi-ct-txt">도면이나 사진을 보내 주시면 담당자가 맞는 장비와 소재, 출력 방법을 안내해 드립니다.</p>
+        <div class="cmi-ct-info"><p><b>TEL</b><a href="tel:02-3663-8877">02-3663-8877</a></p><p><b>E-MAIL</b><a href="mailto:sales@carima.co.kr">sales@carima.co.kr</a></p></div>
+      </div>
+      <div class="cmi-ct-acts">
+        <a class="cmi-ct-act is-main" href="/Contact_Us"><div><b>문의하기</b><small>샘플 출력 · 데모 · 견적 문의</small></div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="cmi-ct-act" href="/AS"><div><b>A/S 접수</b><small>이미 사용 중인 장비의 점검 · 수리</small></div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="cmi-ct-act" href="/resin-materials"><div><b>소재 주문</b><small>장비에 맞는 전용 레진 찾기</small></div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
     </div>
   </section>
 
@@ -923,17 +925,10 @@
   intro.querySelectorAll('[data-count]').forEach(function(el){ var v = +el.getAttribute('data-count'); if(v > 2100) el.textContent = v.toLocaleString('en-US'); });
 
   /* ---------- 7. 문의: 사진 또렷해짐 + 천천히 움직임, 문장 차례로 진하게 ---------- */
-  var ct = root.querySelector('[data-ct]'), fls = ct.querySelectorAll('[data-fl]'), lines = ct.querySelectorAll('h2 span');
+  var ct = root.querySelector('[data-ct]'), lines = ct.querySelectorAll('h2 span');
   function drawCt(){
     var r = ct.getBoundingClientRect(), H = vh();
     var p = clamp((H - r.top) / (H + r.height));
-    var sharp = seg(p,.2,.5);
-    fls.forEach(function(f){
-      var k = +f.getAttribute('data-fl');
-      f.style.transform = 'translateY(' + (p - .5) * k * 240 + 'px)';
-      f.style.filter = 'blur(' + (1 - sharp) * 10 + 'px)';
-      f.style.opacity = .35 + sharp * .65;
-    });
     lines.forEach(function(l,i){ l.classList.toggle('is-lit', p > .3 + i * .08); });
   }
 
