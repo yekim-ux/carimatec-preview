@@ -12,8 +12,8 @@
        ② 리플렛: D4K2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
        ③ 출력 사례 3칸은 사진 확보 후 .d4k2-ph 를 <img> 로 교체
      - DM4K Ultra 주소는 v1과 같이 /82 (확정 전)
-     - 순서: 1 첫 화면 → 2 소재 지도(대표 구간) → 3 핵심 기술 3가지(TFF·히팅·광원) → 4 출력 사례
-             → 5 DM4K vs Ultra → 6 우리 작업에 맞나요? → 7 사양 + 크기 + 함께 쓰는 것 → 8 FAQ → 9 문의
+     - 순서: 1 첫 화면 → 2 소재 지도(대표 구간, 기술 설명 포함) → 3 출력 사례
+             → 4 DM4K vs Ultra → 5 우리 작업에 맞나요? → 6 사양 + 크기 + 함께 쓰는 것 → 7 FAQ → 8 문의
      ===================================================================== -->
 <div id="dm4k2">
 <style>
@@ -172,9 +172,9 @@
 /* DM4K 전용 */
 #dm4k2 .d4k2-note{font-size:13px;color:#777;margin-top:18px}
 /* 2 소재 지도 */
-#dm4k2 .d4k2-map{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-#dm4k2 .d4k2-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#dm4k2 .d4k2-tile{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:22px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);transition:border-color .25s,background .25s,transform .25s var(--ease)}
+#dm4k2 .d4k2-map{display:flex;flex-direction:column;gap:20px}
+#dm4k2 .d4k2-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#dm4k2 .d4k2-tile{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:22px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);transition:border-color .25s,background .25s,transform .25s var(--ease)}
 #dm4k2 .d4k2-tile:hover{border-color:rgba(235,32,10,.6);transform:translateY(-2px)}
 #dm4k2 .d4k2-tile b{font-size:22px;font-weight:700;line-height:1.3}
 #dm4k2 .d4k2-tile span{font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--sub);margin-top:6px}
@@ -184,7 +184,8 @@
 #dm4k2 .d4k2-tile-out{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-style:dashed;background:transparent}
 #dm4k2 .d4k2-tile-out b{font-size:16px}
 #dm4k2 .d4k2-tile-out span{margin:0;letter-spacing:0;font-family:var(--kr);font-size:14px;font-weight:600;color:var(--tint)}
-#dm4k2 .d4k2-mp{border-radius:22px;border:1.5px solid rgba(235,32,10,.5);background:var(--card);padding:30px}
+#dm4k2 .d4k2-mp{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;border-radius:22px;border:1.5px solid rgba(235,32,10,.5);background:var(--card);padding:32px 36px}
+#dm4k2 .d4k2-mp-r .d4k2-mp-k2{margin-top:0}
 #dm4k2 .d4k2-mp-k,#dm4k2 .d4k2-mp-k2{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--or);text-transform:uppercase}
 #dm4k2 .d4k2-mp-k2{font-family:var(--kr);letter-spacing:0;font-size:14px;color:var(--fg);margin-top:24px}
 #dm4k2 .d4k2-mp h3{font-size:32px;font-weight:700;margin-top:6px}
@@ -197,13 +198,6 @@
 #dm4k2 .d4k2-chips li.is-on b{color:var(--tint)}
 #dm4k2 .d4k2-chips span{font-size:14px;color:#cfcfcf}
 #dm4k2 .d4k2-map-foot{display:flex;justify-content:flex-end;margin-top:28px}
-/* 3 기술 */
-#dm4k2 .d4k2-techs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-#dm4k2 .d4k2-tech{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
-#dm4k2 .d4k2-tech-fig{background:#0d0d0d;border-radius:14px;padding:14px;margin-bottom:22px}
-#dm4k2 .d4k2-tech-fig svg{display:block;width:100%;height:auto}
-#dm4k2 .d4k2-tech h3{font-size:21px;font-weight:700;margin-top:8px;line-height:1.35}
-#dm4k2 .d4k2-tech p:not(.d4k2-op-k){font-size:15px;color:var(--sub);margin-top:12px}
 /* 4 출력 사례 */
 #dm4k2 .d4k2-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 #dm4k2 .d4k2-ph{aspect-ratio:4/3;border-radius:18px;border:1.5px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:14px;color:#666;background:#0d0d0d}
@@ -215,7 +209,7 @@
 #dm4k2 .d4k2-with span{display:block;font-size:12px;color:var(--sub)}
 #dm4k2 .d4k2-with b{display:block;font-size:15px;margin-top:4px}
 #dm4k2 .d4k2-cmp-foot{justify-content:flex-end}
-@media (max-width:1024px){#dm4k2 .d4k2-map,#dm4k2 .d4k2-techs{grid-template-columns:1fr}}
+@media (max-width:1024px){#dm4k2 .d4k2-tiles{grid-template-columns:1fr 1fr}#dm4k2 .d4k2-mp{grid-template-columns:1fr;gap:20px}}
 @media (max-width:768px){#dm4k2 .d4k2-cases,#dm4k2 .d4k2-with{grid-template-columns:1fr}#dm4k2 .d4k2-tile{min-height:110px;padding:18px}#dm4k2 .d4k2-tile b{font-size:18px}#dm4k2 .d4k2-tile-out{flex-direction:column;align-items:flex-start}#dm4k2 .d4k2-mp{padding:22px 18px}#dm4k2 .d4k2-chips li{grid-template-columns:1fr;gap:2px}}
 </style>
 
@@ -224,7 +218,7 @@
   <div class="d4k2-bar-in">
     <span class="d4k2-bar-name">DM4K</span>
     <nav class="d4k2-bar-nav" aria-label="DM4K 페이지 안 이동">
-      <a href="#d4k2-map">소재 지도</a><a href="#d4k2-tech">기술</a><a href="#d4k2-case">출력 사례</a><a href="#d4k2-cmp">비교</a><a href="#d4k2-fit">적합성</a><a href="#d4k2-spec">사양</a><a href="#d4k2-faq">FAQ</a>
+      <a href="#d4k2-map">소재 지도</a><a href="#d4k2-case">출력 사례</a><a href="#d4k2-cmp">비교</a><a href="#d4k2-fit">적합성</a><a href="#d4k2-spec">사양</a><a href="#d4k2-faq">FAQ</a>
     </nav>
     <a class="d4k2-bar-btn" href="/Contact_Us">문의하기</a>
   </div>
@@ -271,18 +265,22 @@
         <a class="d4k2-tile d4k2-tile-out" href="/82"><b>탄성 소재 대량 생산</b><span>→ DM4K Ultra가 맞습니다</span></a>
       </div>
       <div class="d4k2-mp" id="d4k2-mp" role="tabpanel" aria-live="polite">
+        <div class="d4k2-mp-l">
         <p class="d4k2-mp-k">선택한 소재</p>
         <h3 data-mo="name">세라믹</h3>
         <p class="d4k2-mp-need"><b>까다로운 점</b><span data-mo="need">점도가 높고 무거워, 층마다 고르게 펴지고 떨어지지 않아야 합니다.</span></p>
+        <p class="d4k2-note">소재별 출력 조건은 쓰려는 소재를 알려 주시면 함께 확인합니다.</p>
+        </div>
+        <div class="d4k2-mp-r">
         <p class="d4k2-mp-k2">DM4K가 받쳐 주는 장치</p>
         <ul class="d4k2-chips">
           <li data-c="heat"><b>히팅</b><span>소재를 최대 40 ℃까지 데워 점도를 낮춤</span></li>
-          <li data-c="tff"><b>TFF 무장력 필름</b><span>이형 에너지를 줄여 출력 안정성 향상</span></li>
+          <li data-c="tff"><b>TFF 무장력 필름</b><span>특허 필름 · 이형 에너지를 줄여 출력 안정성 향상</span></li>
           <li data-c="nm"><b>385 / 405 nm</b><span>소재 권장 파장에 맞춰 광원 선택</span></li>
           <li data-c="px"><b>4K · 65 µm</b><span>한 층을 한 번에, 정밀하게 경화</span></li>
           <li data-c="feed"><b>자동 공급</b><span>출력 중 소재가 모자라 멈추는 일 방지</span></li>
         </ul>
-        <p class="d4k2-note">소재별 출력 조건은 쓰려는 소재를 알려 주시면 함께 확인합니다.</p>
+        </div>
       </div>
     </div>
     <div class="d4k2-map-foot d4k2-rv">
@@ -291,38 +289,8 @@
   </div>
 </section>
 
-<!-- 3 핵심 기술 3가지 -->
-<section class="d4k2-sec d4k2-alt" id="d4k2-tech" aria-labelledby="d4k2-tech-title">
-  <div class="d4k2-wrap">
-    <div class="d4k2-head">
-      <p class="d4k2-label d4k2-rv">Key technology</p>
-      <h2 class="d4k2-h2 d4k2-rv" id="d4k2-tech-title">어려운 소재를 <em>안정적으로</em></h2>
-    </div>
-    <div class="d4k2-techs">
-      <article class="d4k2-tech d4k2-rv">
-        <div class="d4k2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="30" y="78" width="180" height="8" rx="3" fill="#444"/><path d="M60 78 v-6 M90 78 v-6 M120 78 v-6 M150 78 v-6 M180 78 v-6" stroke="#EB200A" stroke-width="3"/><rect x="50" y="36" width="140" height="30" rx="4" fill="rgba(235,32,10,.25)" stroke="#EB200A" stroke-width="2"/><path d="M120 30 V10 M112 18 L120 8 L128 18" fill="none" stroke="#bbb" stroke-width="2"/><text x="120" y="106" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">TENSION FREE FILM</text></svg></div>
-        <p class="d4k2-op-k">TFF · 특허</p>
-        <h3>무장력 필름</h3>
-        <p>한 층을 올릴 때 출력물과 필름이 떨어지는 힘(이형 에너지)을 줄여, 출력 안정성을 높입니다.</p>
-      </article>
-      <article class="d4k2-tech d4k2-rv">
-        <div class="d4k2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="40" y="40" width="160" height="56" rx="6" fill="rgba(235,32,10,.18)" stroke="#555" stroke-width="2"/><path d="M60 100 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#EB200A" stroke-width="3"/><text x="120" y="74" fill="#fff" font-size="22" font-weight="700" font-family="Montserrat" text-anchor="middle">40 ℃</text><text x="120" y="28" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">HEATING</text></svg></div>
-        <p class="d4k2-op-k">HEATING</p>
-        <h3>최대 40 ℃ 히팅</h3>
-        <p>소재 온도를 최대 40 ℃까지 데워, 점도가 높은 소재도 안정적으로 출력합니다.</p>
-      </article>
-      <article class="d4k2-tech d4k2-rv">
-        <div class="d4k2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="36" y="30" width="72" height="60" rx="8" fill="rgba(235,32,10,.3)" stroke="#EB200A" stroke-width="2"/><rect x="132" y="30" width="72" height="60" rx="8" fill="rgba(235,32,10,.12)" stroke="#777" stroke-width="2"/><text x="72" y="66" fill="#fff" font-size="18" font-weight="700" font-family="Montserrat" text-anchor="middle">385</text><text x="168" y="66" fill="#fff" font-size="18" font-weight="700" font-family="Montserrat" text-anchor="middle">405</text><text x="120" y="110" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">nm · UV LED</text></svg></div>
-        <p class="d4k2-op-k">385 / 405 nm</p>
-        <h3>소재에 맞춘 광원 선택</h3>
-        <p>쓰려는 소재에 맞춰 385 nm 또는 405 nm UV LED 광원을 고릅니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- 4 출력 사례 -->
-<section class="d4k2-sec" id="d4k2-case" aria-labelledby="d4k2-case-title">
+<section class="d4k2-sec d4k2-alt" id="d4k2-case" aria-labelledby="d4k2-case-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head">
       <p class="d4k2-label d4k2-rv">Application</p>
@@ -337,7 +305,7 @@
 </section>
 
 <!-- 5 DM4K vs DM4K Ultra -->
-<section class="d4k2-sec d4k2-alt" id="d4k2-cmp" aria-labelledby="d4k2-cmp-title">
+<section class="d4k2-sec" id="d4k2-cmp" aria-labelledby="d4k2-cmp-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head">
       <p class="d4k2-label d4k2-rv">Compare</p>
@@ -364,7 +332,7 @@
 </section>
 
 <!-- 6 우리 작업에 맞나요? -->
-<section class="d4k2-sec" id="d4k2-fit" aria-labelledby="d4k2-fit-title">
+<section class="d4k2-sec d4k2-alt" id="d4k2-fit" aria-labelledby="d4k2-fit-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head d4k2-center">
       <p class="d4k2-label d4k2-rv">Is it for you?</p>
@@ -403,7 +371,7 @@
 </section>
 
 <!-- 7 사양 + 실제 크기 + 함께 쓰는 것 -->
-<section class="d4k2-sec d4k2-alt" id="d4k2-spec" aria-labelledby="d4k2-spec-title">
+<section class="d4k2-sec" id="d4k2-spec" aria-labelledby="d4k2-spec-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head">
       <p class="d4k2-label d4k2-rv">Specification</p>
@@ -442,7 +410,7 @@
 </section>
 
 <!-- 8 자주 묻는 질문 -->
-<section class="d4k2-sec" id="d4k2-faq" aria-labelledby="d4k2-faq-title">
+<section class="d4k2-sec d4k2-alt" id="d4k2-faq" aria-labelledby="d4k2-faq-title">
   <div class="d4k2-wrap">
     <div class="d4k2-head d4k2-center">
       <p class="d4k2-label d4k2-rv">FAQ</p>
