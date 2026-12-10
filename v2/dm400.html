@@ -246,6 +246,26 @@
 @media (max-width:1024px){#dm400v2 .dm2-tl-steps{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:768px){#dm400v2 .dm2-tl{padding:24px 20px}#dm400v2 .dm2-with{grid-template-columns:1fr}#dm400v2 .dm2-seg button{padding:0 16px;font-size:14px}#dm400v2 .dm2-counts b{font-size:34px}#dm400v2 .dm2-race{padding:24px 20px}}
 @media (prefers-reduced-motion:reduce){#dm400v2 .dm2-tl-bar i,#dm400v2 .dm2-race-track i{transform:none;transition:none}}
+/* 생산 라인: 장비별 작업 */
+#dm400v2 .dm2-line-img{background:#fff;margin-bottom:16px}
+#dm400v2 .dm2-stage{position:relative;max-width:900px;margin:0 auto}
+#dm400v2 .dm2-stage img{display:block;width:100%;height:auto;max-height:none}
+#dm400v2 .dm2-zone{position:absolute;top:2%;bottom:2%;padding:0;border:2px solid transparent;border-radius:14px;background:transparent;cursor:pointer;transition:background .35s,border-color .35s,box-shadow .35s}
+#dm400v2 .dm2-zone:not(.is-on){background:rgba(255,255,255,.38)}
+#dm400v2 .dm2-zone.is-on{border-color:var(--or);background:rgba(232,20,31,.06);box-shadow:0 0 0 5px rgba(232,20,31,.12)}
+#dm400v2 .dm2-zone span{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 12px 6px 6px;border-radius:999px;background:#111;color:#fff;font-size:13px;font-weight:700;transition:background .35s}
+#dm400v2 .dm2-zone i,#dm400v2 .dm2-zlist i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);font-family:var(--en);font-style:normal;font-size:12px;font-weight:700}
+#dm400v2 .dm2-zone.is-on span{background:var(--or)}
+#dm400v2 .dm2-zlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:40px}
+#dm400v2 .dm2-zlist button{display:block;width:100%;height:100%;text-align:left;font:inherit;color:var(--fg);padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .3s,background .3s}
+#dm400v2 .dm2-zlist button.is-on{border-color:var(--or);background:rgba(232,20,31,.08)}
+#dm400v2 .dm2-zlist small{display:block;font-size:13px;color:var(--sub)}
+#dm400v2 .dm2-zlist b{display:flex;align-items:center;gap:8px;font-size:19px;margin-top:8px}
+#dm400v2 .dm2-zlist button.is-on i{background:var(--or)}
+#dm400v2 .dm2-zlist p{font-size:14px;line-height:1.6;color:#d4d4d4;margin-top:8px}
+#dm400v2 .dm2-zlist em{display:inline-block;font-style:normal;font-family:var(--en);font-size:13px;font-weight:700;color:var(--or);margin-top:10px}
+#dm400v2 .dm2-tl-steps li.is-on b{color:var(--or)}
+@media (max-width:768px){#dm400v2 .dm2-zlist{grid-template-columns:1fr}#dm400v2 .dm2-zone span{font-size:11px;padding:4px 8px 4px 4px;bottom:6px}#dm400v2 .dm2-zone i{width:18px;height:18px;font-size:10px}#dm400v2 .dm2-zone{border-radius:8px}}
 </style>
 
 <!-- 상단 고정 띠 -->
@@ -290,20 +310,30 @@
     <div class="dm2-head">
       <p class="dm2-label dm2-rv">Production line</p>
       <h2 class="dm2-h2 dm2-rv" id="dm2-line-title">출력부터 수집까지,<br><em>24시간 연속 생산</em></h2>
-      <p class="dm2-desc dm2-rv">자동 후처리 장치(옵션)와 연결하면 제거·세척·경화·건조·수집을 사람 손 없이 이어 갑니다. 아래는 치아 모델 50개를 한 번 출력할 때의 흐름입니다.</p>
+      <p class="dm2-desc dm2-rv">자동 후처리 장치(옵션)와 연결하면 제거·세척·경화·건조·수집을 사람 손 없이 이어 갑니다. 사진의 장비를 누르면 어디서 어떤 작업을 하는지 볼 수 있습니다.</p>
     </div>
-    <div class="dm2-line-img dm2-rv"><img src="../img/dm400/dm400-automation.png" alt="DM400 프린터와 자동 후처리·수집 장치가 연결된 자동화 라인" loading="lazy"></div>
+    <div class="dm2-line-img dm2-rv"><div class="dm2-stage">
+        <img src="../img/dm400/dm400-automation.png" alt="왼쪽부터 DM400 프린터, 자동 후처리 장치, 건조·수집 장치가 연결된 자동화 라인" loading="lazy">
+        <button type="button" class="dm2-zone" data-z="0" style="left:0;width:47.5%" aria-pressed="false" aria-label="1단계 출력 · 제거 보기"><span><i>1</i>출력 · 제거</span></button>
+        <button type="button" class="dm2-zone" data-z="1" style="left:47.5%;width:21.5%" aria-pressed="false" aria-label="2단계 세척 · 경화 보기"><span><i>2</i>세척 · 경화</span></button>
+        <button type="button" class="dm2-zone" data-z="2" style="left:69%;width:30%" aria-pressed="false" aria-label="3단계 건조 · 수집 보기"><span><i>3</i>건조 · 수집</span></button>
+    </div></div>
+    <ol class="dm2-zlist dm2-rv" aria-label="장비별 작업">
+      <li><button type="button" data-z="0" aria-pressed="false"><small>왼쪽 장비 · DM400 프린터</small><b><i>1</i>출력 → 제거</b><p>치아 모델 50개를 한 번에 출력하고, 다 된 출력물을 조형판에서 떼어 냅니다.</p><em>100분 + 5분</em></button></li>
+      <li><button type="button" data-z="1" aria-pressed="false"><small>가운데 장비 · 자동 후처리</small><b><i>2</i>세척 → 수중 경화</b><p>남은 레진을 씻어 내고, 물속에서 UV로 단단하게 굳힙니다.</p><em>10분 + 15분</em></button></li>
+      <li><button type="button" data-z="2" aria-pressed="false"><small>오른쪽 장비 · 건조 · 수집</small><b><i>3</i>건조 → 수집</b><p>물기를 말린 출력물을 수집함에 차례로 모아 둡니다.</p><em>5분 + 1분</em></button></li>
+    </ol>
     <div class="dm2-tl dm2-rv" role="list" aria-label="1회 생산 흐름, 단위 분">
       <div class="dm2-tl-bar" aria-hidden="true">
         <i style="--m:100" class="is-print"></i><i style="--m:5"></i><i style="--m:10"></i><i style="--m:15"></i><i style="--m:5"></i><i style="--m:1"></i>
       </div>
       <ol class="dm2-tl-steps">
-        <li role="listitem" style="--m:100" class="is-print"><b>100<small>분</small></b><span>출력</span><em>DM400</em></li>
-        <li role="listitem" style="--m:5"><b>5</b><span>제거</span></li>
-        <li role="listitem" style="--m:10"><b>10</b><span>세척</span></li>
-        <li role="listitem" style="--m:15"><b>15</b><span>수중 경화</span></li>
-        <li role="listitem" style="--m:5"><b>5</b><span>건조</span></li>
-        <li role="listitem" style="--m:1"><b>1</b><span>수집</span></li>
+        <li role="listitem" style="--m:100" class="is-print" data-z="0"><b>100<small>분</small></b><span>출력</span><em>DM400</em></li>
+        <li role="listitem" style="--m:5" data-z="0"><b>5</b><span>제거</span></li>
+        <li role="listitem" style="--m:10" data-z="1"><b>10</b><span>세척</span></li>
+        <li role="listitem" style="--m:15" data-z="1"><b>15</b><span>수중 경화</span></li>
+        <li role="listitem" style="--m:5" data-z="2"><b>5</b><span>건조</span></li>
+        <li role="listitem" style="--m:1" data-z="2"><b>1</b><span>수집</span></li>
       </ol>
       <div class="dm2-tl-sum">
         <div><b>136<small>분</small></b><span>1회 전체 흐름</span></div>
@@ -364,10 +394,10 @@
     </div>
     <div class="dm2-techs">
       <article class="dm2-tech dm2-rv">
-        <div class="dm2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="20" y="30" width="120" height="70" rx="6" fill="rgba(232,20,31,.22)" stroke="#E8141F" stroke-width="2"/><rect x="100" y="30" width="120" height="70" rx="6" fill="rgba(232,20,31,.22)" stroke="#E8141F" stroke-width="2"/><rect x="100" y="30" width="40" height="70" fill="rgba(232,20,31,.45)"/><text x="80" y="22" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">ENGINE A</text><text x="160" y="22" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">ENGINE B</text></svg></div>
+        <div class="dm2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="20" y="30" width="100" height="70" rx="6" fill="rgba(232,20,31,.22)" stroke="#E8141F" stroke-width="2"/><rect x="122" y="30" width="100" height="70" rx="6" fill="rgba(232,20,31,.22)" stroke="#E8141F" stroke-width="2"/><path d="M121 24 V106" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><text x="70" y="22" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">ENGINE A</text><text x="172" y="22" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">ENGINE B</text></svg></div>
         <p class="dm2-op-k">S-BAT</p>
         <h3>다중 엔진 정렬</h3>
-        <p>여러 DLP 엔진의 경계를 정밀하게 정렬·중첩해 이음매 없는 대면적 조사면을 만들고, 안쪽과 바깥쪽 모두 고른 광량을 유지합니다.</p>
+        <p>여러 DLP 엔진이 맡은 영역의 경계를 정밀하게 맞붙여 이음매 없는 대면적 조사면을 만들고, 안쪽과 바깥쪽 모두 고른 광량을 유지합니다.</p>
       </article>
       <article class="dm2-tech dm2-rv">
         <div class="dm2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="30" y="20" width="180" height="90" rx="6" fill="none" stroke="#555" stroke-width="2"/><rect x="30" y="20" width="90" height="90" fill="rgba(232,20,31,.18)"/><rect x="120" y="20" width="90" height="90" fill="rgba(232,20,31,.3)"/><text x="75" y="70" fill="#fff" font-size="20" font-weight="700" font-family="Montserrat" text-anchor="middle">4K</text><text x="165" y="70" fill="#fff" font-size="20" font-weight="700" font-family="Montserrat" text-anchor="middle">4K</text></svg></div>
@@ -507,7 +537,7 @@
     <div class="dm2-faq dm2-rv">
       <details><summary>자동 후처리 장치는 기본으로 들어 있나요?</summary><p>옵션입니다. 연결하면 제거 · 세척 · 수중 경화 · 건조 · 수집까지 사람 손 없이 이어집니다. 필요한 공정만 상담 때 정하시면 됩니다.</p></details>
       <details><summary>하루 600개는 어떤 기준인가요?</summary><p>치과 전용 구성(H200)으로 투명 교정장치 몰드를 생산할 때의 기준입니다. 1회 출력에 치아 모델 50개를 만들고, 자동 후처리 장치와 연결해 연속 운영하는 경우입니다.</p></details>
-      <details><summary>치과가 아니어도 쓸 수 있나요?</summary><p>네. 420 × 380 × 400 mm 대면적과 하향식 구조로 드론 프레임, 비행기 팔걸이, 안경, 엔진 커버 같은 산업 부품을 출력합니다.</p></details>
+      <details><summary>자동 생산 라인을 치아 몰드가 아닌 부품에도 쓸 수 있나요?</summary><p>자동 후처리 라인은 치아 몰드 생산을 기준으로 구성되어 있어, 다른 부품에 쓰려면 형상과 소재에 맞는지 검증이 필요합니다. 자동으로 생산하려는 부품이 있으면 문의해 주세요. 함께 확인해 드립니다.</p></details>
       <details><summary>어떤 소재를 쓸 수 있나요?</summary><p>Rubber-Like, 실리콘 등 점도가 높은 소재와 고강도·내열 소재를 쓸 수 있습니다. 쓰려는 소재를 알려 주시면 함께 확인해 드립니다.</p></details>
       <details><summary>설치하려면 공간이 얼마나 필요한가요?</summary><p>장비 크기는 1,010 × 1,134 × 1,930 mm, 무게는 1,000 kg입니다. 자동 후처리 장치를 붙이면 공간이 더 필요하니 상담 때 배치를 함께 봅니다.</p></details>
       <details><summary>어떤 소프트웨어로 출력하나요?</summary><p>CARIMA Slicer V2를 쓰고, ChituBox Pro는 옵션입니다.</p></details>
@@ -568,6 +598,13 @@
     t.addEventListener('click',function(){sel(t);});
     t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; sel(n); n.focus(); e.preventDefault(); } });
   });
+  /* 생산 라인: 장비별 작업 (누르면 해당 장비 강조, 보는 동안 자동으로 넘어감) */
+  var zs=[].slice.call(root.querySelectorAll('[data-z]')), zcur=0, zuser=false, ztimer=null;
+  function zset(n){ zcur=n; zs.forEach(function(el){ var on=+el.getAttribute('data-z')===n; el.classList.toggle('is-on',on); if(el.tagName==='BUTTON') el.setAttribute('aria-pressed',on); }); }
+  zs.forEach(function(el){ if(el.tagName==='BUTTON') el.addEventListener('click',function(){ zuser=true; clearInterval(ztimer); zset(+el.getAttribute('data-z')); }); });
+  var stage=root.querySelector('.dm2-stage'), still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(stage&&!still&&'IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ clearInterval(ztimer); if(e.isIntersecting&&!zuser) ztimer=setInterval(function(){ zset((zcur+1)%3); },3200); }); },{threshold:.4}).observe(stage); }
+  zset(0);
   /* 나타나기 */
   var rv=root.querySelectorAll('.dm2-rv');
   if(!('IntersectionObserver' in window)){ rv.forEach(function(el){el.classList.add('is-in');}); return; }

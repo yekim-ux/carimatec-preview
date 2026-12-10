@@ -237,6 +237,24 @@
   #zn2 .zn2-mat{grid-template-columns:110px 1fr;gap:16px;padding:18px}#zn2 .zn2-mat img{height:110px}#zn2 .zn2-mat h3{font-size:18px}
   #zn2 .zn2-tech{padding:24px 20px}#zn2 .zn2-apps{grid-template-columns:1fr 1fr;gap:10px}
 }
+/* 사람이 직접 할 때 vs ZENESIS */
+#zn2 .zn2-vs{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+#zn2 .zn2-vs-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
+#zn2 .zn2-vs-row>*{padding:18px 22px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;margin:0}
+#zn2 .zn2-vs-hd>*{border-top:0;font-size:16px}
+#zn2 .zn2-vs-row>span{font-weight:700}
+#zn2 .zn2-vs-row>p{color:var(--sub)}
+#zn2 .zn2-vs .is-me{background:var(--pale);color:var(--fg)}
+#zn2 .zn2-vs-hd .is-me{color:var(--or)}
+#zn2 .zn2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* 워크플로우 */
+#zn2 .zn2-wf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#zn2 .zn2-wf-ph{aspect-ratio:4/3;border-radius:14px;border:1.5px dashed #c5ccc9;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8a948f;background:var(--card);margin-bottom:14px}
+#zn2 .zn2-wf i{display:block;font-family:var(--en);font-style:normal;font-size:13px;font-weight:800;color:var(--or)}
+#zn2 .zn2-wf b{display:block;font-size:16px;margin-top:4px}
+#zn2 .zn2-wf span{display:block;font-size:14px;line-height:1.55;color:var(--sub);margin-top:6px}
+@media (max-width:1024px){#zn2 .zn2-wf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:768px){#zn2 .zn2-vs-row{grid-template-columns:1fr 1fr}#zn2 .zn2-vs-row>span{grid-column:1/-1;padding-bottom:0;background:var(--bg2)}#zn2 .zn2-vs-hd>span{display:none}#zn2 .zn2-vs-row>p{border-top:0;font-size:14px;padding:12px 14px}#zn2 .zn2-vs-row>span{padding:12px 14px 8px}#zn2 .zn2-wf{grid-template-columns:1fr 1fr}}
 </style>
 
 <!-- 상단 고정 띠 -->
@@ -244,7 +262,7 @@
   <div class="zn2-bar-in">
     <span class="zn2-bar-name">ZENESIS</span>
     <nav class="zn2-bar-nav" aria-label="ZENESIS 페이지 안 이동">
-      <a href="#zn2-flow">On-Slide</a><a href="#zn2-tech">핵심 기술</a><a href="#zn2-mat">소재</a><a href="#zn2-app">연구 응용</a><a href="#zn2-fit">적합성</a><a href="#zn2-spec">사양</a><a href="#zn2-faq">FAQ</a>
+      <a href="#zn2-flow">On-Slide</a><a href="#zn2-wf">워크플로우</a><a href="#zn2-tech">핵심 기술</a><a href="#zn2-mat">소재</a><a href="#zn2-app">연구 응용</a><a href="#zn2-fit">적합성</a><a href="#zn2-spec">사양</a><a href="#zn2-faq">FAQ</a>
     </nav>
     <a class="zn2-bar-btn" href="/Contact_Us">문의하기</a>
   </div>
@@ -279,38 +297,34 @@
   <div class="zn2-wrap">
     <div class="zn2-head">
       <p class="zn2-label zn2-rv">Direct printing on slide glass</p>
-      <h2 class="zn2-h2 zn2-rv" id="zn2-flow-title">떼어 내지 않고, <em>그대로 봅니다</em></h2>
-      <p class="zn2-desc zn2-rv">압력을 가하지 않는 DLP 방식으로 슬라이드 글라스 위에 직접 출력합니다. 출력물을 떼어 옮기는 과정이 사라집니다.</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-flow-title">손으로 하던 일을,<br><em>슬라이드 위에 바로</em></h2>
+      <p class="zn2-desc zn2-rv">압력을 가하지 않는 DLP 방식으로 슬라이드 글라스 위에 직접 출력합니다. 사람이 피펫으로 하나씩 만들 때와 비교해 보세요.</p>
     </div>
-    <div class="zn2-flow zn2-rv" role="table" aria-label="일반 출력과 ZENESIS 출력 단계 비교">
-      <div class="zn2-flow-row" role="row">
-        <div class="zn2-flow-k" role="rowheader"><b>일반 출력</b><span>5단계</span></div>
-        <div class="zn2-fs" role="cell"><i>1</i>출력</div>
-        <div class="zn2-fs is-extra" role="cell"><i>2</i>떼어 내기</div>
-        <div class="zn2-fs is-extra" role="cell"><i>3</i>다른 용기로 옮기기</div>
-        <div class="zn2-fs" role="cell"><i>4</i>배양</div>
-        <div class="zn2-fs" role="cell"><i>5</i>관찰</div>
-      </div>
-      <div class="zn2-flow-row is-me" role="row">
-        <div class="zn2-flow-k" role="rowheader"><b>ZENESIS</b><span>3단계 · 같은 슬라이드</span></div>
-        <div class="zn2-fs" role="cell"><svg viewBox="0 0 60 24" aria-hidden="true"><rect x="1" y="6" width="58" height="12" rx="2"/><path d="M22 6 v-4 h16 v4"/></svg><i>1</i>출력</div>
-        <div class="zn2-fs is-skip" role="cell" aria-label="떼어 내기 필요 없음"><span>필요 없음</span></div>
-        <div class="zn2-fs is-skip" role="cell" aria-label="옮기기 필요 없음"><span>필요 없음</span></div>
-        <div class="zn2-fs" role="cell"><svg viewBox="0 0 60 24" aria-hidden="true"><rect x="1" y="6" width="58" height="12" rx="2"/><circle cx="24" cy="12" r="3"/><circle cx="34" cy="12" r="3"/></svg><i>2</i>배양</div>
-        <div class="zn2-fs" role="cell"><svg viewBox="0 0 60 24" aria-hidden="true"><rect x="1" y="6" width="58" height="12" rx="2"/><circle cx="30" cy="12" r="8" fill="none"/></svg><i>3</i>관찰</div>
-      </div>
+    <div class="zn2-vs zn2-rv" role="table" aria-label="사람이 직접 만들 때와 ZENESIS로 출력할 때 비교">
+      <div class="zn2-vs-row zn2-vs-hd" role="row"><span role="columnheader"><span class="zn2-sr">항목</span></span><b role="columnheader">사람이 직접 할 때</b><b role="columnheader" class="is-me">ZENESIS</b></div>
+      <div class="zn2-vs-row" role="row"><span role="rowheader">모양</span><p role="cell">피펫으로 하나씩 떨어뜨려 만들어, 모양과 양이 작업자마다 달라집니다.</p><p role="cell" class="is-me">설계한 패턴 그대로 50 µm 픽셀로 출력합니다.</p></div>
+      <div class="zn2-vs-row" role="row"><span role="rowheader">반복</span><p role="cell">같은 실험을 다시 하면 결과가 조금씩 달라집니다.</p><p role="cell" class="is-me">같은 데이터로 몇 번이고 똑같이 출력합니다.</p></div>
+      <div class="zn2-vs-row" role="row"><span role="rowheader">개수 · 시간</span><p role="cell">샘플을 하나씩 만들어 시간이 오래 걸립니다.</p><p role="cell" class="is-me">3분 이내에 샘플 3,000개를 출력합니다.</p></div>
+      <div class="zn2-vs-row" role="row"><span role="rowheader">세포</span><p role="cell">손이 자주 닿아 오염·손상 위험이 커집니다.</p><p role="cell" class="is-me">압력을 가하지 않아 세포 생존율 90% 이상을 유지합니다 (자체 평가 기준).</p></div>
     </div>
-    <p class="zn2-flow-sum zn2-rv"><b>5단계 → 3단계</b>떼어 내기·옮기기 없이, 출력한 슬라이드 그대로 배양하고 현미경으로 관찰합니다.</p>
-    <details class="zn2-proto zn2-rv">
-      <summary>실제 프린팅 준비 순서 5단계 보기</summary>
-      <ol>
-        <li><i>01</i><b>세포 배양 배지 준비</b><span>페놀 레드가 없는 배지 3 ml 소분</span></li>
-        <li><i>02</i><b>프리바이오잉크 용해</b><span>EZ-preBioink Pack을 36 °C 워터배스에서 24시간</span></li>
-        <li><i>03</i><b>바이오잉크 제조</b><span>세포를 원심분리하고 펠렛에 프리바이오잉크 첨가</span></li>
-        <li><i>04</i><b>장비 세팅</b><span>진공으로 슬라이드를 부착하고 VAT에 잉크 주입</span></li>
-        <li><i>05</i><b>프린팅</b><span>히팅 후 잉크와 출력 데이터를 골라 출력</span></li>
-      </ol>
-    </details>
+    <p class="zn2-flow-sum zn2-rv"><b>출력한 슬라이드 그대로</b>떼어 내거나 옮기지 않고, 그대로 배양하고 현미경으로 관찰합니다.</p>
+  </div>
+</section>
+
+<!-- 워크플로우 (이미지는 받는 대로 .zn2-wf-ph 를 <img> 로 교체) -->
+<section class="zn2-sec zn2-alt" id="zn2-wf" aria-labelledby="zn2-wf-title">
+  <div class="zn2-wrap">
+    <div class="zn2-head">
+      <p class="zn2-label zn2-rv">Workflow</p>
+      <h2 class="zn2-h2 zn2-rv" id="zn2-wf-title">프린팅까지, <em>5단계</em></h2>
+    </div>
+    <ol class="zn2-wf">
+      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>01</i><b>세포 배양 배지 준비</b><span>페놀 레드가 없는 배지 3 ml 소분</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>02</i><b>프리바이오잉크 용해</b><span>EZ-preBioink Pack을 36 °C 워터배스에서 24시간</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>03</i><b>바이오잉크 제조</b><span>세포를 원심분리하고 펠렛에 프리바이오잉크 첨가</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>04</i><b>장비 세팅</b><span>진공으로 슬라이드를 부착하고 VAT에 잉크 주입</span></li>
+      <li class="zn2-rv"><div class="zn2-wf-ph" aria-hidden="true">이미지 준비 중</div><i>05</i><b>프린팅</b><span>히팅 후 잉크와 출력 데이터를 골라 출력</span></li>
+    </ol>
   </div>
 </section>
 
@@ -350,7 +364,7 @@
     <div class="zn2-head">
       <p class="zn2-label zn2-rv">Materials</p>
       <h2 class="zn2-h2 zn2-rv" id="zn2-mat-title">전용 바이오잉크와, <em>슬라이드 글라스</em></h2>
-      <p class="zn2-desc zn2-rv">기본 소재는 EZ-preBioink Pack과 PSG Slide Glass입니다. 오픈 소재 방식이라 다른 바이오잉크도 쓸 수 있습니다.</p>
+      <p class="zn2-desc zn2-rv">기본 소재는 EZ-preBioink Pack과 PSG Slide Glass입니다.</p>
     </div>
     <div class="zn2-mats">
       <div class="zn2-mat zn2-rv"><img src="../img/zn/ez-prebioink-pack.png" alt="EZ-preBioink Pack 프리바이오잉크 패키지" loading="lazy"><div><span>PRE-BIOINK</span><h3>EZ-preBioink Pack</h3><p>오염 차단 · 신속한 실험 준비</p></div></div>
@@ -460,7 +474,6 @@
       <details><summary>슬라이드 글라스에 직접 출력하면 무엇이 좋나요?</summary><p>출력물을 떼어 내 다른 용기로 옮기는 과정이 없어, 출력한 슬라이드 그대로 배양하고 현미경으로 관찰할 수 있습니다. 일반 출력의 5단계가 3단계로 줄어듭니다.</p></details>
       <details><summary>세포 생존율은 어느 정도인가요?</summary><p>자체 평가 기준으로 출력 후 세포 생존율 90% 이상입니다. 세포 종류와 실험 조건에 따라 다를 수 있습니다.</p></details>
       <details><summary>얼마나 빨리 출력하나요?</summary><p>3분 이내에 샘플 3,000개를 출력할 수 있습니다(종합브로셔 기준).</p></details>
-      <details><summary>어떤 바이오잉크를 쓸 수 있나요?</summary><p>기본 소재는 EZ-preBioink Pack이고, 오픈 소재 방식이라 다른 바이오잉크도 쓸 수 있습니다. 쓰려는 잉크는 상담 때 알려 주세요.</p></details>
       <details><summary>광원은 어떤 것을 쓰나요?</summary><p>기본은 385 nm UV LED이고 405 nm를 선택할 수 있습니다.</p></details>
       <details><summary>설치 공간은 얼마나 필요한가요?</summary><p>391 × 405 × 589 mm, 18.5 kg으로 실험대 위에 올려 쓸 수 있습니다. 전기는 DC 24V 5A입니다.</p></details>
       <details><summary>프린팅 준비는 어떻게 하나요?</summary><p>배지 준비 → 프리바이오잉크 용해(36 °C, 24시간) → 바이오잉크 제조 → 진공으로 슬라이드 부착·잉크 주입 → 히팅 후 출력 순서입니다. 처음 도입할 때 함께 안내해 드립니다.</p></details>

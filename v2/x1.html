@@ -10,7 +10,7 @@
      - 적용 전 할 일
        ① img/… 사진(x1-front-v2 1장 + scale 1장)을 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함)
        ② 리플렛: X1V_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
-       ③ 출력 사례 5칸은 사진 확보 후 .x1v-ph 를 <img> 로 교체
+       ③ 출력 사례 5칸: 종합브로셔(2026.10) 사진 사용
      - v1에서 살린 것: C-CAT/일반 단계 비교(3~5단계 생략), A4 크기 비교 상자, 출력 사례 수량·시간, 소재 5종, 작업 흐름
      - 순서: 1 첫 화면 → 2 속도 비교(대표 구간, 높이 계산기) → 3 출력 크기 → 4 출력 사례 → 5 소재
              → 6 산업용 3종 비교 → 7 우리 작업에 맞나요? → 8 사양 + 실제 크기 + 작업 흐름 → 9 FAQ(설치 포함) → 10 문의
@@ -251,6 +251,10 @@
 #x1v2 .x1v-flow a{color:var(--tint)}
 @media (max-width:1024px){#x1v2 .x1v-race{grid-template-columns:1fr}#x1v2 .x1v-calc,#x1v2 .x1v-vol{grid-template-columns:1fr;gap:24px}#x1v2 .x1v-cases{grid-template-columns:repeat(3,1fr)}#x1v2 .x1v-mats{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:768px){#x1v2 .x1v-lane{grid-template-columns:110px 1fr;padding:18px;gap:14px}#x1v2 .x1v-steps li{font-size:13px;padding:5px 6px}#x1v2 .x1v-gain{grid-template-columns:1fr}#x1v2 .x1v-gain li+li{border-left:0;border-top:1px solid var(--line)}#x1v2 .x1v-calc{padding:22px 18px}#x1v2 .x1v-calc-out b{font-size:36px}#x1v2 .x1v-cases,#x1v2 .x1v-mats{grid-template-columns:1fr 1fr}#x1v2 .x1v-flow{grid-template-columns:1fr 1fr}#x1v2 .x1v-dims{gap:8px}#x1v2 .x1v-dims li{padding:14px 12px;min-width:0}#x1v2 .x1v-dims b{font-size:22px}#x1v2 .x1v-dims small{font-size:11px}}
+#x1v2 .x1v-top{margin-top:28px;padding:18px 18px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);max-width:420px}
+#x1v2 .x1v-top svg{display:block;width:100%;height:auto}
+#x1v2 .x1v-top figcaption{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sub);text-align:center;margin-top:4px}
+#x1v2 .x1v-cimg{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:#000}
 </style>
 
 <!-- 상단 고정 띠 -->
@@ -351,24 +355,34 @@
     <div>
       <p class="x1v-label x1v-rv">Build Volume</p>
       <h2 class="x1v-h2 x1v-rv" id="x1v-vol-title">이 크기까지, <em>한 번에.</em></h2>
-      <p class="x1v-desc x1v-rv">바닥에 가로로 놓은 A4 용지와 비교해 보세요. 높이는 50 cm까지 올라갑니다.</p>
+      <p class="x1v-desc x1v-rv">높이는 50 cm까지 올라갑니다. 아래는 위에서 본 조형판에 A4 용지를 올려 본 모습입니다.</p>
       <ul class="x1v-dims x1v-rv">
         <li><span>W</span><b>330</b><small>mm</small></li>
         <li><span>D</span><b>300</b><small>mm</small></li>
         <li><span>H</span><b>500</b><small>mm</small></li>
       </ul>
+      <figure class="x1v-top x1v-rv">
+        <svg viewBox="0 0 300 250" role="img" aria-labelledby="x1v-topt">
+          <title id="x1v-topt">위에서 본 X1 조형판(330 × 300 mm)과 A4 용지(297 × 210 mm) 크기 비교</title>
+          <rect x="52" y="16" width="198" height="180" rx="3" fill="rgba(217,58,58,.08)" stroke="#D93A3A" stroke-width="1.5"/>
+          <rect x="61.9" y="43" width="178.2" height="126" fill="#f5f5f7" opacity=".92"/>
+          <text x="151" y="104" text-anchor="middle" class="x1v-svgt x1v-svgt-dk">A4</text>
+          <text x="151" y="124" text-anchor="middle" class="x1v-svgt" style="fill:#666">297 × 210 mm</text>
+          <text x="151" y="218" text-anchor="middle" class="x1v-svgt">W 330 mm</text>
+          <text x="34" y="106" text-anchor="middle" class="x1v-svgt" transform="rotate(-90 34 106)">D 300 mm</text>
+        </svg>
+        <figcaption>TOP VIEW · 위에서 본 조형판</figcaption>
+      </figure>
     </div>
     <figure class="x1v-box x1v-rv">
       <svg viewBox="0 0 360 380" role="img" aria-labelledby="x1v-boxt">
-        <title id="x1v-boxt">X1 출력 영역 330 × 300 × 500 mm 상자와 바닥에 가로로 놓인 A4 용지(297 × 210 mm) 크기 비교</title>
+        <title id="x1v-boxt">X1 출력 영역 330 × 300 × 500 mm 상자</title>
         <g fill="none" stroke-width="1.5">
           <path d="M60 340 L241 340 L312 299 L131 299 Z" fill="rgba(217,58,58,.08)" stroke="#555"/>
           <path d="M131 299 V24 M131 24 H312 V299" stroke="#444" stroke-dasharray="4 4"/>
           <path d="M60 340 V65 H241 V340 M241 65 L312 24 M60 65 L131 24" stroke="#D93A3A"/>
           <path d="M241 340 L312 299 V24" stroke="#D93A3A"/>
         </g>
-        <path d="M79.8 333.8 L242.7 333.8 L292.6 305 L129.7 305 Z" fill="#f5f5f7" opacity=".9"/>
-        <text x="186" y="325" text-anchor="middle" class="x1v-svgt x1v-svgt-dk">A4</text>
         <text x="150" y="362" text-anchor="middle" class="x1v-svgt">W 330</text>
         <text x="296" y="335" class="x1v-svgt">D 300</text>
         <text x="40" y="205" text-anchor="middle" class="x1v-svgt" transform="rotate(-90 40 205)">H 500 mm</text>
@@ -386,11 +400,11 @@
       <p class="x1v-desc x1v-rv">X1으로 실제 출력한 부품과 걸린 시간입니다.</p>
     </div>
     <div class="x1v-cases">
-      <div class="x1v-case x1v-rv"><div class="x1v-ph" aria-hidden="true">사진 준비 중</div><span class="x1v-mode is-c">C-CAT</span><b>USB 케이스</b><p><em>80개</em> · <em>15분</em></p></div>
-      <div class="x1v-case x1v-rv"><div class="x1v-ph" aria-hidden="true">사진 준비 중</div><span class="x1v-mode is-c">C-CAT</span><b>부목 (Arm Cast)</b><p>높이 <em>21 cm</em> · <em>30분</em></p></div>
-      <div class="x1v-case x1v-rv"><div class="x1v-ph" aria-hidden="true">사진 준비 중</div><span class="x1v-mode is-c">C-CAT</span><b>탄소 포집 필터</b><p>레이어 300 µm · <em>1시간</em></p></div>
-      <div class="x1v-case x1v-rv"><div class="x1v-ph" aria-hidden="true">사진 준비 중</div><span class="x1v-mode">일반</span><b>대형 파이프</b><p>높이 <em>39 cm</em> · <em>9시간</em></p></div>
-      <div class="x1v-case x1v-rv"><div class="x1v-ph" aria-hidden="true">사진 준비 중</div><span class="x1v-mode">일반</span><b>파이프 피팅</b><p><em>572개</em> · <em>10시간</em></p></div>
+      <div class="x1v-case x1v-rv"><img class="x1v-cimg" src="../img/x1/case-usb.png" alt="X1 C-CAT으로 한 번에 출력한 USB 케이스 80개" loading="lazy"><span class="x1v-mode is-c">C-CAT</span><b>USB 케이스</b><p><em>80개</em> · <em>15분</em></p></div>
+      <div class="x1v-case x1v-rv"><img class="x1v-cimg" src="../img/x1/case-armcast.png" alt="X1으로 출력한 팔 부목" loading="lazy"><span class="x1v-mode is-c">C-CAT</span><b>부목 (Arm Cast)</b><p>높이 <em>21 cm</em> · <em>30분</em></p></div>
+      <div class="x1v-case x1v-rv"><img class="x1v-cimg" src="../img/x1/case-pipe.png" alt="X1으로 출력한 대형 파이프" loading="lazy"><span class="x1v-mode">일반</span><b>대형 파이프</b><p>높이 <em>39 cm</em> · <em>9시간</em></p></div>
+      <div class="x1v-case x1v-rv"><img class="x1v-cimg" src="../img/x1/case-fitting.png" alt="X1으로 한 번에 출력한 파이프 피팅 572개" loading="lazy"><span class="x1v-mode">일반</span><b>파이프 피팅</b><p><em>572개</em> · <em>10시간</em></p></div>
+      <div class="x1v-case x1v-rv"><img class="x1v-cimg" src="../img/x1/case-filter.png" alt="X1 C-CAT으로 출력한 탄소 포집 필터" loading="lazy"><span class="x1v-mode is-c">C-CAT</span><b>탄소 포집 필터</b><p>레이어 300 µm · <em>1시간</em></p></div>
     </div>
   </div>
 </section>
@@ -532,7 +546,7 @@
       <details><summary>어떤 소재를 쓸 수 있나요?</summary><p>오픈 소재 시스템으로 고강도(Hard 21 Yellowish, Tough V2_I), 고내열(Pro HTR), 탄성(Elasto85, Elastic Soft) 등을 쓸 수 있습니다.</p></details>
       <details><summary>설치하려면 무엇이 필요한가요?</summary><p>장비 크기 1,050 × 710 × 1,975 mm, 무게 500 kg, 전기 AC100-240V 50-60Hz 20A입니다. 무거운 산업용 장비라 반입 경로(출입문 폭·엘리베이터)와 바닥 하중을 먼저 확인해 주세요. 설치 조건은 상담해 드립니다.</p></details>
       <details><summary>장비만 들이면 바로 쓸 수 있나요?</summary><p>슬라이싱(CARIMA Slicer V2) → 출력 → IPA 세척·건조 → UV 경화 순서로 씁니다. 세척·경화 장비가 없다면 CL 경화기와 함께 안내해 드립니다.</p></details>
-      <details><summary>DM400과 무엇이 다른가요?</summary><p>X1은 C-CAT로 키 큰 대형 부품(높이 500 mm)을 빠르게 만드는 장비이고, DM400은 넓은 조형판(420 × 380 mm)으로 작은 부품을 하루에 많이 만드는 장비입니다.</p></details>
+      <details><summary>DM400과 무엇이 다른가요?</summary><p>X1은 아래에서 빛을 비추는 상향식(Bottom-up) 구조에 C-CAT를 더해 키 큰 대형 부품(높이 500 mm)을 빠르게 만드는 장비이고, DM400은 위에서 빛을 비추는 하향식(Top-down) 구조로 넓은 조형판(420 × 380 mm)에서 작은 부품을 하루에 많이 만드는 장비입니다.</p></details>
     </div>
   </div>
 </section>

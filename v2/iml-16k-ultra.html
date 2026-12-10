@@ -12,7 +12,7 @@
           출력 사례·운영 사진은 현재 /100 페이지에 쓰는 아임웹 CDN 주소를 그대로 씁니다.
        ② 리플렛: IU2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
      - 순서: 1 첫 화면 → 2 높이 비교(대표 구간, 높이 슬라이더) → 3 16K 정밀도(짧은 띠) → 4 출력 사례
-             → 5 운영(공급·광원·호환) → 6 우리 작업에 맞나요? → 7 IML-16K와 비교 → 8 사양 + 크기 → 9 FAQ → 10 문의
+             → 5 운영(자동 공급·교반) → 6 우리 작업에 맞나요? → 7 IML-16K와 비교 → 8 사양 + 크기 → 9 FAQ → 10 문의
      ===================================================================== -->
 <div id="imlu2">
 <style>
@@ -303,8 +303,8 @@
   <div class="iu2-wrap">
     <div class="iu2-head">
       <p class="iu2-label iu2-rv">Build height</p>
-      <h2 class="iu2-h2 iu2-rv" id="iu2-h-title">IML-16K는 나눠서,<br><em>Ultra는 한 번에</em></h2>
-      <p class="iu2-desc iu2-rv">만들려는 출력물의 높이를 움직여 보세요. 두 장비의 출력 공간을 같은 축척으로 세웠습니다.</p>
+      <h2 class="iu2-h2 iu2-rv" id="iu2-h-title">최대 400 mm,<br><em>더 높이 한 번에</em></h2>
+      <p class="iu2-desc iu2-rv">두 장비의 출력 공간을 같은 축척으로 세웠습니다. 출력물 높이를 움직여 크기를 비교해 보세요.</p>
     </div>
     <div class="iu2-hcmp iu2-rv">
       <div class="iu2-hfig">
@@ -324,7 +324,6 @@
           <rect class="iu2-vol" x="90" y="230" width="212" height="200"/>
           <rect class="iu2-obj" id="iu2-o1" x="136" y="430" width="120" height="0"/>
           <rect class="iu2-obj-over" id="iu2-o1x" x="136" y="230" width="120" height="0"/>
-          <line class="iu2-cut" id="iu2-cut" x1="124" y1="230" x2="268" y2="230"/>
           <text class="iu2-vname" x="196" y="456" text-anchor="middle">IML-16K · 200 mm</text>
           <!-- Ultra: 폭 302, 높이 400 -->
           <rect class="iu2-vol is-me" x="316" y="30" width="302" height="400"/>
@@ -337,8 +336,8 @@
         <output class="iu2-hval" id="iu2-hval" for="iu2-range">320 mm</output>
         <input class="iu2-range" id="iu2-range" type="range" min="40" max="400" step="10" value="320">
         <div class="iu2-hres" aria-live="polite">
-          <div><span>IML-16K</span><b id="iu2-r1">2조각으로 나눠 출력</b></div>
-          <div class="is-me"><span>IML-16K Ultra</span><b id="iu2-r2">한 번에 출력</b></div>
+          <div><span>IML-16K</span><b id="iu2-r1">최대 높이 200 mm</b></div>
+          <div class="is-me"><span>IML-16K Ultra</span><b id="iu2-r2">출력 가능</b></div>
         </div>
         <ul class="iu2-ratio">
           <li><b>2<small>배</small></b><span>출력 높이</span></li>
@@ -364,7 +363,7 @@
         <figcaption>302 × 162 mm 실제 조형판</figcaption>
       </figure>
     </div>
-    <p class="iu2-note iu2-rv">그림은 출력 공간을 앞에서 본 모습입니다. 실제 분할 수는 출력물 모양과 배치에 따라 달라질 수 있습니다.</p>
+    <p class="iu2-note iu2-rv">그림은 출력 공간을 앞에서 본 모습입니다.</p>
   </div>
 </section>
 
@@ -423,16 +422,6 @@
       <span class="iu2-tag iu2-tag-c">③ 교반 블레이드</span>
       </div>
     </figure>
-    <div class="iu2-ops iu2-ops-2">
-      <article class="iu2-op iu2-rv">
-        <div class="iu2-op-img iu2-op-fig" aria-hidden="true"><svg viewBox="0 0 320 240"><rect x="40" y="40" width="240" height="26" rx="6" fill="rgba(224,38,43,.35)" stroke="#E0262B" stroke-width="2"/><g stroke="#E0262B" stroke-width="2" opacity=".7"><line x1="70" y1="72" x2="70" y2="150"/><line x1="110" y1="72" x2="110" y2="150"/><line x1="150" y1="72" x2="150" y2="150"/><line x1="190" y1="72" x2="190" y2="150"/><line x1="230" y1="72" x2="230" y2="150"/><line x1="250" y1="72" x2="250" y2="150"/></g><rect x="40" y="156" width="240" height="40" rx="6" fill="#1d1d1d" stroke="#555" stroke-width="2"/><path d="M70 214 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#E0262B" stroke-width="3"/><text x="160" y="30" fill="#bbb" font-size="13" font-family="Montserrat" text-anchor="middle">385 / 405 nm UV ARRAY</text></svg></div>
-        <div class="iu2-op-body"><p class="iu2-op-k">LIGHT &amp; HEAT</p><h3>균일한 광원 · 히팅</h3><p>385/405 nm UV 어레이가 넓은 조형면 전체에 고르게 빛을 보내고, 히팅 기능이 점도 높은 레진도 안정적으로 출력하게 합니다.</p></div>
-      </article>
-      <article class="iu2-op iu2-rv">
-        <div class="iu2-op-img"><img src="https://cdn.imweb.me/upload/S20250729eaf1937565cca/2b4d3133624f0.jpg" alt="IML-16K Ultra에 쓰는 여러 종류의 레진" loading="lazy"></div>
-        <div class="iu2-op-body"><p class="iu2-op-k">RESIN</p><h3>타사 레진 95% 호환</h3><p>터프/리지드, HTR, FR, 엘라스토머 등 산업 현장에 필요한 특수 레진을 골라 씁니다.</p></div>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -614,16 +603,15 @@
   /* 높이 비교: 1 mm = 1 px, 바닥 y=430 */
   var rg=root.querySelector('#iu2-range'), val=root.querySelector('#iu2-hval'),
       o1=root.querySelector('#iu2-o1'), o1x=root.querySelector('#iu2-o1x'), o2=root.querySelector('#iu2-o2'),
-      cut=root.querySelector('#iu2-cut'), r1=root.querySelector('#iu2-r1'), r2=root.querySelector('#iu2-r2');
+      r1=root.querySelector('#iu2-r1'), r2=root.querySelector('#iu2-r2');
   function set(el,h,base){ el.setAttribute('y',base-h); el.setAttribute('height',h); }
   function upd(){
     var h=+rg.value, in1=Math.min(h,200), over=Math.max(h-200,0), n=Math.ceil(h/200);
     val.textContent=h+' mm';
     set(o1,in1,430); set(o1x,over,230); set(o2,h,430);
-    cut.classList.toggle('is-on',over>0);
-    r1.textContent=over>0?(n+'조각으로 나눠 출력'):'한 번에 출력'; r1.classList.toggle('is-split',over>0);
-    r2.textContent='한 번에 출력';
-    rg.setAttribute('aria-valuetext',h+' mm, IML-16K '+r1.textContent+', Ultra 한 번에 출력');
+    r1.textContent=over>0?'최대 높이 200 mm':'출력 가능';
+    r2.textContent='출력 가능';
+    rg.setAttribute('aria-valuetext',h+' mm, IML-16K '+r1.textContent+', IML-16K Ultra 출력 가능');
   }
   if(rg){ rg.addEventListener('input',upd); upd(); }
   /* 나타나기 */
