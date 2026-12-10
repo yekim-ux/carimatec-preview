@@ -7,7 +7,7 @@
      소프트웨어 v2 (CARIMA Slicer V2 + CHITUBOX Pro) — 아임웹 코드 위젯용 본문
      2026-12-10 작성. 내용 출처: 기존 /Carimatec_Slicer_V2, /110(CHITUBOX Pro) 페이지, 종합브로셔 p11
      - 헤더·푸터는 아임웹 공용. 모든 클래스는 "sw2-" 접두어, 토큰은 #sw2 범위에만 선언. 다크 테마, 보라 포인트.
-     - 적용 전 할 일: img/sw/… 사진 4장을 아임웹 파일 관리에 올려 주소 교체. 다운로드 주소(SW2_DOWNLOAD) 입력.
+     - 적용 전 할 일: img/sw/… 사진(Slicer 4장, CHITUBOX 6장 — 기존 /110 페이지 사진)을 아임웹 파일 관리에 올려 주소 교체. 다운로드 주소(SW2_DOWNLOAD) 입력.
      - 주소(안): /software (기존 /Carimatec_Slicer_V2, /110 은 이 페이지로 연결)
      ===================================================================== -->
 <div id="sw2">
@@ -95,6 +95,27 @@
   #sw2 .sw2-pick,#sw2 .sw2-steps,#sw2 .sw2-feat{grid-template-columns:1fr}
   #sw2 .sw2-pick a{padding:24px 22px}
 }
+/* CHITUBOX Pro: 라이트 모드로 Slicer V2와 구분 */
+#sw2 .sw2-light{--card:#fff;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;background:#F4F2F7;color:var(--fg)}
+#sw2 .sw2-light .sw2-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:64px}
+#sw2 .sw2-light .sw2-intro .sw2-head{margin-bottom:0}
+#sw2 .sw2-shot{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px rgba(40,20,60,.12)}
+#sw2 .sw2-shot img{width:100%}
+#sw2 .sw2-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--or);margin-bottom:18px}
+#sw2 .sw2-cfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#sw2 .sw2-cfeat li{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#sw2 .sw2-cfeat .im{aspect-ratio:16/9;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden}
+#sw2 .sw2-cfeat .im img{width:100%;height:100%;object-fit:contain}
+#sw2 .sw2-cfeat .im.is-cover img{object-fit:cover}
+#sw2 .sw2-cfeat .tx{padding:22px 24px 24px}
+#sw2 .sw2-cfeat small{display:block;font-family:var(--en);font-size:12px;font-weight:800;color:var(--or);margin-bottom:6px}
+#sw2 .sw2-cfeat b{display:block;font-size:17px;margin-bottom:6px}
+#sw2 .sw2-cfeat span{display:block;font-size:14.5px;color:var(--sub);line-height:1.6}
+#sw2 .sw2-light .sw2-chips i{background:#F4F2F7}
+#sw2 .sw2-split{display:flex;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:0 40px;font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:#8B8494}
+#sw2 .sw2-split::before,#sw2 .sw2-split::after{content:"";flex:1;height:1px;background:#D9D5E0}
+@media (max-width:1024px){#sw2 .sw2-cfeat{grid-template-columns:repeat(2,minmax(0,1fr))}#sw2 .sw2-light .sw2-intro{grid-template-columns:1fr;gap:32px}}
+@media (max-width:768px){#sw2 .sw2-cfeat{grid-template-columns:1fr}#sw2 .sw2-split{padding:0 20px}}
 </style>
 
 <div class="sw2-bar">
@@ -175,27 +196,32 @@
   </div>
 </section>
 
-<!-- 3 CHITUBOX Pro -->
-<section class="sw2-sec" id="sw2-chitu">
-  <div class="sw2-wrap">
-    <div class="sw2-head">
-      <p class="sw2-label">CHITUBOX Pro for carimatec · 옵션</p>
-      <h2 class="sw2-h2">전문가용 3D 데이터 준비,<br><em>CHITUBOX Pro</em></h2>
-      <p class="sw2-desc">캐리마텍 DLP 3D 프린터용으로 제공하는 전문 슬라이싱 소프트웨어입니다. 더 많은 파일 형식과 고급 서포트, 모델 수리 도구가 필요할 때 선택합니다.</p>
+<!-- 3 CHITUBOX Pro (라이트 모드) -->
+<section class="sw2-sec sw2-light" id="sw2-chitu">
+  <p class="sw2-split">OPTION SOFTWARE</p>
+  <div class="sw2-wrap" style="margin-top:72px">
+    <div class="sw2-intro">
+      <div class="sw2-head">
+        <span class="sw2-badge">옵션 소프트웨어</span>
+        <p class="sw2-label">CHITUBOX Pro for carimatec</p>
+        <h2 class="sw2-h2">전문가용 3D 데이터 준비,<br><em>CHITUBOX Pro</em></h2>
+        <p class="sw2-desc">캐리마텍 DLP 3D 프린터용으로 제공하는 전문 슬라이싱 소프트웨어입니다. 더 많은 파일 형식과 고급 서포트, 모델 수리 도구가 필요할 때 선택합니다.</p>
+      </div>
+      <div class="sw2-shot"><img src="../img/sw/chitu-screen.gif" alt="CHITUBOX Pro 작업 화면" loading="lazy"></div>
     </div>
-    <ul class="sw2-feat">
-      <li><small>01</small><b>주요 CAD 파일 형식 지원</b><span>STL, OBJ는 물론 여러 CAD 형식을 바로 불러옵니다.</span><p class="sw2-chips"><i>3DS</i><i>3MF</i><i>3DM</i><i>STP · STEP</i><i>WRL</i><i>X3D</i><i>SAT · SAB</i><i>DAE</i><i>DXF</i><i>FBX</i><i>IFC</i><i>IGS · IGES</i><i>JT</i></p></li>
-      <li><small>02</small><b>구조가 튼튼한 서포트를 쉽게</b><span>새 자동 서포트로 더 빠르고 똑똑하게 만듭니다. 떠 있는 부분(아일랜드)을 빠르게 찾아 서포트를 달고, 가지형·나무형·윤곽형 등 5가지 서포트 구조를 쓰며, 대칭면을 찾아 대칭 서포트를 넣습니다.</span></li>
-      <li><small>03</small><b>한 번 출력에 여러 설정</b><span>다중 설정 슬라이스로 모델별, 높이 구간별, 단면적 구간별로 다른 슬라이스 설정을 한 번의 출력에 적용합니다.</span></li>
-      <li><small>04</small><b>모델 수리 도구</b><span>구멍, 뒤집힌 면, 중복된 껍질 같은 모델 오류를 몇 번의 클릭으로 찾아 고쳐 출력 실패를 줄입니다.</span></li>
-      <li><small>05</small><b>아일랜드 검출 강화</b><span>레이어마다 아일랜드를 빠르게 찾아 지우고, 픽셀을 추가·삭제·편집해 모델을 다듬습니다.</span></li>
-      <li><small>06</small><b>다양한 편집 도구</b><span>모델·조형판 어디에나 글자나 이미지를 넣는 태그, 여러 모델을 조형판에 효율적으로 놓는 자동 배치, 합치기·교집합·빼기 불리언 연산 등.</span></li>
+    <ul class="sw2-cfeat">
+      <li><div class="tx"><small>01</small><b>주요 CAD 파일 형식 지원</b><span>STL, OBJ는 물론 여러 CAD 형식을 바로 불러옵니다.</span><p class="sw2-chips"><i>3DS</i><i>3MF</i><i>3DM</i><i>STP · STEP</i><i>WRL</i><i>X3D</i><i>SAT · SAB</i><i>DAE</i><i>DXF</i><i>FBX</i><i>IFC</i><i>IGS · IGES</i><i>JT</i></p></div></li>
+      <li><div class="im is-cover"><img src="../img/sw/chitu-02-support.gif" alt="튼튼한 구조로 만든 서포트" loading="lazy"></div><div class="tx"><small>02</small><b>구조가 튼튼한 서포트를 쉽게</b><span>새 자동 서포트로 더 빠르고 똑똑하게 만듭니다. 떠 있는 부분을 찾아 서포트를 달고, 가지형·나무형·윤곽형 등 5가지 구조와 대칭 서포트를 씁니다.</span></div></li>
+      <li><div class="im"><img src="../img/sw/chitu-03-profiles.gif" alt="한 번 출력에 여러 설정을 적용한 모델" loading="lazy"></div><div class="tx"><small>03</small><b>한 번 출력에 여러 설정</b><span>모델별, 높이 구간별, 단면적 구간별로 다른 슬라이스 설정을 한 번의 출력에 적용합니다.</span></div></li>
+      <li><div class="im"><img src="../img/sw/chitu-04-repair.webp" alt="오류가 있는 모델과 수리한 모델" loading="lazy"></div><div class="tx"><small>04</small><b>모델 수리 도구</b><span>구멍, 뒤집힌 면, 중복된 껍질 같은 모델 오류를 몇 번의 클릭으로 찾아 고쳐 출력 실패를 줄입니다.</span></div></li>
+      <li><div class="im is-cover"><img src="../img/sw/chitu-05-island.gif" alt="레이어에서 아일랜드를 찾는 화면" loading="lazy"></div><div class="tx"><small>05</small><b>아일랜드 검출 강화</b><span>레이어마다 떠 있는 부분을 빠르게 찾아 지우고, 픽셀을 추가·삭제·편집해 모델을 다듬습니다.</span></div></li>
+      <li><div class="im"><img src="../img/sw/chitu-06-layout.gif" alt="여러 모델을 조형판에 자동 배치한 화면" loading="lazy"></div><div class="tx"><small>06</small><b>다양한 편집 도구</b><span>모델·조형판에 글자나 이미지를 넣는 태그, 여러 모델을 효율적으로 놓는 자동 배치, 합치기·교집합·빼기 불리언 연산 등.</span></div></li>
     </ul>
   </div>
 </section>
 
 <!-- 4 FAQ -->
-<section class="sw2-sec sw2-alt" id="sw2-faq" aria-labelledby="sw2-faq-title">
+<section class="sw2-sec" id="sw2-faq" aria-labelledby="sw2-faq-title">
   <div class="sw2-wrap">
     <div class="sw2-head"><p class="sw2-label">FAQ</p><h2 class="sw2-h2" id="sw2-faq-title">자주 묻는 질문</h2></div>
     <div class="sw2-faq">
