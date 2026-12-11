@@ -71,6 +71,7 @@
 #pd2 .pd2-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px) / 4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;position:relative;outline:0;padding-bottom:4px!important}
 #pd2 .pd2-track::-webkit-scrollbar{display:none}
 #pd2 .pd2-card{scroll-snap-align:start}
+#pd2 .pd2-card[hidden]{display:none}
 #pd2 .pd2-card > a{display:flex;flex-direction:column;height:100%;background:#fff;color:var(--fg);border-radius:20px;overflow:hidden;border:2px solid transparent;transition:border-color .25s,transform .25s}
 #pd2 .pd2-card > a:hover{border-color:var(--tint);transform:translateY(-3px)}
 #pd2 .pd2-card figure{position:relative;height:210px;display:flex;align-items:flex-end;justify-content:center;padding:36px 18px 0!important;background:linear-gradient(180deg,#ECE6F3,#fff)}
@@ -135,7 +136,7 @@
 <section class="pd2-top" aria-labelledby="pd2-t">
   <div class="pd2-top-in">
     <div class="pd2-intro">
-      <div><p class="pd2-label">Products</p><h1 id="pd2-t">캐리마텍 <em>3D 프린터 · 후경화기</em></h1><p class="pd2-desc">산업용 4종, 데스크탑 3종, 바이오 1종 프린터와 후경화기 4종. 옆으로 넘기며 한눈에 보세요.</p></div>
+      <div><p class="pd2-label">Products</p><h1 id="pd2-t">캐리마텍 <em>3D 프린터 · 후경화기</em></h1><p class="pd2-desc">산업용 4종, 데스크탑 3종, 바이오 1종 프린터와 후경화기 4종. 분류를 눌러 골라 보세요.</p></div>
       <nav class="pd2-links" aria-label="비교 · 기술"><a href="/compare">전체 제품 비교 →</a><a href="/technology">핵심 기술 →</a></nav>
     </div>
     <div class="pd2-ctrl">
@@ -151,10 +152,10 @@
         <li class="pd2-card" data-k="desk"><a href="/IML-16K-Ultra"><figure><span class="pd2-cat">데스크탑</span><em class="pd2-new">NEW</em><img src="../img/eq/iml-16k-ultra.png" alt="IML-16K Ultra" loading="lazy"></figure><div class="tx"><b>IML-16K Ultra</b><p>큰 출력물을 나누지 않고 한 번에</p><dl><dt>출력 영역</dt><dd>302 × 162 × 400 mm</dd><dt>픽셀</dt><dd>20 × 26 µm</dd><dt>기능</dt><dd>레진 자동 공급</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
         <li class="pd2-card" data-k="desk"><a href="/IMD-C"><figure><span class="pd2-cat">데스크탑</span><img src="../img/eq/imd-c.png" alt="IMD-C" loading="lazy"></figure><div class="tx"><b>IMD-C</b><p>세라믹·고점도 소재, 조형 영역을 골라서</p><dl><dt>출력 영역</dt><dd>최대 124 × 70 × 140 mm</dd><dt>픽셀</dt><dd>30 · 50 · 65 µm</dd><dt>기능</dt><dd>히팅 · 오픈 소재</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
         <li class="pd2-card" data-k="bio" data-first="1"><a href="/ZENESIS"><figure><span class="pd2-cat">바이오</span><img src="../img/eq/zenesis.png" alt="ZENESIS" loading="lazy"></figure><div class="tx"><b>ZENESIS</b><p>슬라이드 글라스 위에 바로 출력하고 관찰</p><dl><dt>출력 영역</dt><dd>75 × 25 × 100 mm</dd><dt>픽셀</dt><dd>50 µm</dd><dt>방식</dt><dd>On-Slide Glass</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-card" data-k="cl" data-first="1"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl300pro.png" alt="CL300Pro" loading="lazy"></figure><div class="tx"><b>CL300Pro</b><p>1~10단계 광량 조절, 작은 출력물용</p><dl><dt>경화 영역</dt><dd>Ø150 × 110 mm</dd><dt>광원</dt><dd>300W UV LED</dd><dt>무게</dt><dd>10 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl300h.png" alt="CL300H" loading="lazy"></figure><div class="tx"><b>CL300H</b><p>다양한 크기를 수용하는 다목적 대형 경화기</p><dl><dt>경화 영역</dt><dd>Ø400 × 400 mm</dd><dt>광원</dt><dd>200W UV LED</dd><dt>무게</dt><dd>24 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl800.png" alt="CL800" loading="lazy"></figure><div class="tx"><b>CL800</b><p>중형 산업용 출력물을 위한 고출력 경화기</p><dl><dt>경화 영역</dt><dd>Ø250 × 250 mm</dd><dt>강도</dt><dd>피크 800 mW/cm²</dd><dt>무게</dt><dd>68 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl1800.png" alt="CL1800" loading="lazy"></figure><div class="tx"><b>CL1800</b><p>가장 넓은 경화 영역, 1~100% 전력 제어</p><dl><dt>경화 영역</dt><dd>Ø450 × 600 mm</dd><dt>강도</dt><dd>피크 800 mW/cm²</dd><dt>무게</dt><dd>89 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl" data-first="1"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl300pro.png" alt="CL300Pro" loading="lazy"></figure><div class="tx"><b>CL300Pro</b><p>소형 출력물의 후경화를 위한 고출력 UV 경화기</p><dl><dt>경화 영역</dt><dd>Ø150 × 110 mm</dd><dt>광원</dt><dd>300W UV LED</dd><dt>무게</dt><dd>10 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl300h.png" alt="CL300H" loading="lazy"></figure><div class="tx"><b>CL300H</b><p>다양한 크기의 출력물을 수용하는 다목적 대형 UV 경화기</p><dl><dt>경화 영역</dt><dd>Ø400 × 400 mm</dd><dt>광원</dt><dd>200W UV LED</dd><dt>무게</dt><dd>24 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl800.png" alt="CL800" loading="lazy"></figure><div class="tx"><b>CL800</b><p>중형 산업용 출력물의 후경화를 위한 고출력 UV 경화기</p><dl><dt>경화 영역</dt><dd>Ø250 × 250 mm</dd><dt>강도</dt><dd>피크 800 mW/cm²</dd><dt>무게</dt><dd>68 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl1800.png" alt="CL1800" loading="lazy"></figure><div class="tx"><b>CL1800</b><p>대형 산업용 출력물까지 수용하는 고출력 UV 경화기</p><dl><dt>경화 영역</dt><dd>Ø450 × 600 mm</dd><dt>강도</dt><dd>피크 800 mW/cm²</dd><dt>무게</dt><dd>89 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
     </ul>
     <div class="pd2-prog" aria-hidden="true"><i></i></div>
   </div>
@@ -203,36 +204,32 @@
   root.querySelectorAll('a[href^="#pd2-"]').forEach(function(a){
     a.addEventListener('click',function(e){ var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); go(t); });
   });
-  /* 캐러셀 */
+  /* 분류 탭: 고른 분류 장비만 보이기 + 넘기기 */
   var tr=root.querySelector('.pd2-track'), cards=[].slice.call(tr.querySelectorAll('.pd2-card')),
       tabs=[].slice.call(root.querySelectorAll('.pd2-tabs button')), prev=root.querySelector('.pd2-prev'), next=root.querySelector('.pd2-next'),
-      bar2=root.querySelector('.pd2-prog i'), lock=0;
-  function step(){ var c=cards[0]; return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||16):300; }
+      bar2=root.querySelector('.pd2-prog i');
+  function vis(){ return cards.filter(function(c){ return !c.hidden; }); }
+  function step(){ var c=vis()[0]; return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||16):300; }
   function to(x){ tr.scrollTo({left:x,behavior:'smooth'}); }
-  function setTab(k){ tabs.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false'); }); }
   function sync(){
     var max=tr.scrollWidth-tr.clientWidth, x=tr.scrollLeft;
     if(prev) prev.disabled=x<=2; if(next) next.disabled=x>=max-2;
-    if(bar2){ var w=Math.max(12,tr.clientWidth/tr.scrollWidth*100); bar2.style.width=w+'%'; bar2.style.marginLeft=(max>0?x/max*(100-w):0)+'%'; }
-    if(Date.now()<lock) return;
-    var k=cards[0].dataset.k;
-    if(x>=max-2) k=cards[cards.length-1].dataset.k;
-    else cards.forEach(function(c){ if(c.offsetLeft<=x+step()/2) k=c.dataset.k; });
-    setTab(k);
+    if(bar2){ var w=Math.max(12,Math.min(100,tr.clientWidth/tr.scrollWidth*100)); bar2.style.width=w+'%'; bar2.style.marginLeft=(max>0?x/max*(100-w):0)+'%'; }
   }
-  tr.addEventListener('scroll',sync,{passive:true}); window.addEventListener('resize',sync); sync();
+  function show(k){
+    tabs.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false'); });
+    cards.forEach(function(c){ c.hidden=c.dataset.k!==k; });
+    tr.scrollLeft=0; sync();
+  }
+  tr.addEventListener('scroll',sync,{passive:true}); window.addEventListener('resize',sync);
   if(prev) prev.addEventListener('click',function(){ to(tr.scrollLeft-step()*Math.max(1,Math.floor(tr.clientWidth/step()))); });
   if(next) next.addEventListener('click',function(){ to(tr.scrollLeft+step()*Math.max(1,Math.floor(tr.clientWidth/step()))); });
-  tabs.forEach(function(b){
-    b.addEventListener('click',function(){
-      var c=tr.querySelector('.pd2-card[data-first][data-k="'+b.dataset.k+'"]'); if(!c) return;
-      setTab(b.dataset.k); lock=Date.now()+700; to(c.offsetLeft);
-    });
-  });
+  tabs.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.k); }); });
   tr.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight'){ e.preventDefault(); to(tr.scrollLeft+step()); }
     if(e.key==='ArrowLeft'){ e.preventDefault(); to(tr.scrollLeft-step()); }
   });
+  show('ind');
   var h0=(location.hash||'').replace('#pd2-',''); if(h0){ var b0=tabs.filter(function(b){ return b.dataset.k===h0; })[0]; if(b0) setTimeout(function(){ b0.click(); },300); }
 })();
 </script>
