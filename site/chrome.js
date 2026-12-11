@@ -16,6 +16,7 @@
     '/IML-16K-Ultra': 'v2/iml-16k-ultra.html', '/100': 'v2/iml-16k-ultra.html',
     '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
     '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html', '/compare': 'v2/compare.html', '/technology': 'v2/technology.html', '/3d-printers': 'v2/products.html', '/products': 'v2/products.html', '/resin-materials': 'v2/materials.html', '/company': 'v2/company.html', '/applications': 'v2/applications.html', '/resources': 'v2/resources.html', '/Support': 'v2/resources.html', '/Newsletter': 'v2/resources.html#rs2-news', '/Application': 'v2/applications.html#ap2-dental', '/45864': 'v2/applications.html#ap2-dental', '/Medical': 'v2/applications.html#ap2-medical', '/Jewelry': 'v2/applications.html#ap2-jewelry', '/CaseStudy': 'v2/applications.html#ap2-case', '/CARIMATEC': 'v2/company.html', '/company-intro': 'v2/company.html', '/CompanyOverview': 'v2/company.html', '/General': 'v2/materials.html#general', '/Functional': 'v2/materials.html#functional', '/DentalResin': 'v2/materials.html', '/Enginnering': 'v2/materials.html#engineering', '/ceramic': 'v2/materials.html',
+    '/Contact_Us': 'v2/contact.html', '/contact': 'v2/contact.html',
     '/': 'main-v7.html'
   };
   function route() {
@@ -61,7 +62,7 @@
       '<div class="pvh-in">' +
         '<a class="pvh-logo" href="' + P('main-v7.html') + '" aria-label="캐리마텍 홈"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="150" height="31"></a>' +
         '<nav class="pvh-nav" aria-label="주 메뉴"><ul>' + nav + '</ul></nav>' +
-        '<div class="pvh-btns"><a class="pvh-btn" href="' + SOON + '" data-soon="1">A/S 접수</a><a class="pvh-btn is-fill" href="' + SOON + '" data-soon="1">문의하기</a></div>' +
+        '<div class="pvh-btns"><a class="pvh-btn" href="' + SOON + '" data-soon="1">A/S 접수</a><a class="pvh-btn is-fill" href="' + P('v2/contact.html') + '">문의하기</a></div>' +
         '<button type="button" class="pvh-burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +
       '</div>' +
     '</header>';
@@ -69,7 +70,7 @@
   var footer =
     '<footer class="pvf" role="contentinfo"><div class="pvf-in">' +
       '<div class="pvf-top"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="130" height="27">' +
-        '<nav class="pvf-links"><a href="' + SOON + '" data-soon="1">개인정보처리방침</a><a href="' + SOON + '" data-soon="1">이용약관</a><a href="' + SOON + '" data-soon="1">A/S 접수</a><a href="' + SOON + '" data-soon="1">문의하기</a></nav></div>' +
+        '<nav class="pvf-links"><a href="' + SOON + '" data-soon="1">개인정보처리방침</a><a href="' + SOON + '" data-soon="1">이용약관</a><a href="' + SOON + '" data-soon="1">A/S 접수</a><a href="' + P('v2/contact.html') + '">문의하기</a></nav></div>' +
       '<p>상호명: ㈜캐리마텍 <i>|</i> 대표자: 이광민 <i>|</i> 사업자등록번호: 505-86-03049</p>' +
       '<p>주소: 서울 강서구 양천로 551-17 (가양동, 한화비즈메트로1차) 1211호</p>' +
       '<p>Tel. 02-3663-8877 <i>|</i> Fax. 02-3283-4466 <i>|</i> 이메일: sales@carima.co.kr</p>' +
@@ -83,6 +84,7 @@
   function mount() {
     document.body.insertAdjacentHTML('afterbegin', header);
     document.body.insertAdjacentHTML('beforeend', footer);
+    addTop();
     route();
     var h = document.querySelector('.pvh');
     var burger = h.querySelector('.pvh-burger');
@@ -101,6 +103,15 @@
       var a = e.target.closest && e.target.closest('a[data-soon]');
       if (a) { e.preventDefault(); toast(); }
       if (!e.target.closest || !e.target.closest('.pvh')) h.querySelectorAll('.pvh-item').forEach(function (x) { x.classList.remove('is-open'); });
+    });
+  }
+  /* 맨 위로 버튼: imweb/공통_맨위로_버튼.html 과 같은 코드 */
+  var TOP = "<!-- 맨 위로 버튼 — 아임웹 [환경설정 > SEO/고급 설정 > 바디(Body) 코드]에 넣으면 모든 페이지에 나옵니다. 2026-12-11 -->\n<button type=\"button\" id=\"cm-top\" aria-label=\"맨 위로 가기\" hidden>\n<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path d=\"M12 19V5M5 12l7-7 7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n</button>\n<style>\n#cm-top{position:fixed;right:24px;bottom:24px;z-index:9990;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:#5E2A84;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(20,18,26,.25);opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s,background .2s;pointer-events:none}\n#cm-top.is-on{opacity:1;transform:none;pointer-events:auto}\n#cm-top:hover{background:#7A2E9A}\n#cm-top:focus-visible{outline:3px solid #C9A2E6;outline-offset:3px}\n#cm-top[hidden]{display:flex}\n@media (max-width:768px){#cm-top{right:16px;bottom:16px;width:46px;height:46px}}\n</style>\n<script>\n(function(){\n  var b=document.getElementById('cm-top'); if(!b) return;\n  function on(){ b.classList.toggle('is-on',window.pageYOffset>600); }\n  window.addEventListener('scroll',on,{passive:true}); on();\n  b.addEventListener('click',function(){\n    var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;\n    window.scrollTo({top:0,behavior:rm?'auto':'smooth'});\n  });\n})();\n</script>\n";
+  function addTop() {
+    var d = document.createElement('div'); d.innerHTML = TOP;
+    [].slice.call(d.childNodes).forEach(function (n) {
+      if (n.tagName === 'SCRIPT') { var sc = document.createElement('script'); sc.textContent = n.textContent; document.body.appendChild(sc); }
+      else document.body.appendChild(n);
     });
   }
   var t;
