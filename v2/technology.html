@@ -157,6 +157,8 @@
 #tc2 .tc2-film-head h3 em{font-style:normal;font-family:var(--en);color:var(--or)}
 #tc2 .tc2-film figcaption{font-size:13.5px;color:var(--sub);margin-top:14px!important}
 #tc2 .tc2-cv{width:100%}
+#tc2 .tc2-film .tc2-cv{max-width:760px;margin:0 auto!important}
+#tc2 .tc2-film{padding:22px 26px!important}
 #tc2 .tc2-cv canvas{display:block;width:100%}
 #tc2 .tc2-ctl{display:flex;gap:8px;justify-content:center}
 #tc2 .tc2-fig .tc2-ctl{margin-top:14px!important}
@@ -299,10 +301,10 @@
         <p class="tc2-use">적용 장비 <a href="/DM400">DM400</a><a href="/X1">X1</a></p>
       </div>
       <figure class="tc2-fig tc2-rv">
-        <div class="tc2-mode" role="group" aria-label="보기 선택"><button type="button" data-m="0" aria-pressed="true">정렬 전</button><button type="button" data-m="1" aria-pressed="false">S-BAT 정렬</button></div>
+        <div class="tc2-mode" role="group" aria-label="보기 선택"><button type="button" data-m="1" aria-pressed="true">S-BAT 정렬</button><button type="button" data-m="0" aria-pressed="false">정렬 전</button></div>
         <div class="tc2-cv" data-anim="sbat"><canvas role="img" aria-label="두 DLP 엔진의 빛이 만나는 경계가 정렬 전에는 어긋나 줄과 밝기 차이가 생기고, S-BAT으로 정렬·중첩하면 이음매 없이 고른 광량이 되는 움직이는 그림"></canvas></div>
         <div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div>
-        <figcaption>두 엔진의 빛이 만나는 경계를 정밀하게 맞붙여 이음매를 없앱니다. 버튼으로 정렬 전과 비교해 보세요.</figcaption>
+        <figcaption>두 엔진의 빛이 만나는 경계를 정밀하게 맞붙여 이음매를 없앱니다. 빛이 겹치지 않게 경계를 맞춥니다. 버튼으로 정렬 전과 비교해 보세요.</figcaption>
       </figure>
     </div>
   </div>
@@ -422,7 +424,7 @@
     c.fillStyle=on?(dark?C.fg:'#fff'):(dark?'#8F8A99':C.sub); c.textBaseline='middle'; c.fillText(txt,x+9,y+12.5); c.textBaseline='alphabetic'; return w; }
 
   /* 1. SLA vs DLP: 같은 판(도어 홀더 6개)을 12층으로 줄여서. 시간 비율 1.5 h : 8 h */
-  var dlp={k:.92,gap:16,dur:16,hold:2.5,still:2.2,
+  var dlp={k:.8,gap:16,dur:16,hold:2.5,still:2.2,
     h:function(W){ return lay(W,this.k,this.gap,this.ks).H; },
     draw:function(c,W,H,t){
       var L=lay(W,this.k,this.gap,this.ks), N=12;
@@ -508,9 +510,9 @@
   var sbat={dur:10,hold:0,still:7,
     h:function(W){ return Math.round(W>=560?W*.52:W*.95); },
     draw:function(c,W,H,t,st){
-      var m=st.auto?(t<5?0:1):st.mode; if(st.onMode) st.onMode(m);
+      var m=st.auto?(t<5?1:0):st.mode; if(st.onMode) st.onMode(m);
       var lt=t%1.25, on=lt<.75, py=H*.56, a=W*.08, b=W*.92, mid=W/2, ov=W*.03, off=m?0:Math.max(6,W*.012);
-      [[W*.3,a,mid+ov,0],[W*.7,mid-ov,b,off]].forEach(function(e,i){
+      [[W*.3,a,m?mid:mid+ov,0],[W*.7,m?mid:mid-ov,b,off]].forEach(function(e,i){
         var ex=e[0]+e[3]; rr(c,ex-W*.075,H*.06,W*.15,H*.1,10); c.fillStyle=C.fg; c.fill();
         c.fillStyle='#fff'; c.font=E(700,Math.max(11,W*.018)); c.textAlign='center'; c.fillText('ENGINE '+(i?'B':'A'),ex,H*.06+H*.06); c.textAlign='left';
         if(on){ var gb=c.createLinearGradient(0,H*.16,0,py); gb.addColorStop(0,'rgba(139,92,246,.7)'); gb.addColorStop(1,'rgba(139,92,246,.12)');
