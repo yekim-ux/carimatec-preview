@@ -148,6 +148,23 @@
 #tc2 .tc2-cta{text-align:center;padding:110px 0!important;background:#0d0e11;color:#fff}
 #tc2 .tc2-cta .tc2-desc{margin:14px auto 30px!important;color:#B9B4C2}
 #tc2 .tc2-cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+/* 움직이는 그림 */
+#tc2 .tc2-sub{font-size:20px;font-weight:700;margin:56px 0 0!important}
+#tc2 .tc2-sub + .tc2-ben{margin-top:18px!important}
+#tc2 .tc2-film{margin-top:56px!important;background:#F7F5FA;border:1px solid var(--line);border-radius:24px;padding:26px!important}
+#tc2 .tc2-film-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px!important}
+#tc2 .tc2-film-head h3{font-size:18px;font-weight:700}
+#tc2 .tc2-film-head h3 em{font-style:normal;font-family:var(--en);color:var(--or)}
+#tc2 .tc2-film figcaption{font-size:13.5px;color:var(--sub);margin-top:14px!important}
+#tc2 .tc2-cv{width:100%}
+#tc2 .tc2-cv canvas{display:block;width:100%}
+#tc2 .tc2-ctl{display:flex;gap:8px;justify-content:center}
+#tc2 .tc2-fig .tc2-ctl{margin-top:14px!important}
+#tc2 .tc2-ctl button,#tc2 .tc2-mode button{height:34px;padding:0 14px!important;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--fg)}
+#tc2 .tc2-ctl button:hover,#tc2 .tc2-mode button:hover{border-color:var(--or);color:var(--or)}
+#tc2 .is-dark .tc2-ctl button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+#tc2 .tc2-mode{display:flex;gap:8px;justify-content:center;margin-bottom:14px!important}
+#tc2 .tc2-mode button[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:#fff}
 #tc2 .tc2-rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 #tc2 .tc2-rv.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#tc2 *{animation:none!important;transition:none!important}}
@@ -173,7 +190,7 @@
   #tc2 .tc2-why{grid-template-columns:1fr;gap:12px;padding:28px 24px!important}
   #tc2 .tc2-big{flex-direction:column;align-items:flex-start;gap:8px}
   #tc2 .tc2-big b{font-size:44px;white-space:nowrap}
-  #tc2 .tc2-fig,#tc2 .tc2-vs{padding:20px!important}
+  #tc2 .tc2-fig,#tc2 .tc2-vs,#tc2 .tc2-film{padding:16px!important}
   #tc2 .tc2-lane i{font-size:9.5px}
   #tc2 table{min-width:760px;font-size:13.5px}
   #tc2 tbody th{min-width:150px}
@@ -222,10 +239,16 @@
         <p>같은 수량을 SLA의 약 5분의 1 시간에 출력합니다.</p>
       </div>
     </div>
+    <figure class="tc2-film tc2-rv">
+      <div class="tc2-film-head"><h3>출력 방식 비교 · <em>SLA</em> vs <em>DLP</em></h3><div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div></div>
+      <div class="tc2-cv" data-anim="dlp"><canvas role="img" aria-label="같은 판을 SLA는 레이저 점이 선을 그리며 한 층씩 채우고, DLP는 빛으로 한 층 전체를 한 번에 굳혀 약 5분의 1 시간에 끝내는 움직이는 그림"></canvas></div>
+      <figcaption>도어 홀더 6개를 12층으로 줄여 보여 줍니다. 시간 비율은 DM400 도어 홀더 420개 출력 기준(DLP 1.5 h : SLA 8 h)입니다.</figcaption>
+    </figure>
+    <h3 class="tc2-sub tc2-rv">SLA 대비 DLP의 장점</h3>
     <ul class="tc2-ben">
-      <li class="tc2-rv"><small>01</small><b>빠른 출력 속도</b><p>면 단위로 한 층씩 한 번에 굳힙니다.</p></li>
-      <li class="tc2-rv"><small>02</small><b>높은 정밀도 · 반복 재현성</b><p>출력물 손상과 변형을 최소화합니다.</p></li>
-      <li class="tc2-rv"><small>03</small><b>다양한 소재 호환</b><p>고점도·고강도 엔지니어링 소재까지 출력합니다.</p></li>
+      <li class="tc2-rv"><small>01</small><b>SLA보다 빠른 출력</b><p>SLA는 레이저 점으로 선을 그려 한 층을 채우고, DLP는 한 층 전체를 한 번에 굳힙니다.</p></li>
+      <li class="tc2-rv"><small>02</small><b>많이 넣을수록 유리</b><p>한 층을 굳히는 시간이 출력물 개수와 상관없어, 한 판에 여러 개를 넣을수록 SLA와 차이가 커집니다.</p></li>
+      <li class="tc2-rv"><small>03</small><b>판 어디서나 같은 품질</b><p>층 전체를 같은 픽셀 크기로 동시에 굳혀, 판 위 위치와 상관없이 고르게 반복 출력합니다.</p></li>
     </ul>
     <div class="tc2-why tc2-rv">
       <b>문제는 <em>이형력</em>입니다</b>
@@ -251,14 +274,9 @@
         <p class="tc2-use">적용 장비 <a href="/X1">X1 (옵션)</a></p>
       </div>
       <figure class="tc2-fig tc2-rv">
-        <div class="tc2-seq" aria-hidden="true">
-          <div><h4>일반 DLP<span>층마다 3–5단계</span></h4>
-            <div class="tc2-lane"><i class="x">노광</i><i>분리</i><i>재도포</i><i>원위치</i><i class="x">노광</i><i>분리</i><i>재도포</i><i>원위치</i></div></div>
-          <div><h4>C-CAT<span>연속 노광</span></h4>
-            <div class="tc2-lane is-cc"><i>멈추지 않고 계속 쌓기</i></div></div>
-        </div>
-        <p class="tc2-legend"><span><i class="x"></i>빛으로 굳히는 시간</span><span><i></i>기다리는 시간</span></p>
-        <figcaption>일반 DLP는 층마다 굳힌 뒤 분리·재도포·원위치를 거치고, C-CAT은 이 단계 없이 계속 쌓습니다.</figcaption>
+        <div class="tc2-cv" data-anim="ccat"><canvas role="img" aria-label="일반 DLP는 층마다 노광, 분리, 재도포, 원위치를 반복하며 조금씩 쌓고, C-CAT은 빛을 끄지 않고 플랫폼을 계속 올리며 빠르게 쌓는 움직이는 그림"></canvas></div>
+        <div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div>
+        <figcaption>일반 DLP는 층마다 노광 → 분리 → 재도포 → 원위치를 반복하고, C-CAT은 멈추지 않고 계속 쌓습니다. (속도 차이는 이해를 돕기 위한 개념 그림)</figcaption>
       </figure>
     </div>
   </div>
@@ -281,21 +299,10 @@
         <p class="tc2-use">적용 장비 <a href="/DM400">DM400</a><a href="/X1">X1</a></p>
       </div>
       <figure class="tc2-fig tc2-rv">
-        <svg viewBox="0 0 480 300" role="img" aria-label="두 DLP 엔진의 빛이 경계에서 겹쳐 하나의 넓은 조사면을 만드는 그림">
-          <defs>
-            <linearGradient id="tc2-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".9"/><stop offset="1" stop-color="#8B5CF6" stop-opacity=".18"/></linearGradient>
-          </defs>
-          <rect x="92" y="26" width="96" height="44" rx="10" fill="#14121A"/><text x="140" y="53" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="13" font-weight="700" fill="#fff">ENGINE A</text>
-          <rect x="292" y="26" width="96" height="44" rx="10" fill="#14121A"/><text x="340" y="53" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="13" font-weight="700" fill="#fff">ENGINE B</text>
-          <path d="M118 70 L162 70 L252 222 L40 222 Z" fill="url(#tc2-beam)"/>
-          <path d="M318 70 L362 70 L440 222 L228 222 Z" fill="url(#tc2-beam)"/>
-          <rect x="40" y="222" width="400" height="16" rx="3" fill="#6C2D91"/>
-          <rect x="228" y="218" width="24" height="24" rx="3" fill="none" stroke="#14121A" stroke-width="2" stroke-dasharray="4 3"/>
-          <path d="M240 246 L240 266" stroke="#14121A" stroke-width="1.5"/>
-          <text x="240" y="284" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="13" font-weight="700" fill="#14121A">경계 정렬·중첩</text>
-          <text x="40" y="262" font-family="Pretendard,sans-serif" font-size="12" fill="#5E5A66">하나로 이어진 조사면</text>
-        </svg>
-        <figcaption>두 엔진의 빛이 만나는 곳을 정밀하게 맞붙여 이음매를 없앱니다.</figcaption>
+        <div class="tc2-mode" role="group" aria-label="보기 선택"><button type="button" data-m="0" aria-pressed="true">정렬 전</button><button type="button" data-m="1" aria-pressed="false">S-BAT 정렬</button></div>
+        <div class="tc2-cv" data-anim="sbat"><canvas role="img" aria-label="두 DLP 엔진의 빛이 만나는 경계가 정렬 전에는 어긋나 줄과 밝기 차이가 생기고, S-BAT으로 정렬·중첩하면 이음매 없이 고른 광량이 되는 움직이는 그림"></canvas></div>
+        <div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div>
+        <figcaption>두 엔진의 빛이 만나는 경계를 정밀하게 맞붙여 이음매를 없앱니다. 버튼으로 정렬 전과 비교해 보세요.</figcaption>
       </figure>
     </div>
   </div>
@@ -318,23 +325,9 @@
         <p class="tc2-use">적용 장비 <a href="/X1">X1</a><a href="/DM4K">DM4K</a><a href="/IML-16K">IML-16K (옵션)</a><a href="/IMD-C">IMD-C (옵션)</a></p>
       </div>
       <figure class="tc2-fig tc2-rv">
-        <svg viewBox="0 0 480 300" role="img" aria-label="일반 FEP 필름은 출력물 면 전체가 붙고, TFF는 점 형태로만 붙는 비교 그림">
-          <text x="120" y="28" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="14" font-weight="700" fill="#5E5A66">일반 FEP</text>
-          <text x="360" y="28" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="14" font-weight="700" fill="#6C2D91">캐리마텍 TFF</text>
-          <rect x="60" y="56" width="120" height="120" rx="6" fill="#C9C4D2"/>
-          <rect x="300" y="56" width="120" height="120" rx="6" fill="#C9A2E6"/>
-          <rect x="60" y="176" width="120" height="10" fill="#D9534F"/>
-          <g fill="#6C2D91"><circle cx="306" cy="181" r="3.2"/><circle cx="318" cy="181" r="3.2"/><circle cx="330" cy="181" r="3.2"/><circle cx="342" cy="181" r="3.2"/><circle cx="354" cy="181" r="3.2"/><circle cx="366" cy="181" r="3.2"/><circle cx="378" cy="181" r="3.2"/><circle cx="390" cy="181" r="3.2"/><circle cx="402" cy="181" r="3.2"/><circle cx="414" cy="181" r="3.2"/></g>
-          <rect x="20" y="190" width="200" height="8" rx="2" fill="#8C8794"/>
-          <rect x="260" y="190" width="200" height="8" rx="2" fill="#6C2D91"/>
-          <path d="M120 52 L120 34" stroke="#D9534F" stroke-width="0"/>
-          <text x="120" y="228" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="13" fill="#14121A">전 면적 접착</text>
-          <text x="120" y="248" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12" fill="#5E5A66">떼어 낼 때 큰 힘</text>
-          <text x="360" y="228" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="13" fill="#14121A">점 형태 접착</text>
-          <text x="360" y="248" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12" fill="#5E5A66">작은 힘으로 분리</text>
-          <g font-family="Montserrat,sans-serif" font-weight="800"><text x="120" y="284" text-anchor="middle" font-size="18" fill="#8C8794">100</text><text x="360" y="284" text-anchor="middle" font-size="18" fill="#6C2D91">10</text></g>
-        </svg>
-        <figcaption>이형력 비교 (일반 FEP를 100으로 볼 때)</figcaption>
+        <div class="tc2-cv" data-anim="tff"><canvas role="img" aria-label="층을 굳힌 뒤 떼어 낼 때 일반 FEP 필름은 출력물과 함께 끌려 올라가며 큰 힘이 걸리고, TFF는 점으로만 붙어 작은 힘으로 바로 떨어지는 움직이는 그림"></canvas></div>
+        <div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div>
+        <figcaption>이형력 비교 (일반 FEP를 100으로 볼 때 TFF는 약 10)</figcaption>
       </figure>
     </div>
   </div>
@@ -409,6 +402,208 @@
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
     root.querySelectorAll('.tc2-rv').forEach(function(el){ io.observe(el); });
   } else root.querySelectorAll('.tc2-rv').forEach(function(el){ el.classList.add('is-in'); });
+})();
+</script>
+<script>
+/* 핵심 기술 움직이는 그림(캔버스). 화면에 보일 때만 재생, 일시정지·처음부터 버튼, 동작 줄이기 설정 시 정지 화면 */
+(function(){
+  var root=document.getElementById('tc2'); if(!root) return;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var C={or:'#6C2D91',uv:'#8B5CF6',tint:'#C9A2E6',fg:'#14121A',sub:'#5E5A66',line:'#E4E1EA',grey:'#C9C4D2',mid:'#8C8794',warn:'#D9534F'};
+  function F(w,s){ return w+' '+s+'px Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif'; }
+  function E(w,s){ return w+' '+s+'px Montserrat,Pretendard,sans-serif'; }
+  function rr(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+  function cl(v){ return v<0?0:v>1?1:v; }
+  function ease(v){ v=cl(v); return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2; }
+  function lay(W,k,gap,ks){ var two=W>=420, pw=two?(W-gap)/2:W, ph=Math.round(pw*(two?k:(ks||k)));
+    return {two:two,pw:pw,ph:ph,H:two?ph:ph*2+gap,at:function(i){ return two?{x:i*(pw+gap),y:0}:{x:0,y:i*(ph+gap)}; }}; }
+  function chip(c,x,y,txt,on,dark){ c.font=F(700,12); var w=c.measureText(txt).width+18; rr(c,x,y,w,24,12);
+    c.fillStyle=on?(dark?C.tint:C.or):(dark?'rgba(255,255,255,.08)':'#EEEAF3'); c.fill();
+    c.fillStyle=on?(dark?C.fg:'#fff'):(dark?'#8F8A99':C.sub); c.textBaseline='middle'; c.fillText(txt,x+9,y+12.5); c.textBaseline='alphabetic'; return w; }
+
+  /* 1. SLA vs DLP: 같은 판(도어 홀더 6개)을 12층으로 줄여서. 시간 비율 1.5 h : 8 h */
+  var dlp={k:.92,gap:16,dur:16,hold:2.5,still:2.2,
+    h:function(W){ return lay(W,this.k,this.gap,this.ks).H; },
+    draw:function(c,W,H,t){
+      var L=lay(W,this.k,this.gap,this.ks), N=12;
+      [['sla','SLA','레이저 점이 선을 그려 한 층을 채움',16,8],['dlp','DLP','빛이 면 전체를 한 번에 굳힘',3,1.5]].forEach(function(o,i){
+        var p=L.at(i), pw=L.pw, ph=L.ph, isD=o[0]==='dlp';
+        c.save(); c.translate(p.x,p.y);
+        rr(c,.5,.5,pw-1,ph-1,18); c.fillStyle='#fff'; c.fill(); c.strokeStyle=isD?C.tint:C.line; c.lineWidth=isD?2:1; c.stroke();
+        c.fillStyle=isD?C.or:C.fg; c.font=E(800,18); c.fillText(o[1],20,34);
+        c.font=F(500,13); c.fillStyle=C.sub; c.fillText(o[2],20+c.measureText(o[1]).width*1.45+10,33);
+        var prog=cl(t/o[3]), done=prog>=1, li=done?N-1:Math.floor(prog*N), lp=prog*N-Math.floor(prog*N);
+        var s=Math.min(pw-56,ph-118), vx=(pw-s)/2, vy=54;
+        rr(c,vx,vy,s,s,12); c.fillStyle='#F3F0F7'; c.fill();
+        c.strokeStyle='#E7E2EE'; c.lineWidth=1; for(var g=1;g<8;g++){ c.beginPath(); c.moveTo(vx+g*s/8,vy+4); c.lineTo(vx+g*s/8,vy+s-4); c.moveTo(vx+4,vy+g*s/8); c.lineTo(vx+s-4,vy+g*s/8); c.stroke(); }
+        var sh=new Path2D(), cw=s/3, chh=s/2;
+        for(var r=0;r<2;r++) for(var q=0;q<3;q++){ var w=cw*.6, h=chh*.58, x=vx+q*cw+(cw-w)/2, y=vy+r*chh+(chh-h)/2, rad=Math.min(w,h)*.3;
+          sh.moveTo(x+rad,y); sh.arcTo(x+w,y,x+w,y+h,rad); sh.arcTo(x+w,y+h,x,y+h,rad); sh.arcTo(x,y+h,x,y,rad); sh.arcTo(x,y,x+w,y,rad); sh.closePath(); }
+        c.fillStyle='rgba(108,45,145,'+(.08+.32*(li/N))+')'; c.fill(sh);
+        if(done){ c.fillStyle=C.or; c.fill(sh); }
+        else if(!isD){
+          var Lc=18, pos=lp*Lc, idx=Math.floor(pos), fx=pos-idx, lh=s/Lc;
+          c.save(); c.clip(sh); c.fillStyle=C.uv;
+          c.fillRect(vx,vy,s,idx*lh); c.fillRect(vx,vy+idx*lh,s*fx,lh); c.restore();
+          var dx=vx+s*fx, dy=vy+(idx+.5)*lh, gr=c.createRadialGradient(dx,dy,0,dx,dy,16);
+          gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.25,'rgba(139,92,246,.95)'); gr.addColorStop(1,'rgba(139,92,246,0)');
+          c.fillStyle=gr; c.beginPath(); c.arc(dx,dy,16,0,7); c.fill();
+        } else {
+          var on=lp<.62; c.save(); if(on){ c.shadowColor=C.uv; c.shadowBlur=18; } c.fillStyle=on?C.uv:'#B9A3D0'; c.fill(sh); c.restore();
+          if(on){ c.fillStyle='rgba(139,92,246,.10)'; rr(c,vx,vy,s,s,12); c.fill(); }
+        }
+        var by=vy+s+24; rr(c,vx,by,s,8,4); c.fillStyle='#ECE8F1'; c.fill();
+        if(prog>0){ rr(c,vx,by,Math.max(8,s*prog),8,4); c.fillStyle=isD?C.or:C.mid; c.fill(); }
+        c.font=F(600,13); c.fillStyle=C.sub; c.fillText('층 '+(done?N:li+1)+' / '+N,vx,by+30);
+        c.textAlign='right'; c.font=E(800,17); c.fillStyle=done?C.or:C.fg;
+        c.fillText((done?'✓ ':'')+(prog*o[4]).toFixed(1)+' h',vx+s,by+31); c.textAlign='left';
+        if(done&&isD&&t<o[3]+99){ c.font=F(700,14); c.fillStyle=C.or; c.textAlign='center'; c.fillText('출력 완료',pw/2,vy+s/2-0); c.textAlign='left'; }
+        c.restore();
+      });
+    }};
+
+  /* 2. C-CAT: 일반 DLP(노광·분리·재도포·원위치 반복) vs 연속 적층. 개념 그림 */
+  var ccat={k:1.45,ks:.95,gap:16,dur:8,hold:2,still:3.4,
+    h:function(W){ return lay(W,this.k,this.gap,this.ks).H; },
+    draw:function(c,W,H,t){
+      var L=lay(W,this.k,this.gap,this.ks);
+      [0,1].forEach(function(i){
+        var p=L.at(i), pw=L.pw, ph=L.ph, cc=i===1;
+        c.save(); c.translate(p.x,p.y);
+        rr(c,.5,.5,pw-1,ph-1,18); c.fillStyle='#1C1A22'; c.fill(); c.strokeStyle=cc?'rgba(201,162,230,.6)':'rgba(255,255,255,.1)'; c.lineWidth=cc?2:1; c.stroke();
+        c.font=E(800,17); c.fillStyle=cc?C.tint:'#fff'; c.fillText(cc?'C-CAT':'일반 DLP',20,34);
+        var y0=ph-96, top=64, Hmax=y0-top-34, vx=pw*.16, vw=pw*.68, bw=pw*.3, cx=pw/2;
+        var h, lift=0, beam=false, ph4=-1, cyc=1.1;
+        if(cc){ h=Hmax*cl(t/6.6); beam=t<6.6; }
+        else { var n=Math.floor(t/cyc), f=(t-n*cyc)/cyc, g=Hmax*.2/7.3;
+          h=n*g+g*cl(f/.32);
+          if(f<.32){ ph4=0; beam=true; } else if(f<.56){ ph4=1; lift=34*ease((f-.32)/.24); } else if(f<.76){ ph4=2; lift=34; } else { ph4=3; lift=34*(1-ease((f-.76)/.24)); } }
+        // 레진 통
+        c.fillStyle='rgba(139,92,246,.22)'; c.fillRect(vx,y0-14,vw,14);
+        if(ph4===2){ var wx=vx+vw*ease((((t%cyc)/cyc)-.56)/.2); c.fillStyle='rgba(201,162,230,.55)'; c.fillRect(vx,y0-14,wx-vx,14); c.fillStyle='#C9C4D2'; c.fillRect(wx-3,y0-26,6,26); }
+        c.strokeStyle='#6E6878'; c.lineWidth=2; c.beginPath(); c.moveTo(vx,y0-30); c.lineTo(vx,y0); c.lineTo(vx+vw,y0); c.lineTo(vx+vw,y0-30); c.stroke();
+        // 광원
+        rr(c,cx-26,ph-58,52,18,5); c.fillStyle='#3A3644'; c.fill();
+        if(beam){ var gb=c.createLinearGradient(0,ph-58,0,y0); gb.addColorStop(0,'rgba(139,92,246,.15)'); gb.addColorStop(1,'rgba(139,92,246,.75)');
+          c.fillStyle=gb; c.beginPath(); c.moveTo(cx-14,ph-58); c.lineTo(cx+14,ph-58); c.lineTo(cx+bw/2,y0); c.lineTo(cx-bw/2,y0); c.closePath(); c.fill(); }
+        // 출력물 + 플랫폼
+        var pb=y0-14-lift, pt=pb-h;
+        if(h>0){ var gp=c.createLinearGradient(0,pt,0,pb); gp.addColorStop(0,'#7A4AA0'); gp.addColorStop(1,C.tint); c.fillStyle=gp; c.fillRect(cx-bw/2+6,pt,bw-12,h);
+          if(!cc){ c.strokeStyle='rgba(20,18,26,.35)'; c.lineWidth=1; var gg=Hmax*.2/7.3; for(var yy=pb-gg;yy>pt+1;yy-=gg){ c.beginPath(); c.moveTo(cx-bw/2+6,yy); c.lineTo(cx+bw/2-6,yy); c.stroke(); } } }
+        if(beam&&h>0){ c.fillStyle='rgba(255,255,255,.75)'; c.fillRect(cx-bw/2+6,pb-3,bw-12,3); }
+        rr(c,cx-bw/2-10,pt-12,bw+20,12,3); c.fillStyle='#B9B4C2'; c.fill(); c.fillStyle='#6E6878'; c.fillRect(cx-3,top-24,6,pt-12-top+24);
+        // 높이 게이지
+        var gx=pw-26, gh=Hmax; rr(c,gx,y0-14-gh,6,gh,3); c.fillStyle='rgba(255,255,255,.1)'; c.fill();
+        rr(c,gx,y0-14-h,6,Math.max(h,0.1),3); c.fillStyle=cc?C.tint:'#8F8A99'; c.fill();
+        // 단계 칩
+        var x=20, yy2=ph-32;
+        if(cc){ chip(c,x,yy2,'연속 노광 · 멈추지 않고 계속 쌓기',t<6.6,true); }
+        else ['노광','분리','재도포','원위치'].forEach(function(s,j){ x+=chip(c,x,yy2,s,ph4===j,true)+6; });
+        if(cc&&t>=6.6){ c.font=F(700,14); c.fillStyle=C.tint; c.fillText('출력 완료',20,58); }
+        c.restore();
+      });
+    }};
+
+  /* 3. S-BAT: 두 엔진의 경계를 정렬·중첩 (정렬 전 / S-BAT) */
+  var sbat={dur:10,hold:0,still:7,
+    h:function(W){ return Math.round(W>=560?W*.52:W*.95); },
+    draw:function(c,W,H,t,st){
+      var m=st.auto?(t<5?0:1):st.mode; if(st.onMode) st.onMode(m);
+      var lt=t%1.25, on=lt<.75, py=H*.56, a=W*.08, b=W*.92, mid=W/2, ov=W*.03, off=m?0:Math.max(6,W*.012);
+      [[W*.3,a,mid+ov,0],[W*.7,mid-ov,b,off]].forEach(function(e,i){
+        var ex=e[0]+e[3]; rr(c,ex-W*.075,H*.06,W*.15,H*.1,10); c.fillStyle=C.fg; c.fill();
+        c.fillStyle='#fff'; c.font=E(700,Math.max(11,W*.018)); c.textAlign='center'; c.fillText('ENGINE '+(i?'B':'A'),ex,H*.06+H*.06); c.textAlign='left';
+        if(on){ var gb=c.createLinearGradient(0,H*.16,0,py); gb.addColorStop(0,'rgba(139,92,246,.7)'); gb.addColorStop(1,'rgba(139,92,246,.12)');
+          c.fillStyle=gb; c.beginPath(); c.moveTo(ex-W*.03,H*.16); c.lineTo(ex+W*.03,H*.16); c.lineTo(e[2]+e[3],py); c.lineTo(e[1]+e[3],py); c.closePath(); c.fill(); }
+      });
+      // 조사면 + 굳는 판
+      rr(c,a-10,py,b-a+20,H*.11,6); c.fillStyle='#EEE9F4'; c.fill();
+      var sy=py+H*.025, sh=H*.06;
+      c.fillStyle=on?C.uv:'#B9A3D0';
+      if(m){ rr(c,W*.13,sy,W*.74,sh,sh/2); c.fill(); }
+      else { c.save(); c.beginPath(); c.rect(0,0,mid,H); c.clip(); rr(c,W*.13,sy,W*.74,sh,sh/2); c.fill(); c.restore();
+        c.save(); c.beginPath(); c.rect(mid,0,W,H); c.clip(); rr(c,W*.13+off,sy+off*.5,W*.74,sh,sh/2); c.fill(); c.restore();
+        c.fillStyle='rgba(255,255,255,.9)'; c.fillRect(mid-ov,sy-2,ov*2,sh+off*.5+4);
+        c.strokeStyle=C.warn; c.lineWidth=2; c.setLineDash([4,3]); c.strokeRect(mid-ov-4,sy-6,ov*2+8,sh+off*.5+12); c.setLineDash([]); }
+      // 광량 분포
+      var gy0=H*.95, gh=H*.2; c.strokeStyle=C.line; c.lineWidth=1; c.beginPath(); c.moveTo(a,gy0); c.lineTo(b,gy0); c.stroke();
+      c.strokeStyle=m?C.or:C.warn; c.lineWidth=2.5; c.beginPath();
+      for(var x=a;x<=b;x+=2){ var d=(x-mid)/ov, v=.6; if(!m){ v+= Math.abs(d)<1 ? .38*(1-d*d) : 0; if(Math.abs(d-.2)<.25) v-=.5; } var yy=gy0-v*gh; if(x===a) c.moveTo(x,yy); else c.lineTo(x,yy); }
+      c.stroke();
+      c.font=F(600,Math.max(12,W*.02)); c.fillStyle=C.sub; c.fillText('광량 분포',a,gy0-gh-8);
+      c.textAlign='right'; c.font=F(700,Math.max(12,W*.021)); c.fillStyle=m?C.or:C.warn; c.fillText(m?'이음매 없이 고른 광량':'경계에 줄 · 밝기 차이',b,gy0-gh-8); c.textAlign='left';
+    }};
+
+  /* 4. TFF: 떼어 낼 때 필름이 끌려 올라가는 일반 FEP vs 점 접착 TFF */
+  var tff={k:1.05,ks:.8,gap:16,dur:3.4,hold:.3,still:1.75,
+    h:function(W){ return lay(W,this.k,this.gap,this.ks).H; },
+    draw:function(c,W,H,t){
+      var L=lay(W,this.k,this.gap,this.ks);
+      [0,1].forEach(function(i){
+        var p=L.at(i), pw=L.pw, ph=L.ph, T=i===1;
+        c.save(); c.translate(p.x,p.y);
+        rr(c,.5,.5,pw-1,ph-1,18); c.fillStyle='#fff'; c.fill(); c.strokeStyle=T?C.tint:C.line; c.lineWidth=T?2:1; c.stroke();
+        c.font=F(700,15); c.fillStyle=T?C.or:C.fg; c.fillText(T?'캐리마텍 TFF':'일반 FEP 필름',20,32);
+        var y0=ph*.6, fx0=pw*.1, fx1=pw*.9, cx=pw/2, bw=pw*.34, bh=ph*.16;
+        var lift=0, beam=t<1, peak=T?10:100, force=0, stick=0;
+        if(t>=1&&t<2.5){ lift=(ph*.2)*ease((t-1)/1.5); } else if(t>=2.5){ lift=(ph*.2)*(1-ease((t-2.5)/.9)); }
+        var snapAt=T?3:ph*.11, up=t>=1&&t<2.5;
+        if(up){ if(lift<snapAt){ stick=lift; force=peak*lift/snapAt; } else { var k=(lift-snapAt); stick=0; force=0; } }
+        var wob=0; if(up&&lift>=snapAt&&!T){ var ts=(t-1)-(Math.acos(1-2*snapAt/(ph*.2))/Math.PI)*1.5; wob=Math.sin(ts*40)*Math.exp(-ts*6)*6; }
+        // 통 벽
+        c.strokeStyle='#C9C4D2'; c.lineWidth=2; c.beginPath(); c.moveTo(fx0,y0-40); c.lineTo(fx0,y0); c.moveTo(fx1,y0-40); c.lineTo(fx1,y0); c.stroke();
+        c.fillStyle='rgba(139,92,246,.1)'; c.fillRect(fx0,y0-30,fx1-fx0,30);
+        // 필름
+        c.strokeStyle=T?C.or:C.mid; c.lineWidth=3; c.beginPath(); c.moveTo(fx0,y0);
+        var fy=y0-stick+wob; c.bezierCurveTo(cx-bw*.9,y0,cx-bw*.75,fy,cx-bw/2,fy); c.lineTo(cx+bw/2,fy); c.bezierCurveTo(cx+bw*.75,fy,cx+bw*.9,y0,fx1,y0); c.stroke();
+        if(beam){ var gb=c.createLinearGradient(0,ph,0,y0); gb.addColorStop(0,'rgba(139,92,246,0)'); gb.addColorStop(1,'rgba(139,92,246,.6)'); c.fillStyle=gb; c.fillRect(cx-bw/2,y0+2,bw,ph*.17); }
+        // 출력물 + 플랫폼
+        var pb=y0-2-lift; c.fillStyle=T?C.tint:C.grey; c.fillRect(cx-bw/2,pb-bh,bw,bh);
+        if(T&&lift<6){ c.fillStyle=C.or; for(var d=0;d<9;d++){ c.beginPath(); c.arc(cx-bw/2+bw*(d+.5)/9,pb+1,2.4,0,7); c.fill(); } }
+        if(!T&&stick>0){ c.fillStyle=C.warn; c.fillRect(cx-bw/2,pb-1,bw,3); }
+        rr(c,cx-bw/2-12,pb-bh-12,bw+24,12,3); c.fillStyle='#8C8794'; c.fill(); c.fillRect(cx-3,44,6,pb-bh-12-44);
+        if(force>0){ c.strokeStyle=C.warn; c.lineWidth=2; c.beginPath(); c.moveTo(cx+bw/2+16,pb-bh); c.lineTo(cx+bw/2+16,pb-bh-20-force*.25); c.stroke();
+          c.beginPath(); c.moveTo(cx+bw/2+10,pb-bh-14-force*.25); c.lineTo(cx+bw/2+16,pb-bh-22-force*.25); c.lineTo(cx+bw/2+22,pb-bh-14-force*.25); c.stroke(); }
+        // 이형력 막대
+        var gy=ph-44, gw=pw-40; c.font=F(600,12.5); c.fillStyle=C.sub; c.fillText('떼어 내는 힘(이형력)',20,gy-8);
+        c.textAlign='right'; c.font=E(800,15); c.fillStyle=T?C.or:C.fg; c.fillText(String(peak),20+gw,gy-7); c.textAlign='left';
+        rr(c,20,gy,gw,10,5); c.fillStyle='#ECE8F1'; c.fill();
+        rr(c,20,gy,gw*peak/100,10,5); c.fillStyle=T?'rgba(108,45,145,.25)':'rgba(140,135,148,.3)'; c.fill();
+        if(force>0){ rr(c,20,gy,Math.max(10,gw*force/100),10,5); c.fillStyle=T?C.or:C.warn; c.fill(); }
+        c.font=F(500,12); c.fillStyle=C.sub; c.fillText(t<1?'노광 중':(up?(lift<snapAt?(T?'점으로만 붙어 바로 떨어짐':'필름이 함께 끌려 올라감'):'분리됨'):'다음 층으로'),20,ph-14);
+        c.restore();
+      });
+    }};
+
+  var SC={dlp:dlp,ccat:ccat,sbat:sbat,tff:tff}, all=[];
+  root.querySelectorAll('.tc2-cv').forEach(function(box){
+    var sc=SC[box.dataset.anim]; if(!sc) return;
+    var cv=box.querySelector('canvas'), c=cv.getContext('2d'), fig=box.closest('figure')||box.parentNode;
+    var st={t:RM?sc.still:0,play:!RM,vis:false,mode:1,auto:true,W:0};
+    var pp=fig.querySelector('.tc2-pp'), re=fig.querySelector('.tc2-re'), modes=[].slice.call(fig.querySelectorAll('.tc2-mode button'));
+    function size(){ var W=box.clientWidth; if(!W) return; var H=sc.h(W), d=Math.min(2,window.devicePixelRatio||1);
+      st.W=W; st.H=H; cv.style.height=H+'px'; cv.width=Math.round(W*d); cv.height=Math.round(H*d); c.setTransform(d,0,0,d,0,0); }
+    function setPlay(v){ st.play=v; if(pp){ pp.textContent=v?'일시정지':'재생'; pp.setAttribute('aria-pressed',v?'false':'true'); } }
+    var lastM=-1; st.onMode=function(m){ if(m===lastM) return; lastM=m; modes.forEach(function(b){ b.setAttribute('aria-pressed',String(+b.dataset.m===m)); }); };
+    if(pp) pp.addEventListener('click',function(){ setPlay(!st.play); });
+    if(re) re.addEventListener('click',function(){ st.t=0; setPlay(true); });
+    modes.forEach(function(b){ b.addEventListener('click',function(){ st.auto=false; st.mode=+b.dataset.m; }); });
+    setPlay(st.play); size();
+    all.push({box:box,sc:sc,st:st,c:c,size:size});
+  });
+  window.addEventListener('resize',function(){ all.forEach(function(a){ a.size(); }); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ all.forEach(function(a){ if(a.box===e.target) a.st.vis=e.isIntersecting; }); }); },{rootMargin:'60px 0px'});
+    all.forEach(function(a){ io.observe(a.box); });
+  } else all.forEach(function(a){ a.st.vis=true; });
+  var last=0;
+  function frame(ts){ var dt=last?Math.min(.05,(ts-last)/1000):0; last=ts;
+    all.forEach(function(a){ var s=a.st, sc=a.sc; if(!s.vis||!s.W) return;
+      if(!s.W||a.box.clientWidth!==s.W) a.size();
+      if(s.play){ s.t+=dt; if(s.t>sc.dur+sc.hold) s.t=0; }
+      a.c.clearRect(0,0,s.W,s.H); sc.draw(a.c,s.W,s.H,Math.min(s.t,sc.dur),s); });
+    requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
 })();
 </script>
 </div>
