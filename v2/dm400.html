@@ -317,6 +317,15 @@
 .szc-sum span{display:block;font-size:13px;font-weight:500;color:var(--szc-sub);margin-top:2px}
 .szc-note{font-size:12px;color:var(--szc-sub);line-height:1.6;margin:14px 4px 0!important}
 @media (max-width:900px){.szc-row{grid-template-columns:1fr}.szc{margin-top:40px}.szc-card{padding:20px 18px!important}}
+/* 반응형 보정: 위 @media 규칙이 뒤의 기본 규칙에 덮이지 않도록 마지막에 다시 선언 */
+@media (max-width:1024px){
+  #dm400v2 .dm2-panel{grid-template-columns:1fr;gap:40px}
+  #dm400v2 .dm2-techs{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  #dm400v2 .dm2-tl-sum{grid-template-columns:1fr}
+  #dm400v2 .dm2-race-row{grid-template-columns:90px 1fr 64px;font-size:13px}
+}
 </style>
 
 <!-- 상단 고정 띠 -->

@@ -300,6 +300,21 @@
 .szc-sum span{display:block;font-size:13px;font-weight:500;color:var(--szc-sub);margin-top:2px}
 .szc-note{font-size:12px;color:var(--szc-sub);line-height:1.6;margin:14px 4px 0!important}
 @media (max-width:900px){.szc-row{grid-template-columns:1fr}.szc{margin-top:40px}.szc-card{padding:20px 18px!important}}
+/* 반응형 보정: 위 @media 규칙이 뒤의 기본 규칙에 덮이지 않도록 마지막에 다시 선언 */
+@media (max-width:1024px){
+  #imdc2 .ic2-cfg{grid-template-columns:1fr;gap:40px}
+  #imdc2 .ic2-px{grid-template-columns:1fr}
+  #imdc2 .ic2-tff{grid-template-columns:1fr;gap:40px}
+  #imdc2 .ic2-hero-img img{max-height:420px}
+  #imdc2 .ic2-tools{grid-template-columns:1fr}
+  #imdc2 .ic2-apps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  #imdc2 .ic2-apps{grid-template-columns:1fr}
+  #imdc2 .ic2-opts-3{grid-template-columns:1fr}
+  #imdc2 .ic2-tff-row{grid-template-columns:96px 1fr 56px;font-size:13px}
+  #imdc2 .ic2-px-rows li{grid-template-columns:96px 1fr 56px;font-size:13px}
+}
 </style>
 
 <!-- 상단 고정 띠 -->
