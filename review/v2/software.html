@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소프트웨어 v2 (검토용)</title>
+<style>html,body{margin:0;background:#0A0A0C}</style>
+</head><body>
+<!-- =====================================================================
+     소프트웨어 v2 (CARIMA Slicer V2 + CHITUBOX Pro) — 아임웹 코드 위젯용 본문
+     2026-12-10 작성. 내용 출처: 기존 /Carimatec_Slicer_V2, /110(CHITUBOX Pro) 페이지, 종합브로셔 p11
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "sw2-" 접두어, 토큰은 #sw2 범위에만 선언. 다크 테마, 보라 포인트.
+     - 적용 전 할 일: img/sw/… 사진(Slicer 4장, CHITUBOX 6장 — 기존 /110 페이지 사진)을 아임웹 파일 관리에 올려 주소 교체. 다운로드 주소(SW2_DOWNLOAD) 입력.
+     - 2026-12-11: Software 첫 화면과 Slicer V2 구분(제품 머리·배경), 단계와 겹치던 서포트 기능 정리, 기능 카드 아이콘, CHITUBOX 공식 사이트 버튼.
+     - 주소(안): /software (기존 /Carimatec_Slicer_V2, /110 은 이 페이지로 연결)
+     ===================================================================== -->
+<div id="sw2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+#sw2{--bg:#0A0A0C;--bg2:#111015;--card:#18161D;--fg:#fff;--sub:#A7A3AE;--or:#A867D6;--or-dk:#7A2E9A;--line:rgba(255,255,255,.1);
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Montserrat","Pretendard",sans-serif;
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#sw2 *{box-sizing:border-box;margin:0;padding:0}
+#sw2 img{display:block;max-width:100%;height:auto}
+#sw2 a{color:inherit;text-decoration:none}
+#sw2 ul,#sw2 ol{list-style:none}
+#sw2 .sw2-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#sw2 .sw2-sec{padding:120px 0}
+#sw2 .sw2-alt{background:var(--bg2)}
+#sw2 .sw2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--or);text-transform:uppercase;margin-bottom:16px}
+#sw2 .sw2-h2{font-size:42px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#sw2 .sw2-h2 em{font-style:normal;color:var(--or)}
+#sw2 .sw2-desc{font-size:17px;color:var(--sub);margin-top:18px;max-width:720px}
+#sw2 .sw2-head{margin-bottom:52px}
+#sw2 .sw2-btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:700;background:var(--or-dk);color:#fff;transition:background .2s}
+#sw2 .sw2-btn:hover{background:var(--or)}
+#sw2 .sw2-btn-line{background:transparent;border:1.5px solid rgba(255,255,255,.35)}
+#sw2 .sw2-btn-line:hover{background:rgba(255,255,255,.08)}
+/* 상단 띠 */
+#sw2 .sw2-bar{position:sticky;top:var(--sw2-top,0px);z-index:50;background:var(--or-dk);color:#fff;transition:box-shadow .3s}
+#sw2 .sw2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#sw2 .sw2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#sw2 .sw2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#sw2 .sw2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85}
+#sw2 .sw2-bar-home:hover{opacity:1;background:rgba(255,255,255,.12)}
+#sw2 .sw2-bar-name{font-family:var(--en);font-weight:800;font-size:18px}
+#sw2 .sw2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#sw2 .sw2-bar-nav a{opacity:.75}#sw2 .sw2-bar-nav a:hover{opacity:1}
+#sw2 .sw2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:#fff;color:var(--or-dk)}
+/* 첫 화면 */
+#sw2 .sw2-hero{padding:120px 0 100px;background:radial-gradient(80% 70% at 75% 30%,rgba(122,46,154,.35),transparent 70%),var(--bg)}
+#sw2 .sw2-hero h1{font-size:56px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+#sw2 .sw2-hero h1 em{font-style:normal;color:var(--or)}
+#sw2 .sw2-hero p.sw2-desc{font-size:19px}
+#sw2 .sw2-pick{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+#sw2 .sw2-pick a{display:block;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:30px 30px 28px;transition:border-color .2s,transform .2s}
+#sw2 .sw2-pick a:hover{border-color:var(--or);transform:translateY(-3px)}
+#sw2 .sw2-pick i{font-style:normal;font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--or)}
+#sw2 .sw2-pick b{display:block;font-family:var(--en);font-size:26px;font-weight:800;margin:8px 0 8px}
+#sw2 .sw2-pick span{display:block;font-size:15px;color:var(--sub)}
+#sw2 .sw2-pick u{display:inline-block;text-decoration:none;margin-top:16px;font-size:14px;font-weight:700;color:var(--or)}
+/* 슬라이서 4단계 */
+#sw2 .sw2-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#sw2 .sw2-step{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+#sw2 .sw2-step-img{background:#fff;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+#sw2 .sw2-step-img img{width:100%;height:100%;object-fit:cover}
+#sw2 .sw2-step div.t{padding:22px 26px 26px}
+#sw2 .sw2-step i{font-style:normal;font-family:var(--en);font-weight:800;font-size:14px;color:var(--or)}
+#sw2 .sw2-step h3{font-size:20px;margin:6px 0 6px}
+#sw2 .sw2-step p{font-size:15px;color:var(--sub)}
+/* 기능 카드 */
+#sw2 .sw2-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#sw2 .sw2-feat li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px}
+#sw2 .sw2-feat b{display:block;font-size:17px;margin-bottom:6px}
+#sw2 .sw2-feat span{display:block;font-size:14.5px;color:var(--sub);line-height:1.6}
+#sw2 .sw2-feat small{display:block;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--or);margin-bottom:8px}
+#sw2 .sw2-sub{font-size:20px;font-weight:700;margin:56px 0 18px}
+#sw2 .sw2-sub:first-child{margin-top:0}
+#sw2 .sw2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#sw2 .sw2-chips i{font-style:normal;font-family:var(--en);font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+/* FAQ · 문의 */
+#sw2 .sw2-faq details{border-bottom:1px solid var(--line);padding:22px 0}
+#sw2 .sw2-faq summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+#sw2 .sw2-faq summary::-webkit-details-marker{display:none}
+#sw2 .sw2-faq summary::after{content:"+";color:var(--or);font-size:22px;line-height:1}
+#sw2 .sw2-faq details[open] summary::after{content:"−"}
+#sw2 .sw2-faq p{font-size:16px;color:var(--sub);margin-top:12px;max-width:860px}
+#sw2 .sw2-cta{text-align:center;padding:120px 0;background:radial-gradient(60% 80% at 50% 100%,rgba(122,46,154,.35),transparent 70%),var(--bg)}
+#sw2 .sw2-cta .sw2-desc{margin:16px auto 32px}
+@media (max-width:1024px){#sw2 .sw2-feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:768px){
+  #sw2 .sw2-wrap,#sw2 .sw2-bar-in{padding:0 20px}
+  #sw2 .sw2-bar-nav{display:none}
+  #sw2 .sw2-sec{padding:80px 0}
+  #sw2 .sw2-hero{padding:72px 0 64px}
+  #sw2 .sw2-hero h1{font-size:34px}
+  #sw2 .sw2-h2{font-size:28px}
+  #sw2 .sw2-pick,#sw2 .sw2-steps,#sw2 .sw2-feat{grid-template-columns:1fr}
+  #sw2 .sw2-pick a{padding:24px 22px}
+}
+/* CHITUBOX Pro: 라이트 모드로 Slicer V2와 구분 */
+#sw2 .sw2-light{--card:#fff;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;background:#F4F2F7;color:var(--fg)}
+#sw2 .sw2-light .sw2-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-bottom:64px}
+#sw2 .sw2-light .sw2-intro .sw2-head{margin-bottom:0}
+#sw2 .sw2-shot{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px rgba(40,20,60,.12)}
+#sw2 .sw2-shot img{width:100%}
+#sw2 .sw2-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--or);margin-bottom:18px}
+#sw2 .sw2-cfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#sw2 .sw2-cfeat li{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#sw2 .sw2-cfeat .im{aspect-ratio:16/9;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden}
+#sw2 .sw2-cfeat .im img{width:100%;height:100%;object-fit:contain}
+#sw2 .sw2-cfeat .im.is-cover img{object-fit:cover}
+#sw2 .sw2-cfeat .tx{padding:22px 24px 24px}
+#sw2 .sw2-cfeat small{display:block;font-family:var(--en);font-size:12px;font-weight:800;color:var(--or);margin-bottom:6px}
+#sw2 .sw2-cfeat b{display:block;font-size:17px;margin-bottom:6px}
+#sw2 .sw2-cfeat span{display:block;font-size:14.5px;color:var(--sub);line-height:1.6}
+#sw2 .sw2-light .sw2-chips i{background:#F4F2F7}
+#sw2 .sw2-split{display:flex;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:0 40px;font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:#8B8494}
+#sw2 .sw2-split::before,#sw2 .sw2-split::after{content:"";flex:1;height:1px;background:#D9D5E0}
+/* Software 첫 화면과 Slicer V2 구분 */
+#sw2 .sw2-slicer{background:var(--bg2);border-top:1px solid var(--line);padding-top:56px!important}
+#sw2 .sw2-slicer .sw2-split{color:#8B8494}
+#sw2 .sw2-slicer .sw2-split::before,#sw2 .sw2-slicer .sw2-split::after{background:rgba(255,255,255,.12)}
+#sw2 .sw2-prodhead{display:flex;align-items:center;gap:22px;margin:64px 0 40px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+#sw2 .sw2-prodlogo{flex:none;width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#7A2E9A,#A867D6);display:flex;align-items:center;justify-content:center;font-family:var(--en);font-weight:800;font-size:22px;color:#fff;box-shadow:0 12px 30px rgba(122,46,154,.4)}
+#sw2 .sw2-prodhead .sw2-badge{margin-bottom:8px;background:rgba(168,103,214,.14);border-color:rgba(168,103,214,.35);color:#D9B8F0}
+#sw2 .sw2-prodhead h2{font-family:var(--en);font-size:34px;font-weight:800;line-height:1.15}
+#sw2 .sw2-prodhead .sw2-btn{margin-left:auto;flex:none}
+#sw2 .sw2-steps-head{margin-bottom:28px}
+#sw2 .sw2-steps-head h3{font-size:28px;font-weight:700;letter-spacing:-.02em}
+#sw2 .sw2-steps-head h3 em{font-style:normal;color:var(--or)}
+#sw2 .sw2-step .sw2-chips{margin-top:12px}
+/* 기능 카드 아이콘 */
+#sw2 .sw2-feat li{display:flex;gap:16px;align-items:flex-start}
+#sw2 .sw2-feat:has(li:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1024px){#sw2 .sw2-feat:has(li:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:768px){#sw2 .sw2-feat:has(li:nth-child(4)){grid-template-columns:1fr}}
+#sw2 .sw2-ico{flex:none;width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(168,103,214,.14);fill:none;stroke:var(--or);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+#sw2 .sw2-light .sw2-ico{background:#F1EAF7}
+#sw2 .sw2-feat-group{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--sub);margin:44px 0 14px}
+#sw2 .sw2-feat-group:first-of-type{margin-top:0}
+#sw2 .sw2-feat-group::after{content:"";flex:1;height:1px;background:var(--line)}
+#sw2 .sw2-cfeat .im.is-ico{aspect-ratio:16/9;background:#F7F5FA}
+#sw2 .sw2-cfeat .im.is-ico .sw2-ico{width:72px;height:72px;padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+#sw2 .sw2-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+#sw2 .sw2-light .sw2-btn-line{border-color:var(--or);color:var(--or)}
+#sw2 .sw2-light .sw2-btn-line:hover{background:var(--or);color:#fff}
+@media (max-width:768px){#sw2 .sw2-prodhead{flex-wrap:wrap;gap:16px;margin:44px 0 28px;padding-bottom:28px}#sw2 .sw2-prodlogo{width:56px;height:56px;border-radius:16px;font-size:18px}#sw2 .sw2-prodhead h2{font-size:26px}#sw2 .sw2-prodhead .sw2-btn{margin-left:0;width:100%;justify-content:center}#sw2 .sw2-steps-head h3{font-size:22px}}
+@media (max-width:1024px){#sw2 .sw2-cfeat{grid-template-columns:repeat(2,minmax(0,1fr))}#sw2 .sw2-light .sw2-intro{grid-template-columns:1fr;gap:32px}}
+@media (max-width:768px){#sw2 .sw2-cfeat{grid-template-columns:1fr}#sw2 .sw2-split{padding:0 20px}}
+</style>
+
+<div class="sw2-bar">
+  <div class="sw2-bar-in">
+    <span class="sw2-bar-lead"><a class="sw2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="sw2-bar-name">Software</span></span>
+    <nav class="sw2-bar-nav" aria-label="소프트웨어 페이지 안 이동">
+      <a href="#sw2-slicer">CARIMA Slicer V2</a><a href="#sw2-chitu">CHITUBOX Pro</a><a href="#sw2-faq">FAQ</a>
+    </nav>
+    <a class="sw2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="sw2-hero">
+  <div class="sw2-wrap">
+    <p class="sw2-label">Software</p>
+    <h1>출력 준비를,<br><em>더 빠르고 정확하게</em></h1>
+    <p class="sw2-desc">캐리마텍 DLP 3D 프린터와 함께 쓰는 슬라이싱 소프트웨어입니다. 모델을 불러와 서포트를 만들고, 슬라이스해서 프린터로 보내기까지 한 프로그램에서 끝냅니다.</p>
+    <div class="sw2-pick">
+      <a href="#sw2-slicer"><i>기본 제공</i><b>CARIMA Slicer V2</b><span>캐리마텍 DLP 3D 프린터에 기본으로 들어 있는 전용 슬라이서.</span><u>자세히 보기 ↓</u></a>
+      <a href="#sw2-chitu"><i>옵션</i><b>CHITUBOX Pro for carimatec</b><span>다양한 CAD 형식과 고급 서포트·모델 수리 기능을 갖춘 전문가용 슬라이서.</span><u>자세히 보기 ↓</u></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 CARIMA Slicer V2 (기본 제공) -->
+<section class="sw2-sec sw2-slicer" id="sw2-slicer">
+  <div class="sw2-wrap">
+    <p class="sw2-split" style="padding:0!important;padding-top:0">INCLUDED SOFTWARE</p>
+    <div class="sw2-prodhead">
+      <span class="sw2-prodlogo" aria-hidden="true">V2</span>
+      <div><span class="sw2-badge">기본 제공 소프트웨어</span><h2>CARIMA Slicer V2</h2></div>
+      <a class="sw2-btn" href="#" data-sw2-download>Slicer V2 다운로드</a>
+    </div>
+    <div class="sw2-steps-head"><p class="sw2-label">How it works</p><h3>초보자도 <em>4단계로</em> 출력 준비 끝</h3></div>
+    <ol class="sw2-steps">
+      <li class="sw2-step"><div class="sw2-step-img"><img src="../img/sw/slicer-01.webp" alt="여러 모델을 조형판에 배치한 슬라이서 화면" loading="lazy"></div><div class="t"><i>01</i><h3>불러오기 · 배치</h3><p>직관적인 화면에서 모델을 불러와 조형판에 배치합니다.</p></div></li>
+      <li class="sw2-step"><div class="sw2-step-img"><img src="../img/sw/slicer-02.webp" alt="복잡한 모델에 서포트를 자동 생성한 화면" loading="lazy"></div><div class="t"><i>02</i><h3>자동 서포트 생성</h3><p>복잡한 모델도 최적화된 서포트를 자동으로 만듭니다.</p></div></li>
+      <li class="sw2-step"><div class="sw2-step-img"><img src="../img/sw/slicer-03.webp" alt="서포트를 편집하는 슬라이서 화면" loading="lazy"></div><div class="t"><i>03</i><h3>서포트 편집</h3><p>고급 옵션으로 서포트를 세밀하게 추가·수정합니다.</p><p class="sw2-chips"><i>끌어서 옮기기</i><i>점 · 선 모드</i><i>모서리 · 면 편집</i><i>단면 확인</i></p></div></li>
+      <li class="sw2-step"><div class="sw2-step-img"><img src="../img/sw/slicer-04.webp" alt="레이어별 슬라이싱 미리보기 화면" loading="lazy"></div><div class="t"><i>04</i><h3>슬라이싱 미리보기</h3><p>레이어별 시뮬레이션으로 문제를 출력 전에 확인합니다.</p></div></li>
+    </ol>
+    <div class="sw2-head" style="margin:96px 0 36px"><p class="sw2-label">Features</p><h3 class="sw2-h2" id="sw2-slf-title" style="font-size:32px">그 밖의 주요 기능</h3></div>
+    <p class="sw2-feat-group">메쉬 편집</p>
+    <ul class="sw2-feat">
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M12 8 16 10.3v4.4L12 17l-4-2.3v-4.4z" stroke-dasharray="2 2"/></svg><div><b>메쉬 홀로잉</b><span>속을 비워 재료를 아끼고 가볍게 만듭니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg><div><b>격자 인필</b><span>속이 빈 부품에 격자를 넣어 강도를 확보합니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="12" rx="2"/><circle cx="12" cy="11" r="2"/><path d="M12 15.5c-1.6 2-2.4 3.2-2.4 4.1a2.4 2.4 0 0 0 4.8 0c0-.9-.8-2.1-2.4-4.1z"/></svg><div><b>배수 구멍</b><span>구멍을 내 출력 중 안쪽 레진이 빠지게 합니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 7 3 17h6zM15 7l6 10h-6z"/></svg><div><b>미러링 · 스케일링</b><span>서포트까지 포함해 대칭·크기를 한 번에 바꿉니다.</span></div></li>
+    </ul>
+    <p class="sw2-feat-group">슬라이스 엔진</p>
+    <ul class="sw2-feat">
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><div><b>GPU 슬라이싱</b><span>GPU로 빠르고 오류에 강하게 슬라이스합니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1"/><path d="M7 13a5 5 0 0 1 10 0"/><path d="M3 17h18M5 20.5h14"/></svg><div><b>광 마스크</b><span>조형판 전체의 빛 세기를 고르게 맞춥니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M9 9l-5-5M15 9l5-5M9 15l-5 5M15 15l5 5"/></svg><div><b>대형 슬라이스</b><span>8000 × 8000 픽셀까지 시험을 마쳤습니다.</span></div></li>
+    </ul>
+    <p class="sw2-feat-group">배치 · 검사</p>
+    <ul class="sw2-feat">
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h4v5H7zM13 7l4 0-2 4zM7 15h10v2H7z"/></svg><div><b>2D 네스팅</b><span>불규칙한 형상을 빈틈없이 배치합니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg><div><b>다층 구조</b><span>여러 층으로 쌓아 한 번에 더 많이 출력합니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg><div><b>자동 방향 설정</b><span>아래를 향하는 면이 적도록 방향을 잡습니다.</span></div></li>
+      <li><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.8 10.6 2 2 3.6-3.8"/></svg><div><b>메쉬 오류 검사</b><span>오류를 자동으로 찾아 진단합니다.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 CHITUBOX Pro (라이트 모드) -->
+<section class="sw2-sec sw2-light" id="sw2-chitu">
+  <p class="sw2-split">OPTION SOFTWARE</p>
+  <div class="sw2-wrap" style="margin-top:72px">
+    <div class="sw2-intro">
+      <div class="sw2-head">
+        <span class="sw2-badge">옵션 소프트웨어</span>
+        <p class="sw2-label">CHITUBOX Pro for carimatec</p>
+        <h2 class="sw2-h2">전문가용 3D 데이터 준비,<br><em>CHITUBOX Pro</em></h2>
+        <p class="sw2-desc">캐리마텍 DLP 3D 프린터용으로 제공하는 전문 슬라이싱 소프트웨어입니다. 더 많은 파일 형식과 고급 서포트, 모델 수리 도구가 필요할 때 선택합니다.</p>
+        <div class="sw2-links"><a class="sw2-btn" href="https://www.chitubox.com/en/index" target="_blank" rel="noopener">CHITUBOX 공식 사이트 ↗</a><a class="sw2-btn sw2-btn-line" href="/Contact_Us">구입 문의</a></div>
+      </div>
+      <div class="sw2-shot"><img src="../img/sw/chitu-screen.gif" alt="CHITUBOX Pro 작업 화면" loading="lazy"></div>
+    </div>
+    <ul class="sw2-cfeat">
+      <li><div class="im is-ico"><svg class="sw2-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></div><div class="tx"><small>01</small><b>주요 CAD 파일 형식 지원</b><span>STL, OBJ는 물론 여러 CAD 형식을 바로 불러옵니다.</span><p class="sw2-chips"><i>3DS</i><i>3MF</i><i>3DM</i><i>STP · STEP</i><i>WRL</i><i>X3D</i><i>SAT · SAB</i><i>DAE</i><i>DXF</i><i>FBX</i><i>IFC</i><i>IGS · IGES</i><i>JT</i></p></div></li>
+      <li><div class="im is-cover"><img src="../img/sw/chitu-02-support.gif" alt="튼튼한 구조로 만든 서포트" loading="lazy"></div><div class="tx"><small>02</small><b>구조가 튼튼한 서포트를 쉽게</b><span>새 자동 서포트로 더 빠르고 똑똑하게 만듭니다. 떠 있는 부분을 찾아 서포트를 달고, 가지형·나무형·윤곽형 등 5가지 구조와 대칭 서포트를 씁니다.</span></div></li>
+      <li><div class="im"><img src="../img/sw/chitu-03-profiles.gif" alt="한 번 출력에 여러 설정을 적용한 모델" loading="lazy"></div><div class="tx"><small>03</small><b>한 번 출력에 여러 설정</b><span>모델별, 높이 구간별, 단면적 구간별로 다른 슬라이스 설정을 한 번의 출력에 적용합니다.</span></div></li>
+      <li><div class="im"><img src="../img/sw/chitu-04-repair.webp" alt="오류가 있는 모델과 수리한 모델" loading="lazy"></div><div class="tx"><small>04</small><b>모델 수리 도구</b><span>구멍, 뒤집힌 면, 중복된 껍질 같은 모델 오류를 몇 번의 클릭으로 찾아 고쳐 출력 실패를 줄입니다.</span></div></li>
+      <li><div class="im is-cover"><img src="../img/sw/chitu-05-island.gif" alt="레이어에서 아일랜드를 찾는 화면" loading="lazy"></div><div class="tx"><small>05</small><b>아일랜드 검출 강화</b><span>레이어마다 떠 있는 부분을 빠르게 찾아 지우고, 픽셀을 추가·삭제·편집해 모델을 다듬습니다.</span></div></li>
+      <li><div class="im"><img src="../img/sw/chitu-06-layout.gif" alt="여러 모델을 조형판에 자동 배치한 화면" loading="lazy"></div><div class="tx"><small>06</small><b>다양한 편집 도구</b><span>모델·조형판에 글자나 이미지를 넣는 태그, 여러 모델을 효율적으로 놓는 자동 배치, 합치기·교집합·빼기 불리언 연산 등.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 FAQ -->
+<section class="sw2-sec" id="sw2-faq" aria-labelledby="sw2-faq-title">
+  <div class="sw2-wrap">
+    <div class="sw2-head"><p class="sw2-label">FAQ</p><h2 class="sw2-h2" id="sw2-faq-title">자주 묻는 질문</h2></div>
+    <div class="sw2-faq">
+      <details><summary>어떤 소프트웨어를 써야 하나요?</summary><p>캐리마텍 DLP 3D 프린터에는 CARIMA Slicer V2를 기본으로 씁니다. 더 많은 CAD 형식이나 고급 서포트·모델 수리 기능이 필요하면 CHITUBOX Pro를 옵션으로 선택할 수 있습니다. 쓰시는 장비와 작업을 알려 주시면 맞는 쪽을 안내해 드립니다.</p></details>
+      <details><summary>CARIMA Slicer V2는 어디서 받나요?</summary><p>이 페이지의 다운로드 버튼으로 받을 수 있습니다. 설치나 사용 중 궁금한 점은 문의해 주세요.</p></details>
+      <details><summary>CHITUBOX Pro는 어떻게 구입하나요?</summary><p>CHITUBOX Pro for carimatec은 옵션입니다. 구입과 적용 가능한 장비는 문의해 주세요.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 5 문의 -->
+<section class="sw2-cta">
+  <div class="sw2-wrap">
+    <h2 class="sw2-h2">쓰시는 장비부터 알려 주세요</h2>
+    <p class="sw2-desc">장비와 작업에 맞는 소프트웨어 구성을 안내해 드립니다.</p>
+    <a class="sw2-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('sw2'); if(!root) return;
+  /* 다운로드: 기존 /Carimatec_Slicer_V2 페이지의 DOWNLOAD 버튼 주소를 넣는다 */
+  var SW2_DOWNLOAD='';
+  root.querySelectorAll('[data-sw2-download]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); if(SW2_DOWNLOAD) window.open(SW2_DOWNLOAD,'_blank','noopener'); else location.href='/Contact_Us'; });
+  });
+  var bar=root.querySelector('.sw2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--sw2-top',h+'px'); } return h;
+  }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#sw2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+<script src="../site/feedback.js?EF0A6F0" data-ver="5B5FE29" defer></script>
+</body></html>

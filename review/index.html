@@ -1,0 +1,102 @@
+<meta charset="utf-8">
+<title>캐리마텍 리뉴얼 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  /* 한 줄 레이아웃: 가운데 좁은 단, 위에 시안 상태, 아래 검토 페이지 목록 */
+  :root {
+    /* 브랜드 컬러 가이드 v1.1: 흰 바탕 한 가지 테마로 고정 */
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --fg: #231f20;
+    --muted: #5f5a5c;
+    --line: #d9d9d9;
+    --accent: #5e2a84;
+    --font-display: "Montserrat", "Noto Sans KR", system-ui, sans-serif;
+    --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  }
+  .wrap {
+    max-width: 720px; margin: 0 auto;
+    padding-block: 72px 96px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; gap: 40px;
+  }
+  .brand { font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; font-size: 13px; color: var(--accent); }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; margin: 8px 0 12px; text-wrap: balance; font-weight: 700; }
+  .lead { color: var(--muted); margin: 0; max-width: 60ch; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+    font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  h2 { font-size: 13px; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin: 0 0 12px; }
+  .pages { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .pages li {
+    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .pages .name { font-weight: 500; }
+  .pages .state { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .pages .state.done { color: var(--accent); font-weight: 500; }
+  .pages .name { min-width: 0; }
+  .pages a.name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .note { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="brand">CARIMATEC</div>
+    <h1>웹사이트 리뉴얼 시안</h1>
+    <p class="lead">새 홈페이지 디자인을 아임웹에 적용하기 전에 검토하는 페이지입니다. 시안이 준비되는 대로 이 주소에 차례로 올라옵니다.</p>
+    <div class="status"><span class="dot"></span>디자인 작업 중</div>
+  </header>
+
+  <section>
+    <h2>검토할 페이지</h2>
+    <ul class="pages">
+      <li><a class="name" href="main-v7.html"><b>통합 미리보기: 메인에서 시작 →</b> 메인 v7 + 장비 상세 v2 9개 (메인에서 장비를 누르면 해당 장비 페이지로 이동)</a><span class="state done">최신</span></li>
+      <li><a class="name" href="hero-options.html">첫 화면 시안 A · B · C 비교 (B+A로 결정) →</a><span class="state">참고</span></li>
+      <li><a class="name" href="main-v7.html">메인 페이지 (v7 확정) 보기 →</a><span class="state done">확정</span></li>
+      <li><a class="name" href="main.html">이전 메인 시안 v6 (보관용) →</a><span class="state done">보관</span></li>
+      <li><a class="name" href="v2/size-compare.html"><b>사양 · 실제 크기 비교 시안</b> 지금(선 그림) vs 새 시안(설치 공간 미리보기) →</a><span class="state">선택 대기</span></li>
+      <li><a class="name" href="v2/index.html">장비 상세페이지 v2 (새 구조) 비교 →</a><span class="state done">9개 완성</span></li>
+      <li><a class="name" href="v2/software.html"><b>소프트웨어</b> · CARIMA Slicer V2 + CHITUBOX Pro 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/products.html"><b>제품</b> · 상단 메뉴 "제품" 페이지 (산업용 · 데스크탑 · 바이오 · 후처리) 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/contact.html"><b>문의하기</b> · 연락처 · 문의 양식 · 오시는 길 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/support.html"><b>자료 다운로드</b> · 설치 가이드 · 사용 매뉴얼 · 영상 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/compare.html"><b>전체 제품 비교</b> · 3D 프린터 8종 사양 · 용도로 고르기 · 출력 크기 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/technology.html"><b>핵심 기술</b> · DLP · C-CAT · S-BAT · TFF · 장비별 기술 지도 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/materials.html"><b>소재</b> · 레진 21종 물성표 · 용도로 고르기 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/applications.html"><b>응용 분야</b> · 8개 분야 · 도입 사례 · FAQ 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/company.html"><b>회사소개</b> · 연혁 · CI 내려받기 · 오시는 길 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="v2/resources.html"><b>리소스</b> · 실적 · 기술 가이드 · 뉴스 · 용어 사전 보기 →</a><span class="state done">검토 가능</span></li>
+      <li><span class="name">고객지원 (문의 · A/S 접수)</span><span class="state">준비 중</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>장비 상세 페이지</h2>
+    <ul class="pages">
+      <li><a class="name" href="x1.html"><b>산업용</b> · X1 보기 (1차 시안) →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="dm400.html"><b>산업용</b> · DM400 보기 (1차 시안) →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="dm4k.html"><b>산업용</b> · DM4K 보기 (1차 시안) →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="dm4k-ultra.html"><b>산업용</b> · DM4K Ultra 보기 (1차 시안) →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="iml-16k.html"><b>데스크탑</b> · IML-16K 보기 (1차 시안) →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="iml-16k-ultra.html"><b>데스크탑</b> · IML-16K Ultra 보기 (모바일 개편 반영) →</a><span class="state done">완성 · 운영 중</span></li>
+      <li><span class="name"><b>데스크탑</b> · IMD-C</span><span class="state">준비 중</span></li>
+      <li><a class="name" href="zenesis.html"><b>바이오</b> · ZENESIS 보기 (2차 시안 · 응용분야 사진 반영) →</a><span class="state done">검토 가능</span></li>
+      <li><a class="name" href="cl.html"><b>후처리</b> · 후경화기 CL300Pro · CL300H · CL800 · CL1800 보기 (1차 시안) →</a><span class="state done">검토 가능</span></li>
+    </ul>
+  </section>
+
+  <p class="note">이 페이지는 검토용 시안이며, 현재 운영 중인 carimatec.co.kr에는 아직 반영되지 않았습니다.</p>
+</main>
+
+<script src="site/feedback.js?EF0A6F0" data-ver="82C2219" defer></script>

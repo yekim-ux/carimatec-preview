@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>핵심 기술 v2 (검토용)</title>
+<style>html,body{margin:0;background:#F5F4F7}</style>
+</head><body>
+<!-- =====================================================================
+     핵심 기술 v2 — 아임웹 코드 위젯용 본문
+     2026-12-11 작성. DLP 기본 / C-CAT / S-BAT / TFF / 장비별 기술 지도.
+     - 내용 출처: 종합브로셔(2026.10) p3 CORE TECHNOLOGY, p2 숫자·연혁, 각 장비 v2 페이지 사양.
+     - 그림은 모두 코드(SVG·CSS)로 그려 따로 올릴 사진이 없습니다.
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "tc2-" 접두어, 토큰은 #tc2 범위에만.
+     - 주소(안): /technology (X1 페이지의 "C-CAT · TFF 기술 보기" 링크가 이 주소)
+     ===================================================================== -->
+<div id="tc2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+#tc2{--bg:#F5F4F7;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;--or-dk:#5E2A84;--tint:#C9A2E6;--uv:#8B5CF6;--warn:#D9534F;
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Montserrat","Pretendard",sans-serif;
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#tc2 *{box-sizing:border-box;margin:0;padding:0}
+#tc2 img,#tc2 svg{display:block;max-width:100%;height:auto}
+#tc2 a{color:inherit;text-decoration:none}
+#tc2 ul,#tc2 ol{list-style:none}
+#tc2 .tc2-wrap{max-width:1200px;margin:0 auto;padding:0 40px!important}
+#tc2 .tc2-sec{padding:110px 0!important;scroll-margin-top:110px}
+#tc2 .tc2-sec.is-white{background:#fff}
+#tc2 .tc2-sec.is-dark{background:#0d0e11;color:#fff}
+#tc2 .tc2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:14px!important}
+#tc2 .is-dark .tc2-label{color:var(--tint)}
+#tc2 .tc2-h2{font-size:40px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#tc2 .tc2-h2 em{font-style:normal;color:var(--or)}
+#tc2 .is-dark .tc2-h2 em{color:var(--tint)}
+#tc2 .tc2-desc{font-size:17px;color:var(--sub);margin-top:16px!important;max-width:680px}
+#tc2 .is-dark .tc2-desc{color:#B9B4C2}
+#tc2 .tc2-head{margin-bottom:44px!important}
+#tc2 .tc2-btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px!important;border-radius:999px;font-size:16px;font-weight:700;background:var(--or-dk);color:#fff}
+#tc2 .tc2-btn:hover{background:#7A2E9A}
+#tc2 .tc2-btn.is-line{background:none;border:1.5px solid rgba(255,255,255,.5)}
+#tc2 .tc2-btn.is-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+/* 상단 띠 */
+#tc2 .tc2-bar{position:sticky;top:var(--tc2-top,0px);z-index:50;background:var(--or-dk);color:#fff;transition:box-shadow .3s}
+#tc2 .tc2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#tc2 .tc2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px!important;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#tc2 .tc2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#tc2 .tc2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px!important;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85}
+#tc2 .tc2-bar-home:hover{opacity:1;background:rgba(255,255,255,.12)}
+#tc2 .tc2-bar-name{font-family:var(--en);font-weight:800;font-size:18px;white-space:nowrap}
+#tc2 .tc2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#tc2 .tc2-bar-nav a{opacity:.75}#tc2 .tc2-bar-nav a:hover{opacity:1}
+#tc2 .tc2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px!important;display:inline-flex;align-items:center;border-radius:999px;background:#fff;color:var(--or-dk);white-space:nowrap}
+/* 첫 화면 */
+#tc2 .tc2-hero{background:#0d0e11;color:#fff;position:relative;overflow:hidden}
+#tc2 .tc2-hero::before{content:"";position:absolute;left:50%;bottom:-40%;width:900px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(139,92,246,.35),transparent 70%)}
+#tc2 .tc2-hero-in{position:relative;max-width:1200px;margin:0 auto;padding:110px 40px 90px!important;text-align:center}
+#tc2 .tc2-hero .tc2-label{color:var(--tint)}
+#tc2 .tc2-hero h1{font-size:56px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+#tc2 .tc2-hero h1 em{font-style:normal;color:var(--tint)}
+#tc2 .tc2-hero .tc2-desc{color:#B9B4C2;margin-left:auto!important;margin-right:auto!important}
+#tc2 .tc2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px!important}
+#tc2 .tc2-stats a{display:block;padding:26px 18px 22px!important;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:border-color .2s,background .2s}
+#tc2 .tc2-stats a:hover{border-color:var(--tint);background:rgba(255,255,255,.09)}
+#tc2 .tc2-stats b{display:block;font-family:var(--en);font-size:40px;font-weight:800;line-height:1.1;color:#fff}
+#tc2 .tc2-stats b small{font-size:.5em;color:var(--tint);margin-left:2px}
+#tc2 .tc2-stats span{display:block;font-size:14.5px;color:#B9B4C2;margin-top:8px!important}
+#tc2 .tc2-stats i{display:block;font-style:normal;font-family:var(--en);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--tint);margin-top:12px!important}
+/* DLP */
+#tc2 .tc2-dlp{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+#tc2 .tc2-vs{background:#F7F5FA;border:1px solid var(--line);border-radius:22px;padding:30px!important}
+#tc2 .tc2-vs h3{font-size:15px;font-weight:700;color:var(--sub);margin-bottom:22px!important}
+#tc2 .tc2-vs li{display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:14px;margin-bottom:16px!important}
+#tc2 .tc2-vs li b{font-family:var(--en);font-weight:800;font-size:15px}
+#tc2 .tc2-vs .t{height:30px;border-radius:8px;background:#E9E5EF;overflow:hidden}
+#tc2 .tc2-vs .t i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--or),var(--uv));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+#tc2 .tc2-vs li.is-sla .t i{background:#B7B1C0}
+#tc2 .tc2-vs.is-in li .t i{width:var(--w)}
+#tc2 .tc2-vs em{font-style:normal;font-family:var(--en);font-weight:700;font-size:18px;text-align:right}
+#tc2 .tc2-vs p{font-size:13.5px;color:var(--sub);margin-top:6px!important}
+#tc2 .tc2-ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px!important}
+#tc2 .tc2-ben li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px!important}
+#tc2 .tc2-ben small{font-family:var(--en);font-size:12px;font-weight:800;color:var(--or)}
+#tc2 .tc2-ben b{display:block;font-size:19px;margin-top:6px!important}
+#tc2 .tc2-ben p{font-size:15px;color:var(--sub);margin-top:6px!important}
+#tc2 .tc2-why{margin-top:56px!important;background:#14121A;color:#fff;border-radius:22px;padding:36px 40px!important;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+#tc2 .tc2-why b{font-size:22px;line-height:1.4}
+#tc2 .tc2-why b em{font-style:normal;color:var(--tint)}
+#tc2 .tc2-why p{font-size:15.5px;color:#C9C4D2}
+/* 기술 블록 */
+#tc2 .tc2-tech{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+#tc2 .tc2-tech.is-rev .tc2-fig{order:-1}
+#tc2 .tc2-no-tag{display:inline-block;font-family:var(--en);font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--or);border:1.5px solid currentColor;border-radius:999px;padding:4px 12px!important;margin-bottom:16px!important}
+#tc2 .is-dark .tc2-no-tag{color:var(--tint)}
+#tc2 .tc2-tech h2 small{display:block;font-family:var(--en);font-size:15px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:6px!important}
+#tc2 .is-dark .tc2-tech h2 small{color:#9C97A6}
+#tc2 .tc2-big{display:flex;align-items:baseline;gap:14px;margin-top:28px!important;padding-top:24px!important;border-top:1px solid var(--line)}
+#tc2 .is-dark .tc2-big{border-color:rgba(255,255,255,.14)}
+#tc2 .tc2-big b{font-family:var(--en);font-size:56px;font-weight:800;line-height:1;color:var(--or)}
+#tc2 .is-dark .tc2-big b{color:var(--tint)}
+#tc2 .tc2-big span{font-size:15px;color:var(--sub)}
+#tc2 .is-dark .tc2-big span{color:#B9B4C2}
+#tc2 .tc2-pts{margin-top:22px!important}
+#tc2 .tc2-pts li{position:relative;padding-left:22px!important;font-size:15.5px;margin-bottom:8px!important}
+#tc2 .tc2-pts li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--or)}
+#tc2 .is-dark .tc2-pts li::before{background:var(--tint)}
+#tc2 .tc2-use{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px!important;font-size:14px;color:var(--sub)}
+#tc2 .is-dark .tc2-use{color:#9C97A6}
+#tc2 .tc2-use a{font-family:var(--en);font-size:13.5px;font-weight:700;padding:6px 14px!important;border-radius:999px;background:#F1EAF7;color:var(--or-dk)}
+#tc2 .is-dark .tc2-use a{background:rgba(201,162,230,.14);color:#E7D6F4}
+#tc2 .tc2-use a:hover{background:var(--or);color:#fff}
+#tc2 .tc2-fig{background:#F7F5FA;border:1px solid var(--line);border-radius:24px;padding:30px!important}
+#tc2 .is-dark .tc2-fig{background:#17151D;border-color:rgba(255,255,255,.1)}
+#tc2 .tc2-fig figcaption{font-size:13.5px;color:var(--sub);margin-top:16px!important;text-align:center}
+#tc2 .is-dark .tc2-fig figcaption{color:#9C97A6}
+/* C-CAT 그림: 단계 흐름 */
+#tc2 .tc2-seq{display:grid;gap:22px}
+#tc2 .tc2-seq h4{font-size:14px;font-weight:700;margin-bottom:10px!important;display:flex;justify-content:space-between}
+#tc2 .tc2-seq h4 span{font-family:var(--en);font-size:12.5px;font-weight:600;color:#9C97A6}
+#tc2 .tc2-lane{display:flex;gap:3px;height:38px;border-radius:10px;overflow:hidden}
+#tc2 .tc2-lane i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#3A3644;white-space:nowrap;overflow:hidden}
+#tc2 .tc2-lane i.x{background:var(--uv)}
+#tc2 .tc2-lane.is-cc i{background:linear-gradient(90deg,var(--or),var(--uv));animation:tc2-flow 3s linear infinite;background-size:200% 100%}
+@keyframes tc2-flow{from{background-position:0 0}to{background-position:-200% 0}}
+#tc2 .tc2-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#9C97A6;margin-top:4px!important}
+#tc2 .tc2-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px!important;vertical-align:-1px;background:#3A3644}
+#tc2 .tc2-legend i.x{background:var(--uv)}
+/* 기술 지도 */
+#tc2 .tc2-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:20px;-webkit-overflow-scrolling:touch}
+#tc2 table{width:100%;min-width:980px;border-collapse:separate;border-spacing:0;font-size:14.5px}
+#tc2 th,#tc2 td{padding:14px 10px!important;border-bottom:1px solid var(--line);text-align:center}
+#tc2 thead th{font-family:var(--en);font-size:13.5px;font-weight:800;border-bottom:2px solid var(--fg)}
+#tc2 thead th a:hover{color:var(--or)}
+#tc2 tbody th{text-align:left;font-weight:700;position:sticky;left:0;background:#fff;z-index:1;min-width:210px}
+#tc2 tbody th a{color:var(--or)}
+#tc2 thead th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+#tc2 tbody tr:last-child th,#tc2 tbody tr:last-child td{border-bottom:0}
+#tc2 .tc2-on,#tc2 .tc2-opt{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--or)}
+#tc2 .tc2-opt{background:none;border:2px solid var(--or)}
+#tc2 .tc2-no{color:#C9C4D2}
+#tc2 .tc2-key{display:flex;gap:18px;font-size:13.5px;color:var(--sub);margin-top:14px!important}
+#tc2 .tc2-key i{vertical-align:-2px;margin-right:6px!important}
+#tc2 .tc2-hint{display:none;font-size:13px;color:var(--sub);margin-bottom:8px!important}
+/* 연혁 띠 */
+#tc2 .tc2-time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px!important;border-top:2px solid var(--fg)}
+#tc2 .tc2-time li{padding:20px 18px 0 0!important;position:relative}
+#tc2 .tc2-time li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--or);border:3px solid #fff;box-sizing:content-box;margin-left:-3px!important}
+#tc2 .tc2-time b{font-family:var(--en);font-size:22px;font-weight:800;color:var(--or)}
+#tc2 .tc2-time p{font-size:15px;margin-top:4px!important}
+#tc2 .tc2-cta{text-align:center;padding:110px 0!important;background:#0d0e11;color:#fff}
+#tc2 .tc2-cta .tc2-desc{margin:14px auto 30px!important;color:#B9B4C2}
+#tc2 .tc2-cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+/* 움직이는 그림 */
+#tc2 .tc2-sub{font-size:20px;font-weight:700;margin:56px 0 0!important}
+#tc2 .tc2-sub + .tc2-ben{margin-top:18px!important}
+#tc2 .tc2-film{margin-top:56px!important;background:#F7F5FA;border:1px solid var(--line);border-radius:24px;padding:26px!important}
+#tc2 .tc2-film-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px!important}
+#tc2 .tc2-film-head h3{font-size:18px;font-weight:700}
+#tc2 .tc2-film-head h3 em{font-style:normal;font-family:var(--en);color:var(--or)}
+#tc2 .tc2-film figcaption{font-size:13.5px;color:var(--sub);margin-top:14px!important}
+#tc2 .tc2-cv{width:100%}
+#tc2 .tc2-film .tc2-cv{max-width:760px;margin:0 auto!important}
+#tc2 .tc2-film{padding:22px 26px!important}
+#tc2 .tc2-cv canvas{display:block;width:100%}
+#tc2 .tc2-ctl{display:flex;gap:8px;justify-content:center}
+#tc2 .tc2-fig .tc2-ctl{margin-top:14px!important}
+#tc2 .tc2-ctl button,#tc2 .tc2-mode button{height:34px;padding:0 14px!important;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--fg)}
+#tc2 .tc2-ctl button:hover,#tc2 .tc2-mode button:hover{border-color:var(--or);color:var(--or)}
+#tc2 .is-dark .tc2-ctl button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+#tc2 .tc2-mode{display:flex;gap:8px;justify-content:center;margin-bottom:14px!important}
+#tc2 .tc2-mode button[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:#fff}
+#tc2 .tc2-rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+#tc2 .tc2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#tc2 *{animation:none!important;transition:none!important}}
+/* 반응형: 기본 규칙 뒤에 둠 */
+@media (max-width:1024px){
+  #tc2 .tc2-bar-nav{display:none}
+  #tc2 .tc2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tc2 .tc2-dlp,#tc2 .tc2-tech{grid-template-columns:1fr;gap:36px}
+  #tc2 .tc2-tech.is-rev .tc2-fig{order:0}
+  #tc2 .tc2-hint{display:block}
+  #tc2 .tc2-time{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+}
+@media (max-width:768px){
+  #tc2 .tc2-wrap,#tc2 .tc2-bar-in{padding:0 20px!important}
+  #tc2 .tc2-sec{padding:72px 0!important}
+  #tc2 .tc2-hero-in{padding:72px 20px 60px!important}
+  #tc2 .tc2-hero h1{font-size:34px}
+  #tc2 .tc2-h2{font-size:27px}
+  #tc2 .tc2-stats{margin-top:36px!important;gap:10px}
+  #tc2 .tc2-stats b{font-size:30px}
+  #tc2 .tc2-stats a{padding:20px 14px 18px!important}
+  #tc2 .tc2-ben{grid-template-columns:1fr}
+  #tc2 .tc2-why{grid-template-columns:1fr;gap:12px;padding:28px 24px!important}
+  #tc2 .tc2-big{flex-direction:column;align-items:flex-start;gap:8px}
+  #tc2 .tc2-big b{font-size:44px;white-space:nowrap}
+  #tc2 .tc2-fig,#tc2 .tc2-vs,#tc2 .tc2-film{padding:16px!important}
+  #tc2 .tc2-lane i{font-size:9.5px}
+  #tc2 table{min-width:760px;font-size:13.5px}
+  #tc2 tbody th{min-width:150px}
+  #tc2 .tc2-time{grid-template-columns:1fr 1fr}
+}
+</style>
+
+<div class="tc2-bar">
+  <div class="tc2-bar-in">
+    <span class="tc2-bar-lead"><a class="tc2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="tc2-bar-name">Technology</span></span>
+    <nav class="tc2-bar-nav" aria-label="핵심 기술 페이지 안 이동"><a href="#tc2-dlp">DLP</a><a href="#tc2-ccat">C-CAT</a><a href="#tc2-sbat">S-BAT</a><a href="#tc2-tff">TFF</a><a href="#tc2-map">장비별 기술</a></nav>
+    <a class="tc2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="tc2-hero">
+  <div class="tc2-hero-in">
+    <p class="tc2-label">Core technology</p>
+    <h1>더 빠르고,<br><em>실패 없는 DLP</em></h1>
+    <p class="tc2-desc">출력 품질과 속도를 좌우하는 것은 굳은 층을 떼어 내는 힘, ‘이형력’입니다. 캐리마텍은 이 힘을 줄이는 독자 기술로 한 단계 진보한 DLP를 만듭니다.</p>
+    <nav class="tc2-stats" aria-label="핵심 기술 바로 가기">
+      <a href="#tc2-ccat"><b>20<small>×</small></b><span>일반 DLP 대비 같은 면적 출력 속도</span><i>C-CAT</i></a>
+      <a href="#tc2-sbat"><b>Dual<small>4K</small></b><span>이음매 없이 넓힌 조사면</span><i>S-BAT</i></a>
+      <a href="#tc2-tff"><b>90<small>%↓</small></b><span>일반 FEP 필름 대비 이형력</span><i>TFF</i></a>
+      <a href="#tc2-map"><b>69<small>+</small></b><span>등록·출원 특허</span><i>PATENTS</i></a>
+    </nav>
+  </div>
+</section>
+
+<!-- 2 DLP -->
+<section class="tc2-sec" id="tc2-dlp" aria-labelledby="tc2-dlp-t">
+  <div class="tc2-wrap">
+    <div class="tc2-dlp">
+      <div class="tc2-rv">
+        <p class="tc2-label">Why DLP</p>
+        <h2 class="tc2-h2" id="tc2-dlp-t">점이 아니라<br><em>면으로</em> 굳힙니다</h2>
+        <p class="tc2-desc">DLP(Digital Light Processing)는 광학 엔진의 빛으로 레진을 한 층씩, 면 전체를 한 번에 굳히는 방식입니다. 레이저 점으로 층을 그리는 SLA보다 최소 2~5배 빠릅니다.</p>
+      </div>
+      <div class="tc2-vs tc2-rv">
+        <h3>도어 홀더 420개 출력 시간 (DM400 기준)</h3>
+        <ul>
+          <li><b>DLP</b><span class="t"><i style="--w:18.75%"></i></span><em>1.5 h</em></li>
+          <li class="is-sla"><b>SLA</b><span class="t"><i style="--w:100%"></i></span><em>8 h</em></li>
+        </ul>
+        <p>같은 수량을 SLA의 약 5분의 1 시간에 출력합니다.</p>
+      </div>
+    </div>
+    <figure class="tc2-film tc2-rv">
+      <div class="tc2-film-head"><h3>출력 방식 비교 · <em>SLA</em> vs <em>DLP</em></h3><div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div></div>
+      <div class="tc2-cv" data-anim="dlp"><canvas role="img" aria-label="같은 판을 SLA는 레이저 점이 선을 그리며 한 층씩 채우고, DLP는 빛으로 한 층 전체를 한 번에 굳혀 약 5분의 1 시간에 끝내는 움직이는 그림"></canvas></div>
+      <figcaption>도어 홀더 6개를 12층으로 줄여 보여 줍니다. 시간 비율은 DM400 도어 홀더 420개 출력 기준(DLP 1.5 h : SLA 8 h)입니다.</figcaption>
+    </figure>
+    <h3 class="tc2-sub tc2-rv">SLA 대비 DLP의 장점</h3>
+    <ul class="tc2-ben">
+      <li class="tc2-rv"><small>01</small><b>SLA보다 빠른 출력</b><p>SLA는 레이저 점으로 선을 그려 한 층을 채우고, DLP는 한 층 전체를 한 번에 굳힙니다.</p></li>
+      <li class="tc2-rv"><small>02</small><b>많이 넣을수록 유리</b><p>한 층을 굳히는 시간이 출력물 개수와 상관없어, 한 판에 여러 개를 넣을수록 SLA와 차이가 커집니다.</p></li>
+      <li class="tc2-rv"><small>03</small><b>다양한 소재 호환</b><p>고점도·고강도 엔지니어링 소재까지 출력합니다.</p></li>
+    </ul>
+    <div class="tc2-why tc2-rv">
+      <b>문제는 <em>이형력</em>입니다</b>
+      <p>DLP는 층을 굳힐 때마다 출력물을 바닥 필름에서 떼어 냅니다. 이 힘이 크면 떼어 내는 데 시간이 걸리고, 출력물이 휘거나 떨어집니다. 캐리마텍의 C-CAT, S-BAT, TFF는 이 과정을 줄이거나 없애는 기술입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 C-CAT -->
+<section class="tc2-sec is-dark" id="tc2-ccat" aria-labelledby="tc2-ccat-t">
+  <div class="tc2-wrap">
+    <div class="tc2-tech">
+      <div class="tc2-rv">
+        <span class="tc2-no-tag">TECH 01</span>
+        <h2 class="tc2-h2" id="tc2-ccat-t">C-CAT 연속 적층<small>CARIMA Continuous Additive Technology</small></h2>
+        <p class="tc2-desc">층마다 반복하던 분리 · 재도포 · 원위치 단계를 생략하고 멈추지 않고 계속 쌓는 초고속 연속 적층 방식입니다. 2016년 Euromold에서 처음 공개했습니다.</p>
+        <div class="tc2-big"><b>20×</b><span>같은 면적 기준 일반 DLP 대비<br>최대 출력 속도</span></div>
+        <ul class="tc2-pts">
+          <li>X1 한 대로 일반 DLP 프린터 20대를 대체</li>
+          <li>최대 40 cm/h (C-CAT 옵션 모드, 소재·형상에 따라 다름)</li>
+          <li>레이어 두께 10–250 µm</li>
+        </ul>
+        <p class="tc2-use">적용 장비 <a href="/X1">X1 (옵션)</a></p>
+      </div>
+      <figure class="tc2-fig tc2-rv">
+        <div class="tc2-cv" data-anim="ccat"><canvas role="img" aria-label="일반 DLP는 층마다 노광, 분리, 재도포, 원위치를 반복하며 조금씩 쌓고, C-CAT은 빛을 끄지 않고 플랫폼을 계속 올리며 빠르게 쌓는 움직이는 그림"></canvas></div>
+        <div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div>
+        <figcaption>일반 DLP는 층마다 노광 → 분리 → 재도포 → 원위치를 반복하고, C-CAT은 멈추지 않고 계속 쌓습니다. (속도 차이는 이해를 돕기 위한 개념 그림)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4 S-BAT -->
+<section class="tc2-sec is-white" id="tc2-sbat" aria-labelledby="tc2-sbat-t">
+  <div class="tc2-wrap">
+    <div class="tc2-tech is-rev">
+      <div class="tc2-rv">
+        <span class="tc2-no-tag">TECH 02</span>
+        <h2 class="tc2-h2" id="tc2-sbat-t">S-BAT 다중 엔진 정렬<small>Seamless Boundary by Alignment Technology</small></h2>
+        <p class="tc2-desc">여러 DLP 엔진이 맡은 영역의 경계를 정밀하게 정렬·중첩해 이음매 없는 넓은 조사면을 만듭니다. 안쪽과 바깥쪽 모두 고른 광량을 유지합니다.</p>
+        <div class="tc2-big"><b>Dual 4K</b><span>다중 DLP 엔진 제어·중첩으로<br>대면적화</span></div>
+        <ul class="tc2-pts">
+          <li>DM400 출력 영역 420 × 380 mm</li>
+          <li>X1 출력 영역 330 × 300 mm</li>
+          <li>경계에 줄이 생기지 않아 큰 부품도 한 번에</li>
+        </ul>
+        <p class="tc2-use">적용 장비 <a href="/DM400">DM400</a><a href="/X1">X1</a></p>
+      </div>
+      <figure class="tc2-fig tc2-rv">
+        <div class="tc2-mode" role="group" aria-label="보기 선택"><button type="button" data-m="1" aria-pressed="true">S-BAT 정렬</button><button type="button" data-m="0" aria-pressed="false">정렬 전</button></div>
+        <div class="tc2-cv" data-anim="sbat"><canvas role="img" aria-label="두 DLP 엔진의 빛이 만나는 경계가 정렬 전에는 어긋나 줄과 밝기 차이가 생기고, S-BAT으로 정렬·중첩하면 이음매 없이 고른 광량이 되는 움직이는 그림"></canvas></div>
+        <div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div>
+        <figcaption>두 엔진의 빛이 만나는 경계를 정밀하게 맞붙여 이음매를 없앱니다. 빛이 겹치지 않게 경계를 맞춥니다. 버튼으로 정렬 전과 비교해 보세요.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 TFF -->
+<section class="tc2-sec" id="tc2-tff" aria-labelledby="tc2-tff-t">
+  <div class="tc2-wrap">
+    <div class="tc2-tech">
+      <div class="tc2-rv">
+        <span class="tc2-no-tag">TECH 03</span>
+        <h2 class="tc2-h2" id="tc2-tff-t">TFF 무장력 필름<small>Tension Free Film</small></h2>
+        <p class="tc2-desc">출력물이 필름에 면 전체가 아니라 점 형태로만 붙어, 아주 적은 힘으로 떨어집니다. 떼어 내는 시간은 줄이고, 출력물에 가해지는 힘을 줄여 안정성을 높이는 캐리마텍 특허 필름입니다.</p>
+        <div class="tc2-big"><b>90%↓</b><span>일반 FEP 필름 대비<br>이형력 감소</span></div>
+        <ul class="tc2-pts">
+          <li>얇고 섬세한 형상도 휘거나 떨어지지 않게</li>
+          <li>고점도·고강도 소재 출력에 유리</li>
+          <li>떼어 내는 시간이 줄어 출력 속도 향상</li>
+        </ul>
+        <p class="tc2-use">적용 장비 <a href="/X1">X1</a><a href="/DM4K">DM4K</a><a href="/IML-16K">IML-16K (옵션)</a><a href="/IMD-C">IMD-C (옵션)</a></p>
+      </div>
+      <figure class="tc2-fig tc2-rv">
+        <div class="tc2-cv" data-anim="tff"><canvas role="img" aria-label="층을 굳힌 뒤 떼어 낼 때 일반 FEP 필름은 출력물과 함께 끌려 올라가며 큰 힘이 걸리고, TFF는 점으로만 붙어 작은 힘으로 바로 떨어지는 움직이는 그림"></canvas></div>
+        <div class="tc2-ctl"><button type="button" class="tc2-pp" aria-pressed="false">일시정지</button><button type="button" class="tc2-re">처음부터</button></div>
+        <figcaption>이형력 비교 (일반 FEP를 100으로 볼 때 TFF는 약 10)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 장비별 기술 지도 -->
+<section class="tc2-sec is-white" id="tc2-map" aria-labelledby="tc2-map-t">
+  <div class="tc2-wrap">
+    <div class="tc2-head tc2-rv"><p class="tc2-label">Technology map</p><h2 class="tc2-h2" id="tc2-map-t">어떤 장비에 <em>어떤 기술</em>이 있나요</h2><p class="tc2-desc">장비마다 들어간 기술과 기능입니다. 장비 이름을 누르면 해당 페이지로 갑니다.</p></div>
+    <p class="tc2-hint">표를 옆으로 밀면 다른 장비가 보입니다 →</p>
+    <div class="tc2-scroll">
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">장비별 적용 기술</caption>
+        <thead><tr><th scope="col"></th><th scope="col"><a href="/X1">X1</a></th><th scope="col"><a href="/DM400">DM400</a></th><th scope="col"><a href="/DM4K">DM4K</a></th><th scope="col"><a href="/DM4K-Ultra">DM4K Ultra</a></th><th scope="col"><a href="/IML-16K">IML-16K</a></th><th scope="col"><a href="/IML-16K-Ultra">IML-16K Ultra</a></th><th scope="col"><a href="/IMD-C">IMD-C</a></th><th scope="col"><a href="/ZENESIS">ZENESIS</a></th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="#tc2-ccat">C-CAT 연속 적층</a></th><td><i class="tc2-opt" aria-label="옵션"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td></tr>
+          <tr><th scope="row"><a href="#tc2-sbat">S-BAT 다중 엔진 정렬</a></th><td><i class="tc2-on" aria-label="기본"></i></td><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td></tr>
+          <tr><th scope="row"><a href="#tc2-tff">TFF 무장력 필름</a></th><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-opt" aria-label="옵션"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-opt" aria-label="옵션"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td></tr>
+          <tr><th scope="row">특수 이형 · 레이어별 조건 제어</th><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td></tr>
+          <tr><th scope="row">히팅 (고점도 소재)</th><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td></tr>
+          <tr><th scope="row">소재 자동 공급</th><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-on" aria-label="기본"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td></tr>
+          <tr><th scope="row">자동 후처리 라인</th><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-opt" aria-label="옵션"></i></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td></tr>
+          <tr><th scope="row">On-Slide Glass 흡착 출력</th><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><span class="tc2-no" aria-label="없음">–</span></td><td><i class="tc2-on" aria-label="기본"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tc2-key"><span><i class="tc2-on"></i>기본</span><span><i class="tc2-opt"></i>옵션</span></p>
+
+    <h3 class="tc2-h2" style="font-size:24px;margin-top:80px!important;margin-bottom:20px!important">기술을 쌓아 온 시간</h3>
+    <ol class="tc2-time">
+      <li><b>2008</b><p>광학 엔진 자체 개발</p></li>
+      <li><b>2009</b><p>국내 최초 광중합 3D 프린터 ‘Master EV’ 출시</p></li>
+      <li><b>2016</b><p>세계 최고속 연속 적층 기술 ‘C-CAT’ 공개 (Euromold)</p></li>
+      <li><b>2024</b><p>C-CAT 적용 산업용 3D 프린터 ‘X1’ 출시</p></li>
+      <li><b>2025</b><p>초고해상도 LCD 3D 프린터 ‘IML-16K’ 출시</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 문의 -->
+<section class="tc2-cta">
+  <div class="tc2-wrap">
+    <h2 class="tc2-h2">우리 부품에 맞는 기술이 궁금하신가요?</h2>
+    <p class="tc2-desc">만들 부품과 소재, 수량을 알려 주시면 맞는 장비와 출력 방식을 제안해 드립니다.</p>
+    <div class="tc2-cta-btns"><a class="tc2-btn" href="/Contact_Us">문의하기</a><a class="tc2-btn is-line" href="/compare">전체 제품 비교 →</a></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('tc2'); if(!root) return;
+  var bar=root.querySelector('.tc2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--tc2-top',h+'px'); } return h;
+  }
+  function go(t){ window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)-8,behavior:'smooth'}); }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#tc2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){ var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); go(t); });
+  });
+  if(location.hash&&/^#tc2-/.test(location.hash)){ var t0=root.querySelector(location.hash); if(t0) setTimeout(function(){ go(t0); },300); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    root.querySelectorAll('.tc2-rv').forEach(function(el){ io.observe(el); });
+  } else root.querySelectorAll('.tc2-rv').forEach(function(el){ el.classList.add('is-in'); });
+})();
+</script>
+<script>
+/* 핵심 기술 움직이는 그림(캔버스). 화면에 보일 때만 재생, 일시정지·처음부터 버튼, 동작 줄이기 설정 시 정지 화면 */
+(function(){
+  var root=document.getElementById('tc2'); if(!root) return;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var C={or:'#6C2D91',uv:'#8B5CF6',tint:'#C9A2E6',fg:'#14121A',sub:'#5E5A66',line:'#E4E1EA',grey:'#C9C4D2',mid:'#8C8794',warn:'#D9534F'};
+  function F(w,s){ return w+' '+s+'px Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif'; }
+  function E(w,s){ return w+' '+s+'px Montserrat,Pretendard,sans-serif'; }
+  function rr(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+  function cl(v){ return v<0?0:v>1?1:v; }
+  function ease(v){ v=cl(v); return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2; }
+  function lay(W,k,gap,ks){ var two=W>=420, pw=two?(W-gap)/2:W, ph=Math.round(pw*(two?k:(ks||k)));
+    return {two:two,pw:pw,ph:ph,H:two?ph:ph*2+gap,at:function(i){ return two?{x:i*(pw+gap),y:0}:{x:0,y:i*(ph+gap)}; }}; }
+  function chip(c,x,y,txt,on,dark){ c.font=F(700,12); var w=c.measureText(txt).width+18; rr(c,x,y,w,24,12);
+    c.fillStyle=on?(dark?C.tint:C.or):(dark?'rgba(255,255,255,.08)':'#EEEAF3'); c.fill();
+    c.fillStyle=on?(dark?C.fg:'#fff'):(dark?'#8F8A99':C.sub); c.textBaseline='middle'; c.fillText(txt,x+9,y+12.5); c.textBaseline='alphabetic'; return w; }
+
+  /* 1. SLA vs DLP: 같은 판(도어 홀더 6개)을 12층으로 줄여서. 시간 비율 1.5 h : 8 h */
+  var dlp={k:.8,gap:16,dur:16,hold:2.5,still:2.2,
+    h:function(W){ return lay(W,this.k,this.gap,this.ks).H; },
+    draw:function(c,W,H,t){
+      var L=lay(W,this.k,this.gap,this.ks), N=12;
+      [['sla','SLA','레이저 점이 선을 그려 한 층을 채움',16,8],['dlp','DLP','빛이 면 전체를 한 번에 굳힘',3,1.5]].forEach(function(o,i){
+        var p=L.at(i), pw=L.pw, ph=L.ph, isD=o[0]==='dlp';
+        c.save(); c.translate(p.x,p.y);
+        rr(c,.5,.5,pw-1,ph-1,18); c.fillStyle='#fff'; c.fill(); c.strokeStyle=isD?C.tint:C.line; c.lineWidth=isD?2:1; c.stroke();
+        c.fillStyle=isD?C.or:C.fg; c.font=E(800,18); c.fillText(o[1],20,34);
+        c.font=F(500,13); c.fillStyle=C.sub; c.fillText(o[2],20+c.measureText(o[1]).width*1.45+10,33);
+        var prog=cl(t/o[3]), done=prog>=1, li=done?N-1:Math.floor(prog*N), lp=prog*N-Math.floor(prog*N);
+        var s=Math.min(pw-56,ph-118), vx=(pw-s)/2, vy=54;
+        rr(c,vx,vy,s,s,12); c.fillStyle='#F3F0F7'; c.fill();
+        c.strokeStyle='#E7E2EE'; c.lineWidth=1; for(var g=1;g<8;g++){ c.beginPath(); c.moveTo(vx+g*s/8,vy+4); c.lineTo(vx+g*s/8,vy+s-4); c.moveTo(vx+4,vy+g*s/8); c.lineTo(vx+s-4,vy+g*s/8); c.stroke(); }
+        var sh=new Path2D(), cw=s/3, chh=s/2;
+        for(var r=0;r<2;r++) for(var q=0;q<3;q++){ var w=cw*.6, h=chh*.58, x=vx+q*cw+(cw-w)/2, y=vy+r*chh+(chh-h)/2, rad=Math.min(w,h)*.3;
+          sh.moveTo(x+rad,y); sh.arcTo(x+w,y,x+w,y+h,rad); sh.arcTo(x+w,y+h,x,y+h,rad); sh.arcTo(x,y+h,x,y,rad); sh.arcTo(x,y,x+w,y,rad); sh.closePath(); }
+        c.fillStyle='rgba(108,45,145,'+(.08+.32*(li/N))+')'; c.fill(sh);
+        if(done){ c.fillStyle=C.or; c.fill(sh); }
+        else if(!isD){
+          var Lc=18, pos=lp*Lc, idx=Math.floor(pos), fx=pos-idx, lh=s/Lc;
+          c.save(); c.clip(sh); c.fillStyle=C.uv;
+          c.fillRect(vx,vy,s,idx*lh); c.fillRect(vx,vy+idx*lh,s*fx,lh); c.restore();
+          var dx=vx+s*fx, dy=vy+(idx+.5)*lh, gr=c.createRadialGradient(dx,dy,0,dx,dy,16);
+          gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.25,'rgba(139,92,246,.95)'); gr.addColorStop(1,'rgba(139,92,246,0)');
+          c.fillStyle=gr; c.beginPath(); c.arc(dx,dy,16,0,7); c.fill();
+        } else {
+          var on=lp<.62; c.save(); if(on){ c.shadowColor=C.uv; c.shadowBlur=18; } c.fillStyle=on?C.uv:'#B9A3D0'; c.fill(sh); c.restore();
+          if(on){ c.fillStyle='rgba(139,92,246,.10)'; rr(c,vx,vy,s,s,12); c.fill(); }
+        }
+        var by=vy+s+24; rr(c,vx,by,s,8,4); c.fillStyle='#ECE8F1'; c.fill();
+        if(prog>0){ rr(c,vx,by,Math.max(8,s*prog),8,4); c.fillStyle=isD?C.or:C.mid; c.fill(); }
+        c.font=F(600,13); c.fillStyle=C.sub; c.fillText('층 '+(done?N:li+1)+' / '+N,vx,by+30);
+        c.textAlign='right'; c.font=E(800,17); c.fillStyle=done?C.or:C.fg;
+        c.fillText((done?'✓ ':'')+(prog*o[4]).toFixed(1)+' h',vx+s,by+31); c.textAlign='left';
+        if(done&&isD&&t<o[3]+99){ c.font=F(700,14); c.fillStyle=C.or; c.textAlign='center'; c.fillText('출력 완료',pw/2,vy+s/2-0); c.textAlign='left'; }
+        c.restore();
+      });
+    }};
+
+  /* 2. C-CAT: 일반 DLP(노광·분리·재도포·원위치 반복) vs 연속 적층. 개념 그림 */
+  var ccat={k:1.45,ks:.95,gap:16,dur:8,hold:2,still:3.4,
+    h:function(W){ return lay(W,this.k,this.gap,this.ks).H; },
+    draw:function(c,W,H,t){
+      var L=lay(W,this.k,this.gap,this.ks);
+      [0,1].forEach(function(i){
+        var p=L.at(i), pw=L.pw, ph=L.ph, cc=i===1;
+        c.save(); c.translate(p.x,p.y);
+        rr(c,.5,.5,pw-1,ph-1,18); c.fillStyle='#1C1A22'; c.fill(); c.strokeStyle=cc?'rgba(201,162,230,.6)':'rgba(255,255,255,.1)'; c.lineWidth=cc?2:1; c.stroke();
+        c.font=E(800,17); c.fillStyle=cc?C.tint:'#fff'; c.fillText(cc?'C-CAT':'일반 DLP',20,34);
+        var y0=ph-96, top=64, Hmax=y0-top-34, vx=pw*.16, vw=pw*.68, bw=pw*.3, cx=pw/2;
+        var h, lift=0, beam=false, ph4=-1, cyc=1.1;
+        if(cc){ h=Hmax*cl(t/6.6); beam=t<6.6; }
+        else { var n=Math.floor(t/cyc), f=(t-n*cyc)/cyc, g=Hmax*.2/7.3;
+          h=n*g+g*cl(f/.32);
+          if(f<.32){ ph4=0; beam=true; } else if(f<.56){ ph4=1; lift=34*ease((f-.32)/.24); } else if(f<.76){ ph4=2; lift=34; } else { ph4=3; lift=34*(1-ease((f-.76)/.24)); } }
+        // 레진 통
+        c.fillStyle='rgba(139,92,246,.22)'; c.fillRect(vx,y0-14,vw,14);
+        if(ph4===2){ var wx=vx+vw*ease((((t%cyc)/cyc)-.56)/.2); c.fillStyle='rgba(201,162,230,.55)'; c.fillRect(vx,y0-14,wx-vx,14); c.fillStyle='#C9C4D2'; c.fillRect(wx-3,y0-26,6,26); }
+        c.strokeStyle='#6E6878'; c.lineWidth=2; c.beginPath(); c.moveTo(vx,y0-30); c.lineTo(vx,y0); c.lineTo(vx+vw,y0); c.lineTo(vx+vw,y0-30); c.stroke();
+        // 광원
+        rr(c,cx-26,ph-58,52,18,5); c.fillStyle='#3A3644'; c.fill();
+        if(beam){ var gb=c.createLinearGradient(0,ph-58,0,y0); gb.addColorStop(0,'rgba(139,92,246,.15)'); gb.addColorStop(1,'rgba(139,92,246,.75)');
+          c.fillStyle=gb; c.beginPath(); c.moveTo(cx-14,ph-58); c.lineTo(cx+14,ph-58); c.lineTo(cx+bw/2,y0); c.lineTo(cx-bw/2,y0); c.closePath(); c.fill(); }
+        // 출력물 + 플랫폼
+        var pb=y0-14-lift, pt=pb-h;
+        if(h>0){ var gp=c.createLinearGradient(0,pt,0,pb); gp.addColorStop(0,'#7A4AA0'); gp.addColorStop(1,C.tint); c.fillStyle=gp; c.fillRect(cx-bw/2+6,pt,bw-12,h);
+          if(!cc){ c.strokeStyle='rgba(20,18,26,.35)'; c.lineWidth=1; var gg=Hmax*.2/7.3; for(var yy=pb-gg;yy>pt+1;yy-=gg){ c.beginPath(); c.moveTo(cx-bw/2+6,yy); c.lineTo(cx+bw/2-6,yy); c.stroke(); } } }
+        if(beam&&h>0){ c.fillStyle='rgba(255,255,255,.75)'; c.fillRect(cx-bw/2+6,pb-3,bw-12,3); }
+        rr(c,cx-bw/2-10,pt-12,bw+20,12,3); c.fillStyle='#B9B4C2'; c.fill(); c.fillStyle='#6E6878'; c.fillRect(cx-3,top-24,6,pt-12-top+24);
+        // 높이 게이지
+        var gx=pw-26, gh=Hmax; rr(c,gx,y0-14-gh,6,gh,3); c.fillStyle='rgba(255,255,255,.1)'; c.fill();
+        rr(c,gx,y0-14-h,6,Math.max(h,0.1),3); c.fillStyle=cc?C.tint:'#8F8A99'; c.fill();
+        // 단계 칩
+        var x=20, yy2=ph-32;
+        if(cc){ chip(c,x,yy2,'연속 노광 · 멈추지 않고 계속 쌓기',t<6.6,true); }
+        else ['노광','분리','재도포','원위치'].forEach(function(s,j){ x+=chip(c,x,yy2,s,ph4===j,true)+6; });
+        if(cc&&t>=6.6){ c.font=F(700,14); c.fillStyle=C.tint; c.fillText('출력 완료',20,58); }
+        c.restore();
+      });
+    }};
+
+  /* 3. S-BAT: 두 엔진의 경계를 정렬·중첩 (정렬 전 / S-BAT) */
+  var sbat={dur:10,hold:0,still:7,
+    h:function(W){ return Math.round(W>=560?W*.52:W*.95); },
+    draw:function(c,W,H,t,st){
+      var m=st.auto?(t<5?1:0):st.mode; if(st.onMode) st.onMode(m);
+      var lt=t%1.25, on=lt<.75, py=H*.56, a=W*.08, b=W*.92, mid=W/2, ov=W*.03, off=m?0:Math.max(6,W*.012);
+      [[W*.3,a,m?mid:mid+ov,0],[W*.7,m?mid:mid-ov,b,off]].forEach(function(e,i){
+        var ex=e[0]+e[3]; rr(c,ex-W*.075,H*.06,W*.15,H*.1,10); c.fillStyle=C.fg; c.fill();
+        c.fillStyle='#fff'; c.font=E(700,Math.max(11,W*.018)); c.textAlign='center'; c.fillText('ENGINE '+(i?'B':'A'),ex,H*.06+H*.06); c.textAlign='left';
+        if(on){ var gb=c.createLinearGradient(0,H*.16,0,py); gb.addColorStop(0,'rgba(139,92,246,.7)'); gb.addColorStop(1,'rgba(139,92,246,.12)');
+          c.fillStyle=gb; c.beginPath(); c.moveTo(ex-W*.03,H*.16); c.lineTo(ex+W*.03,H*.16); c.lineTo(e[2]+e[3],py); c.lineTo(e[1]+e[3],py); c.closePath(); c.fill(); }
+      });
+      // 조사면 + 굳는 판
+      rr(c,a-10,py,b-a+20,H*.11,6); c.fillStyle='#EEE9F4'; c.fill();
+      var sy=py+H*.025, sh=H*.06;
+      c.fillStyle=on?C.uv:'#B9A3D0';
+      if(m){ rr(c,W*.13,sy,W*.74,sh,sh/2); c.fill(); }
+      else { c.save(); c.beginPath(); c.rect(0,0,mid,H); c.clip(); rr(c,W*.13,sy,W*.74,sh,sh/2); c.fill(); c.restore();
+        c.save(); c.beginPath(); c.rect(mid,0,W,H); c.clip(); rr(c,W*.13+off,sy+off*.5,W*.74,sh,sh/2); c.fill(); c.restore();
+        c.fillStyle='rgba(255,255,255,.9)'; c.fillRect(mid-ov,sy-2,ov*2,sh+off*.5+4);
+        c.strokeStyle=C.warn; c.lineWidth=2; c.setLineDash([4,3]); c.strokeRect(mid-ov-4,sy-6,ov*2+8,sh+off*.5+12); c.setLineDash([]); }
+      // 광량 분포
+      var gy0=H*.95, gh=H*.2; c.strokeStyle=C.line; c.lineWidth=1; c.beginPath(); c.moveTo(a,gy0); c.lineTo(b,gy0); c.stroke();
+      c.strokeStyle=m?C.or:C.warn; c.lineWidth=2.5; c.beginPath();
+      for(var x=a;x<=b;x+=2){ var d=(x-mid)/ov, v=.6; if(!m){ v+= Math.abs(d)<1 ? .38*(1-d*d) : 0; if(Math.abs(d-.2)<.25) v-=.5; } var yy=gy0-v*gh; if(x===a) c.moveTo(x,yy); else c.lineTo(x,yy); }
+      c.stroke();
+      c.font=F(600,Math.max(12,W*.02)); c.fillStyle=C.sub; c.fillText('광량 분포',a,gy0-gh-8);
+      c.textAlign='right'; c.font=F(700,Math.max(12,W*.021)); c.fillStyle=m?C.or:C.warn; c.fillText(m?'이음매 없이 고른 광량':'경계에 줄 · 밝기 차이',b,gy0-gh-8); c.textAlign='left';
+    }};
+
+  /* 4. TFF: 떼어 낼 때 필름이 끌려 올라가는 일반 FEP vs 점 접착 TFF */
+  var tff={k:1.05,ks:.8,gap:16,dur:3.4,hold:.3,still:1.75,
+    h:function(W){ return lay(W,this.k,this.gap,this.ks).H; },
+    draw:function(c,W,H,t){
+      var L=lay(W,this.k,this.gap,this.ks);
+      [0,1].forEach(function(i){
+        var p=L.at(i), pw=L.pw, ph=L.ph, T=i===1;
+        c.save(); c.translate(p.x,p.y);
+        rr(c,.5,.5,pw-1,ph-1,18); c.fillStyle='#fff'; c.fill(); c.strokeStyle=T?C.tint:C.line; c.lineWidth=T?2:1; c.stroke();
+        c.font=F(700,15); c.fillStyle=T?C.or:C.fg; c.fillText(T?'캐리마텍 TFF':'일반 FEP 필름',20,32);
+        var y0=ph*.6, fx0=pw*.1, fx1=pw*.9, cx=pw/2, bw=pw*.34, bh=ph*.16;
+        var lift=0, beam=t<1, peak=T?10:100, force=0, stick=0;
+        if(t>=1&&t<2.5){ lift=(ph*.2)*ease((t-1)/1.5); } else if(t>=2.5){ lift=(ph*.2)*(1-ease((t-2.5)/.9)); }
+        var snapAt=T?3:ph*.11, up=t>=1&&t<2.5;
+        if(up){ if(lift<snapAt){ stick=lift; force=peak*lift/snapAt; } else { var k=(lift-snapAt); stick=0; force=0; } }
+        var wob=0; if(up&&lift>=snapAt&&!T){ var ts=(t-1)-(Math.acos(1-2*snapAt/(ph*.2))/Math.PI)*1.5; wob=Math.sin(ts*40)*Math.exp(-ts*6)*6; }
+        // 통 벽
+        c.strokeStyle='#C9C4D2'; c.lineWidth=2; c.beginPath(); c.moveTo(fx0,y0-40); c.lineTo(fx0,y0); c.moveTo(fx1,y0-40); c.lineTo(fx1,y0); c.stroke();
+        c.fillStyle='rgba(139,92,246,.1)'; c.fillRect(fx0,y0-30,fx1-fx0,30);
+        // 필름
+        c.strokeStyle=T?C.or:C.mid; c.lineWidth=3; c.beginPath(); c.moveTo(fx0,y0);
+        var fy=y0-stick+wob; c.bezierCurveTo(cx-bw*.9,y0,cx-bw*.75,fy,cx-bw/2,fy); c.lineTo(cx+bw/2,fy); c.bezierCurveTo(cx+bw*.75,fy,cx+bw*.9,y0,fx1,y0); c.stroke();
+        if(beam){ var gb=c.createLinearGradient(0,ph,0,y0); gb.addColorStop(0,'rgba(139,92,246,0)'); gb.addColorStop(1,'rgba(139,92,246,.6)'); c.fillStyle=gb; c.fillRect(cx-bw/2,y0+2,bw,ph*.17); }
+        // 출력물 + 플랫폼
+        var pb=y0-2-lift; c.fillStyle=T?C.tint:C.grey; c.fillRect(cx-bw/2,pb-bh,bw,bh);
+        if(T&&lift<6){ c.fillStyle=C.or; for(var d=0;d<9;d++){ c.beginPath(); c.arc(cx-bw/2+bw*(d+.5)/9,pb+1,2.4,0,7); c.fill(); } }
+        if(!T&&stick>0){ c.fillStyle=C.warn; c.fillRect(cx-bw/2,pb-1,bw,3); }
+        rr(c,cx-bw/2-12,pb-bh-12,bw+24,12,3); c.fillStyle='#8C8794'; c.fill(); c.fillRect(cx-3,44,6,pb-bh-12-44);
+        if(force>0){ c.strokeStyle=C.warn; c.lineWidth=2; c.beginPath(); c.moveTo(cx+bw/2+16,pb-bh); c.lineTo(cx+bw/2+16,pb-bh-20-force*.25); c.stroke();
+          c.beginPath(); c.moveTo(cx+bw/2+10,pb-bh-14-force*.25); c.lineTo(cx+bw/2+16,pb-bh-22-force*.25); c.lineTo(cx+bw/2+22,pb-bh-14-force*.25); c.stroke(); }
+        // 이형력 막대
+        var gy=ph-44, gw=pw-40; c.font=F(600,12.5); c.fillStyle=C.sub; c.fillText('떼어 내는 힘(이형력)',20,gy-8);
+        c.textAlign='right'; c.font=E(800,15); c.fillStyle=T?C.or:C.fg; c.fillText(String(peak),20+gw,gy-7); c.textAlign='left';
+        rr(c,20,gy,gw,10,5); c.fillStyle='#ECE8F1'; c.fill();
+        rr(c,20,gy,gw*peak/100,10,5); c.fillStyle=T?'rgba(108,45,145,.25)':'rgba(140,135,148,.3)'; c.fill();
+        if(force>0){ rr(c,20,gy,Math.max(10,gw*force/100),10,5); c.fillStyle=T?C.or:C.warn; c.fill(); }
+        c.font=F(500,12); c.fillStyle=C.sub; c.fillText(t<1?'노광 중':(up?(lift<snapAt?(T?'점으로만 붙어 바로 떨어짐':'필름이 함께 끌려 올라감'):'분리됨'):'다음 층으로'),20,ph-14);
+        c.restore();
+      });
+    }};
+
+  var SC={dlp:dlp,ccat:ccat,sbat:sbat,tff:tff}, all=[];
+  root.querySelectorAll('.tc2-cv').forEach(function(box){
+    var sc=SC[box.dataset.anim]; if(!sc) return;
+    var cv=box.querySelector('canvas'), c=cv.getContext('2d'), fig=box.closest('figure')||box.parentNode;
+    var st={t:RM?sc.still:0,play:!RM,vis:false,mode:1,auto:true,W:0};
+    var pp=fig.querySelector('.tc2-pp'), re=fig.querySelector('.tc2-re'), modes=[].slice.call(fig.querySelectorAll('.tc2-mode button'));
+    function size(){ var W=box.clientWidth; if(!W) return; var H=sc.h(W), d=Math.min(2,window.devicePixelRatio||1);
+      st.W=W; st.H=H; cv.style.height=H+'px'; cv.width=Math.round(W*d); cv.height=Math.round(H*d); c.setTransform(d,0,0,d,0,0); }
+    function setPlay(v){ st.play=v; if(pp){ pp.textContent=v?'일시정지':'재생'; pp.setAttribute('aria-pressed',v?'false':'true'); } }
+    var lastM=-1; st.onMode=function(m){ if(m===lastM) return; lastM=m; modes.forEach(function(b){ b.setAttribute('aria-pressed',String(+b.dataset.m===m)); }); };
+    if(pp) pp.addEventListener('click',function(){ setPlay(!st.play); });
+    if(re) re.addEventListener('click',function(){ st.t=0; setPlay(true); });
+    modes.forEach(function(b){ b.addEventListener('click',function(){ st.auto=false; st.mode=+b.dataset.m; }); });
+    setPlay(st.play); size();
+    all.push({box:box,sc:sc,st:st,c:c,size:size});
+  });
+  window.addEventListener('resize',function(){ all.forEach(function(a){ a.size(); }); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ all.forEach(function(a){ if(a.box===e.target) a.st.vis=e.isIntersecting; }); }); },{rootMargin:'60px 0px'});
+    all.forEach(function(a){ io.observe(a.box); });
+  } else all.forEach(function(a){ a.st.vis=true; });
+  var last=0;
+  function frame(ts){ var dt=last?Math.min(.05,(ts-last)/1000):0; last=ts;
+    all.forEach(function(a){ var s=a.st, sc=a.sc; if(!s.vis||!s.W) return;
+      if(!s.W||a.box.clientWidth!==s.W) a.size();
+      if(s.play){ s.t+=dt; if(s.t>sc.dur+sc.hold) s.t=0; }
+      a.c.clearRect(0,0,s.W,s.H); sc.draw(a.c,s.W,s.H,Math.min(s.t,sc.dur),s); });
+    requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+})();
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+<script src="../site/feedback.js?EF0A6F0" data-ver="59DB7B5" defer></script>
+</body></html>

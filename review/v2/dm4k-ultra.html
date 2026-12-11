@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DM4K Ultra 상세 v2 (검토용)</title>
+<style>html,body{margin:0;background:#000}</style>
+</head><body>
+<!-- =====================================================================
+     DM4K Ultra 장비 상세 v2 (제안 주소 /DM4K-Ultra, 지금 /82) — 아임웹 코드 위젯용 본문
+     2026-12-10 재설계: 상세페이지_재설계_분석.md 4절 "DM4K Ultra — 탄성이 주인공"
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "du2-" 접두어, 토큰은 #dm4ku2 범위에만 선언. 다크 테마.
+     - 적용 전 할 일
+       ① img/… 사진(dm4k-ultra-front 1장 + scale 1장)을 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함)
+       ② 리플렛: LEAFLET_URL = ../leaflet/CARIMATEC_DM4K-Ultra_Leaflet_KR.pdf
+       ③ 출력 사례 2칸은 사진 확보 후 .du2-ph 를 <img> 로 교체
+     - v1에서 살린 것: 첫 화면 문구와 사진 배치(사진 왼쪽), 문제와 해결 그림, 경도 눈금 + 소재 물성, 물성표
+     - 순서: 1 첫 화면 → 2 문제와 해결(대표 구간) → 3 탄성 소재 경도 눈금 → 4 출력 사례
+             → 5 DM4K와 비교(새로 추가) → 6 우리 작업에 맞나요? → 7 사양 + 실제 크기 + 함께 쓰는 것 → 8 FAQ → 9 문의
+     ===================================================================== -->
+<div id="dm4ku2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+#dm4ku2{--bg:#000;--bg2:#0B0B0C;--card:#171717;--fg:#fff;--sub:#A3A3A3;--or:#D27D4B;--or-dk:#B15F2F;--tint:#F0C7AE;--on:#111;--line:rgba(255,255,255,.1);
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Montserrat","Pretendard",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#dm4ku2 *{box-sizing:border-box;margin:0;padding:0}
+#dm4ku2 img{display:block;max-width:100%;height:auto}
+#dm4ku2 a{color:inherit;text-decoration:none}
+#dm4ku2 ul,#dm4ku2 ol{list-style:none}
+#dm4ku2 h1,#dm4ku2 h2,#dm4ku2 h3{font-family:var(--kr);color:inherit}
+#dm4ku2 .du2-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#dm4ku2 .du2-sec{padding:130px 0;position:relative;overflow-x:clip}
+#dm4ku2 .du2-alt{background:var(--bg2)}
+#dm4ku2 .du2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--or);text-transform:uppercase;margin-bottom:16px}
+#dm4ku2 .du2-h2{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#dm4ku2 .du2-h2 em{font-style:normal;color:var(--or)}
+#dm4ku2 .du2-desc{font-size:17px;color:var(--sub);margin-top:20px;max-width:680px}
+#dm4ku2 .du2-head{margin-bottom:56px}
+#dm4ku2 .du2-center{text-align:center}
+#dm4ku2 .du2-center .du2-desc{margin-left:auto;margin-right:auto}
+
+/* 버튼 */
+#dm4ku2 .du2-btns{display:flex;gap:12px;flex-wrap:wrap}
+#dm4ku2 .du2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+#dm4ku2 .du2-btn:hover{transform:translateY(-2px)}
+#dm4ku2 .du2-btn-or{background:var(--or);color:var(--on)}
+#dm4ku2 .du2-btn-or:hover{background:var(--or-dk);color:#fff}
+#dm4ku2 .du2-btn-line{border:1px solid rgba(255,255,255,.35);color:#fff}
+#dm4ku2 .du2-btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* 상단 고정 띠 */
+#dm4ku2 .du2-bar{position:sticky;top:var(--du2-top,0px);z-index:50;background:var(--or);color:var(--on);transition:box-shadow .3s}
+#dm4ku2 .du2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#dm4ku2 .du2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#dm4ku2 .du2-bar-name{font-family:var(--en);font-weight:800;font-size:18px;letter-spacing:.02em}
+#dm4ku2 .du2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#dm4ku2 .du2-bar-nav a{opacity:.75}
+#dm4ku2 .du2-bar-nav a:hover{opacity:1}
+#dm4ku2 .du2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:var(--on);color:var(--or)}
+#dm4ku2 .du2-bar-btn:hover{background:var(--or-dk);color:#fff}
+
+/* 1 첫 화면 */
+#dm4ku2 .du2-hero{padding:110px 0 90px;background:radial-gradient(ellipse 65% 60% at 75% 45%,rgba(210,125,75,.24),transparent 65%),linear-gradient(180deg,#151515,#0A0A0A)}
+#dm4ku2 .du2-hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:48px}
+#dm4ku2 .du2-cat{font-family:var(--en);font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--sub);display:flex;align-items:center;gap:12px}
+#dm4ku2 .du2-cat::before{content:"";width:28px;height:2px;background:var(--or)}
+#dm4ku2 .du2-name{font-family:var(--en);font-weight:800;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em;margin-top:22px}
+#dm4ku2 .du2-claim{font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.35;letter-spacing:-.02em;margin-top:26px}
+#dm4ku2 .du2-claim em{font-style:normal;color:var(--or)}
+#dm4ku2 .du2-sub{font-size:17px;color:var(--sub);margin-top:16px}
+#dm4ku2 .du2-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#dm4ku2 .du2-proof li{padding:22px 18px 20px 0}
+#dm4ku2 .du2-proof li+li{padding-left:22px;border-left:1px solid var(--line)}
+#dm4ku2 .du2-proof b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.1;color:#fff;white-space:nowrap}
+#dm4ku2 .du2-proof b small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--tint)}
+#dm4ku2 .du2-proof span{display:block;font-size:14px;color:var(--sub);margin-top:8px;line-height:1.45}
+#dm4ku2 .du2-hero-img{position:relative}
+#dm4ku2 .du2-hero-img img{margin:0 auto;max-height:640px;width:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+
+/* 카드 공통 */
+#dm4ku2 .du2-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm4ku2 .du2-op{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#dm4ku2 .du2-op-img{aspect-ratio:4/3;overflow:hidden;background:#0d0d0d}
+#dm4ku2 .du2-op-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+#dm4ku2 .du2-op:hover .du2-op-img img{transform:scale(1.04)}
+#dm4ku2 .du2-op-body{padding:28px 28px 32px}
+#dm4ku2 .du2-op-k{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--or)}
+#dm4ku2 .du2-op h3{font-size:22px;font-weight:700;line-height:1.35;margin-top:10px}
+#dm4ku2 .du2-op p{font-size:15px;color:var(--sub);margin-top:12px}
+
+/* 6 우리 작업에 맞나요? */
+#dm4ku2 .du2-fit{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm4ku2 .du2-fit-col{border-radius:20px;padding:32px 30px;background:var(--card);border:1px solid var(--line)}
+#dm4ku2 .du2-fit-col h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+#dm4ku2 .du2-fit-col h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:14px;font-weight:800}
+#dm4ku2 .du2-fit-ok h3 i{background:var(--or);color:var(--on)}
+#dm4ku2 .du2-fit-chk h3 i{background:#fff;color:var(--on)}
+#dm4ku2 .du2-fit-ask h3 i{border:1px solid rgba(255,255,255,.4);color:#fff}
+#dm4ku2 .du2-fit-ok{border-color:rgba(210,125,75,.5)}
+#dm4ku2 .du2-fit-col ul{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+#dm4ku2 .du2-fit-col li{font-size:15px;color:#d4d4d4;padding-left:16px;position:relative;line-height:1.55}
+#dm4ku2 .du2-fit-col li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+#dm4ku2 .du2-fit-col li a{color:var(--tint);text-decoration:underline;text-underline-offset:3px}
+
+/* 7 비교 */
+#dm4ku2 .du2-cmp{width:100%;border-collapse:collapse;font-size:15px}
+#dm4ku2 .du2-cmp th,#dm4ku2 .du2-cmp td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#dm4ku2 .du2-cmp thead th{font-family:var(--en);font-size:18px;font-weight:700;border-bottom:2px solid var(--line)}
+#dm4ku2 .du2-cmp thead th.is-me{color:var(--or)}
+#dm4ku2 .du2-cmp tbody th{color:var(--sub);font-weight:500;width:22%}
+#dm4ku2 .du2-cmp td.is-me{color:#fff;font-weight:600;background:rgba(210,125,75,.06)}
+#dm4ku2 .du2-cmp td{color:#bdbdbd}
+#dm4ku2 .du2-cmp-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap}
+#dm4ku2 .du2-cmp-foot p{font-size:15px;color:var(--sub)}
+#dm4ku2 .du2-scroll{overflow-x:auto}
+
+/* 8 사양 */
+#dm4ku2 .du2-spec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+#dm4ku2 .du2-spec dl{display:grid;grid-template-columns:38% 62%;border-top:1px solid var(--line)}
+#dm4ku2 .du2-spec dt,#dm4ku2 .du2-spec dd{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+#dm4ku2 .du2-spec dt{color:var(--sub)}
+#dm4ku2 .du2-spec dd{color:#fff;font-weight:600}
+#dm4ku2 .du2-scale{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#dm4ku2 .du2-scale p{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
+#dm4ku2 .du2-spec-img{margin-top:24px}
+#dm4ku2 .du2-spec-img img{max-height:280px;width:auto;margin:0 auto}
+
+/* 9 자주 묻는 질문 */
+#dm4ku2 .du2-faq{max-width:900px;margin:0 auto;border-top:1px solid var(--line)}
+#dm4ku2 .du2-faq details{border-bottom:1px solid var(--line)}
+#dm4ku2 .du2-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:18px;font-weight:600}
+#dm4ku2 .du2-faq summary::-webkit-details-marker{display:none}
+#dm4ku2 .du2-faq summary::after{content:"+";font-family:var(--en);font-size:26px;font-weight:500;color:var(--or);transition:transform .25s}
+#dm4ku2 .du2-faq details[open] summary::after{transform:rotate(45deg)}
+#dm4ku2 .du2-faq details p{padding:0 4px 26px;font-size:16px;color:var(--sub);max-width:780px}
+
+/* 10 문의 */
+#dm4ku2 .du2-cta{padding:140px 0;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(210,125,75,.28),transparent 70%),#0A0A0A}
+#dm4ku2 .du2-cta .du2-btns{justify-content:center;margin-top:40px}
+
+/* 나타나기 */
+#dm4ku2 .du2-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#dm4ku2 .du2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#dm4ku2 .du2-rv{opacity:1;transform:none;transition:none}}
+
+/* 반응형 */
+@media (max-width:1024px){
+  #dm4ku2 .du2-hero-grid,#dm4ku2 .du2-spec,#dm4ku2 .du2-md{grid-template-columns:1fr;gap:40px}
+  
+  #dm4ku2 .du2-hero-img img{max-height:420px}
+  #dm4ku2 .du2-fit,#dm4ku2 .du2-cases{grid-template-columns:1fr}
+  #dm4ku2 .du2-bar-nav{display:none}
+}
+@media (max-width:768px){
+  #dm4ku2{font-size:16px}
+  #dm4ku2 .du2-wrap,#dm4ku2 .du2-bar-in{padding:0 20px}
+  #dm4ku2 .du2-sec{padding:88px 0}
+  #dm4ku2 .du2-hero{padding:56px 0 64px}
+  #dm4ku2 .du2-h2{font-size:30px}
+  #dm4ku2 .du2-head{margin-bottom:36px}
+  #dm4ku2 .du2-proof{grid-template-columns:1fr}
+  #dm4ku2 .du2-proof li,#dm4ku2 .du2-proof li+li{padding:16px 0;border-left:0}
+  #dm4ku2 .du2-proof li+li{border-top:1px solid var(--line)}
+  #dm4ku2 .du2-btn{height:50px;padding:0 24px;font-size:15px}
+  #dm4ku2 .du2-cmp{font-size:14px;min-width:520px}
+  #dm4ku2 .du2-cmp th,#dm4ku2 .du2-cmp td{padding:14px 12px}
+  #dm4ku2 .du2-faq summary{font-size:16px;padding:20px 2px}
+  #dm4ku2 .du2-cta{padding:96px 0}
+}
+
+/* DM4K Ultra 전용 */
+#dm4ku2 .du2-note{font-size:13px;color:#888;margin-top:18px}
+#dm4ku2 .du2-note a{color:var(--tint);text-decoration:underline;text-underline-offset:3px}
+#dm4ku2 .du2-name span{color:var(--or)}
+#dm4ku2 .du2-hero{background:radial-gradient(ellipse 60% 60% at 25% 45%,rgba(210,125,75,.24),transparent 65%),linear-gradient(180deg,#151515,#0A0A0A)}
+/* 2 문제와 해결 */
+#dm4ku2 .du2-why{display:grid;grid-template-columns:1fr 48px 1fr;gap:16px;align-items:stretch}
+#dm4ku2 .du2-why-arrow{align-self:center;text-align:center;font-family:var(--en);font-size:32px;color:var(--or)}
+#dm4ku2 .du2-why-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+#dm4ku2 .du2-why-card.is-me{border-color:rgba(210,125,75,.6);background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(210,125,75,.14),transparent 70%),var(--card)}
+#dm4ku2 .du2-why-card svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 18px;background:#0d0d0d;border-radius:14px}
+#dm4ku2 .du2-svgt{fill:#999;font-size:12px;font-family:var(--kr)}
+#dm4ku2 .du2-svgt-hot{fill:#ff8a6e;font-weight:700}
+#dm4ku2 .du2-stretch{transform-origin:160px 42px;animation:du2str 2.4s ease-in-out infinite}
+@keyframes du2str{0%,100%{transform:scaleY(.9)}50%{transform:scaleY(1)}}
+#dm4ku2 .du2-tagx{display:inline-block;font-size:12px;font-weight:700;color:#bbb;border:1px solid #444;border-radius:999px;padding:3px 10px}
+#dm4ku2 .du2-tagx.is-me{color:#111;background:var(--or);border-color:var(--or)}
+#dm4ku2 .du2-why-card figcaption>b{display:block;font-size:21px;font-weight:700;margin-top:12px;line-height:1.4}
+#dm4ku2 .du2-why-card figcaption>p{font-size:15px;color:var(--sub);margin-top:8px}
+#dm4ku2 .du2-sol{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+#dm4ku2 .du2-sol li{display:flex;gap:12px;align-items:flex-start}
+#dm4ku2 .du2-sol i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#111;font-family:var(--en);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+#dm4ku2 .du2-sol span{font-size:15px;color:var(--sub)}
+#dm4ku2 .du2-sol span b{display:block;color:#fff;font-size:16px}
+/* 3 경도 눈금 */
+#dm4ku2 .du2-shore{position:relative;height:216px;margin:10px 8px 0}
+#dm4ku2 .du2-shore-line{position:absolute;left:0;right:0;top:92px;height:6px;border-radius:999px;background:linear-gradient(90deg,#f3d5c3,var(--or) 55%,#7a3c17)}
+#dm4ku2 .du2-pin{position:absolute;left:var(--x);top:0;transform:translateX(-50%);font:inherit;background:none;border:0;color:#fff;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;height:110px;justify-content:flex-start;padding:0}
+#dm4ku2 .du2-pin i{order:3;width:20px;height:20px;border-radius:50%;background:#111;border:3px solid #ccc;margin-top:auto;transition:transform .25s,background .25s,border-color .25s}
+#dm4ku2 .du2-pin b{order:1;font-size:14px;font-weight:700;white-space:nowrap}
+#dm4ku2 .du2-pin span{order:2;font-family:var(--en);font-size:12px;color:var(--sub)}
+#dm4ku2 .du2-pin.is-low{top:84px;height:100px;justify-content:flex-end}
+#dm4ku2 .du2-pin.is-low i{order:0;margin:0 0 auto}
+#dm4ku2 .du2-pin[aria-selected="true"] i{background:var(--or);border-color:#fff;transform:scale(1.25)}
+#dm4ku2 .du2-pin[aria-selected="true"] b{color:var(--tint)}
+#dm4ku2 .du2-pin:focus-visible{outline:2px solid var(--or);outline-offset:4px;border-radius:8px}
+#dm4ku2 .du2-shore-ax{position:absolute;left:0;right:0;top:106px;display:flex;justify-content:space-between;font-family:var(--en);font-size:11px;color:#666;pointer-events:none}
+#dm4ku2 .du2-shore-ax span{opacity:0}
+#dm4ku2 .du2-shore-end{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+#dm4ku2 .du2-shore-end span:nth-child(2){font-family:var(--en);letter-spacing:.2em;font-size:11px}
+#dm4ku2 .du2-md{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;margin-top:28px;padding:32px 36px;border-radius:22px;background:var(--card);border:1px solid rgba(210,125,75,.5)}
+#dm4ku2 .du2-md h3{font-family:var(--en);font-size:32px;font-weight:700}
+#dm4ku2 .du2-md-feel{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#111;background:var(--or);border-radius:999px;padding:3px 12px}
+#dm4ku2 .du2-md-feel:empty{display:none}
+#dm4ku2 .du2-md-desc{font-size:16px;color:#d4d4d4;margin-top:12px}
+#dm4ku2 .du2-md-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#dm4ku2 .du2-md-stats li{padding:18px 16px;border-radius:14px;background:#0d0d0d}
+#dm4ku2 .du2-md-stats b{display:block;font-family:var(--en);font-size:28px;font-weight:700;color:var(--or);line-height:1.1}
+#dm4ku2 .du2-md-stats span{display:block;font-size:12px;color:var(--sub);margin-top:6px}
+#dm4ku2 .du2-tbl{margin-top:20px;border-top:1px solid var(--line)}
+#dm4ku2 .du2-tbl summary{cursor:pointer;padding:16px 2px;font-size:15px;font-weight:600;color:#d4d4d4}
+#dm4ku2 .du2-tbl .du2-cmp td,#dm4ku2 .du2-tbl .du2-cmp tbody th{font-size:14px}
+/* 4 출력 사례 */
+#dm4ku2 .du2-cases{display:grid;grid-template-columns:1fr 1fr .8fr;gap:24px}
+#dm4ku2 .du2-ph{aspect-ratio:4/3;border-radius:18px;border:1.5px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:14px;color:#666;background:#0d0d0d}
+#dm4ku2 .du2-case>b{display:block;font-size:18px;font-weight:700;margin-top:14px}
+#dm4ku2 .du2-case>span{display:block;font-size:14px;color:var(--sub);margin-top:4px}
+#dm4ku2 .du2-case-list{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:28px;align-self:start}
+#dm4ku2 .du2-op-k{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--or)}
+#dm4ku2 .du2-case-list ul{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+#dm4ku2 .du2-case-list li{font-size:17px;font-weight:600;padding-left:16px;position:relative}
+#dm4ku2 .du2-case-list li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--or)}
+/* 7 함께 쓰는 것 */
+#dm4ku2 .du2-with{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+#dm4ku2 .du2-with a{display:block;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .25s}
+#dm4ku2 .du2-with a:hover{border-color:var(--or)}
+#dm4ku2 .du2-with span{display:block;font-size:12px;color:var(--sub)}
+#dm4ku2 .du2-with b{display:block;font-size:15px;margin-top:4px}
+#dm4ku2 .du2-cmp-foot{justify-content:flex-end}
+@media (max-width:1024px){#dm4ku2 .du2-why{grid-template-columns:1fr}#dm4ku2 .du2-why-arrow{transform:rotate(90deg)}#dm4ku2 .du2-md{grid-template-columns:1fr;gap:20px}#dm4ku2 .du2-cases{grid-template-columns:1fr 1fr}#dm4ku2 .du2-case-list{grid-column:1/-1}}
+@media (max-width:768px){#dm4ku2 .du2-md{padding:22px 18px}#dm4ku2 .du2-md-stats{grid-template-columns:1fr 1fr}#dm4ku2 .du2-cases,#dm4ku2 .du2-with{grid-template-columns:1fr}#dm4ku2 .du2-pin b{font-size:11px}#dm4ku2 .du2-pin span{font-size:10px}#dm4ku2 .du2-shore{margin:10px 26px 0}#dm4ku2 .du2-why-card{padding:20px}}
+@media (prefers-reduced-motion:reduce){#dm4ku2 .du2-stretch{animation:none}}
+#dm4ku2 .du2-cimg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:18px;background:#000}
+#dm4ku2 .du2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#dm4ku2 .du2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
+#dm4ku2 .du2-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
+#dm4ku2 .du2-bar-home svg{flex:none}
+@media (max-width:768px){#dm4ku2 .du2-bar-lead{gap:10px}#dm4ku2 .du2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
+
+/* ===== 실제 크기 비교 (사람·장비 + 출력 영역·A4) — 공통 부품 szc ===== */
+.szc{margin-top:56px!important;--szc-fg:#fff;--szc-sub:#A3A3A3;--szc-line:rgba(255,255,255,.14);--szc-card:rgba(255,255,255,.04);margin-top:56px;color:var(--szc-fg)}
+.szc.is-light{--szc-fg:#111;--szc-sub:#5F6B66;--szc-line:#DDE2E0;--szc-card:#F7F8F8}
+.szc-h{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 18px!important}
+.szc-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.szc-card{border-radius:20px;background:var(--szc-card);border:1px solid var(--szc-line);padding:26px 28px 24px!important;display:flex;flex-direction:column;gap:14px;min-width:0}
+.szc-k{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--szc-sub);margin:0}
+.szc-card svg{display:block;width:100%;height:auto}
+.szc-grid line{stroke:var(--szc-line);stroke-width:4}
+.szc-grid text{fill:var(--szc-sub);font-weight:600;font-size:54px}
+.szc-ground{stroke:var(--szc-sub);stroke-width:6}
+.szc-person{fill:none;stroke:var(--szc-sub);stroke-width:1.4;stroke-linejoin:round;opacity:.9}
+.szc-door{fill:none;stroke:var(--szc-sub);stroke-width:8;stroke-dasharray:28 20;opacity:.8}
+.szc-desk{fill:var(--szc-sub);opacity:.35}
+.szc-lbl{fill:var(--szc-sub);font-weight:600;font-size:58px;text-anchor:middle}
+.szc-dim{stroke:var(--szc-acc);stroke-width:8}
+.szc-dimt{fill:var(--szc-acc);font-weight:800;font-size:70px}
+.szc-eq{transition:opacity .35s}
+.szc-eq.is-out{opacity:0}
+.szc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.szc-chips button{font:inherit;font-size:12.5px;font-weight:700;height:32px;padding:0 12px!important;border-radius:999px;border:1px solid var(--szc-line);background:transparent;color:var(--szc-sub);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.szc-chips button:hover{color:var(--szc-fg)}
+.szc-chips button[aria-pressed="true"]{background:var(--szc-acc);border-color:var(--szc-acc);color:#fff}
+.szc-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.szc-dl dt{color:var(--szc-sub)}
+.szc-dl dd{margin:0;font-weight:600}
+.szc-door-ok{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:13.5px;line-height:1.6}
+.szc-door-ok b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--szc-acc);color:#fff;font-size:12px;margin-top:1px}
+.szc-door-ok.is-warn b{background:#b07a12}
+.szc-a4 rect.a4,.szc-a4 circle.a4{fill:none;stroke:var(--szc-sub);stroke-dasharray:6 5}
+.szc-a4 .bv{fill:var(--szc-acc);fill-opacity:.2;stroke:var(--szc-acc)}
+.szc-a4 text{font-weight:700}
+.szc-a4 .t-a4{fill:var(--szc-sub)}
+.szc-a4 .t-bv{fill:var(--szc-acc)}
+.szc-sum{margin:0;font-size:15px;font-weight:700;line-height:1.5}
+.szc-sum span{display:block;font-size:13px;font-weight:500;color:var(--szc-sub);margin-top:2px}
+.szc-note{font-size:12px;color:var(--szc-sub);line-height:1.6;margin:14px 4px 0!important}
+@media (max-width:900px){.szc-row{grid-template-columns:1fr}.szc{margin-top:40px}.szc-card{padding:20px 18px!important}}
+/* 반응형 보정: 위 @media 규칙이 뒤의 기본 규칙에 덮이지 않도록 마지막에 다시 선언 */
+@media (max-width:1024px){
+  #dm4ku2 .du2-md{grid-template-columns:1fr}
+  #dm4ku2 .du2-cases{grid-template-columns:1fr}
+}
+</style>
+
+<!-- 상단 고정 띠 -->
+<div class="du2-bar">
+  <div class="du2-bar-in">
+    <span class="du2-bar-lead"><a class="du2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="du2-bar-name">DM4K Ultra</span></span>
+    <nav class="du2-bar-nav" aria-label="DM4K Ultra 페이지 안 이동">
+      <a href="#du2-why">문제와 해결</a><a href="#du2-mat">탄성 소재</a><a href="#du2-case">출력 사례</a><a href="#du2-cmp">비교</a><a href="#du2-fit">적합성</a><a href="#du2-spec">사양</a><a href="#du2-faq">FAQ</a>
+    </nav>
+    <a class="du2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="du2-hero" aria-labelledby="du2-title">
+  <div class="du2-wrap du2-hero-grid">
+    <div class="du2-hero-img du2-rv">
+      <img src="../img/dm4k-ultra/dm4k-ultra-front.png" alt="캐리마텍 DM4K Ultra 탄성 소재용 산업용 DLP 3D 프린터 정면" width="900" height="1000">
+    </div>
+    <div>
+      <p class="du2-cat du2-rv">INDUSTRIAL DLP · ELASTOMER</p>
+      <h1 class="du2-name du2-rv" id="du2-title">DM4K <span>Ultra</span></h1>
+      <p class="du2-claim du2-rv">대형 탄성 부품을,<br><em>형상 그대로 한 번에.</em></p>
+      <p class="du2-sub du2-rv">특수 이형 기술과 레이어별 조건 제어로 탄성 소재의 대형 출력을 지원하는 산업용 DLP 프린터</p>
+      <ul class="du2-proof du2-rv">
+        <li><b>384×216<small>×400mm</small></b><span>출력 영역</span></li>
+        <li><b>3<small>족</small></b><span>신발 동시 출력</span></li>
+        <li><b>33–85.5<small>A</small></b><span>탄성 소재 경도<br>(Shore A)</span></li>
+      </ul>
+      <div class="du2-btns du2-rv">
+        <a class="du2-btn du2-btn-or" href="/Contact_Us">문의하기</a>
+        <a class="du2-btn du2-btn-line" href="#du2-spec">사양 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 문제와 해결 (대표 구간) -->
+<section class="du2-sec" id="du2-why" aria-labelledby="du2-why-title">
+  <div class="du2-wrap">
+    <div class="du2-head">
+      <p class="du2-label du2-rv">Problem &amp; Solution</p>
+      <h2 class="du2-h2 du2-rv" id="du2-why-title">탄성 소재는<br><em>왜 출력이 까다로울까</em></h2>
+      <p class="du2-desc du2-rv">DLP는 한 층을 굳힐 때마다 바닥 필름에서 출력물을 떼어 냅니다. 부드러운 소재는 이때 함께 끌려 늘어납니다.</p>
+    </div>
+    <div class="du2-why">
+      <figure class="du2-why-card du2-rv">
+        <svg viewBox="0 0 320 250" role="img" aria-labelledby="du2-w1t">
+          <title id="du2-w1t">일반 출력: 층이 필름에서 떨어질 때 부드러운 출력물이 아래로 끌려 늘어나는 모습</title>
+          <rect x="70" y="26" width="180" height="16" rx="4" fill="#555"/>
+          <text x="160" y="18" text-anchor="middle" class="du2-svgt">조형판</text>
+          <path class="du2-stretch" d="M110 42 H210 V120 C210 150 186 168 172 196 H148 C134 168 110 150 110 120 Z" fill="rgba(210,125,75,.35)" stroke="#D27D4B" stroke-width="2"/>
+          <rect x="40" y="196" width="240" height="6" fill="#888"/>
+          <rect x="40" y="202" width="240" height="30" fill="rgba(255,255,255,.06)"/>
+          <text x="290" y="200" text-anchor="end" class="du2-svgt">필름</text>
+          <text x="290" y="226" text-anchor="end" class="du2-svgt">레진 통</text>
+          <g class="du2-force"><path d="M250 90 V170" stroke="#ff6b4a" stroke-width="5"/><path d="M240 158 L250 176 L260 158" fill="none" stroke="#ff6b4a" stroke-width="5"/></g>
+          <text x="262" y="120" class="du2-svgt du2-svgt-hot">이형력 큼</text>
+        </svg>
+        <figcaption><span class="du2-tagx">일반 출력에서는</span><b>층이 떨어질 때, 함께 끌려 늘어납니다</b><p>한 층의 면적이 넓을수록 떼어 내는 힘이 커져 형상이 틀어지거나 실패하기 쉽습니다.</p></figcaption>
+      </figure>
+      <div class="du2-why-arrow" aria-hidden="true">→</div>
+      <figure class="du2-why-card is-me du2-rv">
+        <svg viewBox="0 0 320 250" role="img" aria-labelledby="du2-w2t">
+          <title id="du2-w2t">DM4K Ultra: 이형력을 낮춰 출력물이 덜 끌려오며 필름에서 떨어지는 모습</title>
+          <rect x="70" y="26" width="180" height="16" rx="4" fill="#555"/>
+          <text x="160" y="18" text-anchor="middle" class="du2-svgt">조형판</text>
+          <rect x="110" y="42" width="100" height="136" rx="4" fill="rgba(210,125,75,.55)" stroke="#D27D4B" stroke-width="2"/>
+          <rect x="40" y="196" width="240" height="6" fill="#888"/>
+          <rect x="40" y="202" width="240" height="30" fill="rgba(255,255,255,.06)"/>
+          <g class="du2-force is-small"><path d="M250 150 V176" stroke="#D27D4B" stroke-width="4"/><path d="M243 168 L250 180 L257 168" fill="none" stroke="#D27D4B" stroke-width="4"/></g>
+          <text x="262" y="140" class="du2-svgt">이형력 낮춤</text>
+          <path d="M120 188 H200" stroke="#D27D4B" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg>
+        <figcaption><span class="du2-tagx is-me">DM4K Ultra는</span><b>떼어 내는 힘을 줄여 덜 끌려옵니다</b>
+          <ol class="du2-sol"><li><i>1</i><span><b>특수 이형 기술</b>층이 떨어질 때의 힘(이형력)을 낮춥니다.</span></li><li><i>2</i><span><b>레이어별 조건 제어</b>층마다 출력 조건을 다르게 설정합니다.</span></li></ol>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3 탄성 소재 경도 (Shore A) -->
+<section class="du2-sec du2-alt" id="du2-mat" aria-labelledby="du2-mat-title">
+  <div class="du2-wrap">
+    <div class="du2-head">
+      <p class="du2-label du2-rv">Elastomer line-up</p>
+      <h2 class="du2-h2 du2-rv" id="du2-mat-title">부드러움부터 <em>단단함까지</em></h2>
+      <p class="du2-desc du2-rv">캐리마텍이 자체 개발한 탄성 소재 5종입니다. 눈금 위 소재를 눌러 물성을 보세요.</p>
+    </div>
+    <div class="du2-scale-wrap du2-rv">
+      <div class="du2-shore" role="tablist" aria-label="탄성 소재 선택">
+        <div class="du2-shore-line" aria-hidden="true"></div>
+        <button type="button" role="tab" class="du2-pin" style="--x:5%" data-k="soft" aria-selected="true" id="du2-p-soft" aria-controls="du2-md"><i></i><b>Elastic Soft</b><span>33A</span></button>
+        <button type="button" role="tab" class="du2-pin is-low" style="--x:26.7%" data-k="clear" aria-selected="false" tabindex="-1" id="du2-p-clear" aria-controls="du2-md"><i></i><b>Elastic Clear</b><span>46A</span></button>
+        <button type="button" role="tab" class="du2-pin" style="--x:33.3%" data-k="beige" aria-selected="false" tabindex="-1" id="du2-p-beige" aria-controls="du2-md"><i></i><b>Elastic Beige</b><span>50A</span></button>
+        <button type="button" role="tab" class="du2-pin is-low" style="--x:80%" data-k="e70" aria-selected="false" tabindex="-1" id="du2-p-e70" aria-controls="du2-md"><i></i><b>Elasto70</b><span>78A</span></button>
+        <button type="button" role="tab" class="du2-pin" style="--x:92.5%" data-k="e85" aria-selected="false" tabindex="-1" id="du2-p-e85" aria-controls="du2-md"><i></i><b>Elasto85</b><span>85.5A</span></button>
+        <div class="du2-shore-ax" aria-hidden="true"><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span></div>
+        <div class="du2-shore-end" aria-hidden="true"><span>← 부드러움</span><span>SHORE A</span><span>단단함 →</span></div>
+      </div>
+      <div class="du2-md" id="du2-md" role="tabpanel" aria-live="polite">
+        <div><h3 data-m="name">Elastic Soft</h3><p class="du2-md-feel" data-m="feel">실리콘 같은 촉감</p><p class="du2-md-desc" data-m="desc">실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성</p></div>
+        <ul class="du2-md-stats">
+          <li><b data-m="ts">1.3</b><span>인장강도 MPa</span></li>
+          <li><b data-m="el">190</b><span>연신율 %</span></li>
+          <li><b data-m="hd">33A</b><span>경도 Shore A</span></li>
+          <li><b data-m="vs">800</b><span>점도 cP</span></li>
+        </ul>
+      </div>
+      <details class="du2-tbl">
+        <summary>탄성 소재 물성표 전체 보기 (종합브로셔 기준)</summary>
+        <div class="du2-scroll">
+          <table class="du2-cmp">
+            <thead><tr><th scope="col">소재</th><th scope="col">특징</th><th scope="col">인장강도 MPa</th><th scope="col">연신율 %</th><th scope="col">경도</th><th scope="col">점도 cP</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Elastic Clear / Beige</th><td>높은 신율·탄성력</td><td>2.2 / 2.8</td><td>220 / 230</td><td>46A / 50A</td><td>1,050</td></tr>
+              <tr><th scope="row">Elastic Soft</th><td>실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성</td><td>1.3</td><td>190</td><td>33A</td><td>800</td></tr>
+              <tr><th scope="row">Elasto70</th><td>고무 유사 탄성, 충격 흡수·미끄럼 방지</td><td>6.6</td><td>222.7</td><td>78A</td><td>5,000</td></tr>
+              <tr><th scope="row">Elasto85</th><td>TPU 유사, 높은 경도·인열강도, 신율</td><td>8.0</td><td>287.0</td><td>85.5A</td><td>5,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="du2-note">탄성 소재 외에 고강도·경질 수지도 쓸 수 있습니다. 장비별 권장 소재는 문의해 주세요. <a href="/resin-materials">전체 소재 보기 →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 출력 사례 -->
+<section class="du2-sec" id="du2-case" aria-labelledby="du2-case-title">
+  <div class="du2-wrap">
+    <div class="du2-head">
+      <p class="du2-label du2-rv">Applications</p>
+      <h2 class="du2-h2 du2-rv" id="du2-case-title">몸에 닿고, 충격을 받는 <em>부품</em></h2>
+    </div>
+    <div class="du2-cases">
+      <div class="du2-case du2-rv"><img class="du2-cimg" src="../img/dm4k-ultra/case-insole3.png" alt="DM4K Ultra로 탄성 소재 신발 3족을 동시에 출력한 모습" loading="lazy"><b>신발 3족 동시 출력</b><span>DM4K Ultra · Elasto</span></div>
+      <div class="du2-case du2-rv"><img class="du2-cimg" src="../img/dm4k-ultra/case-saddle.png" alt="DM4K Ultra로 탄성 소재로 출력한 자전거 안장" loading="lazy"><b>자전거 안장</b><span>DM4K Ultra · Elasto</span></div>
+      <div class="du2-case du2-case-list du2-rv"><p class="du2-op-k">또 이런 부품</p><ul><li>신발 미드솔</li><li>인솔</li><li>충격 흡수 패드</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 DM4K와 비교 -->
+<section class="du2-sec du2-alt" id="du2-cmp" aria-labelledby="du2-cmp-title">
+  <div class="du2-wrap">
+    <div class="du2-head">
+      <p class="du2-label du2-rv">Compare</p>
+      <h2 class="du2-h2 du2-rv" id="du2-cmp-title"><em>탄성 소재 대량 생산은 Ultra,</em><br>고기능성 소재 범용 생산은 DM4K</h2>
+      <p class="du2-desc du2-rv">같은 4K UV LED 엔진 플랫폼입니다. 큰 탄성 부품을 많이 만드는지, 여러 소재로 정밀 부품을 만드는지가 기준입니다.</p>
+    </div>
+    <div class="du2-scroll du2-rv">
+      <table class="du2-cmp">
+        <thead><tr><th scope="col">항목</th><th scope="col" class="is-me">DM4K Ultra</th><th scope="col">DM4K</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">출력 영역</th><td class="is-me">384 × 216 × 400 mm</td><td>250 × 140 × 350 mm</td></tr>
+          <tr><th scope="row">픽셀 크기</th><td class="is-me">100 µm</td><td>65 µm</td></tr>
+          <tr><th scope="row">레이어 두께</th><td class="is-me">100 – 200 µm</td><td>30 – 150 µm</td></tr>
+          <tr><th scope="row">광원</th><td class="is-me">385 or 405 nm UV LED</td><td>385 or 405 nm UV LED</td></tr>
+          <tr><th scope="row">특징</th><td class="is-me">특수 이형 기술, 레이어별 조건 제어, 빌트인 카메라</td><td>TFF 특허 필름, 최대 40 ℃ 히팅</td></tr>
+          <tr><th scope="row">크기 · 무게</th><td class="is-me">750 × 547 × 1,700 mm / 175 kg</td><td>650 × 620 × 1,735 mm / 150 kg</td></tr>
+          <tr><th scope="row">이럴 때</th><td class="is-me">탄성 소재 부품을 크게, 대량으로</td><td>고기능성 소재로 정밀 부품을 범용 생산</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="du2-cmp-foot du2-rv">
+      <a class="du2-btn du2-btn-line" href="/DM4K">DM4K 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 우리 작업에 맞나요? -->
+<section class="du2-sec" id="du2-fit" aria-labelledby="du2-fit-title">
+  <div class="du2-wrap">
+    <div class="du2-head du2-center">
+      <p class="du2-label du2-rv">Is it for you?</p>
+      <h2 class="du2-h2 du2-rv" id="du2-fit-title">우리 작업에 맞는 <em>Ultra</em>인가요?</h2>
+    </div>
+    <div class="du2-fit">
+      <div class="du2-fit-col du2-fit-ok du2-rv">
+        <h3><i>✓</i>이런 작업에 맞습니다</h3>
+        <ul>
+          <li>신발 미드솔·인솔, 안장, 패드 같은 탄성 부품 생산</li>
+          <li>큰 탄성 부품을 나누지 않고 한 번에 (최대 384 × 216 × 400 mm)</li>
+          <li>Shore A 33~85.5 사이에서 경도를 골라 써야 하는 작업</li>
+          <li>출력 과정을 카메라로 지켜보며 품질을 관리하려는 곳</li>
+        </ul>
+      </div>
+      <div class="du2-fit-col du2-fit-chk du2-rv">
+        <h3><i>!</i>먼저 확인하세요</h3>
+        <ul>
+          <li>장비 크기 750 × 547 × 1,700 mm, 무게 175 kg입니다.</li>
+          <li>전기는 AC220V 60Hz 3A입니다.</li>
+          <li>픽셀 100 µm, 레이어 100~200 µm로 큰 부품에 맞춘 장비입니다.</li>
+          <li>작고 정밀한 부품을 여러 소재로 만든다면 <a href="/DM4K">DM4K</a>가 맞습니다.</li>
+        </ul>
+      </div>
+      <div class="du2-fit-col du2-fit-ask du2-rv">
+        <h3><i>?</i>상담 때 알려 주시면 빨라요</h3>
+        <ul>
+          <li>만들려는 부품과 크기</li>
+          <li>원하는 경도(Shore A)나 촉감</li>
+          <li>한 번에, 한 달에 만들 수량</li>
+          <li>지금 쓰는 소재나 공법 (사출 등)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 사양 + 실제 크기 + 함께 쓰는 것 -->
+<section class="du2-sec du2-alt" id="du2-spec" aria-labelledby="du2-spec-title">
+  <div class="du2-wrap">
+    <div class="du2-head">
+      <p class="du2-label du2-rv">Specification</p>
+      <h2 class="du2-h2 du2-rv" id="du2-spec-title">DM4K Ultra 제품 사양</h2>
+    </div>
+    <div class="du2-spec">
+      <dl class="du2-rv">
+        <dt>출력 영역 (W×D×H)</dt><dd>384 × 216 × 400 mm</dd>
+        <dt>해상도 · 엔진</dt><dd>4K UV LED DLP</dd>
+        <dt>픽셀 크기</dt><dd>100 µm</dd>
+        <dt>레이어 두께</dt><dd>100 – 200 µm</dd>
+        <dt>엔진 광원</dt><dd>385 or 405 nm UV LED</dd>
+        <dt>출력 제어</dt><dd>특수 이형 기술 · 레이어별 조건 제어</dd>
+        <dt>모니터링</dt><dd>빌트인 카메라</dd>
+        <dt>크기</dt><dd>750 × 547 × 1,700 mm</dd>
+        <dt>무게</dt><dd>175 kg</dd>
+        <dt>전기 사양</dt><dd>AC220V 60Hz 3A</dd>
+        <dt>소프트웨어</dt><dd>CARIMA Slicer V2 · CHITUBOX Pro(옵션)</dd>
+      </dl>
+      <div class="du2-rv">
+        <div class="du2-with">
+          <a href="/Carimatec_Slicer_V2"><span>소프트웨어</span><b>CARIMA Slicer V2 →</b></a>
+          <a href="/CL300PRO"><span>대형 출력물 후경화</span><b>CL 라인 후경화기 →</b></a>
+        </div>
+        <div class="du2-btns" style="margin-top:20px">
+          <a class="du2-btn du2-btn-line" href="#" data-du2-leaflet>리플렛 다운로드</a>
+        </div>
+      </div>
+    </div>
+    <div class="szc" data-szc="dm4k-ultra" style="--szc-acc:#D27D4B">
+      <h3 class="szc-h">실제 크기 비교</h3>
+      <div class="szc-row">
+        <div class="szc-card"><p class="szc-k">사람 · 장비 크기</p><svg class="szc-man" viewBox="0 0 2500 2380" role="img"><title></title></svg><div class="szc-chips" role="group" aria-label="비교할 장비"></div><dl class="szc-dl"><dt>크기 (W×D×H)</dt><dd data-k="size"></dd><dt>무게</dt><dd data-k="kg"></dd><dt>놓는 곳</dt><dd data-k="on"></dd></dl></div>
+        <div class="szc-card"><p class="szc-k">출력 영역 · A4 용지 (위에서 본 모습)</p><svg class="szc-a4" role="img"><title></title></svg><div class="szc-chips szc-achips" role="group" aria-label="출력 영역 선택"></div><p class="szc-sum"></p></div>
+      </div>
+      <p class="szc-note">사람·책상·장비, 출력 영역·A4 용지를 각각 같은 축척으로 그렸습니다. 장비 사진은 비스듬히 찍은 사진이 있어 보이는 폭이 실제와 조금 다를 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 자주 묻는 질문 -->
+<section class="du2-sec" id="du2-faq" aria-labelledby="du2-faq-title">
+  <div class="du2-wrap">
+    <div class="du2-head du2-center">
+      <p class="du2-label du2-rv">FAQ</p>
+      <h2 class="du2-h2 du2-rv" id="du2-faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="du2-faq du2-rv">
+      <details><summary>탄성 소재는 왜 일반 DLP로 크게 뽑기 어렵나요?</summary><p>DLP는 한 층을 굳힐 때마다 출력물을 바닥 필름에서 떼어 냅니다. 부드러운 소재는 이때 함께 끌려 늘어나기 쉽고, 한 층의 면적이 넓을수록 떼어 내는 힘이 커져 형상이 틀어지거나 실패하기 쉽습니다. DM4K Ultra는 특수 이형 기술로 이 힘을 낮추고, 층마다 출력 조건을 다르게 설정합니다.</p></details>
+      <details><summary>어떤 탄성 소재를 쓸 수 있나요?</summary><p>캐리마텍 탄성 소재 5종(Elastic Soft 33A, Elastic Clear 46A, Elastic Beige 50A, Elasto70 78A, Elasto85 85.5A)을 쓸 수 있습니다. 고강도·경질 수지도 쓸 수 있습니다.</p></details>
+      <details><summary>신발은 한 번에 몇 족까지 출력하나요?</summary><p>384 × 216 × 400 mm 출력 영역에서 신발 3족을 한 번에 출력할 수 있습니다.</p></details>
+      <details><summary>DM4K와 무엇이 다른가요?</summary><p>DM4K Ultra는 더 큰 출력 영역(384 × 216 × 400 mm)과 특수 이형 기술로 탄성 부품을 대량 생산하는 장비이고, DM4K는 65 µm 픽셀로 세라믹·고강도 등 여러 소재의 정밀 부품을 만드는 범용 장비입니다.</p></details>
+      <details><summary>출력 과정을 볼 수 있나요?</summary><p>빌트인 카메라로 출력 과정을 실시간으로 지켜보며 품질을 관리할 수 있습니다.</p></details>
+      <details><summary>설치하려면 무엇이 필요한가요?</summary><p>장비 크기 750 × 547 × 1,700 mm, 무게 175 kg이고 전기는 AC220V 60Hz 3A입니다.</p></details>
+      <details><summary>어떤 소프트웨어를 쓰나요?</summary><p>CARIMA Slicer V2를 쓰고, CHITUBOX Pro는 옵션입니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 문의 -->
+<section class="du2-cta" aria-labelledby="du2-cta-title">
+  <div class="du2-wrap">
+    <p class="du2-label du2-rv">Contact</p>
+    <h2 class="du2-h2 du2-rv" id="du2-cta-title">탄성 부품 양산, DM4K Ultra로 시작하세요</h2>
+    <p class="du2-desc du2-rv" style="margin-left:auto;margin-right:auto">만들려는 부품, 원하는 경도, 수량을 알려 주시면 맞는 소재와 구성을 안내해 드립니다.</p>
+    <div class="du2-btns du2-rv">
+      <a class="du2-btn du2-btn-or" href="/Contact_Us">문의하기</a>
+      <a class="du2-btn du2-btn-line" href="#" data-du2-leaflet>리플렛 다운로드</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('dm4ku2'); if(!root) return;
+  /* 리플렛: 기존 DM4K Ultra 페이지(/82)의 리플렛 버튼 위젯 id 또는 직접 주소 */
+  var DU2_LEAFLET='#DMU_LEAFLET_WIDGET_ID', LEAFLET_URL='../leaflet/CARIMATEC_DM4K-Ultra_Leaflet_KR.pdf';
+  root.querySelectorAll('[data-du2-leaflet]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(DU2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
+      if(href) { var d=document.createElement('a'); d.href=href; d.download=''; d.target='_blank'; d.rel='noopener'; document.body.appendChild(d); d.click(); d.remove(); } else location.href='/Contact_Us';
+    });
+  });
+  /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */
+  var bar=root.querySelector('.du2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--du2-top',h+'px'); } return h;
+  }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#du2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'});
+    });
+  });
+  /* 탄성 소재 눈금 (종합브로셔 물성) */
+  var M={
+    soft:{name:'Elastic Soft',feel:'실리콘 같은 촉감',desc:'실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성',ts:'1.3',el:'190',hd:'33A',vs:'800'},
+    clear:{name:'Elastic Clear',feel:'',desc:'높은 신율·탄성력',ts:'2.2',el:'220',hd:'46A',vs:'1,050'},
+    beige:{name:'Elastic Beige',feel:'',desc:'높은 신율·탄성력',ts:'2.8',el:'230',hd:'50A',vs:'1,050'},
+    e70:{name:'Elasto70',feel:'고무 같은 탄성',desc:'고무 유사 탄성, 충격 흡수·미끄럼 방지',ts:'6.6',el:'222.7',hd:'78A',vs:'5,000'},
+    e85:{name:'Elasto85',feel:'TPU 같은 단단함',desc:'TPU 유사, 높은 경도·인열강도, 신율',ts:'8.0',el:'287.0',hd:'85.5A',vs:'5,000'}
+  };
+  var pins=[].slice.call(root.querySelectorAll('.du2-pin')), md=root.querySelector('#du2-md');
+  function sel(p){
+    pins.forEach(function(x){ var on=x===p; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; });
+    var d=M[p.getAttribute('data-k')]; md.setAttribute('aria-labelledby',p.id);
+    Object.keys(d).forEach(function(k){ var el=md.querySelector('[data-m="'+k+'"]'); if(el) el.textContent=d[k]; });
+  }
+  pins.forEach(function(p,i){
+    p.addEventListener('click',function(){sel(p);});
+    p.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=pins[(i+(e.key==='ArrowRight'?1:pins.length-1))%pins.length]; sel(n); n.focus(); e.preventDefault(); } });
+  });
+  if(pins[0]) sel(pins[0]);
+  /* 나타나기 */
+  var rv=root.querySelectorAll('.du2-rv');
+  if(!('IntersectionObserver' in window)){ rv.forEach(function(el){el.classList.add('is-in');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "DM4K Ultra",
+  "brand": {"@type": "Brand", "name": "CARIMATEC"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "description": "특수 이형 기술과 레이어별 조건 제어로 탄성 소재의 대형 출력을 지원하는 산업용 DLP 3D 프린터. 출력 영역 384×216×400mm(신발 3족 동시 출력), 4K UV LED DLP 100µm, 탄성 소재 Shore A 33~85.5.",
+  "image": "../img/dm4k-ultra/dm4k-ultra-front.png",
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "출력 영역", "value": "384 × 216 × 400 mm"},
+    {"@type": "PropertyValue", "name": "해상도 · 픽셀 크기", "value": "4K DLP · 100 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께", "value": "100 – 200 µm"},
+    {"@type": "PropertyValue", "name": "엔진 광원", "value": "385 or 405 nm UV LED"},
+    {"@type": "PropertyValue", "name": "크기", "value": "750 × 547 × 1,700 mm"},
+    {"@type": "PropertyValue", "name": "무게", "value": "175 kg"},
+    {"@type": "PropertyValue", "name": "전기 사양", "value": "AC220V 60Hz 3A"},
+    {"@type": "PropertyValue", "name": "소프트웨어", "value": "CARIMA Slicer V2 · CHITUBOX Pro(옵션)"}
+  ]
+}
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+<script>
+/* 실제 크기 비교 (szc): 사람·장비는 1 mm = 1 SVG 단위, 출력 영역·A4도 mm 단위 */
+(function(){
+  var IMG='../img/';
+  var EQ={
+    'x1':{n:'X1',w:1050,d:710,h:1975,kg:'500 kg',on:'floor',img:'eq/x1.png',ar:680/1400,area:[[330,300,500]]},
+    'dm400':{n:'DM400',w:1010,d:1134,h:1930,kg:'1,000 kg',on:'floor',img:'eq/dm400-front.png',ar:628/1107,area:[[420,380,400]]},
+    'dm4k':{n:'DM4K',w:650,d:620,h:1735,kg:'150 kg',on:'floor',img:'eq/dm4k.png',ar:466/1400,area:[[250,140,350]]},
+    'dm4k-ultra':{n:'DM4K Ultra',w:750,d:547,h:1700,kg:'175 kg',on:'floor',img:'eq/dm4k-ultra.png',ar:664/1400,area:[[384,216,400]]},
+    'iml-16k':{n:'IML-16K',w:390,d:548,h:542,kg:'31 kg',on:'desk',img:'eq/iml-16k.png',ar:972/1398,area:[[212,119,200]]},
+    'iml-16k-ultra':{n:'IML-16K Ultra',w:605,d:450,h:812,kg:'68 kg',on:'desk',img:'eq/iml-16k-ultra.png',ar:885/1196,area:[[302,162,400]]},
+    'imd-c':{n:'IMD-C',w:391,d:405,h:589,kg:'18.5 kg',on:'desk',img:'eq/imd-c.png',ar:929/1400,area:[[124,70,140,'65 µm'],[96,54,140,'50 µm'],[57,32,100,'30 µm']]},
+    'zenesis':{n:'ZENESIS',w:391,d:405,h:589,kg:'18.5 kg',on:'desk',img:'eq/zenesis.png',ar:925/1400,area:[[75,25,100,'슬라이드 글라스']]},
+    'cl300pro':{n:'CL300Pro',w:283,d:283,h:337,kg:'10 kg',on:'desk',img:'eq/cl300pro.png',ar:743/900,round:[150,110]},
+    'cl300h':{n:'CL300H',w:445,d:445,h:515,kg:'24 kg',on:'desk',img:'eq/cl300h.png',ar:762/900,round:[400,400]},
+    'cl800':{n:'CL800',w:635,d:517,h:718,kg:'68 kg',on:'desk',img:'eq/cl800.png',ar:884/664,round:[250,250]},
+    'cl1800':{n:'CL1800',w:850,d:650,h:880,kg:'89 kg',on:'desk',img:'eq/cl1800.png',ar:726/810,round:[450,600]}
+  };
+  var SETS={printers:['x1','dm400','dm4k','dm4k-ultra','iml-16k','iml-16k-ultra','imd-c','zenesis'],cl:['cl300pro','cl300h','cl800','cl1800']};
+  var G=2250, DESK=720, DOOR=850, A4W=297, A4D=210;
+  var NS='http://www.w3.org/2000/svg';
+  function f(n){ return n.toLocaleString('ko-KR'); }
+  function el(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+  function tx(p,a,s){ var t=el('text',a,p); t.textContent=s; return t; }
+  document.querySelectorAll('.szc[data-szc]').forEach(function(box){
+    var cur=box.getAttribute('data-szc'), set=SETS[box.getAttribute('data-set')||'printers'];
+    var svg=box.querySelector('.szc-man'), chips=box.querySelector('.szc-chips'), a4=box.querySelector('.szc-a4'), achips=box.querySelector('.szc-achips');
+    var g=el('g',{'class':'szc-grid'},svg);
+    [0,500,1000,1500,2000].forEach(function(v){ var y=G-v; el('line',{x1:150,y1:y,x2:2480,y2:y},g); tx(g,{x:10,y:y+18},v===0?'0':f(v)); });
+    tx(g,{x:10,y:G-2160},'mm');
+    el('line',{'class':'szc-ground',x1:150,y1:G,x2:2480,y2:G},svg);
+    var px=430, ps=5.8439, p=el('g',{'class':'szc-person',transform:'translate('+(px-39.8*ps)+' '+(G-290.9*ps)+') scale('+ps+')'},svg);
+    el('path',{d:'M36.3,4c-1.5.2-3.2.7-4.7,1.2-1.5.5-3,1.1-4.2,1.9-1.2.8-2.1,1.9-2.8,3-.7,1.1-1.1,2.1-1.4,3.4-.3,1.3-.3,3.1-.2,4.3.1,1.1.7,1.1.9,2.6.2,1.5,0,4.4.1,6.1.2,1.7.5,3.1,1,4.3.5,1.2,1.4,1.6,1.9,2.8.5,1.1.6,2.8,1.4,4.1.8,1.3,2.7,2.7,3.3,3.6.6.9.5,1,.4,1.7-.1.7-.1,1.4-1.2,2.5-1.1,1.1-2.5,2.7-5.3,4.1-2.8,1.4-9.4,3.5-11.6,4.5-2.2,1-1,.3-1.6,1.8-.6,1.5-1.2,3.5-2.1,6.9-.9,3.4-2.6,10.7-3.1,13.4-.5,2.7,0,2-.2,2.9-.2.9-.6,1.5-.8,2.6-.2,1.1,0,2.8-.2,3.8-.2,1-.6,1.4-.8,2.4-.2,1,0,2.5-.2,3.6-.2,1.1-.8,1.7-.9,3.1-.1,1.4,0,4,.1,5.3.2,1.3.6,1.7.8,2.5.2.8,0,1.6.2,2.5.2.9.7,2.1,1.2,2.8.5.7.1,1,1.6,1.2,1.5.2,5.8,0,7.1.2,1.3.2.8.4.8,1s-.7,1-.8,2.7c-.1,1.7.2,5.7,0,7.5-.2,1.8-.8,2-1,3.2-.2,1.2,0,3.2-.1,4.2-.1,1-.6.9-.8,1.9-.2,1,0,3.1,0,4.4s-.9,2.4-1.1,3.6c-.2,1.2-.2,2.6,0,3.5.2.9.8,0,1,1.7.2,1.7,0,5.5.1,8.6.2,3.1.8,7,.9,10.1s-.2,6.1,0,8.7c.2,2.6.8,4.7,1,6.9.2,2.2-.1,4.3,0,6.2.1,1.8.7,3,.9,4.9.2,1.9,0,4.9.2,6.7.2,1.8.7,2.5.9,4.3.2,1.8,0,4.4.1,6.4.2,2,.8,2.9.9,5.4s-.2,6.4,0,9.5.8,5.8,1,9-.1,7.5,0,10.4c.1,2.9.4,2.9.6,6.9.2,4,0,14.1.3,17.2.2,3.1,1,1.1,1.1,1.7.1.6.5.3-.5,1.7-1,1.4-3.8,5-5.3,6.5-1.5,1.5-2.1,1.9-3.6,2.8-1.5.9-4.4,2.1-5.5,2.7-1.1.6-.7.7-.9,1.1-.2.4-.2.8,0,1.2,0,.4,0,1,.7,1.3.7.3.8.6,3.4.6,2.6,0,9,0,12.4-.7,3.4-.8,5.2-3.3,8-4,2.8-.7,3.6.6,5.1.5,1.5,0,3.6.5,4-1,1.3-4.9.2-7,0-8.9,0-1.9-.9-1-.8-2.5.3-6.4,0-29.3-.1-36.1-.2-6.8-.7-2.6-.9-4.6-.2-2,0-5.3-.1-7.3-.2-2-.9.6-1-4.8-.1-5.4,0-21.9.2-27.4.2-5.5.6-2.5.8-5.4.2-2.9,0-9.5.1-12,.1-2.5.6-1.7.7-2.7.2-1.1,0-2.8.2-3.6.1-.7.4-.7.6-.9.2-.1.3-.1.5,0s-.3-2,.8.8c1.1,2.8,4,10,6,15.9,2,5.9,5.1,15.5,6.1,19.3,1,3.8,0,2.7.2,3.7.2,1,.6,1.4.8,2.4.2,1,0,2.6.2,3.8.2,1.2.7,2.4.9,3.6.2,1.2,0,2.5.1,3.6.1,1.1.6,1.5.8,2.7.2,1.2,0,3.2.2,4.4.2,1.2.6,1.6.8,2.8.2,1.2,0,3,.2,4.4.2,1.4.8,2.7.9,4.1.1,1.4-.1,2.8,0,4.5.1,1.7.7,3.1.9,5.9.2,2.8.5,7,.5,10.9,0,3.9-.4,10.4-.4,12.7s0,.8.5,1.2c.4.4,1.6.9,2,1.2.4.3.4-.1.5.7,0,.8.2,3,0,4.2s-.9.9-1,2.8c-.1,1.8-3.2,6-3.1,7.5.2,1.5,2.2,1.5,4.2,1.6,2,.1,8.6.2,10.9,0s2.2-.7,2.8-1.5c.6-.8.8-2.3.8-3.3,0-1,0-1-.7-2.7-.8-1.7-3.4-6-4-7.6-.6-1.6,0-1.4.6-1.7.5-.4,2.1-.1,2.6-.4.5-.3.6-.5.7-1.2,0-.7,0-1.7-.1-2.9-.1-1.2-1-.3-.8-4.1.3-6.1.2-26.7,0-32.6-.2-5.9-.7-1.4-.9-3-.2-1.6,0-5.1-.1-6.7-.2-1.6-.7-1.8-.9-2.9s0-2.7-.1-3.9c-.2-1.2-.7-2.3-.9-3.4s0-2.3-.1-3.3c-.2-1-.6-1.5-.8-2.5-.2-1.1,0-2.7-.2-3.8-.2-1.1-.6-1.7-.8-2.7-.2-1.1,0-2.3-.2-3.6-.2-1.3-.7-1.2-.9-4.2-.2-3,0-9.9-.1-14.1-.2-4.2-.6-6.8-.8-11.1-.2-4.3-.4-11.8-.2-14.7.2-2.9,3,2,3.2-2.8.2-4.8-.6-16.7-.7-21.3,0-4.5-1.6-6.7-1.6-7.4s.4-.4,0-1.7c-.2-1.3-1.6-3.5-1.9-4.6-.3-1.1-.4-1.3,0-2.1.2-.8,1.1-1.4,1.8-2.7.7-1.3,1.4-3.1,2.1-4.9.7-1.8,1.5-4.2,2-6,.5-1.8.9-3.5,1.1-4.8.2-1.3,0-1.8.1-3.1.2-1.3.7-2.5.9-4.8.2-2.3,0-6.3.1-9.1.1-2.8.6-5.5.7-7.5.1-2,.1-2.5,0-4.5-.1-2-.5-5.8-.8-7.4-.3-1.6-.7-1.5-1.1-2-.4-.5,0-.6-1.5-1.2-1.6-.6-5.8-1.5-7.9-2.2-2.1-.7-2.9-.8-4.7-1.9-1.8-1.1-4.2-3-5.9-4.4-1.7-1.4-3.6-3-4.4-3.9-.8-.9-.4-.4-.5-1.4,0-1-.2-3.4.1-4.6.3-1.2,1.4-1.5,1.9-2.4.5-.9,1-1.9,1.2-2.9.2-1,0-2.4,0-3.4,0-1-.5-1.8-.5-2.8,0-1,.3-1.4.3-3.1,0-1.7,0-5.7-.2-7.2-.2-1.5-.5-1.1-1-1.7-.5-.6-.8-1.1-1.8-1.8-1-.7-2.9-1.8-4.1-2.3-1.2-.5-2-.8-3.3-1C39.2,3.9,37.8,3.8,36.3,4Z'},p);
+    tx(svg,{'class':'szc-lbl',x:px,y:G-1750},'사람 170 cm');
+    var desk=el('g',{},svg);
+    el('rect',{'class':'szc-desk',x:880,y:G-DESK,width:1200,height:44,rx:10},desk);
+    el('rect',{'class':'szc-desk',x:930,y:G-DESK+44,width:44,height:DESK-44},desk);
+    el('rect',{'class':'szc-desk',x:1986,y:G-DESK+44,width:44,height:DESK-44},desk);
+    tx(desk,{'class':'szc-lbl',x:1480,y:G-30},'책상 높이 720 mm');
+    var eq=el('image',{'class':'szc-eq',preserveAspectRatio:'xMidYMax meet'},svg);
+    var dim=el('g',{},svg), dimL=el('line',{'class':'szc-dim'},dim), dimT1=el('line',{'class':'szc-dim'},dim), dimT2=el('line',{'class':'szc-dim'},dim), dimTx=el('text',{'class':'szc-dimt'},dim);
+    function drawA4(e,i){
+      while(a4.lastChild && a4.lastChild.tagName!=='title') a4.removeChild(a4.lastChild);
+      var r=e.round, ar=e.area&&e.area[i], bw=r?r[0]:ar[0], bd=r?r[0]:ar[1], bh=r?r[1]:ar[2];
+      var W=Math.max(bw,A4W), D=Math.max(bd,A4D), pad=Math.max(W,D)*.09, fs=Math.max(W,D)*.042, sw=Math.max(W,D)*.006;
+      var VW=W+pad*2, VH=D+pad*2+fs*1.6, cx=VW/2, cy=pad+fs*1.6+D/2;
+      a4.setAttribute('viewBox','0 0 '+VW.toFixed(1)+' '+VH.toFixed(1));
+      el('rect',{'class':'a4',x:cx-A4W/2,y:cy-A4D/2,width:A4W,height:A4D,'stroke-width':sw},a4);
+      if(r) el('circle',{'class':'bv',cx:cx,cy:cy,r:bw/2,'stroke-width':sw*1.4},a4);
+      else el('rect',{'class':'bv',x:cx-bw/2,y:cy-bd/2,width:bw,height:bd,rx:sw,'stroke-width':sw*1.4},a4);
+      var ty=Math.min(cy-A4D/2,cy-bd/2)-fs*.55;
+      var t1=tx(a4,{'class':'t-bv',x:cx-Math.max(bw,A4W)/2,y:ty,'font-size':fs},(r?'Ø'+f(bw):f(bw)+' × '+f(bd))+' mm');
+      tx(a4,{'class':'t-a4',x:cx-A4W/2+fs*.45,y:cy-A4D/2+fs*1.15,'font-size':fs*.85},'A4 297 × 210');
+      var sq=r?Math.PI*bw*bw/4:bw*bd, k=sq/(A4W*A4D), s;
+      s=k>=1.05?'A4 용지 약 '+(Math.round(k*10)/10)+'장 넓이':(k>=.95?'A4 용지와 거의 같은 넓이':'A4 용지의 약 '+Math.max(1,Math.round(k*100))+'% 넓이');
+      box.querySelector('.szc-sum').innerHTML=(r?'경화 영역 Ø'+f(bw)+' × 높이 '+f(bh)+' mm':'출력 영역 '+f(bw)+' × '+f(bd)+' × '+f(bh)+' mm')+'<span>'+s+(ar&&ar[3]?' · '+ar[3]:'')+'</span>';
+      a4.querySelector('title').textContent='위에서 본 '+e.n+(r?' 경화 영역':' 출력 영역')+'과 A4 용지(297 × 210 mm)를 같은 축척으로 비교한 그림';
+      achips.querySelectorAll('button').forEach(function(b,j){ b.setAttribute('aria-pressed',j===i); });
+    }
+    function draw(k){
+      var e=EQ[k], base=e.on==='desk'?G-DESK:G, h=e.h, w=h*e.ar, cx=1480, x=cx-w/2, top=base-h;
+      desk.style.display=e.on==='desk'?'':'none';
+      eq.classList.add('is-out');
+      setTimeout(function(){
+        eq.setAttribute('href',IMG+e.img); eq.setAttribute('x',x); eq.setAttribute('y',top); eq.setAttribute('width',w); eq.setAttribute('height',h);
+        var dx=x+w+70; dimL.setAttribute('x1',dx); dimL.setAttribute('x2',dx); dimL.setAttribute('y1',top); dimL.setAttribute('y2',base);
+        [[dimT1,top],[dimT2,base]].forEach(function(a){ a[0].setAttribute('x1',dx-34); a[0].setAttribute('x2',dx+34); a[0].setAttribute('y1',a[1]); a[0].setAttribute('y2',a[1]); });
+        dimTx.setAttribute('x',dx+50); dimTx.setAttribute('y',top+(base-top)/2+24); dimTx.textContent=f(h);
+        eq.classList.remove('is-out');
+      },180);
+      svg.querySelector('title').textContent='사람 170 cm와 '+e.n+'(높이 '+f(h)+' mm)을 같은 축척으로 비교한 그림';
+      box.querySelector('[data-k=size]').textContent=f(e.w)+' × '+f(e.d)+' × '+f(e.h)+' mm';
+      box.querySelector('[data-k=kg]').textContent=e.kg;
+      box.querySelector('[data-k=on]').textContent=e.on==='desk'?'책상 위':'바닥 (독립형)';
+      chips.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.k===k); });
+      achips.innerHTML='';
+      var list=e.area||[];
+      if(list.length>1) list.forEach(function(a,j){ var b=document.createElement('button'); b.type='button'; b.textContent=a[3]+' · '+a[0]+' × '+a[1]; b.addEventListener('click',function(){ drawA4(e,j); }); achips.appendChild(b); });
+      achips.style.display=list.length>1?'':'none';
+      drawA4(e,0);
+    }
+    set.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.textContent=EQ[k].n+(k===cur&&box.getAttribute('data-set')!=='cl'?' (이 장비)':''); b.addEventListener('click',function(){ draw(k); }); chips.appendChild(b); });
+    draw(cur);
+  });
+})();
+</script>
+<script src="../site/feedback.js?EF0A6F0" data-ver="9DDDCCC" defer></script>
+</body></html>

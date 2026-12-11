@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>응용 분야 v2 (검토용)</title>
+<style>html,body{margin:0;background:#F5F4F7}</style>
+</head><body>
+<!-- =====================================================================
+     응용 분야 v2 — 아임웹 코드 위젯용 본문
+     2026-12-10 작성. 내용 출처: 기존 /Application(/45864)·/Medical·/Jewelry·/CaseStudy·/bioprinting·/DLP 페이지, 메인 '무엇을 만드시나요?', 종합브로셔(2026.10) p2·p5.
+     - 사진: 기존 페이지 사진(img/ap/…)과 메인에서 쓰던 사진(img/fd-…, img/outputs-stage.jpg). 아임웹 파일 관리에 올려 주소 교체.
+     - 사례 링크: 기존 /CaseStudy 의 SEE MORE 가 가리키던 News 게시글.
+     - 주소(안): /applications (기존 /Application, /45864, /Medical, /Jewelry, /CaseStudy 는 이 페이지로 연결)
+     - 확인 필요: 분야별 추천 장비·소재 조합은 기존 페이지 문구와 소재 특징을 보고 정한 것.
+     ===================================================================== -->
+<div id="ap2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+#ap2{--bg:#F5F4F7;--card:#fff;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;--or-dk:#5E2A84;--tint:#C9A2E6;
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Montserrat","Pretendard",sans-serif;
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#ap2 *{box-sizing:border-box;margin:0;padding:0}
+#ap2 img{display:block;max-width:100%;height:auto}
+#ap2 a{color:inherit;text-decoration:none}
+#ap2 ul,#ap2 ol{list-style:none}
+#ap2 .ap2-wrap{max-width:1200px;margin:0 auto;padding:0 40px!important}
+#ap2 .ap2-sec{padding:110px 0!important}
+#ap2 .ap2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:14px!important}
+#ap2 .ap2-h2{font-size:40px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#ap2 .ap2-h2 em{font-style:normal;color:var(--or)}
+#ap2 .ap2-desc{font-size:17px;color:var(--sub);margin-top:16px!important;max-width:720px}
+#ap2 .ap2-head{margin-bottom:48px!important}
+#ap2 .ap2-btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px!important;border-radius:999px;font-size:16px;font-weight:700;background:var(--or-dk);color:#fff;transition:background .2s}
+#ap2 .ap2-btn:hover{background:#7A2E9A}
+#ap2 .ap2-btn.is-line{background:none;border:1.5px solid rgba(255,255,255,.5)}
+/* 상단 띠 */
+#ap2 .ap2-bar{position:sticky;top:var(--ap2-top,0px);z-index:50;background:var(--or-dk);color:#fff;transition:box-shadow .3s}
+#ap2 .ap2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#ap2 .ap2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px!important;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#ap2 .ap2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#ap2 .ap2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px!important;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85}
+#ap2 .ap2-bar-home:hover{opacity:1;background:rgba(255,255,255,.12)}
+#ap2 .ap2-bar-name{font-family:var(--en);font-weight:800;font-size:18px}
+#ap2 .ap2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#ap2 .ap2-bar-nav a{opacity:.75}#ap2 .ap2-bar-nav a:hover{opacity:1}
+#ap2 .ap2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px!important;display:inline-flex;align-items:center;border-radius:999px;background:#fff;color:var(--or-dk)}
+/* 첫 화면 */
+#ap2 .ap2-hero{position:relative;color:#fff;background:#0d0e11;overflow:hidden}
+#ap2 .ap2-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+#ap2 .ap2-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,14,17,.95) 0%,rgba(13,14,17,.6) 55%,rgba(13,14,17,.2) 100%)}
+#ap2 .ap2-hero-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:130px 40px 96px!important}
+#ap2 .ap2-hero .ap2-label{color:var(--tint)}
+#ap2 .ap2-hero h1{font-size:54px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+#ap2 .ap2-hero h1 em{font-style:normal;color:var(--tint)}
+#ap2 .ap2-hero .ap2-desc{color:#C9C4D1}
+#ap2 .ap2-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px!important;max-width:760px}
+#ap2 .ap2-jump a{font-size:14px;font-weight:700;padding:9px 16px!important;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);transition:background .2s}
+#ap2 .ap2-jump a:hover{background:rgba(255,255,255,.18)}
+/* 분야 */
+#ap2 .ap2-inds{display:grid;gap:28px}
+#ap2 .ap2-ind{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;scroll-margin-top:140px}
+#ap2 .ap2-ind.is-rev .ap2-ind-pic{order:2}
+#ap2 .ap2-ind-pic{min-height:360px;background:#111}
+#ap2 .ap2-ind-pic img{width:100%;height:100%;object-fit:cover}
+#ap2 .ap2-ind-tx{padding:44px 44px 40px!important;display:flex;flex-direction:column;justify-content:center}
+#ap2 .ap2-ind h3{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+#ap2 .ap2-ind-d{color:var(--sub);margin-top:12px!important}
+#ap2 .ap2-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px!important}
+#ap2 .ap2-tags i{font-style:normal;font-size:13px;font-weight:600;padding:5px 11px!important;border-radius:999px;background:#F3EFF7;color:#4B3A5A}
+#ap2 .ap2-ind dl{margin-top:24px!important;padding-top:20px!important;border-top:1px solid var(--line);display:grid;grid-template-columns:78px 1fr;gap:10px 14px;align-items:center}
+#ap2 .ap2-ind dt{font-size:13px;font-weight:700;color:var(--sub)}
+#ap2 .ap2-eq{display:flex;flex-wrap:wrap;gap:6px}
+#ap2 .ap2-eq a{font-family:var(--en);font-size:13px;font-weight:700;padding:6px 12px!important;border-radius:999px;background:var(--or-dk);color:#fff}
+#ap2 .ap2-eq a:hover{background:#7A2E9A}
+#ap2 .ap2-mt{font-family:var(--en);font-size:14px;font-weight:700;color:var(--or)}
+/* 사례 */
+#ap2 .ap2-case-sec{background:#fff}
+#ap2 .ap2-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#ap2 .ap2-cases a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;transition:transform .3s,box-shadow .3s}
+#ap2 .ap2-cases a:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(40,20,60,.1)}
+#ap2 .ap2-cases figure{aspect-ratio:3/2;background:#000;overflow:hidden}
+#ap2 .ap2-cases figure img{width:100%;height:100%;object-fit:cover}
+#ap2 .ap2-cases div{padding:22px 24px 24px!important;display:flex;flex-direction:column;flex:1}
+#ap2 .ap2-cases small{font-size:12.5px;font-weight:700;color:var(--or);margin-bottom:8px!important}
+#ap2 .ap2-cases b{font-size:16.5px;line-height:1.5;flex:1}
+#ap2 .ap2-cases span{font-size:14px;font-weight:700;color:var(--sub);margin-top:14px!important}
+/* FAQ */
+#ap2 .ap2-faq{max-width:880px}
+#ap2 details{border-bottom:1px solid var(--line)}
+#ap2 summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0!important;font-size:18px;font-weight:700;position:relative}
+#ap2 summary::-webkit-details-marker{display:none}
+#ap2 summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--en);font-size:24px;font-weight:500;color:var(--or)}
+#ap2 details[open] summary::after{content:"−"}
+#ap2 details p{color:var(--sub);padding:0 0 24px!important}
+#ap2 .ap2-cta{text-align:center;padding:110px 0!important;background:#0d0e11;color:#fff}
+#ap2 .ap2-cta .ap2-desc{margin:14px auto 30px!important;color:#B9B4C2}
+#ap2 .ap2-cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#ap2 .ap2-rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+#ap2 .ap2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#ap2 .ap2-rv{opacity:1;transform:none;transition:none}}
+@media (max-width:1024px){
+  #ap2 .ap2-bar-nav{display:none}
+  #ap2 .ap2-ind{grid-template-columns:1fr}
+  #ap2 .ap2-ind.is-rev .ap2-ind-pic{order:0}
+  #ap2 .ap2-ind-pic{min-height:0;aspect-ratio:16/10}
+  #ap2 .ap2-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  #ap2 .ap2-wrap,#ap2 .ap2-bar-in{padding:0 20px!important}
+  #ap2 .ap2-sec{padding:72px 0!important}
+  #ap2 .ap2-hero-in{padding:80px 20px 60px!important}
+  #ap2 .ap2-hero h1{font-size:32px}
+  #ap2 .ap2-h2{font-size:27px}
+  #ap2 .ap2-ind-tx{padding:26px 22px 26px!important}
+  #ap2 .ap2-ind h3{font-size:24px}
+  #ap2 .ap2-ind dl{grid-template-columns:1fr;gap:6px}
+  #ap2 .ap2-ind dt:not(:first-child){margin-top:8px!important}
+  #ap2 .ap2-cases{grid-template-columns:1fr}
+  #ap2 summary{font-size:16px}
+}
+</style>
+
+<div class="ap2-bar">
+  <div class="ap2-bar-in">
+    <span class="ap2-bar-lead"><a class="ap2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="ap2-bar-name">Applications</span></span>
+    <nav class="ap2-bar-nav" aria-label="응용 분야 안 이동"><a href="#ap2-list">분야별</a><a href="#ap2-case">도입 사례</a><a href="#ap2-faq">자주 묻는 질문</a></nav>
+    <a class="ap2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="ap2-hero">
+  <img src="../img/outputs-stage.jpg" alt="" aria-hidden="true">
+  <div class="ap2-hero-in">
+    <p class="ap2-label">Applications</p>
+    <h1>무엇을 만드시든,<br><em>맞는 장비와 소재</em>부터</h1>
+    <p class="ap2-desc">치과 몰드부터 신발 미드솔, 오가노이드까지. 캐리마텍 장비가 실제로 쓰이는 8개 분야와 분야별 추천 장비·소재를 정리했습니다.</p>
+    <nav class="ap2-jump" aria-label="분야 바로 가기"><a href="#ap2-dental">치과</a><a href="#ap2-medical">의료</a><a href="#ap2-jewelry">주얼리 · 피규어</a><a href="#ap2-parts">정밀 부품 · 지그</a><a href="#ap2-mass">대량 생산 · 자동화</a><a href="#ap2-consumer">소비재 · 스포츠</a><a href="#ap2-ceramic">세라믹 · 소재 연구</a><a href="#ap2-bio">바이오</a></nav>
+  </div>
+</section>
+
+<!-- 2 분야별 -->
+<section class="ap2-sec" id="ap2-list" aria-labelledby="ap2-list-t">
+  <div class="ap2-wrap">
+    <div class="ap2-head"><p class="ap2-label">By industry</p><h2 class="ap2-h2" id="ap2-list-t">분야별로 <em>무엇을, 무엇으로</em> 만드는지</h2></div>
+    <div class="ap2-inds">
+    <article class="ap2-ind ap2-rv" id="ap2-dental">
+      <figure class="ap2-ind-pic"><img src="../img/fd-dental.jpg" alt="치과 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">01 · Dental</p>
+        <h3>치과</h3>
+        <p class="ap2-ind-d">교정 모델부터 투명교정 몰드 양산까지. 수술 시간을 줄이고 환자에 맞춘 보철물을 빠르게 만듭니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>투명교정 몰드</i><i>교정·치아 모델</i><i>서지컬 가이드</i><i>임시 크라운</i><i>덴처</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/DM400">DM400 →</a><a href="/IML-16K">IML-16K →</a><a href="/IML-16K-Ultra">IML-16K Ultra →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">치과 전용 레진(문의) →</a></dd></dl>
+      </div>
+    </article>
+    <article class="ap2-ind ap2-rv is-rev" id="ap2-medical">
+      <figure class="ap2-ind-pic"><img src="../img/ap/medical-lung.webp" alt="의료 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">02 · Medical</p>
+        <h3>의료</h3>
+        <p class="ap2-ind-d">적은 수량을 다양한 형태로 만드는 의료기기에 잘 맞습니다. 환자 맞춤형 제품과 교육·수술 연습용 장기 모형을 만듭니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>장기 모형</i><i>수술 연습 모형</i><i>환자 맞춤 가이드</i><i>보조기·의수족 부품</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/DM4K">DM4K →</a><a href="/IMD-C">IMD-C →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">Elastic Clear · Beige →</a></dd></dl>
+      </div>
+    </article>
+    <article class="ap2-ind ap2-rv" id="ap2-jewelry">
+      <figure class="ap2-ind-pic"><img src="../img/ap/jewelry.webp" alt="주얼리 · 피규어 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">03 · Jewelry · Figure</p>
+        <h3>주얼리 · 피규어</h3>
+        <p class="ap2-ind-d">손으로 깎던 왁스 원형을 3D 프린팅으로 바꿉니다. 손으로는 만들기 어려운 복잡한 구조도 그대로 출력하고, 복제가 쉬워집니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>캐스팅 원형</i><i>반지·목걸이 원형</i><i>피규어 원형</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/DM4K">DM4K →</a><a href="/IMD-C">IMD-C →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">Figure Gray · 캐스터블 레진(문의) →</a></dd></dl>
+      </div>
+    </article>
+    <article class="ap2-ind ap2-rv is-rev" id="ap2-parts">
+      <figure class="ap2-ind-pic"><img src="../img/fd-precision.jpg" alt="정밀 부품 · 지그 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">04 · Precision parts</p>
+        <h3>정밀 부품 · 지그</h3>
+        <p class="ap2-ind-d">금형 없이 한 벌만도 만듭니다. 16K 고해상도 기종으로 작은 부품도 정밀하게 출력합니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>지그·고정구</i><i>시제품</i><i>소형 기어·부품</i><i>정밀 목업</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/IML-16K">IML-16K →</a><a href="/DM4K">DM4K →</a><a href="/DM4K-Ultra">DM4K Ultra →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">Rigid V2 · Tough V2_I · Hard 21 →</a></dd></dl>
+      </div>
+    </article>
+    <article class="ap2-ind ap2-rv" id="ap2-mass">
+      <figure class="ap2-ind-pic"><img src="../img/fd-large.jpg" alt="대량 생산 · 자동화 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">05 · Mass production</p>
+        <h3>대량 생산 · 자동화</h3>
+        <p class="ap2-ind-d">대면적 출력에 세척·경화·건조·수집을 붙여 무인으로 돌리는 양산 라인을 설계합니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>양산 부품</i><i>대형 부품</i><i>전자 부품 케이스</i><i>자동차 부품</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/X1">X1 →</a><a href="/DM400">DM400 →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">Tough V2_E · Flame Retardant →</a></dd></dl>
+      </div>
+    </article>
+    <article class="ap2-ind ap2-rv is-rev" id="ap2-consumer">
+      <figure class="ap2-ind-pic"><img src="../img/outputs-stage.jpg" alt="소비재 · 스포츠 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">06 · Consumer goods</p>
+        <h3>소비재 · 스포츠</h3>
+        <p class="ap2-ind-d">고탄성 엘라스토머로 신발 미드솔·인솔, 맞춤형 안경 프레임, 그립 부품을 만듭니다. 탄성 소재 전용 DM4K Ultra는 큰 탄성 부품도 한 번에 여러 개 출력합니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>신발 미드솔·인솔</i><i>맞춤형 안경 프레임</i><i>안장·그립</i><i>충격 흡수 패드</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/DM4K-Ultra">DM4K Ultra →</a><a href="/X1">X1 →</a><a href="/DM400">DM400 →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">Elasto70 · Elasto85 · Elastic Soft →</a></dd></dl>
+      </div>
+    </article>
+    <article class="ap2-ind ap2-rv" id="ap2-ceramic">
+      <figure class="ap2-ind-pic"><img src="../img/fd-ceramic.jpg" alt="세라믹 · 소재 연구 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">07 · Ceramic · Materials R&D</p>
+        <h3>세라믹 · 소재 연구</h3>
+        <p class="ap2-ind-d">광원과 출력 조건을 소재에 맞춰 바꿔 가며 씁니다. 초고점도 세라믹도 검증된 기종이 있습니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>세라믹 부품·몰드</i><i>신소재 평가</i><i>미세유체 칩</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/IMD-C">IMD-C →</a><a href="/DM4K">DM4K →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">Micro 150 · 세라믹 레진(문의) →</a></dd></dl>
+      </div>
+    </article>
+    <article class="ap2-ind ap2-rv is-rev" id="ap2-bio">
+      <figure class="ap2-ind-pic"><img src="../img/fd-bio.jpg" alt="바이오 분야 출력물" loading="lazy"></figure>
+      <div class="ap2-ind-tx">
+        <p class="ap2-label">08 · Bio</p>
+        <h3>바이오</h3>
+        <p class="ap2-ind-d">슬라이드 글라스 위에 바로 출력해 옮기지 않고 관찰합니다. 오가노이드를 균일하게 대량으로 만듭니다.</p>
+        <p class="ap2-tags" aria-label="만드는 것"><i>오가노이드</i><i>종양 미세환경 모델</i><i>신약 스크리닝 샘플</i></p>
+        <dl><dt>추천 장비</dt><dd class="ap2-eq"><a href="/ZENESIS">ZENESIS →</a></dd><dt>추천 소재</dt><dd><a class="ap2-mt" href="/resin-materials">EZ-preBioink · PSG →</a></dd></dl>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 도입 사례 -->
+<section class="ap2-sec ap2-case-sec" id="ap2-case" aria-labelledby="ap2-case-t">
+  <div class="ap2-wrap">
+    <div class="ap2-head"><p class="ap2-label">Case study</p><h2 class="ap2-h2" id="ap2-case-t">현장에서 쓰인 사례</h2></div>
+    <ul class="ap2-cases">
+      <li class="ap2-rv"><a href="/News/?bmode=view&t=board&idx=167228115"><figure><img src="../img/ap/case-mining.webp" alt="" loading="lazy"></figure><div><small>광산 · X1</small><b>아프리카 광산 산업에 세계 최고속 DLP 3D 프린터 X1을 도입해 새 시장을 열었습니다.</b><span>사례 보기 →</span></div></a></li>
+      <li class="ap2-rv"><a href="/News/?bmode=view&t=board&idx=167228458"><figure><img src="../img/ap/case-figure.webp" alt="" loading="lazy"></figure><div><small>피규어 · Figure Gray</small><b>피규어 모델러 JS-ALMIGHTY가 Figure Gray 레진으로 작품을 출력했습니다.</b><span>사례 보기 →</span></div></a></li>
+      <li class="ap2-rv"><a href="/News/?bmode=view&t=board&idx=167228539"><figure><img src="../img/ap/case-allon4.webp" alt="" loading="lazy"></figure><div><small>치과 · IMD</small><b>IMD로 임플란트와 덴처의 장점을 합친 All-on-4 최종 보철물을 만들고 보강했습니다.</b><span>사례 보기 →</span></div></a></li>
+      <li class="ap2-rv"><a href="/News/?bmode=view&t=board&idx=167228611"><figure><img src="../img/ap/case-scint.webp" alt="" loading="lazy"></figure><div><small>의료 · 방사선 측정</small><b>3D 프린팅 신틸레이터로 암 환자의 방사선량을 미리 측정해 부작용을 줄입니다.</b><span>사례 보기 →</span></div></a></li>
+      <li class="ap2-rv"><a href="/News/?bmode=view&t=board&idx=167228652"><figure><img src="../img/ap/case-wheel.webp" alt="" loading="lazy"></figure><div><small>방산 · 경전철</small><b>경전철 휠 커버를 3D 프린팅으로 다시 설계해 기존 단점을 고쳤습니다.</b><span>사례 보기 →</span></div></a></li>
+      <li class="ap2-rv"><a href="/News/?bmode=view&t=board&idx=167228688"><figure><img src="../img/ap/case-recoil.webp" alt="" loading="lazy"></figure><div><small>방산 · 리코일 패드</small><b>미국 총기 제조사에 3D 프린팅 리코일 패드를 공급했습니다.</b><span>사례 보기 →</span></div></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 자주 묻는 질문 -->
+<section class="ap2-sec" id="ap2-faq" aria-labelledby="ap2-faq-t">
+  <div class="ap2-wrap">
+    <div class="ap2-head"><p class="ap2-label">FAQ</p><h2 class="ap2-h2" id="ap2-faq-t">자주 묻는 질문</h2></div>
+    <div class="ap2-faq">
+      <details><summary>우리 분야에 맞는 장비는 어떻게 고르나요?</summary><p>만들 부품의 크기, 필요한 정밀도, 한 번에 만들 수량으로 고릅니다. 위 분야별 추천 장비에서 시작하고, 부품 도면이나 사진을 보내 주시면 담당자가 맞는 장비와 소재를 함께 추천해 드립니다.</p></details>
+      <details><summary>다른 회사 레진도 쓸 수 있나요?</summary><p>X1, DM4K, IMD-C, ZENESIS처럼 오픈 소재 구조인 장비는 특정 레진에 묶이지 않습니다. 다만 소재마다 맞는 출력 조건이 달라서, 쓰시려는 레진을 알려 주시면 사용 가능 여부와 설정을 안내해 드립니다.</p></details>
+      <details><summary>소재는 어떻게 고르나요?</summary><p>소재 페이지에서 만들려는 부품(단단한 부품, 구부리는 부품, 늘어나는 부품, 고온 부품 등)을 고르면 맞는 소재와 물성을 한눈에 볼 수 있습니다.</p></details>
+      <details><summary>출력한 뒤에는 무엇이 필요한가요?</summary><p>세척 후 UV 후경화를 해야 소재 물성이 제대로 나옵니다. 출력물 크기에 맞는 CL 후경화기를 함께 쓰는 것을 권합니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 5 문의 -->
+<section class="ap2-cta">
+  <div class="ap2-wrap">
+    <h2 class="ap2-h2">만들려는 부품부터 알려 주세요</h2>
+    <p class="ap2-desc">도면이나 사진을 보내 주시면 맞는 장비와 소재를 추천해 드립니다.</p>
+    <div class="ap2-cta-btns"><a class="ap2-btn" href="/Contact_Us">문의하기</a><a class="ap2-btn is-line" href="/resin-materials">소재 보기</a></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('ap2'); if(!root) return;
+  var bar=root.querySelector('.ap2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--ap2-top',h+'px'); } return h;
+  }
+  function go(t){ window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)-12,behavior:'smooth'}); }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#ap2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){ var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); t.classList.add('is-in'); go(t); });
+  });
+  var rv=root.querySelectorAll('.ap2-rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('is-in'); });
+  /* 기존 주소(/Medical 등)에서 #ap2-medical 로 들어오면 그 분야로 */
+  if(location.hash&&/^#ap2-/.test(location.hash)){ var t=root.querySelector(location.hash); if(t){ t.classList.add('is-in'); setTimeout(function(){ go(t); },300); } }
+})();
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+<script src="../site/feedback.js?EF0A6F0" data-ver="7698FB3" defer></script>
+</body></html>

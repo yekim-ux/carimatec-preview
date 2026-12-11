@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소재 v2 (검토용)</title>
+<style>html,body{margin:0;background:#F5F4F7}</style>
+</head><body>
+<!-- =====================================================================
+     소재(레진) v2 — 아임웹 코드 위젯용 본문
+     2026-12-10 작성. 물성 출처: 종합브로셔(2026.10) p5 RESIN LINE-UP 16종.
+     2026-12-11: 사용자 지시로 종합브로셔 내용만 사용. 브로셔에 없는 치과·세라믹 5종과 제품 코드는 뺌(문의 안내로 대체).
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "mt2-" 접두어, 토큰은 #mt2 범위에만. 다크 첫 화면 + 밝은 표.
+     - 적용 전 할 일: img/… 사진(레진 사진 1장)을 아임웹 파일 관리에 올려 주소 교체.
+     - 주소(안): /resin-materials (기존 /General, /Functional, /DentalResin, /Enginnering, /ceramic 은 이 페이지로 연결)
+     ===================================================================== -->
+<div id="mt2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+#mt2{--bg:#F5F4F7;--card:#fff;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;--or-dk:#5E2A84;--tint:#C9A2E6;
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Montserrat","Pretendard",sans-serif;
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#mt2 *{box-sizing:border-box;margin:0;padding:0}
+#mt2 img{display:block;max-width:100%;height:auto}
+#mt2 a{color:inherit;text-decoration:none}
+#mt2 ul,#mt2 ol{list-style:none}
+#mt2 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#mt2 .mt2-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#mt2 .mt2-sec{padding:110px 0}
+#mt2 .mt2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--or);text-transform:uppercase;margin-bottom:14px}
+#mt2 .mt2-h2{font-size:40px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#mt2 .mt2-h2 em{font-style:normal;color:var(--or)}
+#mt2 .mt2-desc{font-size:17px;color:var(--sub);margin-top:16px;max-width:720px}
+#mt2 .mt2-head{margin-bottom:44px}
+#mt2 .mt2-btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:700;background:var(--or-dk);color:#fff;transition:background .2s}
+#mt2 .mt2-btn:hover{background:#7A2E9A}
+/* 상단 띠 */
+#mt2 .mt2-bar{position:sticky;top:var(--mt2-top,0px);z-index:50;background:var(--or-dk);color:#fff;transition:box-shadow .3s}
+#mt2 .mt2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#mt2 .mt2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#mt2 .mt2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#mt2 .mt2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85}
+#mt2 .mt2-bar-home:hover{opacity:1;background:rgba(255,255,255,.12)}
+#mt2 .mt2-bar-name{font-family:var(--en);font-weight:800;font-size:18px}
+#mt2 .mt2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#mt2 .mt2-bar-nav a{opacity:.75}#mt2 .mt2-bar-nav a:hover{opacity:1}
+#mt2 .mt2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:#fff;color:var(--or-dk)}
+/* 첫 화면 */
+#mt2 .mt2-hero{position:relative;background:#0d0e11;color:#fff;overflow:hidden}
+#mt2 .mt2-hero-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:96px 40px 88px;max-width:1200px;margin:0 auto}
+#mt2 .mt2-hero .mt2-label{color:var(--tint)}
+#mt2 .mt2-hero h1{font-size:52px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
+#mt2 .mt2-hero h1 em{font-style:normal;color:var(--tint)}
+#mt2 .mt2-hero .mt2-desc{color:#B9B4C2}
+#mt2 .mt2-proof{display:flex;gap:36px;margin-top:36px}
+#mt2 .mt2-proof b{display:block;font-family:var(--en);font-size:34px;font-weight:800;line-height:1.1}
+#mt2 .mt2-proof span{font-size:14px;color:#B9B4C2}
+#mt2 .mt2-hero-img{border-radius:22px;overflow:hidden}
+/* 용도로 고르기 */
+#mt2 .mt2-need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#mt2 .mt2-need button{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;transition:border-color .2s,transform .2s;display:block}
+#mt2 .mt2-need button:hover{border-color:var(--or);transform:translateY(-2px)}
+#mt2 .mt2-need b{display:block;font-size:18px}
+#mt2 .mt2-need span{display:block;font-size:14px;color:var(--sub);margin-top:4px}
+#mt2 .mt2-need u{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;color:var(--or);margin-top:12px}
+/* 표 */
+#mt2 .mt2-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+#mt2 .mt2-tabs button{height:40px;padding:0 16px!important;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--sub);transition:all .2s}
+#mt2 .mt2-tabs button span{font-family:var(--en);font-size:12px;opacity:.6;margin-left:2px}
+#mt2 .mt2-tabs button[aria-pressed="true"]{background:var(--or-dk);border-color:var(--or-dk);color:#fff}
+#mt2 .mt2-tbl{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+#mt2 table{width:100%;border-collapse:collapse;font-size:15px}
+#mt2 th{background:#F7F5FA;font-size:13px;font-weight:700;color:var(--sub);text-align:right;padding:14px 16px!important;white-space:nowrap;border-bottom:1px solid var(--line)}
+#mt2 th small{display:block;font-family:var(--en);font-weight:600;font-size:11px;opacity:.8}
+#mt2 th:nth-child(-n+2){text-align:left}
+#mt2 td{padding:14px 16px!important;border-bottom:1px solid var(--line);text-align:right;font-family:var(--en);font-weight:600;font-size:14px;white-space:nowrap;vertical-align:middle}
+#mt2 tr:last-child td{border-bottom:0}
+#mt2 td.n{text-align:left;font-family:var(--kr);display:flex;align-items:center;gap:12px;white-space:normal}
+#mt2 td.n b{display:block;font-family:var(--en);font-size:15px;font-weight:700}
+#mt2 td.n small{display:block;font-family:var(--en);font-size:11.5px;color:var(--sub);font-weight:600}
+#mt2 td.f{text-align:left;font-family:var(--kr);font-weight:500;color:var(--sub);white-space:normal;min-width:220px;font-size:14px}
+#mt2 td.f em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--or);background:#F3ECF8;border-radius:999px;padding:2px 9px!important;margin-top:6px}
+#mt2 .mt2-dot{flex:none;display:block;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+#mt2 tr.is-hide{display:none}
+#mt2 .mt2-note{font-size:13px;color:var(--sub);margin-top:14px;line-height:1.7}
+/* 함께 알아 둘 것 */
+#mt2 .mt2-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#mt2 .mt2-info li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+#mt2 .mt2-info b{display:block;font-size:17px;margin-bottom:6px}
+#mt2 .mt2-info p{font-size:15px;color:var(--sub)}
+#mt2 .mt2-info a{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--or)}
+#mt2 .mt2-cta{text-align:center;padding:110px 0;background:#0d0e11;color:#fff}
+#mt2 .mt2-cta .mt2-desc{margin:14px auto 30px;color:#B9B4C2}
+@media (max-width:1024px){#mt2 .mt2-need,#mt2 .mt2-info{grid-template-columns:repeat(2,minmax(0,1fr))}#mt2 .mt2-hero-in{grid-template-columns:1fr}}
+@media (max-width:768px){
+  #mt2 .mt2-wrap,#mt2 .mt2-bar-in{padding:0 20px}
+  #mt2 .mt2-bar-nav{display:none}
+  #mt2 .mt2-sec{padding:72px 0}
+  #mt2 .mt2-hero-in{padding:64px 20px 56px;gap:28px}
+  #mt2 .mt2-hero h1{font-size:32px}
+  #mt2 .mt2-h2{font-size:27px}
+  #mt2 .mt2-proof{gap:24px}#mt2 .mt2-proof b{font-size:26px}
+  #mt2 .mt2-need,#mt2 .mt2-info{grid-template-columns:1fr}
+  #mt2 .mt2-tbl{border:0;background:none;border-radius:0}
+  #mt2 table,#mt2 tbody{display:block}
+  #mt2 thead{display:none}
+  #mt2 tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px!important;margin-bottom:12px}
+  #mt2 tr.is-hide{display:none}
+  #mt2 td{border:0;padding:0!important;text-align:left;white-space:normal;font-size:14px}
+  #mt2 td.n,#mt2 td.f{grid-column:1/-1;min-width:0}
+  #mt2 td[data-l]::before{content:attr(data-l);display:block;font-family:var(--kr);font-size:11px;font-weight:600;color:var(--sub)}
+}
+</style>
+
+<div class="mt2-bar">
+  <div class="mt2-bar-in">
+    <span class="mt2-bar-lead"><a class="mt2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="mt2-bar-name">Materials</span></span>
+    <nav class="mt2-bar-nav" aria-label="소재 페이지 안 이동"><a href="#mt2-need">용도로 고르기</a><a href="#mt2-list">전체 물성표</a><a href="#mt2-info">구매 · 자료</a></nav>
+    <a class="mt2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="mt2-hero">
+  <div class="mt2-hero-in">
+    <div>
+      <p class="mt2-label">Resin line-up</p>
+      <h1>장비에 맞춰 검증한<br><em>전용 레진</em></h1>
+      <p class="mt2-desc">최상의 출력 결과를 위해 캐리마텍이 직접 개발한 소재입니다. 범용부터 엔지니어링, 탄성, 기능성까지 만들려는 부품에 맞춰 고르세요.</p>
+      <div class="mt2-proof"><div><b>30+</b><span>자사 개발 소재</span></div><div><b>120+</b><span>협력사 포함 라인업</span></div><div><b>4</b><span>소재 분류</span></div></div>
+    </div>
+    <div class="mt2-hero-img"><img src="../img/resin-bottles.jpg" alt="캐리마텍 레진 병 여러 종" width="1400" height="677"></div>
+  </div>
+</section>
+
+<!-- 2 용도로 고르기 -->
+<section class="mt2-sec" id="mt2-need" aria-labelledby="mt2-need-t">
+  <div class="mt2-wrap">
+    <div class="mt2-head"><p class="mt2-label">Find by use</p><h2 class="mt2-h2" id="mt2-need-t">무엇을 만드시나요?</h2><p class="mt2-desc">만들려는 부품을 고르면, 아래 물성표에서 맞는 소재만 보여 드립니다.</p></div>
+    <ul class="mt2-need">
+      <li><button type="button" data-go="engineering"><b>단단하고 정밀한 시제품</b><span>Rigid V2 · Hard 21 · Figure Gray</span><u>보기 →</u></button></li>
+      <li><button type="button" data-go="engineering"><b>끼우고 구부리는 부품</b><span>Tough V2_E · Tough V2_I</span><u>보기 →</u></button></li>
+      <li><button type="button" data-go="elastomer"><b>늘어나고 돌아오는 부품</b><span>Elasto70 · Elasto85 · Elastic</span><u>보기 →</u></button></li>
+      <li><button type="button" data-go="functional"><b>고온·난연이 필요한 부품</b><span>Pro HTR · Flame Retardant</span><u>보기 →</u></button></li>
+      <li><button type="button" data-go="general"><b>색·외관이 중요한 모형</b><span>무독성 CMYK · Matt White · Figure</span><u>보기 →</u></button></li>
+      <li><button type="button" data-go="functional"><b>투명·미세 유로</b><span>Micro 150</span><u>보기 →</u></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 전체 물성표 -->
+<section class="mt2-sec" id="mt2-list" style="padding-top:0" aria-labelledby="mt2-list-t">
+  <div class="mt2-wrap">
+    <div class="mt2-head"><p class="mt2-label">Specification</p><h2 class="mt2-h2" id="mt2-list-t">소재별 물성 <em>한눈에</em></h2></div>
+    <div class="mt2-tabs" role="group" aria-label="소재 분류"><button type="button" data-f="all" aria-pressed="true">전체 <span>16</span></button><button type="button" data-f="general" aria-pressed="false">General <span>4</span></button><button type="button" data-f="engineering" aria-pressed="false">Engineering <span>4</span></button><button type="button" data-f="elastomer" aria-pressed="false">Elastomer <span>4</span></button><button type="button" data-f="functional" aria-pressed="false">Functional <span>4</span></button></div>
+    <div class="mt2-tbl">
+      <table>
+        <thead><tr><th>소재</th><th>특징 · 추천 용도</th><th>인장강도<small>MPa</small></th><th>탄성률<small>MPa</small></th><th>연신율<small>%</small></th><th>경도</th><th>점도<small>cP</small></th></tr></thead>
+        <tbody>
+        <tr data-cat="general"><td class="n"><i class="mt2-dot" style="background:conic-gradient(#E8418E 0 25%,#FAC530 0 50%,#2A2B30 0 75%,#2FB4E6 0)" aria-hidden="true"></i><span><b>무독성 CMYK</b><small>General</small></span></td><td class="f">친환경 무독성·무취, 6색 자유 배합<em>컬러 모형·교육</em></td><td data-l="인장강도 MPa">50</td><td data-l="탄성률 MPa">2,300</td><td data-l="연신율 %">3–5</td><td data-l="경도">84D</td><td data-l="점도 cP">300–400</td></tr>
+        <tr data-cat="general"><td class="n"><i class="mt2-dot" style="background:#26272B" aria-hidden="true"></i><span><b>Standard Black</b><small>General</small></span></td><td class="f">에폭시 기반, 매끄러운 표면, 빠른 출력<em>일반 시제품</em></td><td data-l="인장강도 MPa">84</td><td data-l="탄성률 MPa">2,700</td><td data-l="연신율 %">4</td><td data-l="경도">87D</td><td data-l="점도 cP">110–130</td></tr>
+        <tr data-cat="general"><td class="n"><i class="mt2-dot" style="background:#4A4A4C" aria-hidden="true"></i><span><b>Figure Gray / Beige</b><small>General</small></span></td><td class="f">높은 정밀도·표면조도, 쉬운 서포트 제거<em>피규어·정밀 모형</em></td><td data-l="인장강도 MPa">79 / 64</td><td data-l="탄성률 MPa">2,200 / 3,000</td><td data-l="연신율 %">5</td><td data-l="경도">85D</td><td data-l="점도 cP">240 / 360</td></tr>
+        <tr data-cat="general"><td class="n"><i class="mt2-dot" style="background:#F2EFE8" aria-hidden="true"></i><span><b>Matt White</b><small>General</small></span></td><td class="f">변색 없는 무광 화이트, 부드러운 질감<em>디자인 목업</em></td><td data-l="인장강도 MPa">53</td><td data-l="탄성률 MPa">1,200</td><td data-l="연신율 %">6</td><td data-l="경도">83D</td><td data-l="점도 cP">312</td></tr>
+        <tr data-cat="engineering"><td class="n"><i class="mt2-dot" style="background:#26272B" aria-hidden="true"></i><span><b>Tough V2_E</b><small>Engineering</small></span></td><td class="f">PP 유사 유연성·내구성, 스냅핏·경첩<em>스냅핏·경첩</em></td><td data-l="인장강도 MPa">34.5</td><td data-l="탄성률 MPa">984</td><td data-l="연신율 %">100.6</td><td data-l="경도">56.5D</td><td data-l="점도 cP">700</td></tr>
+        <tr data-cat="engineering"><td class="n"><i class="mt2-dot" style="background:#26272B" aria-hidden="true"></i><span><b>Tough V2_I</b><small>Engineering</small></span></td><td class="f">ABS 유사, 높은 강성·내충격, 지그·고정구<em>지그·고정구</em></td><td data-l="인장강도 MPa">71.5</td><td data-l="탄성률 MPa">2,155</td><td data-l="연신율 %">10.4</td><td data-l="경도">61D</td><td data-l="점도 cP">1,000</td></tr>
+        <tr data-cat="engineering"><td class="n"><i class="mt2-dot" style="background:#26272B" aria-hidden="true"></i><span><b>Rigid V2</b><small>Engineering</small></span></td><td class="f">낮은 변형, 치수 안정성 중심 정밀 목업<em>정밀 목업</em></td><td data-l="인장강도 MPa">80.8</td><td data-l="탄성률 MPa">2,859</td><td data-l="연신율 %">6.4</td><td data-l="경도">74.5D</td><td data-l="점도 cP">2,822</td></tr>
+        <tr data-cat="engineering"><td class="n"><i class="mt2-dot" style="background:#E7DEA0" aria-hidden="true"></i><span><b>Hard 21 Yellowish</b><small>Engineering</small></span></td><td class="f">높은 강성 및 경도, 빠른 출력, 반투명<em>고강성 부품</em></td><td data-l="인장강도 MPa">92</td><td data-l="탄성률 MPa">4,200</td><td data-l="연신율 %">2.8</td><td data-l="경도">86D</td><td data-l="점도 cP">200</td></tr>
+        <tr data-cat="elastomer"><td class="n"><i class="mt2-dot" style="background:linear-gradient(90deg,#D0D8DD 50%,#EED8B4 50%)" aria-hidden="true"></i><span><b>Elastic Clear / Beige</b><small>Elastomer</small></span></td><td class="f">높은 신율·탄성력<em>신체 모형·몰드</em></td><td data-l="인장강도 MPa">2.2 / 2.8</td><td data-l="탄성률 MPa">N/A</td><td data-l="연신율 %">220 / 230</td><td data-l="경도">46A / 50A</td><td data-l="점도 cP">1,050</td></tr>
+        <tr data-cat="elastomer"><td class="n"><i class="mt2-dot" style="background:#F0E8D4" aria-hidden="true"></i><span><b>Elastic Soft</b><small>Elastomer</small></span></td><td class="f">실리콘 유사 촉감, 높은 연신·탄성률, 내피로성<em>부드러운 패드</em></td><td data-l="인장강도 MPa">1.3</td><td data-l="탄성률 MPa">N/A</td><td data-l="연신율 %">190</td><td data-l="경도">33A</td><td data-l="점도 cP">800</td></tr>
+        <tr data-cat="elastomer"><td class="n"><i class="mt2-dot" style="background:#26272B" aria-hidden="true"></i><span><b>Elasto70</b><small>Elastomer</small></span></td><td class="f">고무 유사 탄성, 충격 흡수·미끄럼 방지<em>그립·완충재</em></td><td data-l="인장강도 MPa">6.6</td><td data-l="탄성률 MPa">40</td><td data-l="연신율 %">222.7</td><td data-l="경도">78A</td><td data-l="점도 cP">5,000</td></tr>
+        <tr data-cat="elastomer"><td class="n"><i class="mt2-dot" style="background:#26272B" aria-hidden="true"></i><span><b>Elasto85</b><small>Elastomer</small></span></td><td class="f">TPU 유사, 높은 경도·인열강도, 신율<em>미드솔·인솔</em></td><td data-l="인장강도 MPa">8.0</td><td data-l="탄성률 MPa">58</td><td data-l="연신율 %">287.0</td><td data-l="경도">85.5A</td><td data-l="점도 cP">5,000</td></tr>
+        <tr data-cat="functional"><td class="n"><i class="mt2-dot" style="background:#6C8BA1" aria-hidden="true"></i><span><b>Flame Retardant</b><small>Functional</small></span></td><td class="f">난연 성능, 배터리·전자 최종 부품<em>전자 부품 케이스</em></td><td data-l="인장강도 MPa">38.7</td><td data-l="탄성률 MPa">1,265</td><td data-l="연신율 %">18.4</td><td data-l="경도">79.5D</td><td data-l="점도 cP">2,400</td></tr>
+        <tr data-cat="functional"><td class="n"><i class="mt2-dot" style="background:#2A2D33" aria-hidden="true"></i><span><b>Professional Gray</b><small>Functional</small></span></td><td class="f">우수한 심미성, 높은 표현력, 빠른 출력 속도<em>외관 목업</em></td><td data-l="인장강도 MPa">55</td><td data-l="탄성률 MPa">1,700</td><td data-l="연신율 %">4</td><td data-l="경도">82D</td><td data-l="점도 cP">180</td></tr>
+        <tr data-cat="functional"><td class="n"><i class="mt2-dot" style="background:#EEA434" aria-hidden="true"></i><span><b>Pro HTR</b><small>Functional</small></span></td><td class="f">HDT 270℃ 고내열, 몰드·고온 지그<em>고온 몰드·지그</em></td><td data-l="인장강도 MPa">56</td><td data-l="탄성률 MPa">3,200</td><td data-l="연신율 %">1</td><td data-l="경도">90D</td><td data-l="점도 cP">1,622</td></tr>
+        <tr data-cat="functional"><td class="n"><i class="mt2-dot" style="background:#8197C4" aria-hidden="true"></i><span><b>Micro 150</b><small>Functional</small></span></td><td class="f">365 nm 투명 소재, 미세유체 채널<em>미세유체 칩</em></td><td data-l="인장강도 MPa">40</td><td data-l="탄성률 MPa">1,000</td><td data-l="연신율 %">10</td><td data-l="경도">83D</td><td data-l="점도 cP">250</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt2-note">물성은 종합브로셔(2026.10) 기준이며, 출력·후경화 조건에 따라 달라질 수 있습니다. 치과 모델·세라믹 전용 소재와 장비별로 쓸 수 있는 소재는 문의해 주세요.</p>
+  </div>
+</section>
+
+<!-- 4 구매 · 자료 -->
+<section class="mt2-sec" id="mt2-info" style="padding-top:0" aria-labelledby="mt2-info-t">
+  <div class="mt2-wrap">
+    <div class="mt2-head"><p class="mt2-label">Order · Data</p><h2 class="mt2-h2" id="mt2-info-t">구매와 자료</h2></div>
+    <ul class="mt2-info">
+      <li><b>소재 주문</b><p>쓰시는 장비와 소재 이름, 수량을 알려 주시면 안내해 드립니다.</p><a href="/Contact_Us">주문 문의 →</a></li>
+      <li><b>MSDS · 기술 자료</b><p>물질안전보건자료(MSDS)와 출력 조건은 소재별로 보내 드립니다.</p><a href="/Contact_Us">자료 요청 →</a></li>
+      <li><b>출력 후 후경화</b><p>물성을 제대로 내려면 세척 후 UV 후경화가 필요합니다.</p><a href="/CL300PRO">CL 후경화기 보기 →</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 문의 -->
+<section class="mt2-cta">
+  <div class="mt2-wrap">
+    <h2 class="mt2-h2">만들려는 부품부터 알려 주세요</h2>
+    <p class="mt2-desc">필요한 물성과 쓰시는 장비에 맞는 소재를 추천해 드립니다.</p>
+    <a class="mt2-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('mt2'); if(!root) return;
+  var tabs=root.querySelectorAll('.mt2-tabs button'), rows=root.querySelectorAll('tbody tr');
+  function show(f){
+    tabs.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.f===f); });
+    rows.forEach(function(r){ r.classList.toggle('is-hide',f!=='all'&&r.dataset.cat!==f); });
+  }
+  tabs.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.f); }); });
+  var bar=root.querySelector('.mt2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--mt2-top',h+'px'); } return h;
+  }
+  function go(t){ window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'}); }
+  root.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.go); go(root.querySelector('#mt2-list')); }); });
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#mt2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){ var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); go(t); });
+  });
+  /* 주소 끝 #general 등으로 들어오면 그 분류를 보여 줌 (기존 /General 등 연결용) */
+  var hsh=(location.hash||'').slice(1).toLowerCase(); if(['general','engineering','elastomer','functional'].indexOf(hsh)>-1) show(hsh);
+})();
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+<script src="../site/feedback.js?EF0A6F0" data-ver="6A196CC" defer></script>
+</body></html>

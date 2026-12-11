@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문의하기 v2 (검토용)</title>
+<style>html,body{margin:0;background:#F5F4F7}</style>
+</head><body>
+<!-- =====================================================================
+     문의하기 v2 — 아임웹 코드 위젯용 본문 (주소: /Contact_Us)
+     2026-12-11 작성. 연락처 · 문의 양식 · 진행 순서 · 오시는 길.
+     - 연락처 출처: 사이트 하단 정보(Tel 02-3663-8877 / Fax 02-3283-4466 / sales@carima.co.kr / 1211호 주소).
+     - 문의 양식: 서버가 없는 코드 위젯이라 [문의 보내기]를 누르면 입력 내용이 채워진 메일 창(sales@carima.co.kr)이 열립니다.
+       아임웹 "폼" 위젯으로 접수 받기를 원하면 #ct2-form 자리를 아임웹 폼 위젯으로 바꾸면 됩니다(항목은 아래와 같게).
+     - 주소 ?eq=X1 처럼 붙이면 관심 장비가 미리 골라집니다. ?type=demo / as 는 문의 유형.
+     - 모든 클래스는 "ct2-" 접두어.
+     ===================================================================== -->
+<div id="ct2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap");
+#ct2{--bg:#F5F4F7;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;--or-dk:#5E2A84;--tint:#C9A2E6;
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Montserrat","Pretendard",sans-serif;
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#ct2 *{box-sizing:border-box;margin:0;padding:0}
+#ct2 a{color:inherit;text-decoration:none}
+#ct2 ul,#ct2 ol{list-style:none}
+#ct2 button,#ct2 input,#ct2 select,#ct2 textarea{font:inherit;color:inherit}
+#ct2 .ct2-wrap{max-width:1200px;margin:0 auto;padding:0 40px!important}
+#ct2 .ct2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:12px!important}
+#ct2 .ct2-h2{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+#ct2 .ct2-desc{font-size:16.5px;color:var(--sub);margin-top:10px!important}
+/* 첫 화면 */
+#ct2 .ct2-hero{background:#0d0e11;color:#fff;position:relative;overflow:hidden}
+#ct2 .ct2-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 85% 0%,rgba(122,46,154,.45),transparent 70%)}
+#ct2 .ct2-hero-in{position:relative;max-width:1200px;margin:0 auto;padding:72px 40px 150px!important}
+#ct2 .ct2-hero .ct2-label{color:var(--tint)}
+#ct2 .ct2-hero h1{font-size:44px;font-weight:800;line-height:1.25;letter-spacing:-.03em}
+#ct2 .ct2-hero h1 em{font-style:normal;color:var(--tint)}
+#ct2 .ct2-hero .ct2-desc{color:#B9B4C2;max-width:600px}
+/* 연락처 카드 */
+#ct2 .ct2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-96px!important;position:relative}
+#ct2 .ct2-cards li > *{display:flex;gap:16px;align-items:flex-start;height:100%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px!important;box-shadow:0 12px 30px rgba(20,18,26,.06);transition:border-color .2s,transform .2s}
+#ct2 .ct2-cards a:hover{border-color:var(--or);transform:translateY(-3px)}
+#ct2 .ct2-ico{flex:none;width:46px;height:46px;border-radius:14px;background:#F1EAF7;display:flex;align-items:center;justify-content:center}
+#ct2 .ct2-ico svg{width:22px;height:22px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ct2 .ct2-cards small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+#ct2 .ct2-cards b{display:block;font-family:var(--en);font-size:21px;font-weight:800;margin-top:2px!important;word-break:break-all}
+#ct2 .ct2-cards span{display:block;font-size:13.5px;color:var(--sub);margin-top:4px!important}
+/* 양식 */
+#ct2 .ct2-main{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;padding:72px 0 96px!important;align-items:start}
+#ct2 .ct2-form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px!important}
+#ct2 .ct2-form h2{margin-bottom:6px!important}
+#ct2 .ct2-req{color:var(--or)}
+#ct2 fieldset{border:0;margin-top:26px!important}
+#ct2 legend,#ct2 .ct2-f > span{display:block;font-size:14.5px;font-weight:700;margin-bottom:10px!important}
+#ct2 .ct2-types{display:flex;flex-wrap:wrap;gap:8px}
+#ct2 .ct2-types input{position:absolute;opacity:0;pointer-events:none}
+#ct2 .ct2-types span{display:inline-flex;align-items:center;height:40px;padding:0 16px!important;border-radius:999px;border:1px solid var(--line);font-size:14.5px;font-weight:600;cursor:pointer;transition:all .2s}
+#ct2 .ct2-types span:hover{border-color:var(--or)}
+#ct2 .ct2-types input:checked + span{background:var(--or);border-color:var(--or);color:#fff}
+#ct2 .ct2-types input:focus-visible + span{outline:2px solid var(--or);outline-offset:2px}
+#ct2 .ct2-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px!important}
+#ct2 .ct2-f{display:block}
+#ct2 .ct2-f.is-wide{grid-column:1/-1}
+#ct2 .ct2-f input,#ct2 .ct2-f select,#ct2 .ct2-f textarea{width:100%;height:50px;padding:0 16px!important;border:1px solid var(--line);border-radius:12px;background:#FBFAFC;font-size:16px;transition:border-color .2s,background .2s}
+#ct2 .ct2-f textarea{height:150px;padding:14px 16px!important;resize:vertical;line-height:1.6}
+#ct2 .ct2-f input:focus,#ct2 .ct2-f select,#ct2 .ct2-f textarea:focus{outline:0}
+#ct2 .ct2-f input:focus,#ct2 .ct2-f select:focus,#ct2 .ct2-f textarea:focus{border-color:var(--or);background:#fff}
+#ct2 .ct2-f.is-bad input,#ct2 .ct2-f.is-bad textarea{border-color:#D9534F}
+#ct2 .ct2-agree{display:flex;gap:10px;align-items:flex-start;margin-top:20px!important;font-size:14px;color:var(--sub);cursor:pointer}
+#ct2 .ct2-agree input{width:18px;height:18px;margin-top:2px!important;accent-color:var(--or);flex:none}
+#ct2 .ct2-agree.is-bad{color:#D9534F}
+#ct2 .ct2-send{margin-top:24px!important;width:100%;height:56px;border:0;border-radius:999px;background:var(--or-dk);color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:background .2s}
+#ct2 .ct2-send:hover{background:#7A2E9A}
+#ct2 .ct2-note{font-size:13px;color:var(--sub);margin-top:12px!important;text-align:center}
+#ct2 .ct2-msg{display:none;margin-top:16px!important;padding:14px 16px!important;border-radius:12px;font-size:14.5px;background:#F1EAF7;color:var(--or-dk)}
+#ct2 .ct2-msg.is-on{display:block}
+/* 오른쪽 */
+#ct2 .ct2-side{display:grid;gap:14px}
+#ct2 .ct2-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px!important}
+#ct2 .ct2-box h3{font-size:18px;font-weight:700;margin-bottom:16px!important}
+#ct2 .ct2-steps li{position:relative;padding-left:40px!important;margin-bottom:16px!important}
+#ct2 .ct2-steps li:last-child{margin-bottom:0!important}
+#ct2 .ct2-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-family:var(--en);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#ct2 .ct2-steps{counter-reset:s}
+#ct2 .ct2-steps b{display:block;font-size:15.5px}
+#ct2 .ct2-steps span{display:block;font-size:14px;color:var(--sub)}
+#ct2 .ct2-box.is-dark{background:#14121A;color:#fff;border-color:#14121A}
+#ct2 .ct2-box.is-dark p{font-size:14.5px;color:#C9C4D2}
+#ct2 .ct2-addr{font-size:15px;line-height:1.7}
+#ct2 .ct2-maps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px!important}
+#ct2 .ct2-maps a{display:inline-flex;align-items:center;height:38px;padding:0 14px!important;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:700}
+#ct2 .ct2-maps a:hover{border-color:var(--or);color:var(--or)}
+#ct2 .ct2-box.is-dark .ct2-maps a{border-color:rgba(255,255,255,.25);color:#fff}
+#ct2 .ct2-links{display:grid;gap:8px;margin-top:14px!important}
+#ct2 .ct2-links a{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;padding:10px 0!important;border-top:1px solid rgba(255,255,255,.12)}
+#ct2 .ct2-links a:hover{color:var(--tint)}
+/* 반응형: 기본 규칙 뒤에 둠 */
+@media (max-width:1024px){
+  #ct2 .ct2-main{grid-template-columns:1fr}
+  #ct2 .ct2-cards{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  #ct2 .ct2-wrap{padding:0 20px!important}
+  #ct2 .ct2-hero-in{padding:52px 20px 130px!important}
+  #ct2 .ct2-hero h1{font-size:32px}
+  #ct2 .ct2-main{padding:48px 0 72px!important}
+  #ct2 .ct2-form,#ct2 .ct2-box{padding:24px 20px!important}
+  #ct2 .ct2-grid{grid-template-columns:1fr}
+  #ct2 .ct2-h2{font-size:24px}
+}
+</style>
+
+<section class="ct2-hero">
+  <div class="ct2-hero-in">
+    <p class="ct2-label">Contact us</p>
+    <h1>어떤 것이든<br><em>편하게 문의하세요</em></h1>
+    <p class="ct2-desc">장비 견적, 소재 상담, 샘플 출력, A/S까지. 만들 물건과 상황을 알려 주시면 담당자가 맞는 방법을 제안해 드립니다.</p>
+  </div>
+</section>
+
+<div class="ct2-wrap">
+  <ul class="ct2-cards">
+    <li><a href="tel:02-3663-8877"><span class="ct2-ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>전화</small><b>02-3663-8877</b><span>대표 번호</span></div></a></li>
+    <li><a href="mailto:sales@carima.co.kr"><span class="ct2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>이메일</small><b>sales@carima.co.kr</b><span>견적서 · 자료 요청</span></div></a></li>
+    <li><div><span class="ct2-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><div><small>팩스</small><b>02-3283-4466</b><span>발주서 · 서류 접수</span></div></div></li>
+  </ul>
+
+  <div class="ct2-main">
+    <form class="ct2-form" id="ct2-form" novalidate>
+      <h2 class="ct2-h2">문의 남기기</h2>
+      <p class="ct2-desc" style="font-size:15px"><span class="ct2-req">*</span> 표시는 꼭 적어 주세요.</p>
+      <fieldset><legend>문의 유형</legend><div class="ct2-types"><label><input type="radio" name="type" value="장비 구매 · 견적" checked><span>장비 구매 · 견적</span></label><label><input type="radio" name="type" value="소재 · 레진"><span>소재 · 레진</span></label><label><input type="radio" name="type" value="데모 · 샘플 출력"><span>데모 · 샘플 출력</span></label><label><input type="radio" name="type" value="A/S · 기술 지원"><span>A/S · 기술 지원</span></label><label><input type="radio" name="type" value="기타"><span>기타</span></label></div></fieldset>
+      <div class="ct2-grid">
+        <label class="ct2-f is-wide"><span>관심 장비 · 제품</span><select name="eq"><option>아직 모름 · 추천 원함</option><option>X1</option><option>DM400</option><option>DM4K</option><option>DM4K Ultra</option><option>IML-16K</option><option>IML-16K Ultra</option><option>IMD-C</option><option>ZENESIS</option><option>CL 후경화기</option><option>CARIMA Slicer V2 · CHITUBOX Pro</option></select></label>
+        <label class="ct2-f"><span>이름 <i class="ct2-req">*</i></span><input name="name" autocomplete="name" required></label>
+        <label class="ct2-f"><span>회사 · 기관</span><input name="org" autocomplete="organization"></label>
+        <label class="ct2-f"><span>연락처 <i class="ct2-req">*</i></span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="ct2-f"><span>이메일</span><input name="mail" type="email" autocomplete="email"></label>
+        <label class="ct2-f is-wide"><span>문의 내용 <i class="ct2-req">*</i></span><textarea name="msg" required placeholder="예) 치과 모델을 하루 50개 정도 출력하려고 합니다. 맞는 장비와 견적이 궁금합니다."></textarea></label>
+      </div>
+      <label class="ct2-agree"><input type="checkbox" name="agree"><span>문의 답변을 위해 이름 · 연락처 · 이메일을 수집하고, 답변 후 보관 기간이 지나면 파기하는 데 동의합니다. <span class="ct2-req">*</span></span></label>
+      <button class="ct2-send" type="submit">문의 보내기</button>
+      <p class="ct2-note">버튼을 누르면 입력하신 내용이 담긴 메일 창이 열립니다. 메일 프로그램이 없으면 sales@carima.co.kr 로 보내 주세요.</p>
+      <p class="ct2-msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="ct2-side">
+      <div class="ct2-box">
+        <h3>문의 후 진행 순서</h3>
+        <ol class="ct2-steps">
+          <li><b>상담</b><span>담당자가 연락드려 용도와 조건을 여쭙니다.</span></li>
+          <li><b>제안 · 샘플 출력</b><span>맞는 장비와 소재를 제안하고, 필요하면 샘플을 출력해 드립니다.</span></li>
+          <li><b>견적 · 도입</b><span>견적과 일정을 맞춰 설치와 교육까지 진행합니다.</span></li>
+        </ol>
+      </div>
+      <div class="ct2-box is-dark">
+        <h3>오시는 길</h3>
+        <p class="ct2-addr">07532 서울특별시 강서구 양천로 551-17,<br>A동 1211호 (가양동, 한화비즈메트로 1차)</p>
+        <div class="ct2-maps"><a href="https://map.naver.com/p/search/%ED%95%9C%ED%99%94%EB%B9%84%EC%A6%88%EB%A9%94%ED%8A%B8%EB%A1%9C1%EC%B0%A8" target="_blank" rel="noopener">네이버 지도 ↗</a><a href="https://map.kakao.com/?q=%ED%95%9C%ED%99%94%EB%B9%84%EC%A6%88%EB%A9%94%ED%8A%B8%EB%A1%9C1%EC%B0%A8" target="_blank" rel="noopener">카카오맵 ↗</a></div>
+        <nav class="ct2-links" aria-label="먼저 보면 좋은 페이지"><a href="/products">제품 한눈에 보기 <span>→</span></a><a href="/compare">전체 제품 비교 <span>→</span></a><a href="/resources">카탈로그 · 자료실 <span>→</span></a></nav>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('ct2'); if(!root) return;
+  var f=root.querySelector('#ct2-form'), msg=root.querySelector('.ct2-msg');
+  var q=new URLSearchParams(location.search), eq=q.get('eq'), ty=q.get('type');
+  if(eq){ var s=f.eq; for(var i=0;i<s.options.length;i++) if(s.options[i].text.toLowerCase().indexOf(eq.toLowerCase())===0){ s.selectedIndex=i; break; } }
+  var tmap={demo:'데모 · 샘플 출력',as:'A/S · 기술 지원',material:'소재 · 레진'};
+  if(ty&&tmap[ty]) [].forEach.call(f.type,function(r){ r.checked=r.value===tmap[ty]; });
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var bad=null;
+    ['name','tel','msg'].forEach(function(n){ var el=f[n], ok=el.value.trim()!==''; el.closest('.ct2-f').classList.toggle('is-bad',!ok); if(!ok&&!bad) bad=el; });
+    var ag=f.agree.checked; f.agree.closest('.ct2-agree').classList.toggle('is-bad',!ag);
+    if(bad||!ag){ msg.textContent=bad?'표시(*)된 칸을 채워 주세요.':'개인정보 수집에 동의해 주세요.'; msg.classList.add('is-on'); (bad||f.agree).focus(); return; }
+    var t=(f.querySelector('input[name=type]:checked')||{}).value||'';
+    var sub='[홈페이지 문의] '+t+' - '+f.eq.value+(f.org.value.trim()?' / '+f.org.value.trim():'');
+    var body='문의 유형: '+t+'\n관심 장비: '+f.eq.value+'\n이름: '+f.name.value+'\n회사·기관: '+f.org.value+'\n연락처: '+f.tel.value+'\n이메일: '+f.mail.value+'\n\n'+f.msg.value;
+    location.href='mailto:sales@carima.co.kr?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+    msg.textContent='메일 창을 열었습니다. 메일에서 [보내기]를 눌러야 접수됩니다.'; msg.classList.add('is-on');
+  });
+  f.addEventListener('input',function(e){ var w=e.target.closest('.ct2-f,.ct2-agree'); if(w) w.classList.remove('is-bad'); });
+})();
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+<script src="../site/feedback.js?EF0A6F0" data-ver="57DB461" defer></script>
+</body></html>

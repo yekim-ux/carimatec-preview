@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DM4K Ultra 상세 (검토용)</title><style>html,body{margin:0;background:#000}</style></head><body>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+#dm4k-ultra{--dmu-sticky-top:0px;--dmu-accent:#D27D4B;--dmu-accent-hover:#B15F2F;--dmu-accent-rgb:210,125,75;--dmu-accent-soft:#2C1B11;--dmu-accent-light:#F1DCD0;--dmu-on-accent:#000;--dmu-fg:#F5F5F7;--dmu-gray:#86868B;--dmu-line:#222;--dmu-alt:#0B0B0C;
+  --dmu-kr:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--dmu-en:'Montserrat','Pretendard Variable',Pretendard,sans-serif;
+  --dmu-hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13.856' height='24' viewBox='0 0 13.856 24'%3E%3Cpath d='M0 0L6.928 4L13.856 0M6.928 4V12M0 16L6.928 12L13.856 16M0 16V24M13.856 16V24' fill='none' stroke='%23ffffff' stroke-opacity='.55' stroke-width='.6'/%3E%3C/svg%3E");
+  background:#000;color:var(--dmu-gray);font-family:var(--dmu-kr);font-size:17px;line-height:1.6;overflow:hidden;width:100%;-webkit-font-smoothing:antialiased;word-break:keep-all}
+#dm4k-ultra *,#dm4k-ultra *::before,#dm4k-ultra *::after{box-sizing:border-box}
+#dm4k-ultra h1,#dm4k-ultra h2,#dm4k-ultra h3,#dm4k-ultra p,#dm4k-ultra ul,#dm4k-ultra figure{margin:0;padding:0}
+#dm4k-ultra h1,#dm4k-ultra h2,#dm4k-ultra h3,#dm4k-ultra h4{font-family:var(--dmu-kr)}
+#dm4k-ultra ul{list-style:none}
+#dm4k-ultra img{display:block;max-width:100%;height:auto;border:0}
+#dm4k-ultra button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#dm4k-ultra a{color:inherit;text-decoration:none}
+#dm4k-ultra table{font-size:inherit;color:inherit;border-collapse:collapse}
+#dm4k-ultra :focus-visible{outline:2px solid var(--dmu-accent);outline-offset:3px}
+#dm4k-ultra .dmu-en{font-family:var(--dmu-en)}
+#dm4k-ultra .dmu-wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative}
+#dm4k-ultra .dmu-sec{position:relative;padding:120px 0;background:#000}
+#dm4k-ultra .dmu-sec.dmu-alt{background:var(--dmu-alt)}
+/* lattice band divider */
+#dm4k-ultra .dmu-band::before{content:"";position:absolute;left:0;right:0;top:0;height:48px;background:var(--dmu-hex);background-size:13.856px 24px;opacity:.09;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent),linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000,transparent),linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-composite:intersect}
+#dm4k-ultra .dmu-band::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--dmu-line) 20%,var(--dmu-line) 80%,transparent)}
+
+/* type */
+#dm4k-ultra .dmu-head{max-width:860px;margin-bottom:56px}
+#dm4k-ultra .dmu-label{display:block;font-family:var(--dmu-en);font-weight:600;font-size:21px;line-height:1.3;color:var(--dmu-accent);text-transform:uppercase;margin-bottom:14px}
+#dm4k-ultra .dmu-h2{font-size:48px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--dmu-fg)}
+#dm4k-ultra .dmu-p{font-size:21px;line-height:1.6;color:var(--dmu-gray);margin-top:24px;max-width:760px;text-wrap:pretty}
+#dm4k-ultra .dmu-note{font-size:15px;color:var(--dmu-gray);margin-top:16px}
+#dm4k-ultra .dmu-card{background:#0e0e10;border:1px solid #1c1c1f;border-radius:24px}
+
+/* buttons */
+#dm4k-ultra .dmu-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;font-size:17px;font-weight:600;white-space:nowrap;transition:background .25s,border-color .25s,color .25s}
+#dm4k-ultra .dmu-btn-solid{background:var(--dmu-accent);color:var(--dmu-on-accent)}
+#dm4k-ultra .dmu-btn-solid:hover{background:var(--dmu-accent-hover);color:var(--dmu-on-accent)}
+#dm4k-ultra .dmu-btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+#dm4k-ultra .dmu-btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+#dm4k-ultra .dmu-link{display:inline-flex;align-items:center;gap:6px;color:var(--dmu-fg);font-weight:600;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;transition:border-color .2s,color .2s}
+#dm4k-ultra .dmu-link:hover{color:var(--dmu-accent);border-color:var(--dmu-accent-hover)}
+
+/* reveal */
+#dm4k-ultra .dmu-rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+#dm4k-ultra .dmu-rv.dmu-in{opacity:1;transform:none}
+
+/* lattice svg */
+#dm4k-ultra .dmu-lat{display:block;width:100%;height:100%;overflow:hidden}
+#dm4k-ultra .dmu-lat .l-b{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1;stroke-linejoin:round}
+#dm4k-ultra .dmu-lat .l-a{fill:none;stroke:var(--dmu-accent);stroke-opacity:.85;stroke-width:1.2;stroke-linejoin:round}
+#dm4k-ultra .dmu-lat .l-pl{fill:#2a2a2e;stroke:none}
+#dm4k-ultra .dmu-lat .l-pl.l-top{fill:var(--dmu-accent)}
+
+/* ---------- STICKY BAR ---------- */
+#dm4k-ultra .dmu-bar-top{position:fixed;left:0;right:0;top:var(--dmu-sticky-top);height:52px;z-index:999;background:var(--dmu-accent);border-bottom:1px solid var(--dmu-accent-hover);transform:translateY(calc(-100% - var(--dmu-bar-off, var(--dmu-sticky-top))));opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+#dm4k-ultra .dmu-bar-top.dmu-show{transform:none;opacity:1;pointer-events:auto}
+#dm4k-ultra .dmu-bar-top .dmu-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#dm4k-ultra .dmu-bar-name{font-family:var(--dmu-en);font-size:17px;font-weight:700;color:var(--dmu-on-accent);white-space:nowrap}
+#dm4k-ultra .dmu-bar-act{display:flex;align-items:center;gap:20px}
+#dm4k-ultra .dmu-bar-act a{font-size:14px;font-weight:600;color:var(--dmu-on-accent);white-space:nowrap;transition:color .2s}
+#dm4k-ultra .dmu-bar-act a:not(.dmu-btn):hover{text-decoration:underline;text-underline-offset:3px}
+#dm4k-ultra .dmu-bar-act .dmu-btn{height:32px;padding:0 16px;font-size:14px;background:var(--dmu-on-accent);color:var(--dmu-accent)}
+#dm4k-ultra .dmu-bar-act .dmu-btn:hover{background:#1a1a1a;color:var(--dmu-accent)}
+
+/* ---------- 1 HERO ---------- */
+#dm4k-ultra .dmu-hero{position:relative;min-height:max(760px,100vh);display:flex;align-items:center;padding:96px 0 56px;overflow:hidden;background:radial-gradient(70% 60% at 28% 100%,rgba(var(--dmu-accent-rgb),.07),transparent 70%),#000}
+#dm4k-ultra .dmu-hero-lat{position:absolute;top:0;bottom:0;right:0;width:64%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 34%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect;opacity:0;transition:opacity 2s ease .6s}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-lat{opacity:1}
+#dm4k-ultra .dmu-hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;width:100%}
+#dm4k-ultra .dmu-hero-media{position:relative;height:min(78vh,820px);min-height:560px;display:flex;justify-content:center;align-items:flex-end}
+#dm4k-ultra .dmu-hero-glow{position:absolute;left:50%;bottom:-8%;width:150%;height:46%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 2.4s ease .9s;
+  background:radial-gradient(closest-side,rgba(var(--dmu-accent-rgb),.34) 0%,rgba(var(--dmu-accent-rgb),.12) 45%,rgba(var(--dmu-accent-rgb),0) 100%)}
+#dm4k-ultra .dmu-hero-floor{position:absolute;left:8%;right:8%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--dmu-accent-rgb),.45),transparent);opacity:0;transition:opacity 2s ease 1.2s}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-glow,#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-floor{opacity:1}
+#dm4k-ultra .dmu-hero-img{position:relative;z-index:2;height:100%;transform:translateY(40px) scale(.96);transform-origin:50% 100%;opacity:0;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .3s,opacity 1.2s ease .3s;will-change:transform}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-img{transform:none;opacity:1}
+#dm4k-ultra .dmu-hero-img img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+#dm4k-ultra .dmu-hero-copy{position:relative;z-index:3}
+#dm4k-ultra .dmu-eyebrow{font-family:var(--dmu-en);font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--dmu-gray)}
+#dm4k-ultra .dmu-eyebrow b{color:var(--dmu-accent);font-weight:600}
+#dm4k-ultra .dmu-hero-title{margin-top:18px;font-family:var(--dmu-en);font-weight:700;font-size:72px;line-height:1.05;letter-spacing:-.02em;color:var(--dmu-fg)}
+#dm4k-ultra .dmu-hero-line{margin-top:26px;font-size:40px;font-weight:700;line-height:1.3;letter-spacing:-.025em;color:var(--dmu-fg);max-width:620px;text-wrap:balance}
+#dm4k-ultra .dmu-hero-line span{display:inline-block;transform-origin:50% 100%}
+#dm4k-ultra .dmu-hero-sub{margin-top:20px;font-size:21px;color:#A1A1A6;max-width:560px;text-wrap:pretty}
+#dm4k-ultra .dmu-hero-cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+#dm4k-ultra .dmu-fu{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-fu{opacity:1;transform:none}
+#dm4k-ultra .dmu-hero-copy .dmu-fu:nth-child(2){transition-delay:.1s}
+#dm4k-ultra .dmu-hero-copy .dmu-fu:nth-child(3){transition-delay:.2s}
+#dm4k-ultra .dmu-hero-copy .dmu-fu:nth-child(4){transition-delay:.3s}
+#dm4k-ultra .dmu-hero-copy .dmu-fu:nth-child(5){transition-delay:.4s}
+/* the line squashes & springs back once */
+@keyframes dmu-squash{0%{transform:none}30%{transform:scale(1.04,.82)}55%{transform:scale(.98,1.06)}75%{transform:scale(1.01,.98)}100%{transform:none}}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-line span{animation:dmu-squash 1.1s cubic-bezier(.3,.7,.3,1) both}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-line span:nth-child(1){animation-delay:1.1s}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-line span:nth-child(2){animation-delay:1.22s}
+#dm4k-ultra .dmu-hero.dmu-on .dmu-hero-line span:nth-child(3){animation-delay:1.34s}
+
+/* ---------- 2 PROBLEM / SOLUTION ---------- */
+#dm4k-ultra .dmu-ps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#dm4k-ultra .dmu-ps-card{padding:36px;display:flex;flex-direction:column;gap:28px}
+#dm4k-ultra .dmu-ps-card.dmu-ps-u{border-color:rgba(var(--dmu-accent-rgb),.35);background:linear-gradient(180deg,var(--dmu-accent-soft),#0e0e10 45%)}
+#dm4k-ultra .dmu-ps-fig{border-radius:16px;background:radial-gradient(90% 100% at 50% 100%,#151518,#070708);border:1px solid #1c1c1f;padding:12px 8px 4px}
+#dm4k-ultra .dmu-rf{display:block;width:100%;height:auto;overflow:visible}
+#dm4k-ultra .dmu-rf text{font-family:var(--dmu-kr);font-size:11px;fill:var(--dmu-gray)}
+#dm4k-ultra .dmu-rf .rf-rod{stroke:#3a3a3e;stroke-width:3}
+#dm4k-ultra .dmu-rf .rf-plate{fill:#3a3a3e}
+#dm4k-ultra .dmu-rf .rf-resin{fill:rgba(255,255,255,.035)}
+#dm4k-ultra .dmu-rf .rf-vat{fill:none;stroke:#55555c;stroke-width:1.5}
+#dm4k-ultra .dmu-rf .rf-film{fill:none;stroke:var(--dmu-fg);stroke-width:1.5}
+#dm4k-ultra .dmu-rf .rf-part{fill:rgba(245,245,247,.08);stroke:var(--dmu-fg);stroke-width:1.3}
+#dm4k-ultra .dmu-rf .rf-layers{fill:none;stroke:rgba(245,245,247,.35);stroke-width:.8}
+#dm4k-ultra .dmu-rf[data-rf="u"] .rf-part{fill:rgba(var(--dmu-accent-rgb),.1);stroke:var(--dmu-accent)}
+#dm4k-ultra .dmu-rf[data-rf="u"] .rf-layers{stroke:rgba(var(--dmu-accent-rgb),.45)}
+#dm4k-ultra .dmu-rf .rf-uv{stroke:#3a3a3e;stroke-width:1.2;fill:none}
+#dm4k-ultra .dmu-rf .rf-force line{stroke:var(--dmu-fg);stroke-width:2}
+#dm4k-ultra .dmu-rf .rf-force path{fill:var(--dmu-fg)}
+#dm4k-ultra .dmu-rf .rf-force text{fill:var(--dmu-fg);font-weight:600}
+#dm4k-ultra .dmu-rf[data-rf="u"] .rf-force line{stroke:var(--dmu-accent)}
+#dm4k-ultra .dmu-rf[data-rf="u"] .rf-force path{fill:var(--dmu-accent)}
+#dm4k-ultra .dmu-rf[data-rf="u"] .rf-force text{fill:var(--dmu-accent)}
+#dm4k-ultra .dmu-ps-k{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--dmu-gray)}
+#dm4k-ultra .dmu-ps-u .dmu-ps-k{color:var(--dmu-accent)}
+#dm4k-ultra .dmu-ps-card h3{font-size:28px;font-weight:700;color:var(--dmu-fg);letter-spacing:-.02em;line-height:1.35;margin-top:6px}
+#dm4k-ultra .dmu-ps-card > div > p{font-size:17px;line-height:1.65;margin-top:14px;text-wrap:pretty}
+#dm4k-ultra .dmu-ps-list{margin-top:18px;display:grid;gap:14px}
+#dm4k-ultra .dmu-ps-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:17px;line-height:1.6}
+#dm4k-ultra .dmu-ps-list li i{font-style:normal;font-family:var(--dmu-en);font-weight:700;font-size:14px;width:28px;height:28px;border-radius:50%;border:1px solid var(--dmu-accent);color:var(--dmu-accent);display:flex;align-items:center;justify-content:center;margin-top:1px}
+#dm4k-ultra .dmu-ps-list b{color:var(--dmu-fg);font-weight:600;margin-right:6px}
+#dm4k-ultra .dmu-ps-out{margin-top:20px;padding-top:18px;border-top:1px solid rgba(var(--dmu-accent-rgb),.3);font-size:19px;font-weight:600;color:var(--dmu-fg)}
+#dm4k-ultra .dmu-ps-out em{font-style:normal;color:var(--dmu-accent);margin-right:8px;font-family:var(--dmu-en)}
+
+/* ---------- 3 MATERIAL LINEUP ---------- */
+#dm4k-ultra .dmu-scale{position:relative;padding:92px 0 96px}
+#dm4k-ultra .dmu-scale-ends{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--dmu-fg);margin-bottom:0}
+#dm4k-ultra .dmu-scale-ends span:nth-child(2){font-family:var(--dmu-en);font-size:13px;letter-spacing:.14em;color:var(--dmu-gray)}
+#dm4k-ultra .dmu-track{position:relative;height:4px;border-radius:2px;background:linear-gradient(90deg,#2a2a2e,#9a9aa0)}
+#dm4k-ultra .dmu-ticks{position:absolute;left:0;right:0;top:14px;height:20px}
+#dm4k-ultra .dmu-ticks span{position:absolute;transform:translateX(-50%);font-family:var(--dmu-en);font-size:11px;color:#55555c}
+#dm4k-ultra .dmu-ticks span::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:6px;background:#3a3a3e}
+#dm4k-ultra .dmu-dot{position:absolute;left:var(--x);top:2px;width:0;height:0}
+#dm4k-ultra .dmu-dot::before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#000;border:2px solid var(--dmu-fg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .25s,border-color .25s}
+#dm4k-ultra .dmu-dot::after{content:"";position:absolute;left:-.5px;width:1px;background:#3a3a3e;transition:background .25s}
+#dm4k-ultra .dmu-dot.dmu-up::after{bottom:9px;height:22px}
+#dm4k-ultra .dmu-dot.dmu-dn::after{top:9px;height:22px}
+#dm4k-ultra .dmu-dot.dmu-sel::before{background:var(--dmu-accent);border-color:var(--dmu-accent);transform:scale(1.25)}
+#dm4k-ultra .dmu-dot.dmu-sel::after{background:var(--dmu-accent)}
+#dm4k-ultra .dmu-dot:hover::before{transform:scale(1.2)}
+#dm4k-ultra .dmu-dl{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.3;pointer-events:none}
+#dm4k-ultra .dmu-dot.dmu-up .dmu-dl{bottom:36px}
+#dm4k-ultra .dmu-dot.dmu-dn .dmu-dl{top:36px}
+#dm4k-ultra .dmu-dot.dmu-l .dmu-dl{transform:translateX(-14px);text-align:left}
+#dm4k-ultra .dmu-dot.dmu-r .dmu-dl{transform:translateX(calc(-100% + 14px));text-align:right}
+#dm4k-ultra .dmu-dl b{display:block;font-family:var(--dmu-en);font-size:15px;font-weight:600;color:var(--dmu-fg);transition:color .25s}
+#dm4k-ultra .dmu-dl b small{font-size:inherit;font-weight:700;color:var(--dmu-gray);margin-left:6px;transition:color .25s}
+#dm4k-ultra .dmu-dl i{display:block;font-style:normal;font-size:13px;color:var(--dmu-gray)}
+#dm4k-ultra .dmu-dl .dmu-short{display:none}
+#dm4k-ultra .dmu-dot.dmu-sel .dmu-dl b small{color:var(--dmu-accent)}
+#dm4k-ultra .dmu-dot::selection{background:none}
+#dm4k-ultra .dmu-dot > span.dmu-hit{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%}
+
+#dm4k-ultra .dmu-mc{display:grid;grid-template-columns:1.1fr .9fr;gap:0;overflow:hidden}
+#dm4k-ultra .dmu-mc-info{padding:44px 44px 40px;transition:opacity .3s}
+#dm4k-ultra .dmu-mc-info.dmu-swap{opacity:0}
+#dm4k-ultra .dmu-mc-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#dm4k-ultra .dmu-mc-name{font-family:var(--dmu-en);font-size:44px;font-weight:700;color:var(--dmu-fg);letter-spacing:-.02em;line-height:1.1}
+#dm4k-ultra .dmu-mc-like{font-size:14px;font-weight:600;color:var(--dmu-accent);background:var(--dmu-accent-soft);border:1px solid rgba(var(--dmu-accent-rgb),.5);border-radius:999px;padding:5px 12px}
+#dm4k-ultra .dmu-mc-like:empty{display:none}
+#dm4k-ultra .dmu-mc-feat{font-size:19px;color:var(--dmu-fg);margin-top:16px;opacity:.9}
+#dm4k-ultra .dmu-mc-m{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border-top:1px solid var(--dmu-line)}
+#dm4k-ultra .dmu-mc-m div{padding:20px 12px 0 0}
+#dm4k-ultra .dmu-mc-m b{display:block;font-family:var(--dmu-en);font-size:34px;font-weight:700;color:var(--dmu-fg);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+#dm4k-ultra .dmu-mc-m b em{font-style:normal;font-size:15px;font-weight:600;color:var(--dmu-accent);margin-left:3px;letter-spacing:0}
+#dm4k-ultra .dmu-mc-m span{display:block;font-size:14px;margin-top:6px}
+#dm4k-ultra .dmu-mc-vis{position:relative;border-left:1px solid #1c1c1f;background:radial-gradient(90% 90% at 50% 100%,#141417,#070708);min-height:340px}
+#dm4k-ultra .dmu-mc-vis .dmu-lat{position:absolute;inset:0}
+#dm4k-ultra .dmu-mc-cap{position:absolute;left:20px;bottom:16px;font-size:12px;color:#55555c}
+#dm4k-ultra .dmu-mt-wrap{margin-top:40px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#dm4k-ultra .dmu-mt{width:100%;min-width:760px;font-size:16px}
+#dm4k-ultra .dmu-mt caption{text-align:left;font-size:13px;color:var(--dmu-gray);padding-bottom:12px;caption-side:top}
+#dm4k-ultra .dmu-mt th,#dm4k-ultra .dmu-mt td{padding:16px 14px;text-align:left;border-bottom:1px solid var(--dmu-line);vertical-align:top}
+#dm4k-ultra .dmu-mt thead th{font-size:13px;font-weight:600;color:var(--dmu-gray);border-bottom-color:#333;white-space:nowrap}
+#dm4k-ultra .dmu-mt tbody th{font-family:var(--dmu-en);font-weight:600;color:var(--dmu-fg);white-space:nowrap}
+#dm4k-ultra .dmu-mt td{color:#d2d2d7}
+#dm4k-ultra .dmu-mt td.n{font-family:var(--dmu-en);font-weight:500;color:var(--dmu-fg);white-space:nowrap}
+#dm4k-ultra .dmu-mt tbody tr{transition:background .3s}
+#dm4k-ultra .dmu-mt tbody tr.dmu-sel{background:var(--dmu-accent-soft)}
+#dm4k-ultra .dmu-mt tbody tr.dmu-sel th{color:var(--dmu-accent)}
+#dm4k-ultra .dmu-mt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:24px;font-size:15px}
+
+/* ---------- 4 APPLICATIONS ---------- */
+#dm4k-ultra .dmu-gal{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#dm4k-ultra .dmu-gal-card{position:relative;overflow:hidden;border-radius:24px;border:1px solid #1c1c1f}
+#dm4k-ultra .dmu-ph{position:relative;aspect-ratio:4/3;background:#1a1a1c;display:flex;align-items:center;justify-content:center;font-size:15px;color:#6e6e73}
+#dm4k-ultra .dmu-ph::before{content:"";position:absolute;inset:0;background:var(--dmu-hex);background-size:13.856px 24px;opacity:.04}
+#dm4k-ultra .dmu-ph span{position:relative}
+#dm4k-ultra .dmu-gal-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 28px 26px;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0))}
+#dm4k-ultra .dmu-gal-cap h3{font-size:28px;font-weight:700;color:var(--dmu-fg);letter-spacing:-.02em}
+#dm4k-ultra .dmu-gal-cap p{font-family:var(--dmu-en);font-size:14px;font-weight:500;color:var(--dmu-gray);margin-top:4px}
+#dm4k-ultra .dmu-gal-cap p b{color:var(--dmu-accent);font-weight:600}
+#dm4k-ultra .dmu-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px}
+#dm4k-ultra .dmu-field{overflow:hidden;cursor:default;transition:border-color .3s}
+#dm4k-ultra .dmu-field:hover{border-color:rgba(var(--dmu-accent-rgb),.5)}
+#dm4k-ultra .dmu-field-vis{height:170px;position:relative;border-bottom:1px solid #1c1c1f;-webkit-mask-image:radial-gradient(85% 90% at 50% 50%,#000 55%,transparent);mask-image:radial-gradient(85% 90% at 50% 50%,#000 55%,transparent)}
+#dm4k-ultra .dmu-field h3{padding:20px 22px 22px;font-size:21px;font-weight:600;color:var(--dmu-fg);letter-spacing:-.02em}
+
+/* ---------- 5 BUILD VOLUME ---------- */
+#dm4k-ultra .dmu-big{border-top:1px solid var(--dmu-line);padding-top:40px;margin-bottom:56px}
+#dm4k-ultra .dmu-big b{display:block;font-family:var(--dmu-en);font-size:96px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--dmu-fg);white-space:nowrap}
+#dm4k-ultra .dmu-big b i{font-style:normal;font-weight:400;color:#55555c;margin:0 .08em}
+#dm4k-ultra .dmu-big b em{font-style:normal;font-size:32px;font-weight:600;color:var(--dmu-accent);margin-left:10px;letter-spacing:0}
+#dm4k-ultra .dmu-big b .dmu-h{color:var(--dmu-accent)}
+#dm4k-ultra .dmu-big p{font-size:21px;color:var(--dmu-fg);margin-top:20px}
+#dm4k-ultra .dmu-big small{display:block;font-size:15px;color:var(--dmu-gray);margin-top:6px}
+#dm4k-ultra .dmu-bv{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+#dm4k-ultra .dmu-bv > .dmu-card{padding:36px}
+#dm4k-ultra .dmu-cap{font-family:var(--dmu-en);font-size:12px;letter-spacing:.12em;color:var(--dmu-gray);font-weight:600;margin-bottom:20px;text-transform:uppercase}
+#dm4k-ultra .dmu-cap span{font-family:var(--dmu-kr);letter-spacing:0;text-transform:none;font-size:13px;margin-left:8px;font-weight:500}
+#dm4k-ultra .dmu-hfig{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;overflow:visible}
+#dm4k-ultra .dmu-hfig text{font-family:var(--dmu-en);font-size:12px;font-weight:600;fill:var(--dmu-fg)}
+#dm4k-ultra .dmu-hfig .t-kr{font-family:var(--dmu-kr)}
+#dm4k-ultra .dmu-hfig .t-g{fill:var(--dmu-gray);font-weight:500}
+#dm4k-ultra .dmu-hfig .t-a{fill:var(--dmu-accent)}
+#dm4k-ultra .dmu-hfig .h-build{stroke-dasharray:4 3;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.3,1.4,.5,1) .5s}
+#dm4k-ultra .dmu-bv.dmu-on .h-build{transform:none}
+#dm4k-ultra .dmu-hb{display:grid;gap:12px}
+#dm4k-ultra .dmu-hb li{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:14px}
+#dm4k-ultra .dmu-hb li > span{font-family:var(--dmu-en);font-size:14px;font-weight:500;color:var(--dmu-gray);white-space:nowrap}
+#dm4k-ultra .dmu-hb li > b{font-family:var(--dmu-en);font-size:14px;font-weight:700;color:var(--dmu-fg);text-align:right}
+#dm4k-ultra .dmu-hb .dmu-hb-t{height:14px;border-radius:3px;background:#141416;overflow:hidden}
+#dm4k-ultra .dmu-hb .dmu-hb-t i{display:block;height:100%;width:0;border-radius:3px;background:#3a3a3e;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+#dm4k-ultra .dmu-hb li.dmu-me > span,#dm4k-ultra .dmu-hb li.dmu-me > b{color:var(--dmu-accent);font-weight:700}
+#dm4k-ultra .dmu-hb li.dmu-me .dmu-hb-t i{background:linear-gradient(90deg,var(--dmu-accent-hover),var(--dmu-accent))}
+#dm4k-ultra .dmu-bv.dmu-on .dmu-hb i{width:var(--w)}
+
+/* ---------- 6 FEATURES ---------- */
+#dm4k-ultra .dmu-feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#dm4k-ultra .dmu-fc{padding:36px 32px 34px;display:flex;flex-direction:column;transition:border-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+#dm4k-ultra .dmu-fc:hover{border-color:rgba(var(--dmu-accent-rgb),.5);transform:translateY(-4px)}
+#dm4k-ultra .dmu-fc-k{font-family:var(--dmu-en);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--dmu-accent)}
+#dm4k-ultra .dmu-fc h3{font-size:24px;font-weight:700;color:var(--dmu-fg);letter-spacing:-.02em;line-height:1.35;margin-top:14px}
+#dm4k-ultra .dmu-fc p{font-size:17px;line-height:1.65;margin-top:12px;text-wrap:pretty}
+#dm4k-ultra .dmu-fc p b{font-family:var(--dmu-en);color:var(--dmu-fg);font-weight:600}
+#dm4k-ultra .dmu-fc-line{margin-top:auto;padding-top:28px}
+#dm4k-ultra .dmu-fc-line::before{content:"";display:block;height:24px;background:var(--dmu-hex);background-size:13.856px 24px;opacity:.12;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+
+/* ---------- 7 SPEC ---------- */
+#dm4k-ultra .dmu-spec-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:center}
+#dm4k-ultra .dmu-spec-img{max-width:300px;justify-self:center;width:100%;position:relative}
+#dm4k-ultra .dmu-spec-img::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-10%;height:30%;background:radial-gradient(closest-side,rgba(var(--dmu-accent-rgb),.2),transparent);z-index:0}
+#dm4k-ultra .dmu-spec-img img{position:relative;z-index:1;width:100%}
+#dm4k-ultra .dmu-spec-bar{background:linear-gradient(90deg,var(--dmu-accent) 0%,var(--dmu-accent-hover) 50%,rgba(var(--dmu-accent-rgb),0) 100%);padding:12px 22px;font-family:var(--dmu-en);font-weight:700;font-size:21px;color:var(--dmu-on-accent);margin-bottom:28px}
+#dm4k-ultra .dmu-spec-list li{padding:20px 22px;border-bottom:1px solid var(--dmu-line)}
+#dm4k-ultra .dmu-spec-list b{display:block;font-family:var(--dmu-en);font-size:36px;font-weight:700;color:var(--dmu-fg);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+#dm4k-ultra .dmu-spec-list b em{font-style:normal;font-size:18px;font-weight:600;color:var(--dmu-accent);margin-left:4px}
+#dm4k-ultra .dmu-spec-list li > span{display:block;font-size:17px;color:var(--dmu-gray);margin-top:4px}
+#dm4k-ultra .dmu-acc{margin-top:96px;border-top:1px solid #333}
+#dm4k-ultra .dmu-acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:28px 4px;font-size:21px;font-weight:600;color:#fff}
+#dm4k-ultra .dmu-acc-ic{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);position:relative;transition:transform .4s,background .3s,border-color .3s;flex:none}
+#dm4k-ultra .dmu-acc-ic::before,#dm4k-ultra .dmu-acc-ic::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:#fff;transform:translate(-50%,-50%)}
+#dm4k-ultra .dmu-acc-ic::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .3s}
+#dm4k-ultra .dmu-acc.dmu-open .dmu-acc-ic{background:var(--dmu-accent);border-color:var(--dmu-accent);transform:rotate(180deg)}
+#dm4k-ultra .dmu-acc.dmu-open .dmu-acc-ic::after{opacity:0}
+#dm4k-ultra .dmu-acc.dmu-open .dmu-acc-ic::before{background:var(--dmu-on-accent)}
+#dm4k-ultra .dmu-acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1)}
+#dm4k-ultra .dmu-acc.dmu-open .dmu-acc-panel{grid-template-rows:1fr}
+#dm4k-ultra .dmu-acc-inner{overflow:hidden}
+#dm4k-ultra .dmu-table{width:100%;font-size:17px;margin-bottom:24px}
+#dm4k-ultra .dmu-table th,#dm4k-ultra .dmu-table td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--dmu-line);vertical-align:top}
+#dm4k-ultra .dmu-table th{color:var(--dmu-gray);font-weight:500;width:26%}
+#dm4k-ultra .dmu-table td{color:#fff;font-family:var(--dmu-en);font-weight:500}
+
+/* ---------- 8 WORKS WITH ---------- */
+#dm4k-ultra .dmu-with{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#dm4k-ultra .dmu-wc{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 36px;transition:border-color .3s,background .3s}
+#dm4k-ultra .dmu-wc:hover{border-color:rgba(var(--dmu-accent-rgb),.5);background:#121214}
+#dm4k-ultra .dmu-wc span{display:block;font-size:14px;color:var(--dmu-gray)}
+#dm4k-ultra .dmu-wc h3{font-size:24px;font-weight:700;color:var(--dmu-fg);letter-spacing:-.02em;margin-top:4px}
+#dm4k-ultra .dmu-wc h3 .dmu-en{font-weight:700}
+#dm4k-ultra .dmu-wc-ar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s,transform .3s}
+#dm4k-ultra .dmu-wc:hover .dmu-wc-ar{background:var(--dmu-accent);border-color:var(--dmu-accent);transform:translateX(4px);color:var(--dmu-on-accent)}
+#dm4k-ultra .dmu-wc-ar{color:#fff}
+
+/* ---------- 9 FINAL ---------- */
+#dm4k-ultra .dmu-end{position:relative;padding:160px 0;overflow:hidden;text-align:center;background:#000}
+#dm4k-ultra .dmu-end-lat{position:absolute;inset:0;-webkit-mask-image:radial-gradient(60% 75% at 50% 50%,#000 20%,transparent 100%);mask-image:radial-gradient(60% 75% at 50% 50%,#000 20%,transparent 100%)}
+#dm4k-ultra .dmu-end h2{position:relative;font-size:48px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:var(--dmu-fg);text-wrap:balance;pointer-events:none}
+#dm4k-ultra .dmu-end-cta{position:relative;display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+#dm4k-ultra .dmu-end-cta .dmu-btn{height:60px;padding:0 36px}
+#dm4k-ultra .dmu-end-cta .dmu-btn:first-child{font-family:var(--dmu-en);font-weight:700}
+
+/* ---------- reduced motion ---------- */
+#dm4k-ultra.dmu-rm *,#dm4k-ultra.dmu-rm *::before,#dm4k-ultra.dmu-rm *::after{transition:none !important;animation:none !important}
+#dm4k-ultra.dmu-rm .dmu-rv,#dm4k-ultra.dmu-rm .dmu-fu,#dm4k-ultra.dmu-rm .dmu-hero-img{opacity:1;transform:none}
+#dm4k-ultra.dmu-rm .dmu-hero-lat,#dm4k-ultra.dmu-rm .dmu-hero-glow,#dm4k-ultra.dmu-rm .dmu-hero-floor{opacity:1}
+#dm4k-ultra.dmu-rm .h-build{transform:none}
+#dm4k-ultra.dmu-rm .dmu-hb i{width:var(--w)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  #dm4k-ultra .dmu-fields{grid-template-columns:repeat(2,1fr)}
+  #dm4k-ultra .dmu-big b{font-size:72px}
+  #dm4k-ultra .dmu-hero-title{font-size:60px}
+  #dm4k-ultra .dmu-hero-line{font-size:34px}
+}
+@media (max-width:900px){
+  #dm4k-ultra .dmu-mc{grid-template-columns:1fr}
+  #dm4k-ultra .dmu-mc-vis{border-left:0;border-top:1px solid #1c1c1f;min-height:240px}
+  #dm4k-ultra .dmu-bv{grid-template-columns:1fr}
+  #dm4k-ultra .dmu-feat{grid-template-columns:1fr}
+  #dm4k-ultra .dmu-spec-grid{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:768px){
+  #dm4k-ultra .dmu-wrap{padding:0 20px}
+  #dm4k-ultra .dmu-sec{padding:72px 0}
+  #dm4k-ultra .dmu-head{margin-bottom:32px}
+  #dm4k-ultra .dmu-label{font-size:15px;margin-bottom:10px}
+  #dm4k-ultra .dmu-h2{font-size:32px}
+  #dm4k-ultra .dmu-p{font-size:17px;margin-top:14px}
+  #dm4k-ultra .dmu-note{font-size:13px}
+  #dm4k-ultra .dmu-btn{height:46px;padding:0 22px;font-size:15px}
+  #dm4k-ultra .dmu-card{border-radius:18px}
+  #dm4k-ultra .dmu-bar-name{font-size:15px}
+  #dm4k-ultra .dmu-bar-act{gap:12px}
+  #dm4k-ultra .dmu-bar-act a{font-size:13px}
+  #dm4k-ultra .dmu-bar-act .dmu-btn{height:30px;padding:0 12px;font-size:13px}
+  /* hero: photo on top */
+  #dm4k-ultra .dmu-hero{min-height:0;padding:64px 0 56px;display:block;background:radial-gradient(90% 40% at 50% 46%,rgba(var(--dmu-accent-rgb),.08),transparent 70%),#000}
+  #dm4k-ultra .dmu-hero-lat{width:100%;height:58%;bottom:auto;-webkit-mask-image:radial-gradient(70% 60% at 50% 55%,#000 30%,transparent);mask-image:radial-gradient(70% 60% at 50% 55%,#000 30%,transparent)}
+  #dm4k-ultra .dmu-hero-grid{grid-template-columns:1fr;gap:28px}
+  #dm4k-ultra .dmu-hero-media{height:min(52svh,440px);min-height:340px}
+  #dm4k-ultra .dmu-hero-copy{text-align:center}
+  #dm4k-ultra .dmu-eyebrow{font-size:11px;letter-spacing:.12em}
+  #dm4k-ultra .dmu-hero-title{font-size:44px;margin-top:12px}
+  #dm4k-ultra .dmu-hero-line{font-size:24px;margin:16px auto 0}
+  #dm4k-ultra .dmu-hero-sub{font-size:16px;margin:14px auto 0}
+  #dm4k-ultra .dmu-hero-cta{justify-content:center;margin-top:26px;gap:10px}
+  /* problem/solution stacked */
+  #dm4k-ultra .dmu-ps{grid-template-columns:1fr;gap:16px}
+  #dm4k-ultra .dmu-ps-card{padding:22px 20px 26px;gap:20px}
+  #dm4k-ultra .dmu-ps-card h3{font-size:22px}
+  #dm4k-ultra .dmu-ps-card > div > p,#dm4k-ultra .dmu-ps-list li{font-size:15px}
+  #dm4k-ultra .dmu-ps-out{font-size:16px}
+  /* scale */
+  #dm4k-ultra .dmu-scale{padding:70px 0 74px}
+  #dm4k-ultra .dmu-scale-ends{font-size:13px}
+  #dm4k-ultra .dmu-dl .dmu-full,#dm4k-ultra .dmu-dl i{display:none}
+  #dm4k-ultra .dmu-dl .dmu-short{display:inline}
+  #dm4k-ultra .dmu-dl b{font-size:12px}
+  #dm4k-ultra .dmu-dl b small{display:block;margin:0;font-size:12px}
+  #dm4k-ultra .dmu-dot.dmu-up .dmu-dl{bottom:30px}
+  #dm4k-ultra .dmu-dot.dmu-dn .dmu-dl{top:30px}
+  #dm4k-ultra .dmu-dot.dmu-up::after,#dm4k-ultra .dmu-dot.dmu-dn::after{height:16px}
+  #dm4k-ultra .dmu-ticks span{font-size:9px}
+  #dm4k-ultra .dmu-mc-info{padding:26px 20px 24px}
+  #dm4k-ultra .dmu-mc-name{font-size:30px}
+  #dm4k-ultra .dmu-mc-feat{font-size:16px}
+  #dm4k-ultra .dmu-mc-m{grid-template-columns:1fr 1fr;margin-top:24px}
+  #dm4k-ultra .dmu-mc-m div{padding:16px 8px 4px 0}
+  #dm4k-ultra .dmu-mc-m b{font-size:26px}
+  #dm4k-ultra .dmu-mc-m b em{font-size:13px}
+  #dm4k-ultra .dmu-mc-m span{font-size:13px}
+  #dm4k-ultra .dmu-mc-vis{min-height:200px}
+  #dm4k-ultra .dmu-mt-wrap{margin:28px -20px 0;padding:0 20px}
+  #dm4k-ultra .dmu-mt{font-size:14px;min-width:640px}
+  #dm4k-ultra .dmu-mt th,#dm4k-ultra .dmu-mt td{padding:12px 10px}
+  #dm4k-ultra .dmu-mt tbody th{position:sticky;left:0;background:#000;z-index:1}
+  #dm4k-ultra .dmu-mt tbody tr.dmu-sel th{background:var(--dmu-accent-soft)}
+  #dm4k-ultra .dmu-mt-foot{font-size:14px}
+  /* gallery */
+  #dm4k-ultra .dmu-gal{grid-template-columns:1fr;gap:14px}
+  #dm4k-ultra .dmu-gal-card{border-radius:18px}
+  #dm4k-ultra .dmu-gal-cap{padding:20px}
+  #dm4k-ultra .dmu-gal-cap h3{font-size:21px}
+  #dm4k-ultra .dmu-fields{grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  #dm4k-ultra .dmu-field-vis{height:110px}
+  #dm4k-ultra .dmu-field h3{padding:14px 16px 16px;font-size:16px}
+  /* build */
+  #dm4k-ultra .dmu-big{padding-top:28px;margin-bottom:32px}
+  #dm4k-ultra .dmu-big b{font-size:40px}
+  #dm4k-ultra .dmu-big b em{font-size:17px;margin-left:6px}
+  #dm4k-ultra .dmu-big p{font-size:17px;margin-top:14px}
+  #dm4k-ultra .dmu-big small{font-size:13px}
+  #dm4k-ultra .dmu-bv{gap:14px}
+  #dm4k-ultra .dmu-bv > .dmu-card{padding:24px 20px}
+  #dm4k-ultra .dmu-hb{gap:10px}
+  #dm4k-ultra .dmu-hb li{grid-template-columns:92px 1fr 34px;gap:10px}
+  #dm4k-ultra .dmu-hb li > span,#dm4k-ultra .dmu-hb li > b{font-size:12px}
+  #dm4k-ultra .dmu-hb .dmu-hb-t{height:12px}
+  /* features */
+  #dm4k-ultra .dmu-feat{gap:12px}
+  #dm4k-ultra .dmu-fc{padding:24px 20px}
+  #dm4k-ultra .dmu-fc h3{font-size:20px}
+  #dm4k-ultra .dmu-fc p{font-size:15px}
+  #dm4k-ultra .dmu-fc-line{display:none}
+  /* spec */
+  #dm4k-ultra .dmu-spec-grid{gap:24px}
+  #dm4k-ultra .dmu-spec-img{max-width:150px}
+  #dm4k-ultra .dmu-spec-bar{font-size:17px;margin-bottom:12px}
+  #dm4k-ultra .dmu-spec-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #dm4k-ultra .dmu-spec-list li{padding:14px;border:1px solid #1c1c1f;border-radius:14px;background:#0e0e10}
+  #dm4k-ultra .dmu-spec-list li:first-child{grid-column:1/-1}
+  #dm4k-ultra .dmu-spec-list b{font-size:20px;white-space:normal}
+  #dm4k-ultra .dmu-spec-list b em{font-size:13px}
+  #dm4k-ultra .dmu-spec-list li > span{font-size:13px}
+  #dm4k-ultra .dmu-acc{margin-top:32px}
+  #dm4k-ultra .dmu-acc-btn{font-size:17px;padding:20px 4px}
+  #dm4k-ultra .dmu-table{font-size:14px;table-layout:fixed}
+  #dm4k-ultra .dmu-table th,#dm4k-ultra .dmu-table td{padding:14px 8px}
+  #dm4k-ultra .dmu-table td{overflow-wrap:anywhere}
+  #dm4k-ultra .dmu-table th{width:32%}
+  /* with */
+  #dm4k-ultra .dmu-with{grid-template-columns:1fr;gap:12px}
+  #dm4k-ultra .dmu-wc{padding:22px 20px}
+  #dm4k-ultra .dmu-wc h3{font-size:19px}
+  /* end */
+  #dm4k-ultra .dmu-end{padding:104px 0}
+  #dm4k-ultra .dmu-end h2{font-size:28px}
+  #dm4k-ultra .dmu-end-cta{flex-direction:column;align-items:stretch;gap:10px;margin-top:32px}
+  #dm4k-ultra .dmu-end-cta .dmu-btn{height:56px}
+}
+/* real-size comparison (brochure line art) */
+#dm4k-ultra .dmu-scalefig{margin:56px 0 0;display:grid;grid-template-columns:1fr minmax(0,440px);gap:48px;align-items:center;padding-top:48px;border-top:1px solid var(--dmu-line)}
+#dm4k-ultra .dmu-scalefig figcaption b{display:block;font-size:28px;font-weight:700;color:var(--dmu-fg);margin:10px 0 8px}
+#dm4k-ultra .dmu-scalefig figcaption > span:last-child{display:block;font-size:16px;color:var(--dmu-gray)}
+#dm4k-ultra .dmu-scalefig img{width:100%;max-width:440px;height:auto;justify-self:end}
+@media (max-width:768px){#dm4k-ultra .dmu-scalefig{grid-template-columns:1fr;gap:20px;margin-top:36px;padding-top:32px}#dm4k-ultra .dmu-scalefig figcaption b{font-size:22px}#dm4k-ultra .dmu-scalefig figcaption > span:last-child{font-size:14px}#dm4k-ultra .dmu-scalefig img{max-width:100%;justify-self:center}}
+</style>
+
+<div id="dm4k-ultra">
+
+  <!-- 0. STICKY BAR -->
+  <div class="dmu-bar-top" aria-label="DM4K Ultra 빠른 메뉴">
+    <div class="dmu-wrap">
+      <span class="dmu-bar-name">DM4K Ultra</span>
+      <div class="dmu-bar-act">
+        <a href="#" data-dmu-leaflet>리플렛 다운로드</a>
+        <a class="dmu-btn dmu-btn-solid" href="/Contact_Us">문의하기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. HERO -->
+  <section class="dmu-hero" data-dmu-sec>
+    <div class="dmu-hero-lat" aria-hidden="true"><svg class="dmu-lat" data-lat="hero"></svg></div>
+    <div class="dmu-wrap dmu-hero-grid">
+      <div class="dmu-hero-media">
+        <div class="dmu-hero-glow" aria-hidden="true"></div>
+        <div class="dmu-hero-floor" aria-hidden="true"></div>
+        <div class="dmu-hero-img">
+          <img src="img/dm4k-ultra/dm4k-ultra-front.png" alt="캐리마텍 DM4K Ultra 산업용 DLP 3D 프린터 정면" width="486" height="1024">
+        </div>
+      </div>
+      <div class="dmu-hero-copy">
+        <p class="dmu-eyebrow dmu-fu"><a href="/3d-printers" style="color:inherit">PRODUCTS</a> · INDUSTRIAL DLP · <b>ELASTOMER</b></p>
+        <h1 class="dmu-hero-title dmu-fu">DM4K Ultra</h1>
+        <p class="dmu-hero-line dmu-fu"><span>늘어나고,</span> <span>휘어지고,</span> <span>다시 돌아오는</span> 부품을 크게.</p>
+        <p class="dmu-hero-sub dmu-fu">특수 이형 기술과 레이어별 조건 제어로 탄성 소재의 대형 출력을 지원하는 산업용 DLP 프린터</p>
+        <div class="dmu-hero-cta dmu-fu">
+          <a class="dmu-btn dmu-btn-solid" href="/Contact_Us">문의하기</a>
+          <a class="dmu-btn dmu-btn-ghost" href="#" data-dmu-leaflet>리플렛 다운로드</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEM / SOLUTION -->
+  <section class="dmu-sec dmu-alt" id="dmu-why" data-dmu-sec>
+    <div class="dmu-wrap">
+      <div class="dmu-head">
+        <span class="dmu-label dmu-rv">Problem &amp; Solution</span>
+        <h2 class="dmu-h2 dmu-rv">탄성 소재는 왜<br>출력이 까다로울까</h2>
+      </div>
+      <div class="dmu-ps" data-rf-wrap>
+        <article class="dmu-card dmu-ps-card dmu-rv">
+          <div class="dmu-ps-fig">
+            <svg class="dmu-rf" data-rf="s" viewBox="0 0 320 280" role="img" aria-label="일반 출력: 층이 필름에서 떨어질 때 출력물이 함께 끌려 늘어나는 모습">
+              <line class="rf-rod" x1="140" y1="0" x2="140" y2="130"/>
+              <rect class="rf-resin" x="31" y="168" width="218" height="62"/>
+              <rect class="rf-plate" x="70" y="130" width="140" height="10" rx="2"/>
+              <path class="rf-part" d=""/>
+              <path class="rf-layers" d=""/>
+              <path class="rf-vat" d="M30 150V236H250V150"/>
+              <path class="rf-film" d=""/>
+              <path class="rf-uv" d="M100 266V246M96 250L100 246L104 250M140 266V246M136 250L140 246L144 250M180 266V246M176 250L180 246L184 250"/>
+              <g class="rf-force"><line x1="62" y1="230" x2="62" y2="200"/><path d=""/><text x="54" y="0" text-anchor="end">이형력</text></g>
+              <text class="rf-lb-plate" x="218" y="139">조형판</text>
+              <text x="256" y="196">레진 통</text>
+              <text x="256" y="234">필름</text>
+            </svg>
+          </div>
+          <div>
+            <p class="dmu-ps-k">일반 출력에서는</p>
+            <h3>층이 떨어질 때, 함께 끌려 늘어납니다</h3>
+            <p>부드러운 소재는 층이 바닥 필름에서 떨어질 때 함께 끌려 늘어나기 쉬워, 큰 부품일수록 출력이 불안정해집니다.</p>
+          </div>
+        </article>
+        <article class="dmu-card dmu-ps-card dmu-ps-u dmu-rv">
+          <div class="dmu-ps-fig">
+            <svg class="dmu-rf" data-rf="u" viewBox="0 0 320 280" role="img" aria-label="DM4K Ultra: 이형력을 낮춰 출력물이 필름에서 가볍게 떨어지는 모습">
+              <line class="rf-rod" x1="140" y1="0" x2="140" y2="130"/>
+              <rect class="rf-resin" x="31" y="168" width="218" height="62"/>
+              <rect class="rf-plate" x="70" y="130" width="140" height="10" rx="2"/>
+              <path class="rf-part" d=""/>
+              <path class="rf-layers" d=""/>
+              <path class="rf-vat" d="M30 150V236H250V150"/>
+              <path class="rf-film" d=""/>
+              <path class="rf-uv" d="M100 266V246M96 250L100 246L104 250M140 266V246M136 250L140 246L144 250M180 266V246M176 250L180 246L184 250"/>
+              <g class="rf-force"><line x1="62" y1="230" x2="62" y2="200"/><path d=""/><text x="54" y="0" text-anchor="end">이형력</text></g>
+              <text class="rf-lb-plate" x="218" y="139">조형판</text>
+              <text x="256" y="196">레진 통</text>
+              <text x="256" y="234">필름</text>
+            </svg>
+          </div>
+          <div>
+            <p class="dmu-ps-k">DM4K Ultra는</p>
+            <ul class="dmu-ps-list">
+              <li><i>1</i><span><b>특수 이형 기술</b>층이 떨어질 때의 힘(이형력)을 낮춥니다.</span></li>
+              <li><i>2</i><span><b>레이어별 조건 제어</b>층마다 출력 조건을 다르게 설정합니다.</span></li>
+            </ul>
+            <p class="dmu-ps-out"><em>→</em>탄성 소재의 대형 출력을 지원합니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MATERIAL LINEUP -->
+  <section class="dmu-sec dmu-band" id="dmu-mat" data-dmu-sec>
+    <div class="dmu-wrap">
+      <div class="dmu-head">
+        <span class="dmu-label dmu-rv">탄성 소재 라인업 (ELASTOMER)</span>
+        <h2 class="dmu-h2 dmu-rv">부드러움부터 단단함까지</h2>
+        <p class="dmu-note dmu-rv">캐리마텍 자체 개발 소재 · 종합브로셔 기준. 장비별 권장 소재는 문의해 주세요.</p>
+      </div>
+
+      <div class="dmu-scale dmu-rv">
+        <div class="dmu-track" role="group" aria-label="Shore A 경도 눈금 위 탄성 소재">
+          <div class="dmu-ticks" aria-hidden="true"><span style="left:0%">30</span><span style="left:16.667%">40</span><span style="left:33.333%">50</span><span style="left:50%">60</span><span style="left:66.667%">70</span><span style="left:83.333%">80</span><span style="left:100%">90</span></div>
+          <button type="button" class="dmu-dot dmu-up dmu-l dmu-sel" style="--x:5%" data-mat="soft" aria-pressed="true"><span class="dmu-hit"></span><span class="dmu-dl"><b><span class="dmu-full">Elastic Soft</span><span class="dmu-short">Soft</span><small>33A</small></b><i>실리콘 같은 촉감</i></span></button>
+          <button type="button" class="dmu-dot dmu-dn" style="--x:26.667%" data-mat="clear" aria-pressed="false"><span class="dmu-hit"></span><span class="dmu-dl"><b><span class="dmu-full">Elastic Clear</span><span class="dmu-short">Clear</span><small>46A</small></b></span></button>
+          <button type="button" class="dmu-dot dmu-up" style="--x:33.333%" data-mat="beige" aria-pressed="false"><span class="dmu-hit"></span><span class="dmu-dl"><b><span class="dmu-full">Elastic Beige</span><span class="dmu-short">Beige</span><small>50A</small></b></span></button>
+          <button type="button" class="dmu-dot dmu-dn" style="--x:80%" data-mat="e70" aria-pressed="false"><span class="dmu-hit"></span><span class="dmu-dl"><b><span class="dmu-full">Elasto70</span><span class="dmu-short">Elasto70</span><small>78A</small></b><i>고무 같은 탄성</i></span></button>
+          <button type="button" class="dmu-dot dmu-up dmu-r" style="--x:92.5%" data-mat="e85" aria-pressed="false"><span class="dmu-hit"></span><span class="dmu-dl"><b><span class="dmu-full">Elasto85</span><span class="dmu-short">Elasto85</span><small>85.5A</small></b><i>TPU 같은 단단함</i></span></button>
+        </div>
+        <div class="dmu-scale-ends" style="margin-top:58px" aria-hidden="true"><span>부드러움 ←</span><span>SHORE A</span><span>→ 단단함</span></div>
+      </div>
+
+      <div class="dmu-card dmu-mc dmu-rv" aria-live="polite">
+        <div class="dmu-mc-info">
+          <div class="dmu-mc-top"><h3 class="dmu-mc-name" data-f="name">Elastic Soft</h3><span class="dmu-mc-like" data-f="like">실리콘 같은 촉감</span></div>
+          <p class="dmu-mc-feat" data-f="feat">실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성</p>
+          <div class="dmu-mc-m">
+            <div><b data-f="ts">1.3</b><span>인장강도 MPa</span></div>
+            <div><b data-f="el">190</b><span>연신율 %</span></div>
+            <div><b data-f="sh">33A</b><span>경도 Shore A</span></div>
+            <div><b data-f="cp">800</b><span>점도 cP</span></div>
+          </div>
+        </div>
+        <div class="dmu-mc-vis" aria-hidden="true">
+          <svg class="dmu-lat" data-lat="mat"></svg>
+          <span class="dmu-mc-cap">경도 차이를 표현한 개념 그림</span>
+        </div>
+      </div>
+
+      <div class="dmu-mt-wrap dmu-rv">
+        <table class="dmu-mt">
+          <caption>탄성 소재 물성 (종합브로셔 기준)</caption>
+          <thead><tr><th scope="col">소재</th><th scope="col">특징</th><th scope="col">인장강도 MPa</th><th scope="col">연신율 %</th><th scope="col">경도</th><th scope="col">점도 cP</th></tr></thead>
+          <tbody>
+            <tr data-row="clear beige"><th scope="row">Elastic Clear / Beige</th><td>높은 신율·탄성력</td><td class="n">2.2 / 2.8</td><td class="n">220 / 230</td><td class="n">46A / 50A</td><td class="n">1,050</td></tr>
+            <tr data-row="soft" class="dmu-sel"><th scope="row">Elastic Soft</th><td>실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성</td><td class="n">1.3</td><td class="n">190</td><td class="n">33A</td><td class="n">800</td></tr>
+            <tr data-row="e70"><th scope="row">Elasto70</th><td>고무 유사 탄성, 충격 흡수·미끄럼 방지</td><td class="n">6.6</td><td class="n">222.7</td><td class="n">78A</td><td class="n">5,000</td></tr>
+            <tr data-row="e85"><th scope="row">Elasto85</th><td>TPU 유사, 높은 경도·인열강도, 신율</td><td class="n">8.0</td><td class="n">287.0</td><td class="n">85.5A</td><td class="n">5,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dmu-mt-foot dmu-rv">
+        <span>탄성 소재 외에 고강도·경질 수지도 쓸 수 있습니다.</span>
+        <a class="dmu-link" href="/resin-materials">전체 소재 보기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. APPLICATIONS -->
+  <section class="dmu-sec dmu-alt" data-dmu-sec>
+    <div class="dmu-wrap">
+      <div class="dmu-head">
+        <span class="dmu-label dmu-rv">Applications</span>
+        <h2 class="dmu-h2 dmu-rv">이렇게 쓰입니다</h2>
+      </div>
+      <div class="dmu-gal">
+        <figure class="dmu-gal-card dmu-rv">
+          <!-- 사진 자리: 신발 3족 동시 출력 (사진 준비 중) -->
+          <div class="dmu-ph"><span>사진 준비 중</span></div>
+          <figcaption class="dmu-gal-cap"><h3>신발 3족 동시 출력</h3><p><b>DM4K Ultra</b> · Elasto</p></figcaption>
+        </figure>
+        <figure class="dmu-gal-card dmu-rv">
+          <!-- 사진 자리: 자전거 안장 (사진 준비 중) -->
+          <div class="dmu-ph"><span>사진 준비 중</span></div>
+          <figcaption class="dmu-gal-cap"><h3>자전거 안장</h3><p><b>DM4K Ultra</b> · Elasto</p></figcaption>
+        </figure>
+      </div>
+      <ul class="dmu-fields">
+        <li class="dmu-card dmu-field dmu-rv"><div class="dmu-field-vis" aria-hidden="true"><svg class="dmu-lat" data-lat="f-hex"></svg></div><h3>신발</h3></li>
+        <li class="dmu-card dmu-field dmu-rv"><div class="dmu-field-vis" aria-hidden="true"><svg class="dmu-lat" data-lat="f-tri"></svg></div><h3>인솔</h3></li>
+        <li class="dmu-card dmu-field dmu-rv"><div class="dmu-field-vis" aria-hidden="true"><svg class="dmu-lat" data-lat="f-dia"></svg></div><h3>미드솔</h3></li>
+        <li class="dmu-card dmu-field dmu-rv"><div class="dmu-field-vis" aria-hidden="true"><svg class="dmu-lat" data-lat="f-grid"></svg></div><h3>충격 흡수 패드</h3></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. BUILD VOLUME -->
+  <section class="dmu-sec dmu-band" data-dmu-sec>
+    <div class="dmu-wrap">
+      <div class="dmu-head">
+        <span class="dmu-label dmu-rv">Build Volume</span>
+        <h2 class="dmu-h2 dmu-rv">크게, 한 번에</h2>
+      </div>
+      <div class="dmu-big dmu-rv">
+        <b><span data-count="384">384</span><i>×</i><span data-count="216">216</span><i>×</i><span class="dmu-h" data-count="400">400</span><em>mm</em></b>
+        <small>출력 영역 (W × D × H)</small>
+        <p>신발 3족을 한 번에 출력할 만큼 넉넉한 높이.</p>
+      </div>
+      <div class="dmu-bv">
+        <div class="dmu-card dmu-rv">
+          <p class="dmu-cap">Scale<span>사람(170 cm)과 DM4K Ultra(높이 1,700 mm)</span></p>
+          <svg class="dmu-hfig" viewBox="0 0 380 400" role="img" aria-label="키 170cm 사람 실루엣과 높이 1,700mm DM4K Ultra 비교, 빌드 높이 400mm 표시">
+            <line x1="10" y1="370" x2="370" y2="370" stroke="#333" stroke-width="1"/>
+            <!-- person 170cm -->
+            <g fill="#1d1d20" stroke="#3a3a3e" stroke-width="1">
+              <circle cx="78" cy="71" r="20"/>
+              <rect x="51" y="98" width="54" height="118" rx="18"/>
+              <rect x="38" y="102" width="12" height="122" rx="6"/>
+              <rect x="106" y="102" width="12" height="122" rx="6"/>
+              <rect x="54" y="200" width="22" height="170" rx="9"/>
+              <rect x="80" y="200" width="22" height="170" rx="9"/>
+            </g>
+            <text x="78" y="392" text-anchor="middle" class="t-g">170 cm</text>
+            <!-- height line -->
+            <g stroke="#55555c" stroke-width="1"><line x1="146" y1="50" x2="146" y2="370"/><line x1="140" y1="50" x2="152" y2="50"/><line x1="140" y1="370" x2="152" y2="370"/></g>
+            <text x="0" y="0" transform="translate(140 210) rotate(-90)" text-anchor="middle">1,700 mm</text>
+            <!-- machine 750 x 1700 -->
+            <g fill="none" stroke="#86868B" stroke-width="1.2">
+              <rect x="176" y="50" width="141" height="134" rx="2"/>
+              <rect x="183" y="56" width="127" height="122" rx="1" stroke="#3a3a3e"/>
+              <rect x="176" y="184" width="141" height="176" rx="2"/>
+              <line x1="222" y1="198" x2="222" y2="346" stroke="#55555c"/>
+              <rect x="238" y="210" width="30" height="20" rx="2" stroke="#55555c"/>
+              <rect x="182" y="360" width="10" height="10" rx="2" stroke="#55555c"/>
+              <rect x="301" y="360" width="10" height="10" rx="2" stroke="#55555c"/>
+              <line x1="205" y1="166" x2="288" y2="166" stroke="#55555c"/>
+              <line x1="246" y1="56" x2="246" y2="70" stroke="#55555c"/>
+            </g>
+            <!-- build envelope 384 x 400 -->
+            <rect class="h-build" x="210" y="74" width="73" height="76" style="fill:var(--dmu-accent-soft);stroke:var(--dmu-accent)" stroke-width="1.2"/>
+            <g style="stroke:var(--dmu-accent)" stroke-width="1"><line x1="330" y1="74" x2="330" y2="150"/><line x1="325" y1="74" x2="335" y2="74"/><line x1="325" y1="150" x2="335" y2="150"/><line x1="283" y1="74" x2="325" y2="74" stroke-dasharray="2 3" stroke-opacity=".6"/><line x1="283" y1="150" x2="325" y2="150" stroke-dasharray="2 3" stroke-opacity=".6"/></g>
+            <text x="340" y="108" class="t-a">400</text>
+            <text x="340" y="124" class="t-a">mm</text>
+            <text x="246" y="392" text-anchor="middle" class="t-g">DM4K Ultra</text>
+          </svg>
+        </div>
+        <div class="dmu-card dmu-rv">
+          <p class="dmu-cap">Build height<span>빌드 높이 비교 (mm)</span></p>
+          <ul class="dmu-hb">
+            <li><span>X1</span><div class="dmu-hb-t"><i style="--w:100%"></i></div><b>500</b></li>
+            <li><span>DM400</span><div class="dmu-hb-t"><i style="--w:80%"></i></div><b>400</b></li>
+            <li class="dmu-me"><span>DM4K Ultra</span><div class="dmu-hb-t"><i style="--w:80%"></i></div><b>400</b></li>
+            <li><span>IML-16K Ultra</span><div class="dmu-hb-t"><i style="--w:80%"></i></div><b>400</b></li>
+            <li><span>DM4K</span><div class="dmu-hb-t"><i style="--w:70%"></i></div><b>350</b></li>
+            <li><span>IML-16K</span><div class="dmu-hb-t"><i style="--w:40%"></i></div><b>200</b></li>
+            <li><span>IMD-C</span><div class="dmu-hb-t"><i style="--w:28%"></i></div><b>140</b></li>
+            <li><span>ZENESIS</span><div class="dmu-hb-t"><i style="--w:20%"></i></div><b>100</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FEATURES -->
+  <section class="dmu-sec dmu-alt" data-dmu-sec>
+    <div class="dmu-wrap">
+      <div class="dmu-head">
+        <span class="dmu-label dmu-rv">Features</span>
+        <h2 class="dmu-h2 dmu-rv">그 밖의 특징</h2>
+      </div>
+      <div class="dmu-feat">
+        <article class="dmu-card dmu-fc dmu-rv">
+          <span class="dmu-fc-k">ENGINE</span>
+          <h3>4K UV LED DLP 엔진</h3>
+          <p><b>384 × 216 mm</b> 면적을 <b>100 µm</b> 픽셀로 한 번에 경화합니다. 광원은 <b>385 or 405 nm</b> UV LED.</p>
+          <div class="dmu-fc-line" aria-hidden="true"></div>
+        </article>
+        <article class="dmu-card dmu-fc dmu-rv">
+          <span class="dmu-fc-k">OPEN MATERIAL</span>
+          <h3>오픈 소재 시스템</h3>
+          <p>탄성 소재뿐 아니라 고강도·경질 수지도 쓸 수 있습니다.</p>
+          <div class="dmu-fc-line" aria-hidden="true"></div>
+        </article>
+        <article class="dmu-card dmu-fc dmu-rv">
+          <span class="dmu-fc-k">CAMERA</span>
+          <h3>빌트인 카메라</h3>
+          <p>내장 카메라로 출력 과정을 실시간으로 지켜보며 품질을 관리합니다.</p>
+          <div class="dmu-fc-line" aria-hidden="true"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SPECIFICATION -->
+  <section class="dmu-sec dmu-band" id="dmu-spec" data-dmu-sec>
+    <div class="dmu-wrap">
+      <div class="dmu-spec-grid">
+        <div class="dmu-spec-img dmu-rv">
+          <img src="img/dm4k-ultra/dm4k-ultra-front.png" alt="DM4K Ultra 제품 정면 이미지" width="486" height="1024" loading="lazy">
+        </div>
+        <div>
+          <h2 class="dmu-spec-bar dmu-rv">SPECIFICATION</h2>
+          <ul class="dmu-spec-list">
+            <li class="dmu-rv"><b>384 × 216 × 400<em>mm</em></b><span>출력 영역 (W × D × H)</span></li>
+            <li class="dmu-rv"><b>100<em>µm</em></b><span>픽셀 크기</span></li>
+            <li class="dmu-rv"><b>100–200<em>µm</em></b><span>레이어 두께</span></li>
+            <li class="dmu-rv"><b>385/405<em>nm</em></b><span>UV LED 광원</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dmu-acc dmu-rv">
+        <button type="button" class="dmu-acc-btn" aria-expanded="false" aria-controls="dmu-acc-panel">전체 사양 보기<span class="dmu-acc-ic" aria-hidden="true"></span></button>
+        <div class="dmu-acc-panel" id="dmu-acc-panel">
+          <div class="dmu-acc-inner">
+            <table class="dmu-table">
+              <tbody>
+                <tr><th scope="row">출력 영역</th><td>384 × 216 × 400 mm</td></tr>
+                <tr><th scope="row">해상도</th><td>4K DLP</td></tr>
+                <tr><th scope="row">픽셀 크기</th><td>100 µm</td></tr>
+                <tr><th scope="row">레이어 두께</th><td>100–200 µm</td></tr>
+                <tr><th scope="row">엔진 광원</th><td>385 or 405 nm UV LED</td></tr>
+                <tr><th scope="row">크기</th><td>750 × 547 × 1,700 mm</td></tr>
+                <tr><th scope="row">무게</th><td>175 kg</td></tr>
+                <tr><th scope="row">전기 사양</th><td>AC220V 60Hz 3A</td></tr>
+                <tr><th scope="row">소프트웨어</th><td>CARIMA Slicer V2 · CHITUBOX Pro (옵션)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <figure class="dmu-scalefig dmu-rv">
+        <figcaption><span class="dmu-label">Real size</span><b>실제 크기 비교</b><span>사람 키 170cm 기준 · 장비 크기 750 × 547 × 1,700 mm</span></figcaption>
+        <img src="img/scale/scale-dm4k-white.png" alt="사람(170cm)과 DM4K Ultra 크기 비교" width="598" height="471" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. WORKS WITH -->
+  <section class="dmu-sec dmu-alt" data-dmu-sec>
+    <div class="dmu-wrap">
+      <div class="dmu-head">
+        <span class="dmu-label dmu-rv">Works with</span>
+        <h2 class="dmu-h2 dmu-rv">함께 쓰는 것</h2>
+      </div>
+      <div class="dmu-with">
+        <a class="dmu-card dmu-wc dmu-rv" href="/Carimatec_Slicer_V2">
+          <div><span>소프트웨어</span><h3><span class="dmu-en" style="display:inline;font-size:inherit;color:inherit">CARIMA Slicer V2</span></h3></div>
+          <span class="dmu-wc-ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dmu-card dmu-wc dmu-rv" href="/Curing_Machine">
+          <div><span>대형 출력물 후경화</span><h3><span class="dmu-en" style="display:inline;font-size:inherit;color:inherit">CL</span> 라인 후경화기</h3></div>
+          <span class="dmu-wc-ar" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FINAL -->
+  <section class="dmu-end dmu-band" data-dmu-sec>
+    <div class="dmu-end-lat" aria-hidden="true"><svg class="dmu-lat" data-lat="end"></svg></div>
+    <div class="dmu-wrap">
+      <h2 class="dmu-rv">탄성 부품 양산,<br>DM4K Ultra로 시작하세요.</h2>
+      <div class="dmu-end-cta dmu-rv">
+        <a class="dmu-btn dmu-btn-solid" href="#" data-dmu-leaflet>Download Leaflet
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+        </a>
+        <a class="dmu-btn dmu-btn-ghost" href="/Contact_Us">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  /* 리플렛 파일 주소 [확인 필요] — 아임웹 파일 주소를 넣으면 모든 [리플렛 다운로드] 버튼에 연결됩니다. */
+  var DMU_LEAFLET = '';
+
+  var root = document.getElementById('dm4k-ultra');
+  if(!root) return;
+  var $ = function(s,c){return (c||root).querySelector(s);};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||root).querySelectorAll(s));};
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  if(RM) root.classList.add('dmu-rm');
+  /* 아임웹 적용 때: /82 페이지의 기존 리플렛 버튼 위젯 id를 넣으면 그 링크를 씀 (위젯은 CSS로 숨김) */
+  var DMU_LEAFLET_WIDGET = '#DM4K_ULTRA_LEAFLET_WIDGET_ID';
+  if(!DMU_LEAFLET){ try{ var w = document.querySelector(DMU_LEAFLET_WIDGET + ' a[href]'); var wh = w && w.getAttribute('href'); if(wh && wh !== '#' && wh.indexOf('javascript') !== 0) DMU_LEAFLET = wh; }catch(e){} }
+  if(DMU_LEAFLET) $$('[data-dmu-leaflet]').forEach(function(a){ a.setAttribute('href', DMU_LEAFLET); a.setAttribute('target','_blank'); a.setAttribute('rel','noopener'); });
+
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function countUp(el, dur, delay){
+    var to = parseFloat(el.getAttribute('data-count'));
+    if(RM){ el.textContent = fmt(to); return; }
+    el.textContent = '0';
+    setTimeout(function(){ var t0=null;
+      function step(t){ if(!t0) t0=t; var k=Math.min((t-t0)/dur,1); el.textContent = fmt(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step); }, delay||0);
+  }
+  function onView(el, fn, th){
+    if(!el) return;
+    if(!hasIO){ fn(); return; }
+    var io = new IntersectionObserver(function(ents){ ents.forEach(function(en){ if(en.isIntersecting){ fn(); io.disconnect(); } }); }, {threshold:th||.25});
+    io.observe(el);
+  }
+
+  /* ---- reveal ---- */
+  $$('[data-dmu-sec]').forEach(function(sec){
+    var items = $$('.dmu-rv', sec);
+    items.forEach(function(el,i){ el.style.transitionDelay = (Math.min(i,8)*0.08)+'s'; });
+    if(RM){ items.forEach(function(el){ el.classList.add('dmu-in'); }); return; }
+    onView(sec, function(){ items.forEach(function(el){ el.classList.add('dmu-in'); }); }, .1);
+  });
+
+  /* ---- hero ---- */
+  var hero = $('.dmu-hero'), heroImg = $('.dmu-hero-img');
+  requestAnimationFrame(function(){ setTimeout(function(){ hero.classList.add('dmu-on'); }, 60); });
+
+  /* ---- sticky bar (follows the Imweb fixed header) ---- */
+  var bar = $('.dmu-bar-top');
+  var hdrSel = '._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]', lastTop = -1;
+  function stickyTop(){
+    var h = 0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs = getComputedStyle(el); if(cs.position !== 'fixed' && cs.position !== 'sticky') return;
+      if(cs.display === 'none' || cs.visibility === 'hidden') return;
+      var b = el.getBoundingClientRect(); if(b.height > 0 && b.top <= 1 && b.bottom > h && b.bottom < 260) h = b.bottom;
+    });
+    h = Math.round(h) || (parseFloat(getComputedStyle(root).getPropertyValue('--dmu-sticky-top')) || 0);
+    if(h !== lastTop){ lastTop = h; bar.style.top = h + 'px'; bar.style.setProperty('--dmu-bar-off', h + 'px'); }
+    return h;
+  }
+
+  /* ---- release-force figure (scroll-linked) ---- */
+  var rfs = $$('.dmu-rf'), rfWrap = $('[data-rf-wrap]');
+  function rfDraw(svg, lift){
+    var std = svg.getAttribute('data-rf') === 's';
+    var S = std ? 45 : 5, wk = std ? .35 : .2, T = 150 - lift, B, b, w, force, fo;
+    if(lift <= S){ b = lift*.35; B = 230 - b; w = lift*wk; force = lift/S; fo = 1; }
+    else {
+      var q = clamp((lift - S)/20, 0, 1), osc = Math.exp(-5*q)*Math.cos(12*q);
+      B = T + 80 + S*.65*osc; b = S*.35*osc; w = S*wk*osc; force = 0; fo = Math.max(0, 1 - q*3);
+    }
+    var my = (T+B)/2, xl = 100, xr = 180;
+    svg.querySelector('.rf-rod').setAttribute('y2', T-10);
+    svg.querySelector('.rf-plate').setAttribute('y', T-10);
+    svg.querySelector('.rf-lb-plate').setAttribute('y', T-1);
+    svg.querySelector('.rf-part').setAttribute('d','M'+xl+' '+T+'L'+xr+' '+T+'Q'+(xr-2*w).toFixed(2)+' '+my.toFixed(2)+' '+xr+' '+B.toFixed(2)+'L'+xl+' '+B.toFixed(2)+'Q'+(xl+2*w).toFixed(2)+' '+my.toFixed(2)+' '+xl+' '+T+'Z');
+    var d = '';
+    for(var k=1;k<8;k++){ var t=k/8, y=T+(B-T)*t, ins=4*w*t*(1-t); d += 'M'+(xl+ins+1).toFixed(2)+' '+y.toFixed(2)+'H'+(xr-ins-1).toFixed(2); }
+    svg.querySelector('.rf-layers').setAttribute('d', d);
+    var fy = (230 - b).toFixed(2);
+    svg.querySelector('.rf-film').setAttribute('d','M30 230C88 230 98 '+fy+' 140 '+fy+'C182 '+fy+' 192 230 250 230');
+    var len = 8 + force*(std ? 40 : 10), g = svg.querySelector('.rf-force'), y1 = 230 - b*.6, y2 = y1 - len;
+    g.style.opacity = (lift < 1 ? lift : 1) * fo;
+    var ln = g.querySelector('line'); ln.setAttribute('y1', y1); ln.setAttribute('y2', y2+5);
+    ln.style.strokeWidth = std ? (1.5 + force*2.5) : 1.5;
+    g.querySelector('path').setAttribute('d','M56 '+(y2+7)+'L62 '+(y2-2)+'L68 '+(y2+7)+'Z');
+    g.querySelector('text').setAttribute('y', (y2 + 10));
+  }
+  function rfUpdate(){
+    if(!rfWrap) return;
+    var lift;
+    if(RM) lift = 38;
+    else {
+      var r = rfWrap.getBoundingClientRect(), vh = window.innerHeight;
+      var p = clamp((vh*.92 - r.top)/(vh*.62), 0, 1);
+      p = p*p*(3-2*p); lift = 70*p;
+    }
+    rfs.forEach(function(s){ rfDraw(s, lift); });
+  }
+
+  /* ---- scroll ---- */
+  var ticking = false;
+  function onScroll(){
+    ticking = false;
+    var r = hero.getBoundingClientRect(), st = stickyTop();
+    if(!RM && r.bottom > 0) heroImg.style.transform = hero.classList.contains('dmu-on') && r.top < 0 ? 'translate3d(0,'+(-r.top*0.12).toFixed(1)+'px,0)' : '';
+    var rr = root.getBoundingClientRect();
+    bar.classList.toggle('dmu-show', r.bottom <= st + 52 && rr.bottom > st + 52);
+    rfUpdate();
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  window.addEventListener('resize', function(){ requestAnimationFrame(onScroll); });
+  onScroll();
+
+  /* =========================================================
+     LATTICE — thin-line cell structure that compresses & springs back
+     ========================================================= */
+  var NS = 'http://www.w3.org/2000/svg', lats = [], running = false, lastT = 0;
+  function mk(svg, cls){ var p = document.createElementNS(NS, cls==='l-pl'||cls==='l-pl l-top' ? 'rect' : 'path'); p.setAttribute('class', cls); svg.appendChild(p); return p; }
+
+  function Lattice(svg, o){
+    var L = this; L.svg = svg; L.o = o; L.g = 0; L.v = 0; L.tgt = 0; L.f = o.focus||0; L.fT = L.f; L.mx = .5; L.mxT = .5;
+    L.depth = o.depth; L.vis = false; L.hover = false; L.t0 = performance.now(); L.dirty = true;
+    L.pb = mk(svg,'l-b'); if(o.accent) L.pa = mk(svg,'l-a');
+    if(o.bounded){ L.plB = mk(svg,'l-pl'); L.plT = mk(svg,'l-pl l-top'); }
+    lats.push(L);
+  }
+  Lattice.prototype.build = function(){
+    var L = this, o = L.o, r = L.svg.getBoundingClientRect(), w = Math.max(40, r.width), h = Math.max(40, r.height);
+    var s = typeof o.s === 'function' ? o.s(w) : o.s;
+    L.w = w; L.h = h; L.s = s; L.svg.setAttribute('viewBox','0 0 '+w.toFixed(1)+' '+h.toFixed(1));
+    var N = [], E = [], idx = {}, i, j, C, R, dx, dy, x0 = 0, y0 = 0;
+    function add(i,j,x,y){ idx[i+','+j] = N.length; N.push({x:x,y:y,i:i,j:j}); }
+    function link(a,b,c,d){ var A = idx[a+','+b], B2 = idx[c+','+d]; if(A!=null && B2!=null) E.push(A,B2); }
+    if(o.bounded){
+      var bw = Math.min(w*.62, 300), bh = Math.min(h*.5, 170);
+      L.box = {x:(w-bw)/2, y:(h-bh)/2 + 6, w:bw, h:bh};
+      C = Math.max(4, Math.round(bw/s/2)*2); R = Math.max(4, Math.round(bh/(s*.8)/2)*2);
+      dx = bw/C; dy = bh/R; x0 = L.box.x; y0 = L.box.y;
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++) if(((i+j)&1)===0) add(i,j,x0+i*dx,y0+j*dy);
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++){ link(i,j,i+1,j+1); link(i,j,i+1,j-1); }
+    } else if(o.type === 'hex'){
+      dx = s*.866; var dz = s/2; dy = s*1.5; C = Math.ceil(w/dx)+2; R = Math.ceil(h/dy)+2;
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++) add(i,j,(i-1)*dx,(j-1)*dy+((i+j)&1)*dz);
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++){ link(i,j,i+1,j); if((i+j)&1) link(i,j,i,j+1); }
+    } else if(o.type === 'dia'){
+      dx = s*.7; dy = s*.62; C = Math.ceil(w/dx)+2; R = Math.ceil(h/dy)+2;
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++) if(((i+j)&1)===0) add(i,j,(i-1)*dx,(j-1)*dy);
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++){ link(i,j,i+1,j+1); link(i,j,i+1,j-1); }
+    } else if(o.type === 'tri'){
+      dx = s; dy = s*.866; C = Math.ceil(w/dx)+2; R = Math.ceil(h/dy)+2;
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++) add(i,j,(i-1)*dx+(j&1)*dx/2,(j-1)*dy);
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++){ link(i,j,i+1,j); if(j&1){ link(i,j,i,j+1); link(i,j,i+1,j+1); } else { link(i,j,i-1,j+1); link(i,j,i,j+1); } }
+    } else { /* grid */
+      dx = s; dy = s; C = Math.ceil(w/dx)+2; R = Math.ceil(h/dy)+2;
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++) add(i,j,(i-1)*dx,(j-1)*dy);
+      for(j=0;j<=R;j++) for(i=0;i<=C;i++){ link(i,j,i+1,j); link(i,j,i,j+1); }
+    }
+    L.N = N; L.E = E; L.P = new Float32Array(N.length); L.X = new Float32Array(N.length); L.Y = new Float32Array(N.length);
+    L.dirty = true; L.draw();
+  };
+  Lattice.prototype.draw = function(){
+    var L = this, o = L.o, N = L.N, E = L.E, w = L.w, h = L.h, top = 0, H = h;
+    if(o.bounded){ top = L.box.y; H = L.box.h; }
+    var g = L.g, f = L.f, cx = L.mx*w, sg = (o.sigma||.2)*w, inv = 1/(2*sg*sg), D = L.depth*H, bk = (o.buckle||0)*L.s;
+    for(var n=0;n<N.length;n++){
+      var nd = N[n], dxm = nd.x - cx, gs = Math.exp(-dxm*dxm*inv), P = g*((1-f) + f*gs);
+      var v = clamp((nd.y-top)/H, 0, 1), dv = Math.pow(1-v, 1.15);
+      L.P[n] = P*(o.accent ? gs : 1);
+      L.Y[n] = nd.y + P*D*dv;
+      L.X[n] = nd.x + P*bk*Math.sin(Math.PI*v)*((nd.j&1) ? 1 : -1);
+    }
+    var db = '', da = '', th = o.accTh||.5;
+    for(var e=0;e<E.length;e+=2){
+      var a = E[e], b = E[e+1], seg = 'M'+L.X[a].toFixed(1)+' '+L.Y[a].toFixed(1)+'L'+L.X[b].toFixed(1)+' '+L.Y[b].toFixed(1);
+      if(L.pa && (L.P[a]+L.P[b])*.5 > th) da += seg; else db += seg;
+    }
+    L.pb.setAttribute('d', db); if(L.pa) L.pa.setAttribute('d', da);
+    if(o.bounded){
+      var bx = L.box, yt = bx.y + g*D;
+      L.plT.setAttribute('x', bx.x-14); L.plT.setAttribute('width', bx.w+28); L.plT.setAttribute('y', (yt-5).toFixed(1)); L.plT.setAttribute('height', 5); L.plT.setAttribute('rx', 1.5);
+      L.plB.setAttribute('x', bx.x-14); L.plB.setAttribute('width', bx.w+28); L.plB.setAttribute('y', bx.y+bx.h); L.plB.setAttribute('height', 5); L.plB.setAttribute('rx', 1.5);
+    }
+  };
+  Lattice.prototype.tick = function(dt, now){
+    var L = this, o = L.o;
+    if(o.auto && !L.hover){
+      var ph = ((now - L.t0) % o.period)/o.period; L.tgt = ph < o.duty ? 1 : 0;
+      if(o.wander) L.mxT = .5 + .32*Math.sin((now - L.t0)/4200);
+    }
+    var pressing = L.tgt > L.g, k = pressing ? (o.kIn||16) : (o.kOut||70), c = pressing ? (o.cIn||8) : (o.cOut||5.2);
+    L.v += (k*(L.tgt - L.g) - c*L.v)*dt; L.g += L.v*dt; L.g = clamp(L.g, -.35, 1.25);
+    var a = Math.min(1, dt*7); L.mx += (L.mxT - L.mx)*a; L.f += (L.fT - L.f)*Math.min(1, dt*5);
+    L.draw();
+    return o.auto || Math.abs(L.v) > .002 || Math.abs(L.tgt - L.g) > .002 || Math.abs(L.mxT - L.mx) > .001;
+  };
+  function loop(now){
+    var dt = lastT ? Math.min((now - lastT)/1000, .05) : .016; lastT = now; var any = false;
+    lats.forEach(function(L){ if(L.vis && L.tick(dt, now)) any = true; });
+    if(any) requestAnimationFrame(loop); else { running = false; lastT = 0; }
+  }
+  function kick(){ if(RM || running) return; running = true; lastT = 0; requestAnimationFrame(loop); }
+  function hoverable(L, host, press){
+    function pos(e){ var r = L.svg.getBoundingClientRect(); L.mxT = clamp((e.clientX - r.left)/r.width, -.2, 1.2); }
+    host.addEventListener('pointerenter', function(e){ L.hover = true; L.tgt = press; L.fT = 1; pos(e); kick(); });
+    host.addEventListener('pointermove', function(e){ pos(e); if(!L.hover){ L.hover = true; L.tgt = press; L.fT = 1; } kick(); });
+    host.addEventListener('pointerleave', function(){ L.hover = false; L.tgt = 0; L.fT = L.o.focus||0; kick(); });
+    host.addEventListener('pointerup', function(e){ if(e.pointerType !== 'mouse'){ L.hover = false; L.tgt = 0; L.fT = L.o.focus||0; kick(); } });
+  }
+
+  var mob = function(){ return window.innerWidth <= 768; };
+  var cfg = {
+    hero:  {type:'hex', s:function(w){ return w < 500 ? 20 : 28; }, depth:.16, buckle:.35, accent:true, accTh:.42, focus:.7, sigma:.2, auto:true, period:5600, duty:.48, wander:true, kIn:9, cIn:6},
+    mat:   {bounded:true, s:24, depth:.5, buckle:.22, auto:true, period:3000, duty:.45, focus:0, kIn:22, cIn:9, kOut:60, cOut:4.6},
+    'f-hex':{type:'hex', s:18, depth:.28, buckle:.4, accent:true, accTh:.35, focus:1, sigma:.22},
+    'f-tri':{type:'tri', s:20, depth:.28, buckle:.3, accent:true, accTh:.35, focus:1, sigma:.22},
+    'f-dia':{type:'dia', s:24, depth:.3, buckle:.35, accent:true, accTh:.35, focus:1, sigma:.22},
+    'f-grid':{type:'grid', s:18, depth:.28, buckle:.45, accent:true, accTh:.35, focus:1, sigma:.22},
+    end:   {type:'hex', s:function(w){ return w < 500 ? 22 : 32; }, depth:.12, buckle:.35, accent:true, accTh:.4, focus:1, sigma:.14, auto:true, period:6400, duty:.4, wander:true, kIn:9, cIn:6}
+  };
+  var latMap = {};
+  $$('[data-lat]').forEach(function(svg){
+    var key = svg.getAttribute('data-lat'), L = new Lattice(svg, cfg[key]); latMap[key] = L;
+    L.build();
+    if(RM){ L.g = key === 'mat' ? 1 : 0; L.draw(); }
+    if(hasIO) new IntersectionObserver(function(es){ L.vis = es[es.length-1].isIntersecting; if(L.vis) kick(); }, {threshold:0}).observe(svg);
+    else { L.vis = true; kick(); }
+  });
+  if(!RM){
+    hoverable(latMap.hero, hero, 1);
+    hoverable(latMap.end, $('.dmu-end'), 1);
+    ['f-hex','f-tri','f-dia','f-grid'].forEach(function(k, i){
+      var L = latMap[k], host = L.svg.closest('.dmu-field'); hoverable(L, host, 1);
+      onView(host, function(){ setTimeout(function(){ if(!L.hover){ L.mxT = L.mx = .5; L.tgt = 1; kick(); setTimeout(function(){ if(!L.hover){ L.tgt = 0; kick(); } }, 650); } }, 300 + i*140); }, .5);
+    });
+  }
+  var rsT; window.addEventListener('resize', function(){ clearTimeout(rsT); rsT = setTimeout(function(){ lats.forEach(function(L){ L.build(); }); }, 150); });
+
+  /* ---- material selector ---- */
+  var MAT = {
+    soft:{name:'Elastic Soft', like:'실리콘 같은 촉감', feat:'실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성', ts:'1.3', el:'190', sh:'33A', A:33, cp:'800'},
+    clear:{name:'Elastic Clear', like:'', feat:'높은 신율·탄성력', ts:'2.2', el:'220', sh:'46A', A:46, cp:'1,050'},
+    beige:{name:'Elastic Beige', like:'', feat:'높은 신율·탄성력', ts:'2.8', el:'230', sh:'50A', A:50, cp:'1,050'},
+    e70:{name:'Elasto70', like:'고무 같은 탄성', feat:'고무 유사 탄성, 충격 흡수·미끄럼 방지', ts:'6.6', el:'222.7', sh:'78A', A:78, cp:'5,000'},
+    e85:{name:'Elasto85', like:'TPU 같은 단단함', feat:'TPU 유사, 높은 경도·인열강도, 신율', ts:'8.0', el:'287.0', sh:'85.5A', A:85.5, cp:'5,000'}
+  };
+  var dots = $$('.dmu-dot'), info = $('.dmu-mc-info'), rows = $$('.dmu-mt tbody tr'), cur = 'soft', swapT;
+  function depthFor(A){ return .08 + (90 - A)/60*.46; }
+  if(latMap.mat){ latMap.mat.depth = depthFor(33); if(RM) latMap.mat.draw(); }
+  function select(key){
+    if(key === cur || !MAT[key]) return; cur = key; var m = MAT[key];
+    dots.forEach(function(d){ var on = d.getAttribute('data-mat') === key; d.classList.toggle('dmu-sel', on); d.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    rows.forEach(function(r){ r.classList.toggle('dmu-sel', (' '+r.getAttribute('data-row')+' ').indexOf(' '+key+' ') > -1); });
+    var apply = function(){ $$('[data-f]', info).forEach(function(el){ el.textContent = m[el.getAttribute('data-f')]; }); info.classList.remove('dmu-swap'); };
+    clearTimeout(swapT);
+    if(RM) apply(); else { info.classList.add('dmu-swap'); swapT = setTimeout(apply, 180); }
+    var L = latMap.mat; if(L){ L.depth = depthFor(m.A); L.t0 = performance.now(); if(RM){ L.draw(); } else kick(); }
+  }
+  dots.forEach(function(d){
+    var k = d.getAttribute('data-mat');
+    d.addEventListener('click', function(){ select(k); });
+    d.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') select(k); });
+    d.addEventListener('focus', function(){ select(k); });
+  });
+
+  /* ---- counters & bars ---- */
+  var big = $('.dmu-big');
+  onView(big, function(){ $$('[data-count]', big).forEach(function(el, i){ countUp(el, 1500, 300 + i*140); }); }, .4);
+  var bv = $('.dmu-bv');
+  if(RM) bv.classList.add('dmu-on'); else onView(bv, function(){ bv.classList.add('dmu-on'); }, .3);
+
+  /* ---- accordion ---- */
+  var acc = $('.dmu-acc'), accBtn = $('.dmu-acc-btn');
+  accBtn.addEventListener('click', function(){
+    var open = !acc.classList.contains('dmu-open');
+    acc.classList.toggle('dmu-open', open);
+    accBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "DM4K Ultra",
+  "brand": {"@type": "Brand", "name": "캐리마텍"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "category": "산업용 DLP 3D 프린터",
+  "url": "https://carimatec.co.kr/82",
+  "image": "img/dm4k-ultra/dm4k-ultra-front.png",
+  "description": "특수 이형 기술과 레이어별 조건 제어로 탄성 소재의 대형 출력을 지원하는 산업용 DLP 프린터",
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "출력 영역", "value": "384 × 216 × 400 mm"},
+    {"@type": "PropertyValue", "name": "해상도", "value": "4K DLP"},
+    {"@type": "PropertyValue", "name": "픽셀 크기", "value": "100 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께", "value": "100–200 µm"},
+    {"@type": "PropertyValue", "name": "엔진 광원", "value": "385 or 405 nm UV LED"},
+    {"@type": "PropertyValue", "name": "크기", "value": "750 × 547 × 1,700 mm"},
+    {"@type": "PropertyValue", "name": "무게", "value": "175 kg"},
+    {"@type": "PropertyValue", "name": "전기 사양", "value": "AC220V 60Hz 3A"},
+    {"@type": "PropertyValue", "name": "소프트웨어", "value": "CARIMA Slicer V2 · CHITUBOX Pro (옵션)"}
+  ]
+}
+</script>
+
+<script src="site/feedback.js?EF0A6F0" data-ver="1F1AFD5" defer></script>
+</body></html>

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DM400 상세 v2 (검토용)</title>
+<style>html,body{margin:0;background:#000}</style>
+</head><body>
+<!-- =====================================================================
+     DM400 장비 상세 v2 (/DM400) — 아임웹 코드 위젯용 본문
+     2026-12-10 재설계: 상세페이지_재설계_분석.md 4절 "DM400 — 하루 생산량이 주인공"
+     - 헤더·푸터는 아임웹 공용. 모든 클래스는 "dm2-" 접두어, 토큰은 #dm400v2 범위에만 선언.
+     - 적용 전 할 일
+       ① img/… 사진(dm400 2장 + scale 1장)을 아임웹 파일 관리에 올려 주소 교체
+       ② 리플렛: LEAFLET_URL = ../leaflet/CARIMATEC_DM400_Leaflet_KR.pdf
+     - 출력 사례 사진이 없어 사진 칸 대신 "1회 출력 수량" 숫자 카드로 보여 줍니다.
+     - 순서: 1 첫 화면 → 2 생산 라인(대표 구간) → 3 치과·산업 → 4 핵심 기술 3가지 + DLP vs SLA
+             → 5 우리 현장에 맞나요? → 6 산업용 기종 비교 → 7 사양 + 실제 크기 → 8 FAQ → 9 문의
+     ===================================================================== -->
+<div id="dm400v2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap");
+
+#dm400v2{--bg:#000;--bg2:#0B0B0C;--card:#171717;--fg:#fff;--sub:#A3A3A3;--or:#E8141F;--or-dk:#C2050E;--tint:#F7B3B6;--on:#111;--line:rgba(255,255,255,.1);
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --en:"Montserrat","Pretendard",sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#dm400v2 *{box-sizing:border-box;margin:0;padding:0}
+#dm400v2 img{display:block;max-width:100%;height:auto}
+#dm400v2 a{color:inherit;text-decoration:none}
+#dm400v2 ul,#dm400v2 ol{list-style:none}
+#dm400v2 h1,#dm400v2 h2,#dm400v2 h3{font-family:var(--kr);color:inherit}
+#dm400v2 .dm2-wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+#dm400v2 .dm2-sec{padding:130px 0;position:relative;overflow-x:clip}
+#dm400v2 .dm2-alt{background:var(--bg2)}
+#dm400v2 .dm2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--or);text-transform:uppercase;margin-bottom:16px}
+#dm400v2 .dm2-h2{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#dm400v2 .dm2-h2 em{font-style:normal;color:var(--or)}
+#dm400v2 .dm2-desc{font-size:17px;color:var(--sub);margin-top:20px;max-width:680px}
+#dm400v2 .dm2-head{margin-bottom:56px}
+#dm400v2 .dm2-center{text-align:center}
+#dm400v2 .dm2-center .dm2-desc{margin-left:auto;margin-right:auto}
+
+/* 버튼 */
+#dm400v2 .dm2-btns{display:flex;gap:12px;flex-wrap:wrap}
+#dm400v2 .dm2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 30px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+#dm400v2 .dm2-btn:hover{transform:translateY(-2px)}
+#dm400v2 .dm2-btn-or{background:var(--or);color:var(--on)}
+#dm400v2 .dm2-btn-or:hover{background:var(--or-dk);color:#fff}
+#dm400v2 .dm2-btn-line{border:1px solid rgba(255,255,255,.35);color:#fff}
+#dm400v2 .dm2-btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* 상단 고정 띠 */
+#dm400v2 .dm2-bar{position:sticky;top:var(--dm2-top,0px);z-index:50;background:var(--or);color:var(--on);transition:box-shadow .3s}
+#dm400v2 .dm2-bar.is-stuck{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#dm400v2 .dm2-bar-in{max-width:1200px;margin:0 auto;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#dm400v2 .dm2-bar-name{font-family:var(--en);font-weight:800;font-size:18px;letter-spacing:.02em}
+#dm400v2 .dm2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+#dm400v2 .dm2-bar-nav a{opacity:.75}
+#dm400v2 .dm2-bar-nav a:hover{opacity:1}
+#dm400v2 .dm2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:var(--on);color:var(--or)}
+#dm400v2 .dm2-bar-btn:hover{background:var(--or-dk);color:#fff}
+
+/* 1 첫 화면 */
+#dm400v2 .dm2-hero{padding:110px 0 90px;background:radial-gradient(ellipse 65% 60% at 75% 45%,rgba(232,20,31,.24),transparent 65%),linear-gradient(180deg,#151515,#0A0A0A)}
+#dm400v2 .dm2-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+#dm400v2 .dm2-cat{font-family:var(--en);font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--sub);display:flex;align-items:center;gap:12px}
+#dm400v2 .dm2-cat::before{content:"";width:28px;height:2px;background:var(--or)}
+#dm400v2 .dm2-name{font-family:var(--en);font-weight:800;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em;margin-top:22px}
+#dm400v2 .dm2-claim{font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1.35;letter-spacing:-.02em;margin-top:26px}
+#dm400v2 .dm2-claim em{font-style:normal;color:var(--or)}
+#dm400v2 .dm2-sub{font-size:17px;color:var(--sub);margin-top:16px}
+#dm400v2 .dm2-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#dm400v2 .dm2-proof li{padding:22px 18px 20px 0}
+#dm400v2 .dm2-proof li+li{padding-left:22px;border-left:1px solid var(--line)}
+#dm400v2 .dm2-proof b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(24px,2.4vw,34px);line-height:1.1;color:#fff;white-space:nowrap}
+#dm400v2 .dm2-proof b small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--tint)}
+#dm400v2 .dm2-proof span{display:block;font-size:14px;color:var(--sub);margin-top:8px;line-height:1.45}
+#dm400v2 .dm2-hero-img{position:relative}
+#dm400v2 .dm2-hero-img img{margin:0 auto;max-height:640px;width:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+
+/* 카드 공통 */
+#dm400v2 .dm2-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm400v2 .dm2-op{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#dm400v2 .dm2-op-img{aspect-ratio:4/3;overflow:hidden;background:#0d0d0d}
+#dm400v2 .dm2-op-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+#dm400v2 .dm2-op:hover .dm2-op-img img{transform:scale(1.04)}
+#dm400v2 .dm2-op-body{padding:28px 28px 32px}
+#dm400v2 .dm2-op-k{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--or)}
+#dm400v2 .dm2-op h3{font-size:22px;font-weight:700;line-height:1.35;margin-top:10px}
+#dm400v2 .dm2-op p{font-size:15px;color:var(--sub);margin-top:12px}
+
+/* 6 우리 작업에 맞나요? */
+#dm400v2 .dm2-fit{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm400v2 .dm2-fit-col{border-radius:20px;padding:32px 30px;background:var(--card);border:1px solid var(--line)}
+#dm400v2 .dm2-fit-col h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+#dm400v2 .dm2-fit-col h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:14px;font-weight:800}
+#dm400v2 .dm2-fit-ok h3 i{background:var(--or);color:var(--on)}
+#dm400v2 .dm2-fit-chk h3 i{background:#fff;color:var(--on)}
+#dm400v2 .dm2-fit-ask h3 i{border:1px solid rgba(255,255,255,.4);color:#fff}
+#dm400v2 .dm2-fit-ok{border-color:rgba(232,20,31,.5)}
+#dm400v2 .dm2-fit-col ul{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+#dm400v2 .dm2-fit-col li{font-size:15px;color:#d4d4d4;padding-left:16px;position:relative;line-height:1.55}
+#dm400v2 .dm2-fit-col li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--or)}
+#dm400v2 .dm2-fit-col li a{color:var(--tint);text-decoration:underline;text-underline-offset:3px}
+
+/* 7 비교 */
+#dm400v2 .dm2-cmp{width:100%;border-collapse:collapse;font-size:15px}
+#dm400v2 .dm2-cmp th,#dm400v2 .dm2-cmp td{padding:18px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#dm400v2 .dm2-cmp thead th{font-family:var(--en);font-size:18px;font-weight:700;border-bottom:2px solid var(--line)}
+#dm400v2 .dm2-cmp thead th.is-me{color:var(--or)}
+#dm400v2 .dm2-cmp tbody th{color:var(--sub);font-weight:500;width:22%}
+#dm400v2 .dm2-cmp td.is-me{color:#fff;font-weight:600;background:rgba(232,20,31,.06)}
+#dm400v2 .dm2-cmp td{color:#bdbdbd}
+#dm400v2 .dm2-cmp-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap}
+#dm400v2 .dm2-cmp-foot p{font-size:15px;color:var(--sub)}
+#dm400v2 .dm2-scroll{overflow-x:auto}
+
+/* 8 사양 */
+#dm400v2 .dm2-spec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+#dm400v2 .dm2-spec dl{display:grid;grid-template-columns:38% 62%;border-top:1px solid var(--line)}
+#dm400v2 .dm2-spec dt,#dm400v2 .dm2-spec dd{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+#dm400v2 .dm2-spec dt{color:var(--sub)}
+#dm400v2 .dm2-spec dd{color:#fff;font-weight:600}
+#dm400v2 .dm2-scale{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#dm400v2 .dm2-scale p{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
+#dm400v2 .dm2-spec-img{margin-top:24px}
+#dm400v2 .dm2-spec-img img{max-height:280px;width:auto;margin:0 auto}
+
+/* 9 자주 묻는 질문 */
+#dm400v2 .dm2-faq{max-width:900px;margin:0 auto;border-top:1px solid var(--line)}
+#dm400v2 .dm2-faq details{border-bottom:1px solid var(--line)}
+#dm400v2 .dm2-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:18px;font-weight:600}
+#dm400v2 .dm2-faq summary::-webkit-details-marker{display:none}
+#dm400v2 .dm2-faq summary::after{content:"+";font-family:var(--en);font-size:26px;font-weight:500;color:var(--or);transition:transform .25s}
+#dm400v2 .dm2-faq details[open] summary::after{transform:rotate(45deg)}
+#dm400v2 .dm2-faq details p{padding:0 4px 26px;font-size:16px;color:var(--sub);max-width:780px}
+
+/* 10 문의 */
+#dm400v2 .dm2-cta{padding:140px 0;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(232,20,31,.28),transparent 70%),#0A0A0A}
+#dm400v2 .dm2-cta .dm2-btns{justify-content:center;margin-top:40px}
+
+/* 나타나기 */
+#dm400v2 .dm2-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#dm400v2 .dm2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#dm400v2 .dm2-rv{opacity:1;transform:none;transition:none}}
+
+/* 반응형 */
+@media (max-width:1024px){
+  #dm400v2 .dm2-hero-grid,#dm400v2 .dm2-spec,#dm400v2 .dm2-panel{grid-template-columns:1fr;gap:40px}
+  #dm400v2 .dm2-hero-img{order:-1}
+  #dm400v2 .dm2-hero-img img{max-height:420px}
+  #dm400v2 .dm2-ops,#dm400v2 .dm2-fit,#dm400v2 .dm2-techs{grid-template-columns:1fr}
+  #dm400v2 .dm2-bar-nav{display:none}
+}
+@media (max-width:768px){
+  #dm400v2{font-size:16px}
+  #dm400v2 .dm2-wrap,#dm400v2 .dm2-bar-in{padding:0 20px}
+  #dm400v2 .dm2-sec{padding:88px 0}
+  #dm400v2 .dm2-hero{padding:56px 0 64px}
+  #dm400v2 .dm2-h2{font-size:30px}
+  #dm400v2 .dm2-head{margin-bottom:36px}
+  #dm400v2 .dm2-proof{grid-template-columns:1fr}
+  #dm400v2 .dm2-proof li,#dm400v2 .dm2-proof li+li{padding:16px 0;border-left:0}
+  #dm400v2 .dm2-proof li+li{border-top:1px solid var(--line)}
+  #dm400v2 .dm2-counts{grid-template-columns:1fr 1fr}
+  #dm400v2 .dm2-tl-sum{grid-template-columns:1fr}
+  #dm400v2 .dm2-race-row{grid-template-columns:90px 1fr 64px;font-size:13px}
+  #dm400v2 .dm2-btn{height:50px;padding:0 24px;font-size:15px}
+  #dm400v2 .dm2-cmp{font-size:14px;min-width:520px}
+  #dm400v2 .dm2-cmp th,#dm400v2 .dm2-cmp td{padding:14px 12px}
+  #dm400v2 .dm2-faq summary{font-size:16px;padding:20px 2px}
+  #dm400v2 .dm2-cta{padding:96px 0}
+}
+
+/* DM400 전용 */
+#dm400v2 .dm2-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#dm400v2 .dm2-badges span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 14px;border-radius:999px;border:1px solid #2e2e32;font-size:13px;font-weight:500;color:#d2d2d7;background:rgba(255,255,255,.03)}
+#dm400v2 .dm2-badges span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+#dm400v2 .dm2-note{font-size:13px;color:#777;margin-top:18px}
+/* 생산 라인 */
+#dm400v2 .dm2-line-img{border-radius:20px;overflow:hidden;background:#0d0d0d;border:1px solid var(--line);margin-bottom:40px}
+#dm400v2 .dm2-line-img img{width:100%;max-height:520px;object-fit:contain;margin:0 auto}
+#dm400v2 .dm2-tl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 32px 28px}
+#dm400v2 .dm2-tl-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px}
+#dm400v2 .dm2-tl-bar i{flex:var(--m) 1 0;min-width:14px;background:rgba(232,20,31,.35);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+#dm400v2 .dm2-tl-bar i.is-print{background:var(--or)}
+#dm400v2 .dm2-tl.is-in .dm2-tl-bar i{transform:none}
+#dm400v2 .dm2-tl.is-in .dm2-tl-bar i:nth-child(2){transition-delay:.15s}
+#dm400v2 .dm2-tl.is-in .dm2-tl-bar i:nth-child(3){transition-delay:.25s}
+#dm400v2 .dm2-tl.is-in .dm2-tl-bar i:nth-child(4){transition-delay:.35s}
+#dm400v2 .dm2-tl.is-in .dm2-tl-bar i:nth-child(5){transition-delay:.45s}
+#dm400v2 .dm2-tl.is-in .dm2-tl-bar i:nth-child(6){transition-delay:.55s}
+#dm400v2 .dm2-tl-steps{display:grid;grid-template-columns:2.2fr repeat(5,1fr);gap:10px;margin-top:22px}
+#dm400v2 .dm2-tl-steps li{border-left:2px solid rgba(232,20,31,.4);padding-left:12px}
+#dm400v2 .dm2-tl-steps li.is-print{border-color:var(--or)}
+#dm400v2 .dm2-tl-steps b{display:block;font-family:var(--en);font-size:26px;font-weight:700;line-height:1.1;color:#fff}
+#dm400v2 .dm2-tl-steps b small{font-size:.5em;margin-left:2px;color:var(--sub)}
+#dm400v2 .dm2-tl-steps span{display:block;font-size:14px;color:#d4d4d4;margin-top:4px}
+#dm400v2 .dm2-tl-steps em{display:inline-block;font-style:normal;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--or);margin-top:6px}
+#dm400v2 .dm2-tl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+#dm400v2 .dm2-tl-sum b{display:block;font-family:var(--en);font-size:36px;font-weight:700;color:var(--or);line-height:1.1}
+#dm400v2 .dm2-tl-sum b small{font-size:.45em;margin-left:3px;color:var(--tint)}
+#dm400v2 .dm2-tl-sum span{display:block;font-size:14px;color:var(--sub);margin-top:6px;line-height:1.45}
+/* 치과·산업 */
+#dm400v2 .dm2-seg{display:flex;justify-content:center;gap:6px;margin:0 auto 40px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%}
+#dm400v2 .dm2-seg button{font:inherit;font-size:15px;font-weight:600;height:44px;padding:0 24px;border-radius:999px;border:0;background:transparent;color:var(--sub);cursor:pointer;transition:background .25s,color .25s}
+#dm400v2 .dm2-seg button[aria-selected="true"]{background:var(--or);color:#fff}
+#dm400v2 .dm2-panel{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+#dm400v2 .dm2-panel[hidden]{display:none}
+#dm400v2 .dm2-panel h3{font-size:26px;font-weight:700}
+#dm400v2 .dm2-panel-txt>p{font-size:16px;color:var(--sub);margin-top:14px}
+#dm400v2 .dm2-ticks{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+#dm400v2 .dm2-ticks li{font-size:15px;color:#d4d4d4;padding-left:26px;position:relative}
+#dm400v2 .dm2-ticks li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:700}
+#dm400v2 .dm2-counts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#dm400v2 .dm2-counts li{padding:26px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+#dm400v2 .dm2-counts li:first-child{border-color:rgba(232,20,31,.5)}
+#dm400v2 .dm2-counts b{display:block;font-family:var(--en);font-size:42px;font-weight:700;line-height:1;color:#fff}
+#dm400v2 .dm2-counts b small{font-size:.4em;margin-left:3px;color:var(--tint);font-family:var(--kr)}
+#dm400v2 .dm2-counts span{display:block;font-size:14px;color:var(--sub);margin-top:10px}
+/* 기술 */
+#dm400v2 .dm2-techs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#dm400v2 .dm2-tech{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#dm400v2 .dm2-tech-fig{background:#0d0d0d;border-radius:14px;padding:14px;margin-bottom:22px}
+#dm400v2 .dm2-tech-fig svg{display:block;width:100%;height:auto}
+#dm400v2 .dm2-tech h3{font-size:21px;font-weight:700;margin-top:8px;line-height:1.35}
+#dm400v2 .dm2-tech p:not(.dm2-op-k){font-size:15px;color:var(--sub);margin-top:12px}
+#dm400v2 .dm2-race{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+#dm400v2 .dm2-race-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+#dm400v2 .dm2-race-head h3{font-size:21px;font-weight:700}
+#dm400v2 .dm2-race-head p{font-size:13px;color:#777}
+#dm400v2 .dm2-race-row{display:grid;grid-template-columns:130px 1fr 80px;gap:16px;align-items:center;margin-top:12px;font-size:15px}
+#dm400v2 .dm2-race-row span{color:var(--sub)}
+#dm400v2 .dm2-race-row b{font-family:var(--en);color:#fff;text-align:right}
+#dm400v2 .dm2-race-track{height:16px;border-radius:999px;background:#222;overflow:hidden}
+#dm400v2 .dm2-race-track i{display:block;height:100%;width:var(--w);background:#555;border-radius:999px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+#dm400v2 .dm2-race-track i.is-me{background:var(--or);transition-duration:.6s}
+#dm400v2 .dm2-race.is-in .dm2-race-track i{transform:none}
+/* 함께 쓰는 것 */
+#dm400v2 .dm2-with{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+#dm400v2 .dm2-with a{display:block;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .25s}
+#dm400v2 .dm2-with a:hover{border-color:var(--or)}
+#dm400v2 .dm2-with span{display:block;font-size:12px;color:var(--sub)}
+#dm400v2 .dm2-with b{display:block;font-size:15px;margin-top:4px}
+#dm400v2 .dm2-spec dd small{font-size:12px;color:var(--sub);font-weight:500}
+#dm400v2 .dm2-cmp-foot{justify-content:flex-end}
+@media (max-width:1024px){#dm400v2 .dm2-tl-steps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:768px){#dm400v2 .dm2-tl{padding:24px 20px}#dm400v2 .dm2-with{grid-template-columns:1fr}#dm400v2 .dm2-seg button{padding:0 16px;font-size:14px}#dm400v2 .dm2-counts b{font-size:34px}#dm400v2 .dm2-race{padding:24px 20px}}
+@media (prefers-reduced-motion:reduce){#dm400v2 .dm2-tl-bar i,#dm400v2 .dm2-race-track i{transform:none;transition:none}}
+/* 생산 라인: 장비별 작업 */
+#dm400v2 .dm2-line-img{background:#fff;margin-bottom:16px}
+#dm400v2 .dm2-stage{position:relative;max-width:900px;margin:0 auto}
+#dm400v2 .dm2-stage img{display:block;width:100%;height:auto;max-height:none}
+#dm400v2 .dm2-zone{position:absolute;top:2%;bottom:2%;padding:0;border:2px solid transparent;border-radius:14px;background:transparent;cursor:pointer;transition:background .35s,border-color .35s,box-shadow .35s}
+#dm400v2 .dm2-zone:not(.is-on){background:rgba(255,255,255,.38)}
+#dm400v2 .dm2-zone.is-on{border-color:var(--or);background:rgba(232,20,31,.06);box-shadow:0 0 0 5px rgba(232,20,31,.12)}
+#dm400v2 .dm2-zone span{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 12px 6px 6px;border-radius:999px;background:#111;color:#fff;font-size:13px;font-weight:700;transition:background .35s}
+#dm400v2 .dm2-zone i,#dm400v2 .dm2-zlist i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);font-family:var(--en);font-style:normal;font-size:12px;font-weight:700}
+#dm400v2 .dm2-zone.is-on span{background:var(--or)}
+#dm400v2 .dm2-zlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:40px}
+#dm400v2 .dm2-zlist button{display:block;width:100%;height:100%;text-align:left;font:inherit;color:var(--fg);padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .3s,background .3s}
+#dm400v2 .dm2-zlist button.is-on{border-color:var(--or);background:rgba(232,20,31,.08)}
+#dm400v2 .dm2-zlist small{display:block;font-size:13px;color:var(--sub)}
+#dm400v2 .dm2-zlist b{display:flex;align-items:center;gap:8px;font-size:19px;margin-top:8px}
+#dm400v2 .dm2-zlist button.is-on i{background:var(--or)}
+#dm400v2 .dm2-zlist p{font-size:14px;line-height:1.6;color:#d4d4d4;margin-top:8px}
+#dm400v2 .dm2-zlist em{display:inline-block;font-style:normal;font-family:var(--en);font-size:13px;font-weight:700;color:var(--or);margin-top:10px}
+#dm400v2 .dm2-tl-steps li.is-on b{color:var(--or)}
+@media (max-width:768px){#dm400v2 .dm2-zlist{grid-template-columns:1fr}#dm400v2 .dm2-zone span{font-size:11px;padding:4px 8px 4px 4px;bottom:6px}#dm400v2 .dm2-zone i{width:18px;height:18px;font-size:10px}#dm400v2 .dm2-zone{border-radius:8px}}
+#dm400v2 .dm2-zph{display:flex;gap:12px;margin-top:16px}
+#dm400v2 .dm2-zph>span{flex:1;min-width:0;text-align:center}
+#dm400v2 .dm2-zph img{display:block;width:100%;max-width:150px;aspect-ratio:1;margin:0 auto;border-radius:50%;object-fit:cover;opacity:.55;transition:opacity .35s,transform .35s}
+#dm400v2 .dm2-zlist button.is-on .dm2-zph img,#dm400v2 .dm2-zlist button:hover .dm2-zph img{opacity:1}
+#dm400v2 .dm2-zlist button.is-on .dm2-zph img{transform:scale(1.04)}
+#dm400v2 .dm2-zph small{display:block;margin-top:8px;font-size:13px;font-weight:600;color:#d4d4d4}
+@media (max-width:768px){#dm400v2 .dm2-zph img{max-width:120px}#dm400v2 .dm2-zph img{opacity:1}}
+#dm400v2 .dm2-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
+#dm400v2 .dm2-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
+#dm400v2 .dm2-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
+#dm400v2 .dm2-bar-home svg{flex:none}
+@media (max-width:768px){#dm400v2 .dm2-bar-lead{gap:10px}#dm400v2 .dm2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
+
+/* ===== 실제 크기 비교 (사람·장비 + 출력 영역·A4) — 공통 부품 szc ===== */
+.szc{margin-top:56px!important;--szc-fg:#fff;--szc-sub:#A3A3A3;--szc-line:rgba(255,255,255,.14);--szc-card:rgba(255,255,255,.04);margin-top:56px;color:var(--szc-fg)}
+.szc.is-light{--szc-fg:#111;--szc-sub:#5F6B66;--szc-line:#DDE2E0;--szc-card:#F7F8F8}
+.szc-h{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 18px!important}
+.szc-row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.szc-card{border-radius:20px;background:var(--szc-card);border:1px solid var(--szc-line);padding:26px 28px 24px!important;display:flex;flex-direction:column;gap:14px;min-width:0}
+.szc-k{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--szc-sub);margin:0}
+.szc-card svg{display:block;width:100%;height:auto}
+.szc-grid line{stroke:var(--szc-line);stroke-width:4}
+.szc-grid text{fill:var(--szc-sub);font-weight:600;font-size:54px}
+.szc-ground{stroke:var(--szc-sub);stroke-width:6}
+.szc-person{fill:none;stroke:var(--szc-sub);stroke-width:1.4;stroke-linejoin:round;opacity:.9}
+.szc-door{fill:none;stroke:var(--szc-sub);stroke-width:8;stroke-dasharray:28 20;opacity:.8}
+.szc-desk{fill:var(--szc-sub);opacity:.35}
+.szc-lbl{fill:var(--szc-sub);font-weight:600;font-size:58px;text-anchor:middle}
+.szc-dim{stroke:var(--szc-acc);stroke-width:8}
+.szc-dimt{fill:var(--szc-acc);font-weight:800;font-size:70px}
+.szc-eq{transition:opacity .35s}
+.szc-eq.is-out{opacity:0}
+.szc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.szc-chips button{font:inherit;font-size:12.5px;font-weight:700;height:32px;padding:0 12px!important;border-radius:999px;border:1px solid var(--szc-line);background:transparent;color:var(--szc-sub);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.szc-chips button:hover{color:var(--szc-fg)}
+.szc-chips button[aria-pressed="true"]{background:var(--szc-acc);border-color:var(--szc-acc);color:#fff}
+.szc-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.szc-dl dt{color:var(--szc-sub)}
+.szc-dl dd{margin:0;font-weight:600}
+.szc-door-ok{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:13.5px;line-height:1.6}
+.szc-door-ok b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--szc-acc);color:#fff;font-size:12px;margin-top:1px}
+.szc-door-ok.is-warn b{background:#b07a12}
+.szc-a4 rect.a4,.szc-a4 circle.a4{fill:none;stroke:var(--szc-sub);stroke-dasharray:6 5}
+.szc-a4 .bv{fill:var(--szc-acc);fill-opacity:.2;stroke:var(--szc-acc)}
+.szc-a4 text{font-weight:700}
+.szc-a4 .t-a4{fill:var(--szc-sub)}
+.szc-a4 .t-bv{fill:var(--szc-acc)}
+.szc-sum{margin:0;font-size:15px;font-weight:700;line-height:1.5}
+.szc-sum span{display:block;font-size:13px;font-weight:500;color:var(--szc-sub);margin-top:2px}
+.szc-note{font-size:12px;color:var(--szc-sub);line-height:1.6;margin:14px 4px 0!important}
+@media (max-width:900px){.szc-row{grid-template-columns:1fr}.szc{margin-top:40px}.szc-card{padding:20px 18px!important}}
+/* 반응형 보정: 위 @media 규칙이 뒤의 기본 규칙에 덮이지 않도록 마지막에 다시 선언 */
+@media (max-width:1024px){
+  #dm400v2 .dm2-panel{grid-template-columns:1fr;gap:40px}
+  #dm400v2 .dm2-techs{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  #dm400v2 .dm2-tl-sum{grid-template-columns:1fr}
+  #dm400v2 .dm2-race-row{grid-template-columns:90px 1fr 64px;font-size:13px}
+}
+</style>
+
+<!-- 상단 고정 띠 -->
+<div class="dm2-bar">
+  <div class="dm2-bar-in">
+    <span class="dm2-bar-lead"><a class="dm2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="dm2-bar-name">DM400</span></span>
+    <nav class="dm2-bar-nav" aria-label="DM400 페이지 안 이동">
+      <a href="#dm2-line">생산 라인</a><a href="#dm2-use">치과·산업</a><a href="#dm2-tech">기술</a><a href="#dm2-fit">적합성</a><a href="#dm2-cmp">비교</a><a href="#dm2-spec">사양</a><a href="#dm2-faq">FAQ</a>
+    </nav>
+    <a class="dm2-bar-btn" href="/Contact_Us">문의하기</a>
+  </div>
+</div>
+
+<!-- 1 첫 화면 -->
+<section class="dm2-hero" aria-labelledby="dm2-title">
+  <div class="dm2-wrap dm2-hero-grid">
+    <div>
+      <p class="dm2-cat dm2-rv">INDUSTRIAL · DUAL 4K DLP</p>
+      <h1 class="dm2-name dm2-rv" id="dm2-title">DM400</h1>
+      <p class="dm2-claim dm2-rv">하루 600개 이상,<br><em>출력부터 수집까지 자동으로.</em></p>
+      <p class="dm2-sub dm2-rv">고점도·고중량 조형물을 안정적으로 제작하는 대면적 하향식 DLP 프린터</p>
+      <p class="dm2-badges dm2-rv"><span>조달청 혁신제품</span><span>산업통상자원부 장관상</span></p>
+      <ul class="dm2-proof dm2-rv">
+        <li><b>600<small>개+/일</small></b><span>투명 교정장치 몰드 생산량</span></li>
+        <li><b>50<small>개</small></b><span>1회 출력 치아 모델 수량</span></li>
+        <li><b>420×380<small>×400mm</small></b><span>출력 영역</span></li>
+      </ul>
+      <div class="dm2-btns dm2-rv">
+        <a class="dm2-btn dm2-btn-or" href="/Contact_Us">문의하기</a>
+        <a class="dm2-btn dm2-btn-line" href="#dm2-spec">사양 보기</a>
+      </div>
+    </div>
+    <div class="dm2-hero-img dm2-rv">
+      <img src="../img/dm400/dm400-front.png" alt="캐리마텍 DM400 대면적 하향식 DLP 3D 프린터 정면, 뚜껑이 열린 모습" width="900" height="1000">
+    </div>
+  </div>
+</section>
+
+<!-- 2 생산 라인 (대표 구간) -->
+<section class="dm2-sec" id="dm2-line" aria-labelledby="dm2-line-title">
+  <div class="dm2-wrap">
+    <div class="dm2-head">
+      <p class="dm2-label dm2-rv">Production line</p>
+      <h2 class="dm2-h2 dm2-rv" id="dm2-line-title">출력부터 수집까지,<br><em>24시간 연속 생산</em></h2>
+      <p class="dm2-desc dm2-rv">자동 후처리 장치(옵션)와 연결하면 제거·세척·경화·건조·수집을 사람 손 없이 이어 갑니다. 사진의 장비를 누르면 어디서 어떤 작업을 하는지 볼 수 있습니다.</p>
+    </div>
+    <div class="dm2-line-img dm2-rv"><div class="dm2-stage">
+        <img src="../img/dm400/dm400-automation.png" alt="왼쪽부터 DM400 프린터, 자동 후처리 장치, 건조·수집 장치가 연결된 자동화 라인" loading="lazy">
+        <button type="button" class="dm2-zone" data-z="0" style="left:0;width:47.5%" aria-pressed="false" aria-label="1단계 출력 · 제거 보기"><span><i>1</i>출력 · 제거</span></button>
+        <button type="button" class="dm2-zone" data-z="1" style="left:47.5%;width:21.5%" aria-pressed="false" aria-label="2단계 세척 · 경화 보기"><span><i>2</i>세척 · 경화</span></button>
+        <button type="button" class="dm2-zone" data-z="2" style="left:69%;width:30%" aria-pressed="false" aria-label="3단계 건조 · 수집 보기"><span><i>3</i>건조 · 수집</span></button>
+    </div></div>
+    <ol class="dm2-zlist dm2-rv" aria-label="장비별 작업">
+      <li><button type="button" data-z="0" aria-pressed="false"><small>왼쪽 장비 · DM400 프린터</small><b><i>1</i>출력 → 제거</b><span class="dm2-zph"><span><img src="../img/dm400/line-print.webp" alt="출력 단계 사진" width="360" height="360" loading="lazy"><small>출력</small></span><span><img src="../img/dm400/line-remove.webp" alt="제거 단계 사진" width="360" height="360" loading="lazy"><small>제거</small></span></span><p>치아 모델 50개를 한 번에 출력하고, 다 된 출력물을 조형판에서 떼어 냅니다.</p><em>100분 + 5분</em></button></li>
+      <li><button type="button" data-z="1" aria-pressed="false"><small>가운데 장비 · 자동 후처리</small><b><i>2</i>세척 → 수중 경화</b><span class="dm2-zph"><span><img src="../img/dm400/line-wash.webp" alt="세척 단계 사진" width="360" height="360" loading="lazy"><small>세척</small></span><span><img src="../img/dm400/line-cure.webp" alt="수중 경화 단계 사진" width="360" height="360" loading="lazy"><small>수중 경화</small></span></span><p>남은 레진을 씻어 내고, 물속에서 UV로 단단하게 굳힙니다.</p><em>10분 + 15분</em></button></li>
+      <li><button type="button" data-z="2" aria-pressed="false"><small>오른쪽 장비 · 건조 · 수집</small><b><i>3</i>건조 → 수집</b><span class="dm2-zph"><span><img src="../img/dm400/line-dry.webp" alt="건조 단계 사진" width="360" height="360" loading="lazy"><small>건조</small></span><span><img src="../img/dm400/line-collect.webp" alt="수집 단계 사진" width="360" height="360" loading="lazy"><small>수집</small></span></span><p>물기를 말린 출력물을 수집함에 차례로 모아 둡니다.</p><em>5분 + 1분</em></button></li>
+    </ol>
+    <div class="dm2-tl dm2-rv" role="list" aria-label="1회 생산 흐름, 단위 분">
+      <div class="dm2-tl-bar" aria-hidden="true">
+        <i style="--m:100" class="is-print"></i><i style="--m:5"></i><i style="--m:10"></i><i style="--m:15"></i><i style="--m:5"></i><i style="--m:1"></i>
+      </div>
+      <ol class="dm2-tl-steps">
+        <li role="listitem" style="--m:100" class="is-print" data-z="0"><b>100<small>분</small></b><span>출력</span><em>DM400</em></li>
+        <li role="listitem" style="--m:5" data-z="0"><b>5</b><span>제거</span></li>
+        <li role="listitem" style="--m:10" data-z="1"><b>10</b><span>세척</span></li>
+        <li role="listitem" style="--m:15" data-z="1"><b>15</b><span>수중 경화</span></li>
+        <li role="listitem" style="--m:5" data-z="2"><b>5</b><span>건조</span></li>
+        <li role="listitem" style="--m:1" data-z="2"><b>1</b><span>수집</span></li>
+      </ol>
+      <div class="dm2-tl-sum">
+        <div><b>136<small>분</small></b><span>1회 전체 흐름</span></div>
+        <div><b>50<small>개</small></b><span>1회 치아 모델</span></div>
+        <div><b>0<small>회</small></b><span>중간에 사람이 옮기는 횟수<br>(자동 후처리 장치 연결 시)</span></div>
+      </div>
+    </div>
+    <p class="dm2-note dm2-rv">단위: 분 · 치과 전용 구성(H200), 치아 모델 50개 기준. 자동 후처리 장치는 옵션입니다.</p>
+  </div>
+</section>
+
+<!-- 3 치과·산업 -->
+<section class="dm2-sec dm2-alt" id="dm2-use" aria-labelledby="dm2-use-title">
+  <div class="dm2-wrap">
+    <div class="dm2-head dm2-center">
+      <p class="dm2-label dm2-rv">Two lines</p>
+      <h2 class="dm2-h2 dm2-rv" id="dm2-use-title">치과 몰드도, <em>큰 산업 부품도</em></h2>
+      <p class="dm2-desc dm2-rv">같은 DM400을 두 가지 구성으로 씁니다. 하시는 일을 골라 보세요.</p>
+    </div>
+    <div class="dm2-seg dm2-rv" role="tablist" aria-label="용도 선택">
+      <button type="button" role="tab" id="dm2-t-dental" aria-controls="dm2-p-dental" aria-selected="true">치과 · 투명교정</button>
+      <button type="button" role="tab" id="dm2-t-ind" aria-controls="dm2-p-ind" aria-selected="false" tabindex="-1">산업 부품</button>
+    </div>
+    <div class="dm2-panel" id="dm2-p-dental" role="tabpanel" aria-labelledby="dm2-t-dental">
+      <div class="dm2-panel-txt">
+        <h3>치과 전용 구성 · H200</h3>
+        <p>높이 200 mm 치과 전용 구성으로 투명 교정장치 몰드를 한 번에 50개씩 만듭니다. 자동 후처리 장치를 붙이면 출력 이후 공정까지 한 줄로 이어집니다.</p>
+        <ul class="dm2-ticks"><li>하루 600개 이상 투명 교정장치 몰드</li><li>1회 치아 모델 50개</li><li>제거 · 세척 · 수중 경화 · 건조 · 수집 자동화 (옵션)</li></ul>
+      </div>
+      <ul class="dm2-counts">
+        <li><b>50<small>개</small></b><span>치아 모델 · 1회 출력</span></li>
+        <li><b>50<small>개</small></b><span>투명 교정 몰드 · 1회 (H200)</span></li>
+        <li><b>600<small>개+</small></b><span>투명 교정 몰드 · 하루</span></li>
+      </ul>
+    </div>
+    <div class="dm2-panel" id="dm2-p-ind" role="tabpanel" aria-labelledby="dm2-t-ind" hidden>
+      <div class="dm2-panel-txt">
+        <h3>산업 구성 · 420 × 380 × 400 mm</h3>
+        <p>위에서 아래로 빛을 쏘는 하향식 구조라 크고 무거운 조형물도 안정적으로 출력합니다. Rubber-Like, 실리콘처럼 점도가 높은 소재와 고강도·내열 소재를 씁니다.</p>
+        <ul class="dm2-ticks"><li>크고 무거운 부품을 한 번에</li><li>작은 부품은 한 판에 수십~수백 개</li><li>고점도 · 고기능성 소재</li></ul>
+      </div>
+      <ul class="dm2-counts">
+        <li><b>420<small>개</small></b><span>도어 홀더 · 1.5시간</span></li>
+        <li><b>86<small>개</small></b><span>안경 · 1회 출력</span></li>
+        <li><b>11<small>개</small></b><span>드론 프레임 · 1회 출력</span></li>
+        <li><b>5<small>개</small></b><span>비행기 팔걸이 · 1회 출력</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 핵심 기술 3가지 + DLP vs SLA -->
+<section class="dm2-sec" id="dm2-tech" aria-labelledby="dm2-tech-title">
+  <div class="dm2-wrap">
+    <div class="dm2-head">
+      <p class="dm2-label dm2-rv">Key technology</p>
+      <h2 class="dm2-h2 dm2-rv" id="dm2-tech-title">넓은 면을, <em>고르게, 한 번에</em></h2>
+    </div>
+    <div class="dm2-techs">
+      <article class="dm2-tech dm2-rv">
+        <div class="dm2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="20" y="30" width="100" height="70" rx="6" fill="rgba(232,20,31,.22)" stroke="#E8141F" stroke-width="2"/><rect x="122" y="30" width="100" height="70" rx="6" fill="rgba(232,20,31,.22)" stroke="#E8141F" stroke-width="2"/><path d="M121 24 V106" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><text x="70" y="22" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">ENGINE A</text><text x="172" y="22" fill="#bbb" font-size="12" font-family="Montserrat" text-anchor="middle">ENGINE B</text></svg></div>
+        <p class="dm2-op-k">S-BAT</p>
+        <h3>다중 엔진 정렬</h3>
+        <p>여러 DLP 엔진이 맡은 영역의 경계를 정밀하게 맞붙여 이음매 없는 대면적 조사면을 만들고, 안쪽과 바깥쪽 모두 고른 광량을 유지합니다.</p>
+      </article>
+      <article class="dm2-tech dm2-rv">
+        <div class="dm2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><rect x="30" y="20" width="180" height="90" rx="6" fill="none" stroke="#555" stroke-width="2"/><rect x="30" y="20" width="90" height="90" fill="rgba(232,20,31,.18)"/><rect x="120" y="20" width="90" height="90" fill="rgba(232,20,31,.3)"/><text x="75" y="70" fill="#fff" font-size="20" font-weight="700" font-family="Montserrat" text-anchor="middle">4K</text><text x="165" y="70" fill="#fff" font-size="20" font-weight="700" font-family="Montserrat" text-anchor="middle">4K</text></svg></div>
+        <p class="dm2-op-k">DUAL 4K DLP</p>
+        <h3>420 × 380 mm를 100 µm로</h3>
+        <p>4K 엔진 두 개로 420 × 380 × 400 mm 영역을 100 µm 픽셀로 출력합니다.</p>
+      </article>
+      <article class="dm2-tech dm2-rv">
+        <div class="dm2-tech-fig" aria-hidden="true"><svg viewBox="0 0 240 120"><path d="M120 8 V40" stroke="#E8141F" stroke-width="3"/><path d="M110 30 L120 44 L130 30" fill="none" stroke="#E8141F" stroke-width="3"/><rect x="50" y="52" width="140" height="44" rx="4" fill="rgba(232,20,31,.2)" stroke="#E8141F" stroke-width="2"/><rect x="30" y="96" width="180" height="12" rx="3" fill="#444"/><text x="120" y="80" fill="#fff" font-size="12" font-family="Montserrat" text-anchor="middle">TOP-DOWN</text></svg></div>
+        <p class="dm2-op-k">TOP-DOWN</p>
+        <h3>하향식 구조 · 고점도 소재</h3>
+        <p>위에서 아래로 빛을 쏘아 크고 무거운 조형물도 안정적입니다. Rubber-Like, 실리콘 같은 고점도 소재와 고강도·내열 소재를 씁니다.</p>
+      </article>
+    </div>
+    <div class="dm2-race dm2-rv" aria-labelledby="dm2-race-title">
+      <div class="dm2-race-head">
+        <h3 id="dm2-race-title">면 전체를 한 번에 굳히는 DLP</h3>
+        <p>도어 홀더 420개 출력 기준 (DM400)</p>
+      </div>
+      <div class="dm2-race-row"><span>DLP · DM400</span><div class="dm2-race-track"><i class="is-me" style="--w:18.75%"></i></div><b>1.5시간</b></div>
+      <div class="dm2-race-row"><span>SLA (점 조형)</span><div class="dm2-race-track"><i style="--w:100%"></i></div><b>8시간</b></div>
+      <p class="dm2-note">면 전체를 한 번에 조형하는 DLP는 점(Spot) 조형 방식인 SLA보다 최소 2~5배 빠릅니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 우리 작업에 맞나요? -->
+<section class="dm2-sec dm2-alt" id="dm2-fit" aria-labelledby="dm2-fit-title">
+  <div class="dm2-wrap">
+    <div class="dm2-head dm2-center">
+      <p class="dm2-label dm2-rv">Is it for you?</p>
+      <h2 class="dm2-h2 dm2-rv" id="dm2-fit-title">우리 현장에 맞는 <em>DM400</em>인가요?</h2>
+    </div>
+    <div class="dm2-fit">
+      <div class="dm2-fit-col dm2-fit-ok dm2-rv">
+        <h3><i>✓</i>이런 현장에 맞습니다</h3>
+        <ul>
+          <li>투명 교정장치 몰드·치아 모델을 매일 대량으로 만드는 기공소</li>
+          <li>크고 무거운 부품을 나누지 않고 한 번에 출력해야 하는 작업</li>
+          <li>Rubber-Like, 실리콘 같은 고점도 소재를 써야 하는 작업</li>
+          <li>후처리까지 묶어 사람 손을 줄이려는 생산 라인</li>
+        </ul>
+      </div>
+      <div class="dm2-fit-col dm2-fit-chk dm2-rv">
+        <h3><i>!</i>먼저 확인하세요</h3>
+        <ul>
+          <li>장비 크기 1,010 × 1,134 × 1,930 mm, 무게 1,000 kg입니다. 설치 공간과 바닥 하중을 확인해 주세요.</li>
+          <li>전기는 AC100-240V 50-60Hz 20A입니다.</li>
+          <li>자동 후처리 장치는 옵션입니다. 치과 전용 구성은 높이 200 mm(H200)입니다.</li>
+          <li>작은 정밀 부품 위주라면 <a href="/DM4K">DM4K</a>나 <a href="/IML-16K">IML-16K</a>도 보세요.</li>
+        </ul>
+      </div>
+      <div class="dm2-fit-col dm2-fit-ask dm2-rv">
+        <h3><i>?</i>상담 때 알려 주시면 빨라요</h3>
+        <ul>
+          <li>하루 목표 생산량</li>
+          <li>만들려는 출력물의 종류와 크기</li>
+          <li>쓰려는 소재</li>
+          <li>후처리 자동화가 필요한지, 설치할 공간</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 산업용 기종 비교 -->
+<section class="dm2-sec" id="dm2-cmp" aria-labelledby="dm2-cmp-title">
+  <div class="dm2-wrap">
+    <div class="dm2-head">
+      <p class="dm2-label dm2-rv">Compare</p>
+      <h2 class="dm2-h2 dm2-rv" id="dm2-cmp-title">산업용 기종,<br><em>무엇이 맞을까요?</em></h2>
+      <p class="dm2-desc dm2-rv">생산량과 출력물 크기가 기준입니다.</p>
+    </div>
+    <div class="dm2-scroll dm2-rv">
+      <table class="dm2-cmp">
+        <thead><tr><th scope="col">항목</th><th scope="col" class="is-me">DM400</th><th scope="col">X1</th><th scope="col">DM4K</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">출력 영역</th><td class="is-me">420 × 380 × 400 mm</td><td>330 × 300 × 500 mm</td><td>250 × 140 × 350 mm</td></tr>
+          <tr><th scope="row">방식</th><td class="is-me">Dual 4K DLP · 하향식</td><td>DLP · C-CAT 연속 적층(옵션)</td><td>4K DLP</td></tr>
+          <tr><th scope="row">레이어 두께</th><td class="is-me">30 – 150 µm</td><td>일반 30 – 150 µm · C-CAT 10 – 250 µm</td><td>30 – 150 µm</td></tr>
+          <tr><th scope="row">강점</th><td class="is-me">대면적 양산, 후처리 자동화, 치과 전용 구성</td><td>최대 40 cm/h 고속 출력, 높이 500 mm</td><td>65 µm 정밀도, 세라믹까지 소재 폭</td></tr>
+          <tr><th scope="row">이럴 때</th><td class="is-me">하루 수백 개, 라인으로 생산</td><td>큰 부품을 빨리</td><td>중형 정밀 부품, 다양한 소재</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dm2-cmp-foot dm2-rv">
+      <a class="dm2-btn dm2-btn-line" href="/X1">X1 보기 →</a>
+      <a class="dm2-btn dm2-btn-line" href="/DM4K">DM4K 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7 사양 + 실제 크기 -->
+<section class="dm2-sec dm2-alt" id="dm2-spec" aria-labelledby="dm2-spec-title">
+  <div class="dm2-wrap">
+    <div class="dm2-head">
+      <p class="dm2-label dm2-rv">Specification</p>
+      <h2 class="dm2-h2 dm2-rv" id="dm2-spec-title">DM400 제품 사양</h2>
+    </div>
+    <div class="dm2-spec">
+      <dl class="dm2-rv">
+        <dt>출력 영역</dt><dd>420 × 380 × 400 mm<br><small>치과 전용 H200</small></dd>
+        <dt>해상도 · 픽셀 크기</dt><dd>Dual 4K DLP · 100 µm</dd>
+        <dt>레이어 두께</dt><dd>30 – 150 µm</dd>
+        <dt>엔진 광원</dt><dd>385 or 405 nm UV LED</dd>
+        <dt>방식</dt><dd>DLP · 하향식</dd>
+        <dt>크기</dt><dd>1,010 × 1,134 × 1,930 mm</dd>
+        <dt>무게</dt><dd>1,000 kg</dd>
+        <dt>전기 사양</dt><dd>AC100-240V 50-60Hz 20A</dd>
+        <dt>소프트웨어</dt><dd>CARIMA Slicer V2 · CHITUBOX Pro(옵션)</dd>
+        <dt>자동 후처리 장치</dt><dd>옵션</dd>
+      </dl>
+      <div class="dm2-rv">
+        <div class="dm2-with">
+          <a href="/Carimatec_Slicer_V2"><span>소프트웨어</span><b>CARIMA Slicer V2 →</b></a>
+          <a href="/CL300PRO"><span>대형 출력물 후경화</span><b>CL 라인 후경화기 →</b></a>
+        </div>
+        <div class="dm2-btns" style="margin-top:20px">
+          <a class="dm2-btn dm2-btn-line" href="#" data-dm2-leaflet>리플렛 다운로드</a>
+        </div>
+      </div>
+    </div>
+    <div class="szc" data-szc="dm400" style="--szc-acc:#E8141F">
+      <h3 class="szc-h">실제 크기 비교</h3>
+      <div class="szc-row">
+        <div class="szc-card"><p class="szc-k">사람 · 장비 크기</p><svg class="szc-man" viewBox="0 0 2500 2380" role="img"><title></title></svg><div class="szc-chips" role="group" aria-label="비교할 장비"></div><dl class="szc-dl"><dt>크기 (W×D×H)</dt><dd data-k="size"></dd><dt>무게</dt><dd data-k="kg"></dd><dt>놓는 곳</dt><dd data-k="on"></dd></dl></div>
+        <div class="szc-card"><p class="szc-k">출력 영역 · A4 용지 (위에서 본 모습)</p><svg class="szc-a4" role="img"><title></title></svg><div class="szc-chips szc-achips" role="group" aria-label="출력 영역 선택"></div><p class="szc-sum"></p></div>
+      </div>
+      <p class="szc-note">사람·책상·장비, 출력 영역·A4 용지를 각각 같은 축척으로 그렸습니다. 장비 사진은 비스듬히 찍은 사진이 있어 보이는 폭이 실제와 조금 다를 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 자주 묻는 질문 -->
+<section class="dm2-sec" id="dm2-faq" aria-labelledby="dm2-faq-title">
+  <div class="dm2-wrap">
+    <div class="dm2-head dm2-center">
+      <p class="dm2-label dm2-rv">FAQ</p>
+      <h2 class="dm2-h2 dm2-rv" id="dm2-faq-title">자주 묻는 질문</h2>
+    </div>
+    <div class="dm2-faq dm2-rv">
+      <details><summary>자동 후처리 장치는 기본으로 들어 있나요?</summary><p>옵션입니다. 연결하면 제거 · 세척 · 수중 경화 · 건조 · 수집까지 사람 손 없이 이어집니다. 필요한 공정만 상담 때 정하시면 됩니다.</p></details>
+      <details><summary>하루 600개는 어떤 기준인가요?</summary><p>치과 전용 구성(H200)으로 투명 교정장치 몰드를 생산할 때의 기준입니다. 1회 출력에 치아 모델 50개를 만들고, 자동 후처리 장치와 연결해 연속 운영하는 경우입니다.</p></details>
+      <details><summary>자동 생산 라인을 치아 몰드가 아닌 부품에도 쓸 수 있나요?</summary><p>자동 생산 라인은 치아 몰드 생산을 기준으로 구성되어 있고, 다른 부품으로는 아직 검증하지 않았습니다. 다른 부품에 쓰려면 형상과 소재에 맞춰 테스트가 필요합니다. 자동으로 생산하려는 부품이 있으면 문의해 주세요. 테스트 방법을 함께 정해 드립니다.</p></details>
+      <details><summary>어떤 소재를 쓸 수 있나요?</summary><p>Rubber-Like, 실리콘 등 점도가 높은 소재와 고강도·내열 소재를 쓸 수 있습니다. 쓰려는 소재를 알려 주시면 함께 확인해 드립니다.</p></details>
+      <details><summary>설치하려면 공간이 얼마나 필요한가요?</summary><p>장비 크기는 1,010 × 1,134 × 1,930 mm, 무게는 1,000 kg입니다. 자동 후처리 장치를 붙이면 공간이 더 필요하니 상담 때 배치를 함께 봅니다.</p></details>
+      <details><summary>어떤 소프트웨어로 출력하나요?</summary><p>CARIMA Slicer V2를 쓰고, CHITUBOX Pro는 옵션입니다.</p></details>
+      <details><summary>SLA 장비보다 얼마나 빠른가요?</summary><p>도어 홀더 420개 기준 DM400은 1.5시간, SLA는 8시간입니다. 면 전체를 한 번에 굳히는 DLP는 점 조형 방식인 SLA보다 최소 2~5배 빠릅니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 문의 -->
+<section class="dm2-cta" aria-labelledby="dm2-cta-title">
+  <div class="dm2-wrap">
+    <p class="dm2-label dm2-rv">Contact</p>
+    <h2 class="dm2-h2 dm2-rv" id="dm2-cta-title">하루 목표 생산량부터 알려 주세요</h2>
+    <p class="dm2-desc dm2-rv" style="margin-left:auto;margin-right:auto">출력물 종류, 크기, 소재를 알려 주시면 맞는 구성과 라인을 안내해 드립니다.</p>
+    <div class="dm2-btns dm2-rv">
+      <a class="dm2-btn dm2-btn-or" href="/Contact_Us">문의하기</a>
+      <a class="dm2-btn dm2-btn-line" href="#" data-dm2-leaflet>리플렛 다운로드</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('dm400v2'); if(!root) return;
+  /* 리플렛: 기존 /DM400 페이지의 리플렛 버튼 위젯 id 또는 직접 주소 */
+  var DM2_LEAFLET='#DM400_LEAFLET_WIDGET_ID', LEAFLET_URL='../leaflet/CARIMATEC_DM400_Leaflet_KR.pdf';
+  root.querySelectorAll('[data-dm2-leaflet]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(DM2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
+      if(href) { var d=document.createElement('a'); d.href=href; d.download=''; d.target='_blank'; d.rel='noopener'; document.body.appendChild(d); d.click(); d.remove(); } else location.href='/Contact_Us';
+    });
+  });
+  /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */
+  var bar=root.querySelector('.dm2-bar'), last=-1;
+  var hdrSel='._fixed_header_section, #doz_header_wrap, #doz_header, [class*="fixed_header"], [class*="mobile_header"]';
+  function headerH(){
+    var h=0;
+    document.querySelectorAll(hdrSel).forEach(function(el){
+      if(root.contains(el)) return;
+      var cs=getComputedStyle(el); if(cs.position!=='fixed'&&cs.position!=='sticky') return;
+      if(cs.display==='none'||cs.visibility==='hidden') return;
+      var b=el.getBoundingClientRect(); if(b.height>0&&b.top<=1&&b.bottom>h&&b.bottom<260) h=b.bottom;
+    });
+    h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--dm2-top',h+'px'); } return h;
+  }
+  function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
+  window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  root.querySelectorAll('a[href^="#dm2-"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'});
+    });
+  });
+  /* 치과·산업 탭 */
+  var tabs=[].slice.call(root.querySelectorAll('.dm2-seg [role="tab"]'));
+  function sel(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; root.querySelector('#'+x.getAttribute('aria-controls')).hidden=!on; }); }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; sel(n); n.focus(); e.preventDefault(); } });
+  });
+  /* 생산 라인: 장비별 작업 (누르면 해당 장비 강조, 보는 동안 자동으로 넘어감) */
+  var zs=[].slice.call(root.querySelectorAll('[data-z]')), zcur=0, zuser=false, ztimer=null;
+  function zset(n){ zcur=n; zs.forEach(function(el){ var on=+el.getAttribute('data-z')===n; el.classList.toggle('is-on',on); if(el.tagName==='BUTTON') el.setAttribute('aria-pressed',on); }); }
+  zs.forEach(function(el){ if(el.tagName==='BUTTON') el.addEventListener('click',function(){ zuser=true; clearInterval(ztimer); zset(+el.getAttribute('data-z')); }); });
+  var stage=root.querySelector('.dm2-stage'), still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(stage&&!still&&'IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ clearInterval(ztimer); if(e.isIntersecting&&!zuser) ztimer=setInterval(function(){ zset((zcur+1)%3); },3200); }); },{threshold:.4}).observe(stage); }
+  zset(0);
+  /* 나타나기 */
+  var rv=root.querySelectorAll('.dm2-rv');
+  if(!('IntersectionObserver' in window)){ rv.forEach(function(el){el.classList.add('is-in');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "DM400",
+  "brand": {"@type": "Brand", "name": "CARIMATEC"},
+  "manufacturer": {"@type": "Organization", "name": "㈜캐리마텍"},
+  "description": "고점도·고중량 조형물을 안정적으로 제작하는 대면적 하향식 DLP 3D 프린터. 출력 영역 420×380×400mm, Dual 4K DLP 100µm, 자동 후처리 장치(옵션)로 출력부터 수집까지 자동화.",
+  "image": "../img/dm400/dm400-front.png",
+  "additionalProperty": [
+    {"@type": "PropertyValue", "name": "출력 영역", "value": "420 × 380 × 400 mm (치과 전용 H200)"},
+    {"@type": "PropertyValue", "name": "해상도 · 픽셀 크기", "value": "Dual 4K DLP · 100 µm"},
+    {"@type": "PropertyValue", "name": "레이어 두께", "value": "30 – 150 µm"},
+    {"@type": "PropertyValue", "name": "엔진 광원", "value": "385 or 405 nm UV LED"},
+    {"@type": "PropertyValue", "name": "방식", "value": "DLP · 하향식"},
+    {"@type": "PropertyValue", "name": "크기", "value": "1,010 × 1,134 × 1,930 mm"},
+    {"@type": "PropertyValue", "name": "무게", "value": "1,000 kg"},
+    {"@type": "PropertyValue", "name": "전기 사양", "value": "AC100-240V 50-60Hz 20A"},
+    {"@type": "PropertyValue", "name": "소프트웨어", "value": "CARIMA Slicer V2 · CHITUBOX Pro(옵션)"}
+  ]
+}
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+<script>
+/* 실제 크기 비교 (szc): 사람·장비는 1 mm = 1 SVG 단위, 출력 영역·A4도 mm 단위 */
+(function(){
+  var IMG='../img/';
+  var EQ={
+    'x1':{n:'X1',w:1050,d:710,h:1975,kg:'500 kg',on:'floor',img:'eq/x1.png',ar:680/1400,area:[[330,300,500]]},
+    'dm400':{n:'DM400',w:1010,d:1134,h:1930,kg:'1,000 kg',on:'floor',img:'eq/dm400-front.png',ar:628/1107,area:[[420,380,400]]},
+    'dm4k':{n:'DM4K',w:650,d:620,h:1735,kg:'150 kg',on:'floor',img:'eq/dm4k.png',ar:466/1400,area:[[250,140,350]]},
+    'dm4k-ultra':{n:'DM4K Ultra',w:750,d:547,h:1700,kg:'175 kg',on:'floor',img:'eq/dm4k-ultra.png',ar:664/1400,area:[[384,216,400]]},
+    'iml-16k':{n:'IML-16K',w:390,d:548,h:542,kg:'31 kg',on:'desk',img:'eq/iml-16k.png',ar:972/1398,area:[[212,119,200]]},
+    'iml-16k-ultra':{n:'IML-16K Ultra',w:605,d:450,h:812,kg:'68 kg',on:'desk',img:'eq/iml-16k-ultra.png',ar:885/1196,area:[[302,162,400]]},
+    'imd-c':{n:'IMD-C',w:391,d:405,h:589,kg:'18.5 kg',on:'desk',img:'eq/imd-c.png',ar:929/1400,area:[[124,70,140,'65 µm'],[96,54,140,'50 µm'],[57,32,100,'30 µm']]},
+    'zenesis':{n:'ZENESIS',w:391,d:405,h:589,kg:'18.5 kg',on:'desk',img:'eq/zenesis.png',ar:925/1400,area:[[75,25,100,'슬라이드 글라스']]},
+    'cl300pro':{n:'CL300Pro',w:283,d:283,h:337,kg:'10 kg',on:'desk',img:'eq/cl300pro.png',ar:743/900,round:[150,110]},
+    'cl300h':{n:'CL300H',w:445,d:445,h:515,kg:'24 kg',on:'desk',img:'eq/cl300h.png',ar:762/900,round:[400,400]},
+    'cl800':{n:'CL800',w:635,d:517,h:718,kg:'68 kg',on:'desk',img:'eq/cl800.png',ar:884/664,round:[250,250]},
+    'cl1800':{n:'CL1800',w:850,d:650,h:880,kg:'89 kg',on:'desk',img:'eq/cl1800.png',ar:726/810,round:[450,600]}
+  };
+  var SETS={printers:['x1','dm400','dm4k','dm4k-ultra','iml-16k','iml-16k-ultra','imd-c','zenesis'],cl:['cl300pro','cl300h','cl800','cl1800']};
+  var G=2250, DESK=720, DOOR=850, A4W=297, A4D=210;
+  var NS='http://www.w3.org/2000/svg';
+  function f(n){ return n.toLocaleString('ko-KR'); }
+  function el(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+  function tx(p,a,s){ var t=el('text',a,p); t.textContent=s; return t; }
+  document.querySelectorAll('.szc[data-szc]').forEach(function(box){
+    var cur=box.getAttribute('data-szc'), set=SETS[box.getAttribute('data-set')||'printers'];
+    var svg=box.querySelector('.szc-man'), chips=box.querySelector('.szc-chips'), a4=box.querySelector('.szc-a4'), achips=box.querySelector('.szc-achips');
+    var g=el('g',{'class':'szc-grid'},svg);
+    [0,500,1000,1500,2000].forEach(function(v){ var y=G-v; el('line',{x1:150,y1:y,x2:2480,y2:y},g); tx(g,{x:10,y:y+18},v===0?'0':f(v)); });
+    tx(g,{x:10,y:G-2160},'mm');
+    el('line',{'class':'szc-ground',x1:150,y1:G,x2:2480,y2:G},svg);
+    var px=430, ps=5.8439, p=el('g',{'class':'szc-person',transform:'translate('+(px-39.8*ps)+' '+(G-290.9*ps)+') scale('+ps+')'},svg);
+    el('path',{d:'M36.3,4c-1.5.2-3.2.7-4.7,1.2-1.5.5-3,1.1-4.2,1.9-1.2.8-2.1,1.9-2.8,3-.7,1.1-1.1,2.1-1.4,3.4-.3,1.3-.3,3.1-.2,4.3.1,1.1.7,1.1.9,2.6.2,1.5,0,4.4.1,6.1.2,1.7.5,3.1,1,4.3.5,1.2,1.4,1.6,1.9,2.8.5,1.1.6,2.8,1.4,4.1.8,1.3,2.7,2.7,3.3,3.6.6.9.5,1,.4,1.7-.1.7-.1,1.4-1.2,2.5-1.1,1.1-2.5,2.7-5.3,4.1-2.8,1.4-9.4,3.5-11.6,4.5-2.2,1-1,.3-1.6,1.8-.6,1.5-1.2,3.5-2.1,6.9-.9,3.4-2.6,10.7-3.1,13.4-.5,2.7,0,2-.2,2.9-.2.9-.6,1.5-.8,2.6-.2,1.1,0,2.8-.2,3.8-.2,1-.6,1.4-.8,2.4-.2,1,0,2.5-.2,3.6-.2,1.1-.8,1.7-.9,3.1-.1,1.4,0,4,.1,5.3.2,1.3.6,1.7.8,2.5.2.8,0,1.6.2,2.5.2.9.7,2.1,1.2,2.8.5.7.1,1,1.6,1.2,1.5.2,5.8,0,7.1.2,1.3.2.8.4.8,1s-.7,1-.8,2.7c-.1,1.7.2,5.7,0,7.5-.2,1.8-.8,2-1,3.2-.2,1.2,0,3.2-.1,4.2-.1,1-.6.9-.8,1.9-.2,1,0,3.1,0,4.4s-.9,2.4-1.1,3.6c-.2,1.2-.2,2.6,0,3.5.2.9.8,0,1,1.7.2,1.7,0,5.5.1,8.6.2,3.1.8,7,.9,10.1s-.2,6.1,0,8.7c.2,2.6.8,4.7,1,6.9.2,2.2-.1,4.3,0,6.2.1,1.8.7,3,.9,4.9.2,1.9,0,4.9.2,6.7.2,1.8.7,2.5.9,4.3.2,1.8,0,4.4.1,6.4.2,2,.8,2.9.9,5.4s-.2,6.4,0,9.5.8,5.8,1,9-.1,7.5,0,10.4c.1,2.9.4,2.9.6,6.9.2,4,0,14.1.3,17.2.2,3.1,1,1.1,1.1,1.7.1.6.5.3-.5,1.7-1,1.4-3.8,5-5.3,6.5-1.5,1.5-2.1,1.9-3.6,2.8-1.5.9-4.4,2.1-5.5,2.7-1.1.6-.7.7-.9,1.1-.2.4-.2.8,0,1.2,0,.4,0,1,.7,1.3.7.3.8.6,3.4.6,2.6,0,9,0,12.4-.7,3.4-.8,5.2-3.3,8-4,2.8-.7,3.6.6,5.1.5,1.5,0,3.6.5,4-1,1.3-4.9.2-7,0-8.9,0-1.9-.9-1-.8-2.5.3-6.4,0-29.3-.1-36.1-.2-6.8-.7-2.6-.9-4.6-.2-2,0-5.3-.1-7.3-.2-2-.9.6-1-4.8-.1-5.4,0-21.9.2-27.4.2-5.5.6-2.5.8-5.4.2-2.9,0-9.5.1-12,.1-2.5.6-1.7.7-2.7.2-1.1,0-2.8.2-3.6.1-.7.4-.7.6-.9.2-.1.3-.1.5,0s-.3-2,.8.8c1.1,2.8,4,10,6,15.9,2,5.9,5.1,15.5,6.1,19.3,1,3.8,0,2.7.2,3.7.2,1,.6,1.4.8,2.4.2,1,0,2.6.2,3.8.2,1.2.7,2.4.9,3.6.2,1.2,0,2.5.1,3.6.1,1.1.6,1.5.8,2.7.2,1.2,0,3.2.2,4.4.2,1.2.6,1.6.8,2.8.2,1.2,0,3,.2,4.4.2,1.4.8,2.7.9,4.1.1,1.4-.1,2.8,0,4.5.1,1.7.7,3.1.9,5.9.2,2.8.5,7,.5,10.9,0,3.9-.4,10.4-.4,12.7s0,.8.5,1.2c.4.4,1.6.9,2,1.2.4.3.4-.1.5.7,0,.8.2,3,0,4.2s-.9.9-1,2.8c-.1,1.8-3.2,6-3.1,7.5.2,1.5,2.2,1.5,4.2,1.6,2,.1,8.6.2,10.9,0s2.2-.7,2.8-1.5c.6-.8.8-2.3.8-3.3,0-1,0-1-.7-2.7-.8-1.7-3.4-6-4-7.6-.6-1.6,0-1.4.6-1.7.5-.4,2.1-.1,2.6-.4.5-.3.6-.5.7-1.2,0-.7,0-1.7-.1-2.9-.1-1.2-1-.3-.8-4.1.3-6.1.2-26.7,0-32.6-.2-5.9-.7-1.4-.9-3-.2-1.6,0-5.1-.1-6.7-.2-1.6-.7-1.8-.9-2.9s0-2.7-.1-3.9c-.2-1.2-.7-2.3-.9-3.4s0-2.3-.1-3.3c-.2-1-.6-1.5-.8-2.5-.2-1.1,0-2.7-.2-3.8-.2-1.1-.6-1.7-.8-2.7-.2-1.1,0-2.3-.2-3.6-.2-1.3-.7-1.2-.9-4.2-.2-3,0-9.9-.1-14.1-.2-4.2-.6-6.8-.8-11.1-.2-4.3-.4-11.8-.2-14.7.2-2.9,3,2,3.2-2.8.2-4.8-.6-16.7-.7-21.3,0-4.5-1.6-6.7-1.6-7.4s.4-.4,0-1.7c-.2-1.3-1.6-3.5-1.9-4.6-.3-1.1-.4-1.3,0-2.1.2-.8,1.1-1.4,1.8-2.7.7-1.3,1.4-3.1,2.1-4.9.7-1.8,1.5-4.2,2-6,.5-1.8.9-3.5,1.1-4.8.2-1.3,0-1.8.1-3.1.2-1.3.7-2.5.9-4.8.2-2.3,0-6.3.1-9.1.1-2.8.6-5.5.7-7.5.1-2,.1-2.5,0-4.5-.1-2-.5-5.8-.8-7.4-.3-1.6-.7-1.5-1.1-2-.4-.5,0-.6-1.5-1.2-1.6-.6-5.8-1.5-7.9-2.2-2.1-.7-2.9-.8-4.7-1.9-1.8-1.1-4.2-3-5.9-4.4-1.7-1.4-3.6-3-4.4-3.9-.8-.9-.4-.4-.5-1.4,0-1-.2-3.4.1-4.6.3-1.2,1.4-1.5,1.9-2.4.5-.9,1-1.9,1.2-2.9.2-1,0-2.4,0-3.4,0-1-.5-1.8-.5-2.8,0-1,.3-1.4.3-3.1,0-1.7,0-5.7-.2-7.2-.2-1.5-.5-1.1-1-1.7-.5-.6-.8-1.1-1.8-1.8-1-.7-2.9-1.8-4.1-2.3-1.2-.5-2-.8-3.3-1C39.2,3.9,37.8,3.8,36.3,4Z'},p);
+    tx(svg,{'class':'szc-lbl',x:px,y:G-1750},'사람 170 cm');
+    var desk=el('g',{},svg);
+    el('rect',{'class':'szc-desk',x:880,y:G-DESK,width:1200,height:44,rx:10},desk);
+    el('rect',{'class':'szc-desk',x:930,y:G-DESK+44,width:44,height:DESK-44},desk);
+    el('rect',{'class':'szc-desk',x:1986,y:G-DESK+44,width:44,height:DESK-44},desk);
+    tx(desk,{'class':'szc-lbl',x:1480,y:G-30},'책상 높이 720 mm');
+    var eq=el('image',{'class':'szc-eq',preserveAspectRatio:'xMidYMax meet'},svg);
+    var dim=el('g',{},svg), dimL=el('line',{'class':'szc-dim'},dim), dimT1=el('line',{'class':'szc-dim'},dim), dimT2=el('line',{'class':'szc-dim'},dim), dimTx=el('text',{'class':'szc-dimt'},dim);
+    function drawA4(e,i){
+      while(a4.lastChild && a4.lastChild.tagName!=='title') a4.removeChild(a4.lastChild);
+      var r=e.round, ar=e.area&&e.area[i], bw=r?r[0]:ar[0], bd=r?r[0]:ar[1], bh=r?r[1]:ar[2];
+      var W=Math.max(bw,A4W), D=Math.max(bd,A4D), pad=Math.max(W,D)*.09, fs=Math.max(W,D)*.042, sw=Math.max(W,D)*.006;
+      var VW=W+pad*2, VH=D+pad*2+fs*1.6, cx=VW/2, cy=pad+fs*1.6+D/2;
+      a4.setAttribute('viewBox','0 0 '+VW.toFixed(1)+' '+VH.toFixed(1));
+      el('rect',{'class':'a4',x:cx-A4W/2,y:cy-A4D/2,width:A4W,height:A4D,'stroke-width':sw},a4);
+      if(r) el('circle',{'class':'bv',cx:cx,cy:cy,r:bw/2,'stroke-width':sw*1.4},a4);
+      else el('rect',{'class':'bv',x:cx-bw/2,y:cy-bd/2,width:bw,height:bd,rx:sw,'stroke-width':sw*1.4},a4);
+      var ty=Math.min(cy-A4D/2,cy-bd/2)-fs*.55;
+      var t1=tx(a4,{'class':'t-bv',x:cx-Math.max(bw,A4W)/2,y:ty,'font-size':fs},(r?'Ø'+f(bw):f(bw)+' × '+f(bd))+' mm');
+      tx(a4,{'class':'t-a4',x:cx-A4W/2+fs*.45,y:cy-A4D/2+fs*1.15,'font-size':fs*.85},'A4 297 × 210');
+      var sq=r?Math.PI*bw*bw/4:bw*bd, k=sq/(A4W*A4D), s;
+      s=k>=1.05?'A4 용지 약 '+(Math.round(k*10)/10)+'장 넓이':(k>=.95?'A4 용지와 거의 같은 넓이':'A4 용지의 약 '+Math.max(1,Math.round(k*100))+'% 넓이');
+      box.querySelector('.szc-sum').innerHTML=(r?'경화 영역 Ø'+f(bw)+' × 높이 '+f(bh)+' mm':'출력 영역 '+f(bw)+' × '+f(bd)+' × '+f(bh)+' mm')+'<span>'+s+(ar&&ar[3]?' · '+ar[3]:'')+'</span>';
+      a4.querySelector('title').textContent='위에서 본 '+e.n+(r?' 경화 영역':' 출력 영역')+'과 A4 용지(297 × 210 mm)를 같은 축척으로 비교한 그림';
+      achips.querySelectorAll('button').forEach(function(b,j){ b.setAttribute('aria-pressed',j===i); });
+    }
+    function draw(k){
+      var e=EQ[k], base=e.on==='desk'?G-DESK:G, h=e.h, w=h*e.ar, cx=1480, x=cx-w/2, top=base-h;
+      desk.style.display=e.on==='desk'?'':'none';
+      eq.classList.add('is-out');
+      setTimeout(function(){
+        eq.setAttribute('href',IMG+e.img); eq.setAttribute('x',x); eq.setAttribute('y',top); eq.setAttribute('width',w); eq.setAttribute('height',h);
+        var dx=x+w+70; dimL.setAttribute('x1',dx); dimL.setAttribute('x2',dx); dimL.setAttribute('y1',top); dimL.setAttribute('y2',base);
+        [[dimT1,top],[dimT2,base]].forEach(function(a){ a[0].setAttribute('x1',dx-34); a[0].setAttribute('x2',dx+34); a[0].setAttribute('y1',a[1]); a[0].setAttribute('y2',a[1]); });
+        dimTx.setAttribute('x',dx+50); dimTx.setAttribute('y',top+(base-top)/2+24); dimTx.textContent=f(h);
+        eq.classList.remove('is-out');
+      },180);
+      svg.querySelector('title').textContent='사람 170 cm와 '+e.n+'(높이 '+f(h)+' mm)을 같은 축척으로 비교한 그림';
+      box.querySelector('[data-k=size]').textContent=f(e.w)+' × '+f(e.d)+' × '+f(e.h)+' mm';
+      box.querySelector('[data-k=kg]').textContent=e.kg;
+      box.querySelector('[data-k=on]').textContent=e.on==='desk'?'책상 위':'바닥 (독립형)';
+      chips.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.k===k); });
+      achips.innerHTML='';
+      var list=e.area||[];
+      if(list.length>1) list.forEach(function(a,j){ var b=document.createElement('button'); b.type='button'; b.textContent=a[3]+' · '+a[0]+' × '+a[1]; b.addEventListener('click',function(){ drawA4(e,j); }); achips.appendChild(b); });
+      achips.style.display=list.length>1?'':'none';
+      drawA4(e,0);
+    }
+    set.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.textContent=EQ[k].n+(k===cur&&box.getAttribute('data-set')!=='cl'?' (이 장비)':''); b.addEventListener('click',function(){ draw(k); }); chips.appendChild(b); });
+    draw(cur);
+  });
+})();
+</script>
+<script src="../site/feedback.js?EF0A6F0" data-ver="F5FCF5A" defer></script>
+</body></html>
