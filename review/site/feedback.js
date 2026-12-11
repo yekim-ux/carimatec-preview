@@ -89,6 +89,7 @@
     '.form b{display:block;margin-bottom:8px}' +
     '.form input,.form textarea{width:100%;border:1px solid #cfcad6;border-radius:8px;padding:9px 10px;font-size:16px;margin-bottom:8px;background:#fff;color:#1d1b20}' +
     '.form textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px}' +
+    '.hint{color:#6b6670;font-size:12px;margin:-2px 0 8px}' +
     '.err{color:#b3261e;font-size:13px;margin-bottom:8px}' +
     '.bar{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#1d1b20;color:#fff;border-radius:999px;padding:9px 10px 9px 18px;font-size:14px;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}' +
     '.bar button{background:#fff;color:#1d1b20;border-radius:999px;padding:5px 12px;font-weight:700}' +
@@ -309,13 +310,14 @@
     endForm();
     form.appendChild(el('b', '', title));
     var memo = !!extra.memo;
-    var name = el('input'); name.placeholder = '이름 (예: 영업 김OO)'; name.maxLength = 30; name.value = store('cmfb-name');
+    var name = el('input'); name.placeholder = '이름 (선택사항, 예: 영업 김OO)'; name.maxLength = 30; name.value = store('cmfb-name');
     var text = el('textarea'); text.placeholder = memo ? '이렇게 만든 이유, 봐 주었으면 하는 점' : '어떻게 바꾸면 좋을지 적어 주세요'; text.maxLength = 2000;
+    var hint = el('div', 'hint', '이름은 선택사항입니다. 비워 두면 "익명"으로 등록됩니다.');
     var err = el('div', 'err'); err.hidden = true;
     var row = el('div', 'row'), cancel = el('button', 'btn', '취소'), ok = el('button', 'btn p', '등록');
     ok.type = 'submit';
     row.appendChild(cancel); row.appendChild(ok);
-    [name, text, err, row].forEach(function (e) { form.appendChild(e); });
+    [name, hint, text, err, row].forEach(function (e) { form.appendChild(e); });
     if (extra.sel) {
       draft = extra;
       draft.pin = el('button', 'pin draft', '+');
@@ -326,11 +328,11 @@
     form.onsubmit = function (e) {
       e.preventDefault();
       var nm = name.value.trim(), tx = text.value.trim();
-      if (!nm || !tx) { err.textContent = '이름과 내용을 모두 적어 주세요.'; err.hidden = false; return; }
+      if (!tx) { err.textContent = '내용을 적어 주세요.'; err.hidden = false; return; }
       store('cmfb-name', nm);
       ok.disabled = true; ok.textContent = '저장 중…'; err.hidden = true;
       var c = {
-        name: nm, text: tx, page: PAGE, title: document.title, url: location.href.split('#')[0], ver: VER,
+        name: nm || '익명', text: tx, page: PAGE, title: document.title, url: location.href.split('#')[0], ver: VER,
         parent: extra.parent || '', sel: extra.sel || '', x: extra.sel ? extra.x : '', y: extra.sel ? extra.y : '', where: extra.where || '',
         device: memo ? MEMO : (innerWidth <= 640 ? '휴대폰' : innerWidth <= 1024 ? '태블릿' : 'PC'), width: innerWidth
       };
@@ -342,7 +344,7 @@
       });
     };
     form.hidden = false;
-    (name.value ? text : name).focus();
+    text.focus();
   }
 
   function setPicking(on, memo) {
