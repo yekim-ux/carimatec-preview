@@ -82,7 +82,9 @@
     '*{box-sizing:border-box;margin:0;padding:0;font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;letter-spacing:0}' +
     '[hidden]{display:none!important}' +
     'button{cursor:pointer;border:0;background:none;color:inherit;font-size:14px}' +
-    '.fab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:#5E2A84;color:#fff;border-radius:999px;padding:13px 18px;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.28)}' +
+    '.fabs{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px}' +
+    '.fab{background:#5E2A84;color:#fff;border:2px solid #5E2A84;border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.28);white-space:nowrap}' +
+    '.fab.alt{background:#fff;color:#5E2A84}' +
     '.panel{position:fixed;top:0;right:0;bottom:0;width:360px;background:#fff;color:#1d1b20;box-shadow:-6px 0 28px rgba(0,0,0,.2);display:flex;flex-direction:column;font-size:14px;line-height:1.5}' +
     '.head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e6e3ea}' +
     '.head b{font-size:16px}.x{font-size:22px;line-height:1;padding:4px 8px}' +
@@ -114,15 +116,15 @@
     '.pin{position:absolute;width:28px;height:28px;margin:-28px 0 0 -14px;border-radius:50% 50% 50% 4px;background:#5E2A84;color:#fff;border:2px solid #fff;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.35)}' +
     '.pin.done{background:#2e7d43}.pin.hold{background:#9a6b00}.pin.on,.pin.draft{background:#e0457b}' +
     '.memo{position:absolute;transform:translateX(-100%);margin-top:12px;width:max-content;max-width:min(280px,80vw);background:#fff3a8;color:#2b2600;border-radius:4px 4px 14px 4px;box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:13px;line-height:1.55;text-align:left}' +
-    '.memo.page{position:fixed;transform:none;margin:0;left:12px;max-width:min(280px,calc(100vw - 160px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}' +
+    '.memo.page{position:fixed;transform:none;margin:0;left:12px;max-width:min(280px,calc(100vw - 200px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}' +
     '.memo>button{display:block;width:100%;text-align:left;padding:7px 12px;font-weight:700;font-size:13px}' +
     '.memo>div{padding:0 12px 10px;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto}' +
     '.sticky{background:#fff3a8;border-radius:4px 4px 14px 4px;padding:10px 12px;margin-top:10px;color:#2b2600}' +
     '.sticky .where{color:#6e6200}.sub{margin-top:16px;font-weight:700}' +
-    '@media(max-width:640px){.panel{top:auto;left:0;width:auto;height:68vh;border-radius:16px 16px 0 0}.bar{font-size:13px}}' +
+    '@media(max-width:640px){.fab{font-size:13px;padding:9px 13px}.panel{top:auto;left:0;width:auto;height:68vh;border-radius:16px 16px 0 0}.bar{font-size:13px}}' +
     '</style>' +
     '<div class="pins"></div>' +
-    '<button type="button" class="fab">💬 피드백</button>' +
+    '<div class="fabs"><button type="button" class="fab" data-f="point">📍 위치 찍고 피드백</button><button type="button" class="fab alt" data-f="page">📝 페이지 피드백</button></div>' +
     '<aside class="panel" hidden><div class="head"><b>이 페이지 피드백</b><button type="button" class="x" aria-label="닫기">×</button></div>' +
     '<div class="acts"><button type="button" class="btn p" data-a="point">📍 위치 찍고 댓글</button><button type="button" class="btn" data-a="page">📝 페이지 댓글</button></div>' +
     '<div class="note" hidden></div><div class="list"></div></aside>' +
@@ -130,7 +132,7 @@
     '<form class="form" hidden></form>';
 
   var $ = function (s) { return sh.querySelector(s); };
-  var fab = $('.fab'), panel = $('.panel'), list = $('.list'), bar = $('.bar'), form = $('.form'), note = $('.note'), pins = $('.pins');
+  var fab = $('.fabs'), pageFab = $('[data-f="page"]'), panel = $('.panel'), list = $('.list'), bar = $('.bar'), form = $('.form'), note = $('.note'), pins = $('.pins');
   var items = [], pinned = [], opened = {}, picking = false, draft = null, active = '', loadError = '';
 
   function el(tag, cls, text) {
@@ -218,7 +220,7 @@
     var mine = items.filter(function (c) { return c.page === PAGE && c.device !== MEMO; });
     var memos = memoData.filter(function (c) { return c.page === PAGE; });
     var tops = mine.filter(function (c) { return !c.parent; });
-    fab.textContent = '💬 피드백' + (tops.length ? ' ' + tops.length : '');
+    pageFab.textContent = '📝 페이지 피드백' + (tops.length ? ' ' + tops.length : '');
 
     pins.textContent = ''; pinned = []; list.textContent = '';
     var n = 0;
@@ -381,7 +383,9 @@
     }, '📍 ' + where);
   }, true);
 
-  fab.onclick = function () { open(); refresh(); };
+  // 위치 찍기는 바로 시작, 페이지 피드백은 목록과 입력창을 함께 연다
+  $('[data-f="point"]').onclick = function () { endForm(); setPicking(true); refresh(); };
+  pageFab.onclick = function () { open(); refresh(); showForm({}, '📝 페이지 전체 의견'); };
   $('.x').onclick = close;
   bar.querySelector('button').onclick = function () { setPicking(false); open(); };
   $('[data-a="point"]').onclick = function () { endForm(); close(); setPicking(true); };
