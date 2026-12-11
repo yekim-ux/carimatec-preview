@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   // Apps Script 배포 후 나오는 웹 앱 주소(…/exec)를 따옴표 안에 넣는다. 비어 있으면 이 기기에만 저장(시험용).
-  var API = '';
+  var API = 'https://script.google.com/macros/s/AKfycbw-PYpiV183S8iQzHTRz_r1NDDGMSaqsRjmd7SIa55IKXidSM3VoFxCQKsJkfTsjqiq/exec';
 
   if (window.__cmfb) return;
   window.__cmfb = true;
