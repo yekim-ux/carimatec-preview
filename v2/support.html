@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자료 다운로드 v2 (검토용)</title>
+<style>html,body{margin:0;background:#F5F4F7}</style>
+</head><body>
+<!-- =====================================================================
+     자료 다운로드 v2 — 아임웹 코드 위젯용 본문 (주소(안): /Support_Manual, 기존 "사용 설명서" 주소 그대로)
+     2026-12-11 작성. 장비별 설치 가이드 · 사용 매뉴얼 · 사용 영상 + 소프트웨어 + 유튜브 채널.
+     - 파일 주소를 받으면 scratchpad/build_sp.py 의 DOCS 빈칸에 넣고 다시 만들면 "준비 중"이 "다운로드"로 바뀝니다.
+       (아임웹: PDF를 [파일 관리]에 올리거나 구글 드라이브 공유 링크, 영상은 유튜브 주소)
+     - 유튜브 채널 주소는 현재 사이트 하단 SNS 링크에서 가져옴.
+     - 모든 클래스는 "sp2-" 접두어.
+     ===================================================================== -->
+<div id="sp2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap");
+#sp2{--bg:#F5F4F7;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;--or-dk:#5E2A84;--tint:#C9A2E6;
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Montserrat","Pretendard",sans-serif;
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#sp2 *{box-sizing:border-box;margin:0;padding:0}
+#sp2 img{display:block;max-width:100%;height:auto}
+#sp2 a{color:inherit;text-decoration:none}
+#sp2 ul{list-style:none}
+#sp2 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#sp2 .sp2-wrap{max-width:1200px;margin:0 auto;padding:0 40px!important}
+#sp2 .sp2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:12px!important}
+#sp2 .sp2-h2{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+#sp2 .sp2-desc{font-size:16.5px;color:var(--sub);margin-top:10px!important}
+#sp2 .sp2-hero{background:#0d0e11;color:#fff;position:relative;overflow:hidden}
+#sp2 .sp2-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 85% 0%,rgba(122,46,154,.45),transparent 70%)}
+#sp2 .sp2-hero-in{position:relative;max-width:1200px;margin:0 auto;padding:68px 40px 60px!important}
+#sp2 .sp2-hero .sp2-label{color:var(--tint)}
+#sp2 .sp2-hero h1{font-size:42px;font-weight:800;line-height:1.25;letter-spacing:-.03em}
+#sp2 .sp2-hero h1 em{font-style:normal;color:var(--tint)}
+#sp2 .sp2-hero .sp2-desc{color:#B9B4C2;max-width:620px}
+#sp2 .sp2-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px!important}
+#sp2 .sp2-quick a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px!important;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:14.5px;font-weight:700}
+#sp2 .sp2-quick a:hover{background:rgba(255,255,255,.1);border-color:var(--tint)}
+#sp2 .sp2-quick a.is-yt{background:#fff;color:var(--fg);border-color:#fff}
+#sp2 .sp2-sec{padding:64px 0!important;scroll-margin-top:110px}
+#sp2 .sp2-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px!important}
+#sp2 .sp2-tabs{display:flex;gap:8px;flex-wrap:wrap}
+#sp2 .sp2-tabs button{height:40px;padding:0 16px!important;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:700}
+#sp2 .sp2-tabs button:hover{border-color:var(--or)}
+#sp2 .sp2-tabs button[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:#fff}
+#sp2 .sp2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#sp2 .sp2-card[hidden]{display:none}
+#sp2 .sp2-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px!important}
+#sp2 .sp2-top{display:flex;gap:14px;align-items:center;margin-bottom:12px!important}
+#sp2 .sp2-top figure{flex:none;width:76px;height:76px;border-radius:14px;background:linear-gradient(180deg,#ECE6F3,#fff);display:flex;align-items:center;justify-content:center;padding:6px!important}
+#sp2 .sp2-top img{max-height:100%;width:auto}
+#sp2 .sp2-top small{display:block;font-size:12px;font-weight:700;color:var(--or)}
+#sp2 .sp2-top b{display:block;font-family:var(--en);font-size:19px;font-weight:800;line-height:1.3}
+#sp2 .sp2-top a{font-size:13px;color:var(--sub)}
+#sp2 .sp2-top a:hover{color:var(--or)}
+#sp2 .sp2-row{display:flex;align-items:center;gap:10px;padding:10px 4px!important;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+#sp2 a.sp2-row:hover .sp2-go{background:var(--or);color:#fff}
+#sp2 .sp2-ico{flex:none;width:32px;height:32px;border-radius:9px;background:#F1EAF7;display:flex;align-items:center;justify-content:center}
+#sp2 .sp2-ico svg{width:17px;height:17px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sp2 .sp2-lb{flex:1}
+#sp2 .sp2-go{font-size:13px;font-weight:700;padding:5px 12px!important;border-radius:999px;background:#F1EAF7;color:var(--or-dk);white-space:nowrap;transition:all .2s}
+#sp2 .sp2-row.is-off{color:#9C97A6}
+#sp2 .sp2-row.is-off .sp2-ico{background:#F3F2F5}
+#sp2 .sp2-row.is-off .sp2-ico svg{stroke:#B7B1C0}
+#sp2 .sp2-row.is-off .sp2-go{background:#F3F2F5;color:#9C97A6}
+#sp2 .sp2-sw{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#sp2 .sp2-sw li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px!important}
+#sp2 .sp2-sw b{font-family:var(--en);font-size:18px;font-weight:800}
+#sp2 .sp2-sw span:not(.sp2-btn){grid-column:1;font-size:14px;color:var(--sub)}
+#sp2 .sp2-btn{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;height:42px;padding:0 18px!important;border-radius:999px;background:var(--or-dk);color:#fff;font-size:14.5px;font-weight:700;white-space:nowrap}
+#sp2 .sp2-btn.is-off{background:#F3F2F5;color:#9C97A6}
+#sp2 .sp2-help{background:#14121A;color:#fff;border-radius:24px;padding:36px 40px!important;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#sp2 .sp2-help p{color:#C9C4D2;font-size:15.5px;margin-top:6px!important}
+#sp2 .sp2-help div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+#sp2 .sp2-help a{display:inline-flex;align-items:center;height:48px;padding:0 22px!important;border-radius:999px;background:#fff;color:var(--fg);font-weight:700;font-size:15px}
+#sp2 .sp2-help a.is-line{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+/* 반응형: 기본 규칙 뒤에 둠 */
+@media (max-width:1024px){ #sp2 .sp2-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:768px){
+  #sp2 .sp2-wrap{padding:0 20px!important}
+  #sp2 .sp2-hero-in{padding:48px 20px 44px!important}
+  #sp2 .sp2-hero h1{font-size:30px}
+  #sp2 .sp2-sec{padding:48px 0!important}
+  #sp2 .sp2-grid,#sp2 .sp2-sw{grid-template-columns:1fr}
+  #sp2 .sp2-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px!important;padding-right:20px!important}
+  #sp2 .sp2-tabs button{flex:none}
+  #sp2 .sp2-help{padding:28px 22px!important}
+  #sp2 .sp2-h2{font-size:24px}
+}
+</style>
+
+<section class="sp2-hero">
+  <div class="sp2-hero-in">
+    <p class="sp2-label">Support · Downloads</p>
+    <h1>설치 가이드 · 사용 매뉴얼<br><em>영상과 자료</em>를 한곳에서</h1>
+    <p class="sp2-desc">장비를 고르면 설치 가이드, 사용 매뉴얼, 사용 영상을 바로 내려받거나 볼 수 있습니다.</p>
+    <nav class="sp2-quick" aria-label="바로 가기"><a href="#sp2-eq">장비별 자료</a><a href="#sp2-sw">소프트웨어</a><a class="is-yt" href="https://www.youtube.com/channel/UCMZbirbbUuyScLiBeNfko1g" target="_blank" rel="noopener">▶ 캐리마텍 유튜브 채널 ↗</a></nav>
+  </div>
+</section>
+
+<section class="sp2-sec" id="sp2-eq" aria-labelledby="sp2-eq-t">
+  <div class="sp2-wrap">
+    <div class="sp2-head"><div><p class="sp2-label">Equipment</p><h2 class="sp2-h2" id="sp2-eq-t">장비별 자료</h2></div>
+      <div class="sp2-tabs" role="group" aria-label="장비 분류"><button type="button" data-k="all" aria-pressed="true">전체</button><button type="button" data-k="ind" aria-pressed="false">산업용</button><button type="button" data-k="desk" aria-pressed="false">데스크탑</button><button type="button" data-k="bio" aria-pressed="false">바이오</button><button type="button" data-k="cl" aria-pressed="false">후경화기</button></div></div>
+    <ul class="sp2-grid">
+      <li class="sp2-card" data-k="ind"><div class="sp2-top"><figure><img src="../img/eq/x1.png" alt="" loading="lazy"></figure><div><small>산업용</small><b>X1</b><a href="/X1">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="ind"><div class="sp2-top"><figure><img src="../img/eq/dm400.png" alt="" loading="lazy"></figure><div><small>산업용</small><b>DM400</b><a href="/DM400">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="ind"><div class="sp2-top"><figure><img src="../img/eq/dm4k.png" alt="" loading="lazy"></figure><div><small>산업용</small><b>DM4K</b><a href="/DM4K">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="ind"><div class="sp2-top"><figure><img src="../img/eq/dm4k-ultra.png" alt="" loading="lazy"></figure><div><small>산업용</small><b>DM4K Ultra</b><a href="/DM4K-Ultra">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="desk"><div class="sp2-top"><figure><img src="../img/eq/iml-16k.png" alt="" loading="lazy"></figure><div><small>데스크탑</small><b>IML-16K</b><a href="/IML-16K">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="desk"><div class="sp2-top"><figure><img src="../img/eq/iml-16k-ultra.png" alt="" loading="lazy"></figure><div><small>데스크탑</small><b>IML-16K Ultra</b><a href="/IML-16K-Ultra">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="desk"><div class="sp2-top"><figure><img src="../img/eq/imd-c.png" alt="" loading="lazy"></figure><div><small>데스크탑</small><b>IMD-C</b><a href="/IMD-C">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="bio"><div class="sp2-top"><figure><img src="../img/eq/zenesis.png" alt="" loading="lazy"></figure><div><small>바이오</small><b>ZENESIS</b><a href="/ZENESIS">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="cl"><div class="sp2-top"><figure><img src="../img/cl/cl300pro.png" alt="" loading="lazy"></figure><div><small>후경화기</small><b>CL300Pro</b><a href="/CL300PRO">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="cl"><div class="sp2-top"><figure><img src="../img/cl/cl300h.png" alt="" loading="lazy"></figure><div><small>후경화기</small><b>CL300H</b><a href="/CL300PRO">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="cl"><div class="sp2-top"><figure><img src="../img/cl/cl800.png" alt="" loading="lazy"></figure><div><small>후경화기</small><b>CL800</b><a href="/CL300PRO">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+      <li class="sp2-card" data-k="cl"><div class="sp2-top"><figure><img src="../img/cl/cl1800.png" alt="" loading="lazy"></figure><div><small>후경화기</small><b>CL1800</b><a href="/CL300PRO">제품 보기 →</a></div></div>
+        <ul class="sp2-rows"><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="sp2-lb">설치 가이드</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></span><span class="sp2-lb">사용 매뉴얼</span><span class="sp2-go">준비 중</span></span></li><li><span class="sp2-row is-off" aria-disabled="true"><span class="sp2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="sp2-lb">사용 영상</span><span class="sp2-go">준비 중</span></span></li></ul></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sp2-sec" id="sp2-sw" aria-labelledby="sp2-sw-t" style="padding-top:0!important">
+  <div class="sp2-wrap">
+    <div class="sp2-head"><div><p class="sp2-label">Software</p><h2 class="sp2-h2" id="sp2-sw-t">소프트웨어</h2></div><a href="/software" style="font-size:14.5px;font-weight:700;color:var(--or)">소프트웨어 자세히 보기 →</a></div>
+    <ul class="sp2-sw"><li><b>CARIMA Slicer V2</b><span>설치 파일 · 사용 설명서</span><span class="sp2-btn is-off">준비 중</span></li><li><b>CHITUBOX Pro for carimatec</b><span>공식 사이트 · 구입 문의</span><a class="sp2-btn" href="https://www.chitubox.com/en/index" target="_blank" rel="noopener">공식 사이트 ↗</a></li></ul>
+  </div>
+</section>
+
+<section class="sp2-sec" style="padding-top:0!important">
+  <div class="sp2-wrap">
+    <div class="sp2-help">
+      <div><h2 class="sp2-h2">찾는 자료가 없거나 문제가 있으신가요?</h2><p>필요한 자료를 요청하시거나 A/S를 접수해 주세요. 담당자가 연락드립니다.</p></div>
+      <div><a href="/Contact_Us?type=as">자료 요청 · 기술 문의</a><a class="is-line" href="/AS">A/S 접수</a></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var root=document.getElementById('sp2'); if(!root) return;
+  var tabs=[].slice.call(root.querySelectorAll('.sp2-tabs button')), cards=[].slice.call(root.querySelectorAll('.sp2-card'));
+  tabs.forEach(function(b){ b.addEventListener('click',function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+    cards.forEach(function(c){ c.hidden=b.dataset.k!=='all'&&c.dataset.k!==b.dataset.k; });
+  }); });
+  root.querySelectorAll('a[href^="#sp2-"]').forEach(function(a){ a.addEventListener('click',function(e){ var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'}); }); });
+})();
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+</body></html>
