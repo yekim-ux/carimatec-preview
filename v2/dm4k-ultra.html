@@ -9,7 +9,7 @@
      - 헤더·푸터는 아임웹 공용. 모든 클래스는 "du2-" 접두어, 토큰은 #dm4ku2 범위에만 선언. 다크 테마.
      - 적용 전 할 일
        ① img/… 사진(dm4k-ultra-front 1장 + scale 1장)을 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함)
-       ② 리플렛: DU2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
+       ② 리플렛: LEAFLET_URL = ../leaflet/CARIMATEC_DM4K-Ultra_Leaflet_KR.pdf
        ③ 출력 사례 2칸은 사진 확보 후 .du2-ph 를 <img> 로 교체
      - v1에서 살린 것: 첫 화면 문구와 사진 배치(사진 왼쪽), 문제와 해결 그림, 경도 눈금 + 소재 물성, 물성표
      - 순서: 1 첫 화면 → 2 문제와 해결(대표 구간) → 3 탄성 소재 경도 눈금 → 4 출력 사례
@@ -580,11 +580,11 @@
 (function(){
   var root=document.getElementById('dm4ku2'); if(!root) return;
   /* 리플렛: 기존 DM4K Ultra 페이지(/82)의 리플렛 버튼 위젯 id 또는 직접 주소 */
-  var DU2_LEAFLET='#DMU_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  var DU2_LEAFLET='#DMU_LEAFLET_WIDGET_ID', LEAFLET_URL='../leaflet/CARIMATEC_DM4K-Ultra_Leaflet_KR.pdf';
   root.querySelectorAll('[data-du2-leaflet]').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(DU2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
-      if(href) window.open(href,'_blank','noopener'); else location.href='/Contact_Us';
+      if(href) { var d=document.createElement('a'); d.href=href; d.download=''; d.target='_blank'; d.rel='noopener'; document.body.appendChild(d); d.click(); d.remove(); } else location.href='/Contact_Us';
     });
   });
   /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */

@@ -9,7 +9,7 @@
      - 헤더·푸터는 아임웹 공용. 모든 클래스는 "ik2-" 접두어, 토큰은 #iml16k2 범위에만 선언.
      - 적용 전 할 일
        ① img/… 사진(iml-16k 10장 + scale 1장)을 아임웹 파일 관리에 올려 주소 교체
-       ② 리플렛: IK2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
+       ② 리플렛: LEAFLET_URL = ../leaflet/CARIMATEC_IML-16K_Leaflet_KR.pdf
        ③ "출력 사례" 칸 3개: IML-16K 출력물 사진 확보 후 교체 (지금은 빈 자리 표시)
      - 순서: 1 첫 화면 → 2 확대해서 보기(대표 구간) → 3 쉬운 운영 3가지 → 4 C-HUB V2
              → 5 소재·출력 사례 → 6 우리 작업에 맞나요? → 7 IML-16K vs Ultra
@@ -555,11 +555,11 @@
 (function(){
   var root=document.getElementById('iml16k2'); if(!root) return;
   /* 리플렛: 기존 /IML 페이지의 리플렛 버튼 위젯 id 또는 직접 주소 */
-  var IK2_LEAFLET='#IML16K_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  var IK2_LEAFLET='#IML16K_LEAFLET_WIDGET_ID', LEAFLET_URL='../leaflet/CARIMATEC_IML-16K_Leaflet_KR.pdf';
   root.querySelectorAll('[data-ik2-leaflet]').forEach(function(a){
     a.addEventListener('click',function(e){
       var href=LEAFLET_URL; if(!href){ var src=document.querySelector(IK2_LEAFLET+' a[href]'); href=src&&src.getAttribute('href'); }
-      if(href){ e.preventDefault(); window.open(href,'_blank','noopener'); } else { e.preventDefault(); location.href='/Contact_Us'; }
+      if(href){ e.preventDefault(); { var d=document.createElement('a'); d.href=href; d.download=''; d.target='_blank'; d.rel='noopener'; document.body.appendChild(d); d.click(); d.remove(); } } else { e.preventDefault(); location.href='/Contact_Us'; }
     });
   });
 

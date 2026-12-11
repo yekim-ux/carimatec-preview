@@ -10,7 +10,7 @@
      - 적용 전 할 일
        ① img/eq/iml-16k-ultra.png 를 아임웹 파일 관리에 올려 주소 교체 (JSON-LD image 포함).
           출력 사례·운영 사진은 현재 /100 페이지에 쓰는 아임웹 CDN 주소를 그대로 씁니다.
-       ② 리플렛: IU2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
+       ② 리플렛: LEAFLET_URL = ../leaflet/CARIMATEC_IML-16K-Ultra_Leaflet_KR.pdf
      - 순서: 1 첫 화면 → 2 높이 비교(대표 구간, 높이 슬라이더) → 3 16K 정밀도(짧은 띠) → 4 출력 사례
              → 5 운영(자동 공급·교반) → 6 우리 작업에 맞나요? → 7 IML-16K와 비교 → 8 사양 + 크기 → 9 FAQ → 10 문의
      ===================================================================== -->
@@ -616,11 +616,11 @@
 (function(){
   var root=document.getElementById('imlu2'); if(!root) return;
   /* 리플렛: 기존 Ultra 페이지(/100)의 리플렛 버튼 위젯 id 또는 직접 주소 */
-  var IU2_LEAFLET='#IMLU_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  var IU2_LEAFLET='#IMLU_LEAFLET_WIDGET_ID', LEAFLET_URL='../leaflet/CARIMATEC_IML-16K-Ultra_Leaflet_KR.pdf';
   root.querySelectorAll('[data-iu2-leaflet]').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(IU2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
-      if(href) window.open(href,'_blank','noopener'); else location.href='/Contact_Us';
+      if(href) { var d=document.createElement('a'); d.href=href; d.download=''; d.target='_blank'; d.rel='noopener'; document.body.appendChild(d); d.click(); d.remove(); } else location.href='/Contact_Us';
     });
   });
   /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */

@@ -9,7 +9,7 @@
      - 헤더·푸터는 아임웹 공용. 모든 클래스는 "dm2-" 접두어, 토큰은 #dm400v2 범위에만 선언.
      - 적용 전 할 일
        ① img/… 사진(dm400 2장 + scale 1장)을 아임웹 파일 관리에 올려 주소 교체
-       ② 리플렛: DM2_LEAFLET 에 기존 리플렛 버튼 위젯 id 또는 LEAFLET_URL 에 주소 입력
+       ② 리플렛: LEAFLET_URL = ../leaflet/CARIMATEC_DM400_Leaflet_KR.pdf
      - 출력 사례 사진이 없어 사진 칸 대신 "1회 출력 수량" 숫자 카드로 보여 줍니다.
      - 순서: 1 첫 화면 → 2 생산 라인(대표 구간) → 3 치과·산업 → 4 핵심 기술 3가지 + DLP vs SLA
              → 5 우리 현장에 맞나요? → 6 산업용 기종 비교 → 7 사양 + 실제 크기 → 8 FAQ → 9 문의
@@ -627,11 +627,11 @@
 (function(){
   var root=document.getElementById('dm400v2'); if(!root) return;
   /* 리플렛: 기존 /DM400 페이지의 리플렛 버튼 위젯 id 또는 직접 주소 */
-  var DM2_LEAFLET='#DM400_LEAFLET_WIDGET_ID', LEAFLET_URL='';
+  var DM2_LEAFLET='#DM400_LEAFLET_WIDGET_ID', LEAFLET_URL='../leaflet/CARIMATEC_DM400_Leaflet_KR.pdf';
   root.querySelectorAll('[data-dm2-leaflet]').forEach(function(a){
     a.addEventListener('click',function(e){
       e.preventDefault(); var href=LEAFLET_URL; if(!href){ var s=document.querySelector(DM2_LEAFLET+' a[href]'); href=s&&s.getAttribute('href'); }
-      if(href) window.open(href,'_blank','noopener'); else location.href='/Contact_Us';
+      if(href) { var d=document.createElement('a'); d.href=href; d.download=''; d.target='_blank'; d.rel='noopener'; document.body.appendChild(d); d.click(); d.remove(); } else location.href='/Contact_Us';
     });
   });
   /* 상단 띠: 아임웹 고정 헤더 아래에 붙기 */
