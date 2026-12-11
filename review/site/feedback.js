@@ -20,12 +20,30 @@
   var CID = store('cmfb-cid');
   if (!CID) { CID = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); store('cmfb-cid', CID); }
 
-  // 기획 의도 메모: 댓글과 같은 시트에 저장하고 '기기' 칸의 표시로 구분한다.
-  // 메모 쓰기 버튼은 주소 뒤에 ?memo=1 로 한 번 연 기기에만 보인다. (?memo=0 으로 끔)
+  // 기획 의도 메모는 시트가 아니라 site/memos.txt (원본: 저장소의 의도메모.txt)에서만 읽는다.
+  // 웹에서는 쓰거나 고칠 수 없다.
   var MEMO = '의도메모';
-  var q = /[?&]memo=([01])/.exec(location.search);
-  if (q) store('cmfb-author', q[1]);
-  var AUTHOR = store('cmfb-author') === '1';
+  var memoData = [];
+  function parseMemos(txt) {
+    var out = [], page = '', cur = null;
+    txt.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (line) {
+      var m;
+      if (/^\/\//.test(line)) return;
+      if ((m = /^===\s*(\S+)/.exec(line))) { page = m[1]; cur = null; return; }
+      if ((m = /^\[([^\]]+)\]\s*(.*)$/.exec(line))) {
+        cur = { id: 'memo' + out.length, device: MEMO, page: page, sel: m[1] === '페이지' ? '' : m[1], where: m[2] || m[1], text: '', x: 0.98, y: 0, parent: '' };
+        out.push(cur); return;
+      }
+      if (cur) cur.text += line + '\n';
+    });
+    out.forEach(function (c) { c.text = c.text.trim(); });
+    return out.filter(function (c) { return c.page && c.text; });
+  }
+  fetch(new URL('site/memos.txt', root), { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) { memoData = parseMemos(t); if (loaded) render(); })
+    .catch(function () { });
+  var loaded = false;
 
   /* ---------- 저장소 ---------- */
   function local() { try { return JSON.parse(store('cmfb-local') || '[]'); } catch (e) { return []; } }
@@ -101,14 +119,12 @@
     '.memo>div{padding:0 12px 10px;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto}' +
     '.sticky{background:#fff3a8;border-radius:4px 4px 14px 4px;padding:10px 12px;margin-top:10px;color:#2b2600}' +
     '.sticky .where{color:#6e6200}.sub{margin-top:16px;font-weight:700}' +
-    '.btn.m{background:#fff3a8;border-color:#d6c33a;color:#2b2600}' +
     '@media(max-width:640px){.panel{top:auto;left:0;width:auto;height:68vh;border-radius:16px 16px 0 0}.bar{font-size:13px}}' +
     '</style>' +
     '<div class="pins"></div>' +
     '<button type="button" class="fab">💬 피드백</button>' +
     '<aside class="panel" hidden><div class="head"><b>이 페이지 피드백</b><button type="button" class="x" aria-label="닫기">×</button></div>' +
     '<div class="acts"><button type="button" class="btn p" data-a="point">📍 위치 찍고 댓글</button><button type="button" class="btn" data-a="page">📝 페이지 댓글</button></div>' +
-    '<div class="acts memo-acts" hidden><button type="button" class="btn m" data-a="memo-sec">🗒 섹션 의도 메모</button><button type="button" class="btn m" data-a="memo-page">🗒 페이지 의도 메모</button></div>' +
     '<div class="note" hidden></div><div class="list"></div></aside>' +
     '<div class="bar" hidden><span>고칠 곳을 눌러 주세요</span><button type="button">취소</button></div>' +
     '<form class="form" hidden></form>';
@@ -200,7 +216,7 @@
   }
   function render() {
     var mine = items.filter(function (c) { return c.page === PAGE && c.device !== MEMO; });
-    var memos = items.filter(function (c) { return c.page === PAGE && c.device === MEMO; });
+    var memos = memoData.filter(function (c) { return c.page === PAGE; });
     var tops = mine.filter(function (c) { return !c.parent; });
     fab.textContent = '💬 피드백' + (tops.length ? ' ' + tops.length : '');
 
@@ -278,7 +294,6 @@
       var card = el('div', 'sticky');
       card.appendChild(el('div', 'where', c.sel ? '섹션 · ' + c.where : '페이지 전체'));
       card.appendChild(el('div', 'txt', c.text));
-      if (c.mine && AUTHOR) card.appendChild(delButton(c));
       if (c.sel) card.onclick = function () { opened[c.sel] = true; focus(c, true); };
       list.appendChild(card);
     });
@@ -295,8 +310,8 @@
     if (card && !scroll) card.scrollIntoView({ block: 'nearest' });
   }
   function refresh() {
-    return load().then(function (d) { items = d; loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
-      .then(render);
+    return load().then(function (d) { items = d.filter(function (c) { return c.device !== MEMO; }); loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
+      .then(function () { loaded = true; render(); });
   }
 
   /* ---------- 쓰기 ---------- */
@@ -309,9 +324,8 @@
   function showForm(extra, title) {
     endForm();
     form.appendChild(el('b', '', title));
-    var memo = !!extra.memo;
     var name = el('input'); name.placeholder = '이름 (선택사항, 예: 영업 김OO)'; name.maxLength = 30; name.value = store('cmfb-name');
-    var text = el('textarea'); text.placeholder = memo ? '이렇게 만든 이유, 봐 주었으면 하는 점' : '어떻게 바꾸면 좋을지 적어 주세요'; text.maxLength = 2000;
+    var text = el('textarea'); text.placeholder = '어떻게 바꾸면 좋을지 적어 주세요'; text.maxLength = 2000;
     var hint = el('div', 'hint', '이름은 선택사항입니다. 비워 두면 "익명"으로 등록됩니다.');
     var err = el('div', 'err'); err.hidden = true;
     var row = el('div', 'row'), cancel = el('button', 'btn', '취소'), ok = el('button', 'btn p', '등록');
@@ -334,7 +348,7 @@
       var c = {
         name: nm || '익명', text: tx, page: PAGE, title: document.title, url: location.href.split('#')[0], ver: VER,
         parent: extra.parent || '', sel: extra.sel || '', x: extra.sel ? extra.x : '', y: extra.sel ? extra.y : '', where: extra.where || '',
-        device: memo ? MEMO : (innerWidth <= 640 ? '휴대폰' : innerWidth <= 1024 ? '태블릿' : 'PC'), width: innerWidth
+        device: (innerWidth <= 640 ? '휴대폰' : innerWidth <= 1024 ? '태블릿' : 'PC'), width: innerWidth
       };
       send({ action: 'add', comment: c }).then(function () {
         endForm(); open(); return refresh();
@@ -347,28 +361,16 @@
     text.focus();
   }
 
-  function setPicking(on, memo) {
-    memoPick = !!memo;
-    bar.querySelector('span').textContent = memo ? '메모를 붙일 섹션을 눌러 주세요' : '고칠 곳을 눌러 주세요';
+  function setPicking(on) {
     picking = on; bar.hidden = !on; fab.hidden = on || !panel.hidden;
     document.documentElement.style.cursor = on ? 'crosshair' : '';
   }
-  var memoPick = false;
   // 위치 찍기 중에는 링크·버튼이 동작하지 않게 먼저 가로챈다
   window.addEventListener('click', function (e) {
     if (!picking || e.composedPath().indexOf(host) >= 0) return;
     e.preventDefault(); e.stopImmediatePropagation();
     var node = e.target.nodeType === 1 ? e.target : e.target.parentElement;
     if (node.ownerSVGElement) { while (node.ownerSVGElement) node = node.ownerSVGElement; }
-    if (memoPick) {
-      // 누른 곳이 속한 섹션 전체에 붙인다
-      var sec = node.closest('section, footer') || node;
-      var h = sec.querySelector('h1,h2,h3');
-      var label = h ? '"' + h.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) + '"' : describe(sec);
-      setPicking(false);
-      showForm({ memo: true, sel: selectorOf(sec), where: label, x: 0.98, y: 0 }, '🗒 섹션 의도 · ' + label);
-      return;
-    }
     var r = node.getBoundingClientRect();
     var where = describe(node);
     setPicking(false);
@@ -384,9 +386,6 @@
   bar.querySelector('button').onclick = function () { setPicking(false); open(); };
   $('[data-a="point"]').onclick = function () { endForm(); close(); setPicking(true); };
   $('[data-a="page"]').onclick = function () { showForm({}, '📝 페이지 전체 의견'); };
-  $('.memo-acts').hidden = !AUTHOR;
-  $('[data-a="memo-sec"]').onclick = function () { endForm(); close(); setPicking(true, true); };
-  $('[data-a="memo-page"]').onclick = function () { showForm({ memo: true }, '🗒 페이지 전체 의도'); };
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (picking) { setPicking(false); open(); } else if (!form.hidden) endForm();
