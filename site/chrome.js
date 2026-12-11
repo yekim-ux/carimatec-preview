@@ -15,7 +15,7 @@
     '/IML-16K': 'v2/iml-16k.html', '/IML': 'v2/iml-16k.html', '/78': 'v2/iml-16k.html',
     '/IML-16K-Ultra': 'v2/iml-16k-ultra.html', '/100': 'v2/iml-16k-ultra.html',
     '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
-    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html', '/compare': 'v2/compare.html', '/technology': 'v2/technology.html', '/3d-printers': 'v2/compare.html', '/resin-materials': 'v2/materials.html', '/company': 'v2/company.html', '/applications': 'v2/applications.html', '/resources': 'v2/resources.html', '/Support': 'v2/resources.html', '/Newsletter': 'v2/resources.html#rs2-news', '/Application': 'v2/applications.html#ap2-dental', '/45864': 'v2/applications.html#ap2-dental', '/Medical': 'v2/applications.html#ap2-medical', '/Jewelry': 'v2/applications.html#ap2-jewelry', '/CaseStudy': 'v2/applications.html#ap2-case', '/CARIMATEC': 'v2/company.html', '/company-intro': 'v2/company.html', '/CompanyOverview': 'v2/company.html', '/General': 'v2/materials.html#general', '/Functional': 'v2/materials.html#functional', '/DentalResin': 'v2/materials.html', '/Enginnering': 'v2/materials.html#engineering', '/ceramic': 'v2/materials.html',
+    '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html', '/compare': 'v2/compare.html', '/technology': 'v2/technology.html', '/3d-printers': 'v2/products.html', '/products': 'v2/products.html', '/resin-materials': 'v2/materials.html', '/company': 'v2/company.html', '/applications': 'v2/applications.html', '/resources': 'v2/resources.html', '/Support': 'v2/resources.html', '/Newsletter': 'v2/resources.html#rs2-news', '/Application': 'v2/applications.html#ap2-dental', '/45864': 'v2/applications.html#ap2-dental', '/Medical': 'v2/applications.html#ap2-medical', '/Jewelry': 'v2/applications.html#ap2-jewelry', '/CaseStudy': 'v2/applications.html#ap2-case', '/CARIMATEC': 'v2/company.html', '/company-intro': 'v2/company.html', '/CompanyOverview': 'v2/company.html', '/General': 'v2/materials.html#general', '/Functional': 'v2/materials.html#functional', '/DentalResin': 'v2/materials.html', '/Enginnering': 'v2/materials.html#engineering', '/ceramic': 'v2/materials.html',
     '/': 'main-v7.html'
   };
   function route() {
@@ -27,7 +27,7 @@
   }
 
   var MENU = [
-    { label: '제품', href: P('main-v7.html'), cols: [
+    { label: '제품', href: P('v2/products.html'), cols: [
       { title: '산업용', items: [['X1', 'v2/x1.html'], ['DM400', 'v2/dm400.html'], ['DM4K', 'v2/dm4k.html'], ['DM4K Ultra', 'v2/dm4k-ultra.html']] },
       { title: '데스크탑', items: [['IML-16K', 'v2/iml-16k.html'], ['IML-16K Ultra', 'v2/iml-16k-ultra.html'], ['IMD-C', 'v2/imd-c.html']] },
       { title: '바이오', items: [['ZENESIS', 'v2/zenesis.html']] },
@@ -51,8 +51,9 @@
       return '<div class="pvh-col">' + (c.title ? '<b>' + c.title + '</b>' : '') +
         c.items.map(function (it) { return link(it[0], it[1]); }).join('') + '</div>';
     }).join('');
-    return '<li class="pvh-item"><button type="button" class="pvh-top" aria-expanded="false">' + m.label +
-      '</button><div class="pvh-drop' + (m.cols.length > 1 ? ' is-wide' : '') + '">' + cols + '</div></li>';
+    var cur = m.href.slice(-(here.length)) === here ? ' aria-current="page"' : '';
+    return '<li class="pvh-item"><a class="pvh-top" href="' + m.href + '"' + cur + '>' + m.label + '</a>' +
+      '<button type="button" class="pvh-tog" aria-label="' + m.label + ' 하위 메뉴" aria-expanded="false"></button><div class="pvh-drop' + (m.cols.length > 1 ? ' is-wide' : '') + '">' + cols + '</div></li>';
   }).join('');
 
   var header =
@@ -89,10 +90,10 @@
       var open = h.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', open);
     });
-    h.querySelectorAll('.pvh-top').forEach(function (b) {
+    h.querySelectorAll('.pvh-tog').forEach(function (b) {
       b.addEventListener('click', function () {
         var li = b.parentNode, open = !li.classList.contains('is-open');
-        h.querySelectorAll('.pvh-item').forEach(function (x) { x.classList.remove('is-open'); x.firstChild.setAttribute('aria-expanded', 'false'); });
+        h.querySelectorAll('.pvh-item').forEach(function (x) { x.classList.remove('is-open'); x.querySelector('.pvh-tog').setAttribute('aria-expanded', 'false'); });
         if (open) { li.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
       });
     });
