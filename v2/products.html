@@ -5,8 +5,9 @@
 </head><body>
 <!-- =====================================================================
      제품 v2 — 아임웹 코드 위젯용 본문 (상단 메뉴 "제품"을 누르면 오는 페이지)
-     2026-12-11 작성. 3D 프린터 8종을 산업용 · 데스크탑 · 바이오로 나눠 소개 + CL 후경화기 + 함께 볼 페이지.
-     - 값 출처: 각 장비 v2 페이지 사양표(종합브로셔 2026.10 기준).
+     2026-12-11 작성 · 같은 날 개편: 라인업 사진 빼고 첫 화면에서 장비 12종(프린터 8 + 후경화기 4)을
+     분류 탭(산업용 · 데스크탑 · 바이오 · 후처리) + 옆으로 넘기는 캐러셀로 한눈에 보이게 함.
+     - 값 출처: 각 장비 v2 페이지 사양표, CL 페이지 비교표(종합브로셔 2026.10 기준).
      - 헤더·푸터는 아임웹 공용. 모든 클래스는 "pd2-" 접두어, 토큰은 #pd2 범위에만.
      - 적용 전 할 일: img/eq/…, img/cl/… 장비 사진을 아임웹 파일 관리에 올려 주소 교체(메인과 같은 사진).
      - 주소(안): /products (기존 /3d-printers 도 이 페이지로 연결 권장)
@@ -22,14 +23,13 @@
 #pd2 img{display:block;max-width:100%;height:auto}
 #pd2 a{color:inherit;text-decoration:none}
 #pd2 ul,#pd2 ol{list-style:none}
+#pd2 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #pd2 .pd2-wrap{max-width:1200px;margin:0 auto;padding:0 40px!important}
-#pd2 .pd2-sec{padding:100px 0!important;scroll-margin-top:110px}
-#pd2 .pd2-sec.is-white{background:#fff}
-#pd2 .pd2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:14px!important}
-#pd2 .pd2-h2{font-size:38px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
-#pd2 .pd2-h2 span{font-family:var(--en);font-size:.55em;font-weight:700;color:var(--or);vertical-align:middle;margin-left:6px}
-#pd2 .pd2-desc{font-size:17px;color:var(--sub);margin-top:12px!important;max-width:720px}
-#pd2 .pd2-head{margin-bottom:36px!important}
+#pd2 .pd2-sec{padding:90px 0!important;scroll-margin-top:110px}
+#pd2 .pd2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:12px!important}
+#pd2 .pd2-h2{font-size:34px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+#pd2 .pd2-desc{font-size:16.5px;color:var(--sub);margin-top:10px!important;max-width:640px}
+#pd2 .pd2-head{margin-bottom:32px!important}
 #pd2 .pd2-btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px!important;border-radius:999px;font-size:16px;font-weight:700;background:var(--or-dk);color:#fff}
 #pd2 .pd2-btn:hover{background:#7A2E9A}
 #pd2 .pd2-btn.is-line{background:none;border:1.5px solid rgba(255,255,255,.5)}
@@ -44,56 +44,50 @@
 #pd2 .pd2-bar-nav{display:flex;gap:22px;font-size:14px;font-weight:600}
 #pd2 .pd2-bar-nav a{opacity:.75}#pd2 .pd2-bar-nav a:hover{opacity:1}
 #pd2 .pd2-bar-btn{font-size:14px;font-weight:700;height:36px;padding:0 18px!important;display:inline-flex;align-items:center;border-radius:999px;background:#fff;color:var(--or-dk);white-space:nowrap}
-/* 첫 화면 */
-#pd2 .pd2-hero{background:#0d0e11;color:#fff;position:relative;overflow:hidden}
-#pd2 .pd2-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 80% at 80% 10%,rgba(122,46,154,.5),transparent 70%)}
-#pd2 .pd2-hero-in{position:relative;max-width:1200px;margin:0 auto;padding:100px 40px 80px!important}
-#pd2 .pd2-hero .pd2-label{color:var(--tint)}
-#pd2 .pd2-hero h1{font-size:52px;font-weight:800;line-height:1.2;letter-spacing:-.03em}
-#pd2 .pd2-hero h1 em{font-style:normal;color:var(--tint)}
-#pd2 .pd2-hero .pd2-desc{color:#B9B4C2}
-#pd2 .pd2-stage{margin-top:40px!important}
-#pd2 .pd2-stage img{width:auto;max-width:100%;max-height:380px;margin:0 auto}
-#pd2 .pd2-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px!important}
-#pd2 .pd2-quick a{display:block;padding:20px 22px!important;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:background .2s,border-color .2s}
-#pd2 .pd2-quick a:hover{background:rgba(255,255,255,.12);border-color:var(--tint)}
-#pd2 .pd2-quick small{display:block;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--tint);text-transform:uppercase}
-#pd2 .pd2-quick b{font-size:19px;margin-top:4px!important;display:inline-block}
-#pd2 .pd2-quick span{font-size:14px;color:#B9B4C2;margin-left:8px}
-/* 장비 카드 */
-#pd2 .pd2-cards{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
-#pd2 .pd2-cards.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#pd2 .pd2-cards.is-1{grid-template-columns:1fr}
-#pd2 .pd2-cards > li > a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
-#pd2 .is-white .pd2-cards > li > a{background:#F7F5FA}
-#pd2 .pd2-cards > li > a:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(40,20,60,.12);border-color:var(--tint)}
-#pd2 .pd2-cards figure{position:relative;height:240px;display:flex;align-items:flex-end;justify-content:center;padding:24px 20px 0!important;background:linear-gradient(180deg,#EFEAF5,#fff)}
-#pd2 .is-white .pd2-cards figure{background:linear-gradient(180deg,#E9E3F1,#F7F5FA)}
-#pd2 .pd2-cards figure img{max-height:100%;width:auto;transition:transform .4s}
-#pd2 .pd2-cards a:hover figure img{transform:scale(1.04)}
-#pd2 .pd2-new{position:absolute;top:16px;left:16px;font-style:normal;font-family:var(--en);font-size:11px;font-weight:800;letter-spacing:.12em;padding:4px 10px!important;border-radius:999px;background:var(--or);color:#fff}
-#pd2 .pd2-cards .tx{padding:22px 22px 24px!important;display:flex;flex-direction:column;flex:1}
-#pd2 .pd2-cards b{font-family:var(--en);font-size:21px;font-weight:800}
-#pd2 .pd2-cards p{font-size:15px;color:var(--sub);margin-top:4px!important;min-height:3.2em}
-#pd2 .pd2-cards dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px;margin-top:16px!important;padding-top:16px!important;border-top:1px solid var(--line);flex:1;align-content:start}
-#pd2 .pd2-cards dt{color:var(--sub);white-space:nowrap}
-#pd2 .pd2-cards dd{font-weight:600;text-align:right}
-#pd2 .pd2-cards .go{font-size:14px;font-weight:700;color:var(--or);margin-top:18px!important}
-#pd2 .pd2-cards.is-1 > li > a{flex-direction:row;align-items:stretch}
-#pd2 .pd2-cards.is-1 figure{flex:0 0 46%;height:340px;padding-top:32px!important}
-#pd2 .pd2-cards.is-1 .tx{justify-content:center;padding:36px 40px!important}
-#pd2 .pd2-cards.is-1 dl{flex:0;max-width:420px}
-/* 후처리 */
-#pd2 .pd2-cl{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:center;background:#14121A;color:#fff;border-radius:24px;padding:44px!important}
-#pd2 .pd2-cl .pd2-label{color:var(--tint)}
-#pd2 .pd2-cl .pd2-desc{color:#B9B4C2}
-#pd2 .pd2-cl .pd2-btn{margin-top:24px!important}
-#pd2 .pd2-cl ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#pd2 .pd2-cl li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 12px!important;text-align:center}
-#pd2 .pd2-cl figure{height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:10px!important}
-#pd2 .pd2-cl figure img{max-height:100%;width:auto}
-#pd2 .pd2-cl li b{display:block;font-family:var(--en);font-size:15px;font-weight:800}
-#pd2 .pd2-cl li small{display:block;font-size:12px;color:#B9B4C2;margin-top:2px!important}
+/* 첫 화면: 한눈에 보기 */
+#pd2 .pd2-top{background:#0d0e11;color:#fff;position:relative;overflow:hidden}
+#pd2 .pd2-top::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 85% 0%,rgba(122,46,154,.45),transparent 70%)}
+#pd2 .pd2-top-in{position:relative;max-width:1200px;margin:0 auto;padding:56px 40px 64px!important}
+#pd2 .pd2-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+#pd2 .pd2-top .pd2-label{color:var(--tint)}
+#pd2 .pd2-top h1{font-size:40px;font-weight:800;line-height:1.25;letter-spacing:-.03em}
+#pd2 .pd2-top h1 em{font-style:normal;color:var(--tint)}
+#pd2 .pd2-top .pd2-desc{color:#B9B4C2}
+#pd2 .pd2-links{display:flex;gap:8px;flex-wrap:wrap}
+#pd2 .pd2-links a{display:inline-flex;align-items:center;height:40px;padding:0 16px!important;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:700;transition:background .2s,border-color .2s}
+#pd2 .pd2-links a:hover{background:rgba(255,255,255,.1);border-color:var(--tint)}
+#pd2 .pd2-ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:32px 0 18px!important}
+#pd2 .pd2-tabs{display:flex;gap:8px;flex-wrap:wrap}
+#pd2 .pd2-tabs button{height:42px;padding:0 18px!important;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:15px;font-weight:700;color:#D6D2DD;transition:background .2s,color .2s,border-color .2s}
+#pd2 .pd2-tabs button span{font-family:var(--en);font-size:12px;color:var(--tint);margin-left:2px}
+#pd2 .pd2-tabs button:hover{border-color:var(--tint)}
+#pd2 .pd2-tabs button[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--fg)}
+#pd2 .pd2-tabs button[aria-pressed="true"] span{color:var(--or)}
+#pd2 .pd2-arrows{display:flex;gap:8px;flex:none}
+#pd2 .pd2-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s}
+#pd2 .pd2-arrows button:hover{background:rgba(255,255,255,.12)}
+#pd2 .pd2-arrows button:disabled{opacity:.3;cursor:default;background:none}
+#pd2 .pd2-arrows svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pd2 .pd2-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px) / 4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;position:relative;outline:0;padding-bottom:4px!important}
+#pd2 .pd2-track::-webkit-scrollbar{display:none}
+#pd2 .pd2-card{scroll-snap-align:start}
+#pd2 .pd2-card > a{display:flex;flex-direction:column;height:100%;background:#fff;color:var(--fg);border-radius:20px;overflow:hidden;border:2px solid transparent;transition:border-color .25s,transform .25s}
+#pd2 .pd2-card > a:hover{border-color:var(--tint);transform:translateY(-3px)}
+#pd2 .pd2-card figure{position:relative;height:210px;display:flex;align-items:flex-end;justify-content:center;padding:36px 18px 0!important;background:linear-gradient(180deg,#ECE6F3,#fff)}
+#pd2 .pd2-card[data-k="cl"] figure{align-items:center;padding:30px 18px 8px!important}
+#pd2 .pd2-card figure img{max-height:100%;width:auto;transition:transform .4s}
+#pd2 .pd2-card a:hover figure img{transform:scale(1.04)}
+#pd2 .pd2-cat{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;color:var(--or);background:#fff;border:1px solid var(--line);padding:2px 10px!important;border-radius:999px}
+#pd2 .pd2-new{position:absolute;top:14px;right:14px;font-style:normal;font-family:var(--en);font-size:11px;font-weight:800;letter-spacing:.12em;padding:3px 10px!important;border-radius:999px;background:var(--or);color:#fff}
+#pd2 .pd2-card .tx{padding:18px 20px 20px!important;display:flex;flex-direction:column;flex:1}
+#pd2 .pd2-card b{font-family:var(--en);font-size:20px;font-weight:800;line-height:1.25}
+#pd2 .pd2-card p{font-size:14.5px;color:var(--sub);margin-top:4px!important;min-height:3em;line-height:1.5}
+#pd2 .pd2-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;margin-top:12px!important;padding-top:12px!important;border-top:1px solid var(--line);flex:1;align-content:start}
+#pd2 .pd2-card dt{color:var(--sub);white-space:nowrap}
+#pd2 .pd2-card dd{font-weight:600;text-align:right}
+#pd2 .pd2-card .go{font-size:13.5px;font-weight:700;color:var(--or);margin-top:14px!important}
+#pd2 .pd2-prog{height:3px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:22px!important;overflow:hidden}
+#pd2 .pd2-prog i{display:block;height:100%;width:30%;border-radius:3px;background:var(--tint);transform-origin:left;transition:margin-left .2s}
 /* 함께 보기 */
 #pd2 .pd2-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 #pd2 .pd2-more a{position:relative;display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px 26px!important;transition:border-color .2s,transform .2s}
@@ -102,102 +96,74 @@
 #pd2 .pd2-more b{display:block;font-size:19px;margin-top:6px!important}
 #pd2 .pd2-more span{display:block;font-size:14px;color:var(--sub);margin-top:4px!important}
 #pd2 .pd2-more i{position:absolute;right:20px;top:22px;font-style:normal;font-weight:700;color:var(--or)}
-#pd2 .pd2-cta{text-align:center;padding:100px 0!important;background:#0d0e11;color:#fff}
+#pd2 .pd2-cta{text-align:center;padding:90px 0!important;background:#0d0e11;color:#fff}
 #pd2 .pd2-cta .pd2-desc{margin:14px auto 30px!important;color:#B9B4C2}
 #pd2 .pd2-cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-#pd2 .pd2-rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-#pd2 .pd2-rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#pd2 .pd2-track{scroll-behavior:auto}}
 /* 반응형: 기본 규칙 뒤에 둠 */
 @media (max-width:1024px){
   #pd2 .pd2-bar-nav{display:none}
-  #pd2 .pd2-cards,#pd2 .pd2-cards.is-3,#pd2 .pd2-more{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #pd2 .pd2-cl{grid-template-columns:1fr}
+  #pd2 .pd2-track{grid-auto-columns:calc((100% - 32px) / 3)}
+  #pd2 .pd2-more{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:768px){
   #pd2 .pd2-wrap,#pd2 .pd2-bar-in{padding:0 20px!important}
-  #pd2 .pd2-sec{padding:68px 0!important}
-  #pd2 .pd2-hero-in{padding:72px 20px 56px!important}
-  #pd2 .pd2-hero h1{font-size:32px}
-  #pd2 .pd2-h2{font-size:27px}
-  #pd2 .pd2-quick{grid-template-columns:1fr 1fr;gap:10px}
-  #pd2 .pd2-quick a{padding:16px!important}
-  #pd2 .pd2-quick span{display:block;margin:0!important}
-  #pd2 .pd2-cards,#pd2 .pd2-cards.is-3,#pd2 .pd2-more{grid-template-columns:1fr}
-  #pd2 .pd2-cards figure{height:210px}
-  #pd2 .pd2-cards p{min-height:0}
-  #pd2 .pd2-cards.is-1 > li > a{flex-direction:column}
-  #pd2 .pd2-cards.is-1 figure{flex:none;height:210px}
-  #pd2 .pd2-cards.is-1 .tx{padding:22px!important}
-  #pd2 .pd2-cl{padding:28px 22px!important}
-  #pd2 .pd2-cl ul{grid-template-columns:1fr 1fr}
+  #pd2 .pd2-sec{padding:64px 0!important}
+  #pd2 .pd2-top-in{padding:40px 20px 48px!important}
+  #pd2 .pd2-top h1{font-size:28px}
+  #pd2 .pd2-h2{font-size:26px}
+  #pd2 .pd2-ctrl{margin:24px 0 14px!important}
+  #pd2 .pd2-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px!important;padding-right:20px!important}
+  #pd2 .pd2-tabs::-webkit-scrollbar{display:none}
+  #pd2 .pd2-tabs button{flex:none;height:38px;padding:0 14px!important;font-size:14px}
+  #pd2 .pd2-arrows{display:none}
+  #pd2 .pd2-track{grid-auto-columns:78%;gap:12px;margin-right:-20px!important;padding-right:20px!important;scroll-padding-left:0}
+  #pd2 .pd2-card figure{height:190px}
+  #pd2 .pd2-more{grid-template-columns:1fr}
 }
 </style>
 
 <div class="pd2-bar">
   <div class="pd2-bar-in">
     <span class="pd2-bar-lead"><a class="pd2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="pd2-bar-name">Products</span></span>
-    <nav class="pd2-bar-nav" aria-label="제품 페이지 안 이동"><a href="#pd2-ind">산업용</a><a href="#pd2-desk">데스크탑</a><a href="#pd2-bio">바이오</a><a href="#pd2-cl">후처리</a><a href="#pd2-more">함께 보기</a></nav>
+    <nav class="pd2-bar-nav" aria-label="제품 페이지 안 이동"><a href="/compare">전체 제품 비교</a><a href="/technology">핵심 기술</a><a href="#pd2-more">함께 보기</a></nav>
     <a class="pd2-bar-btn" href="/Contact_Us">문의하기</a>
   </div>
 </div>
 
-<!-- 1 첫 화면 -->
-<section class="pd2-hero">
-  <div class="pd2-hero-in">
-    <p class="pd2-label">Products</p>
-    <h1>만들 것에 맞는<br><em>3D 프린터</em>를 고르세요</h1>
-    <p class="pd2-desc">대형 산업용부터 책상 위 데스크탑, 바이오까지 캐리마텍이 직접 개발한 3D 프린터 8종과 후경화기입니다.</p>
-    <figure class="pd2-stage"><img src="../img/eq/lineup.png" alt="캐리마텍 3D 프린터 라인업"></figure>
-    <nav class="pd2-quick" aria-label="분류 바로 가기"><a href="#pd2-ind"><small>Industrial</small><b>산업용</b><span>4종</span></a><a href="#pd2-desk"><small>Desktop</small><b>데스크탑</b><span>3종</span></a><a href="#pd2-bio"><small>Bio</small><b>바이오</b><span>1종</span></a><a href="#pd2-cl"><small>Post-curing</small><b>후처리</b><span>4종</span></a></nav>
-  </div>
-</section>
-
-<section class="pd2-sec" id="pd2-ind" aria-labelledby="pd2-ind-t">
-  <div class="pd2-wrap">
-    <div class="pd2-head"><div><p class="pd2-label">Industrial</p><h2 class="pd2-h2" id="pd2-ind-t">산업용 <span>4종</span></h2><p class="pd2-desc">대형 부품과 양산을 위한 산업용 DLP 프린터입니다.</p></div></div>
-    <ul class="pd2-cards is-4">
-        <li class="pd2-rv"><a href="/X1"><figure><img src="../img/eq/x1.png" alt="X1" loading="lazy"></figure><div class="tx"><b>X1</b><p>C-CAT 연속 적층으로 키 큰 대형 부품을 빨리</p><dl><dt>출력 영역</dt><dd>330 × 300 × 500 mm</dd><dt>픽셀</dt><dd>80 µm</dd><dt>속도</dt><dd>최대 40 cm/h (C-CAT)</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-rv"><a href="/DM400"><figure><img src="../img/eq/dm400.png" alt="DM400" loading="lazy"></figure><div class="tx"><b>DM400</b><p>대면적 양산, 자동 후처리 라인까지</p><dl><dt>출력 영역</dt><dd>420 × 380 × 400 mm</dd><dt>픽셀</dt><dd>100 µm</dd><dt>구성</dt><dd>자동 후처리 · 치과 전용(옵션)</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-rv"><a href="/DM4K"><figure><img src="../img/eq/dm4k.png" alt="DM4K" loading="lazy"></figure><div class="tx"><b>DM4K</b><p>고기능성 소재로 정밀 부품을 범용 생산</p><dl><dt>출력 영역</dt><dd>250 × 140 × 350 mm</dd><dt>픽셀</dt><dd>65 µm</dd><dt>기능</dt><dd>TFF · 히팅 · 소재 자동 공급</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-rv"><a href="/DM4K-Ultra"><figure><img src="../img/eq/dm4k-ultra.png" alt="DM4K Ultra" loading="lazy"></figure><div class="tx"><b>DM4K Ultra</b><p>탄성 소재 부품을 크게, 대량으로</p><dl><dt>출력 영역</dt><dd>384 × 216 × 400 mm</dd><dt>픽셀</dt><dd>100 µm</dd><dt>기능</dt><dd>특수 이형 · 빌트인 카메라</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="pd2-sec is-white" id="pd2-desk" aria-labelledby="pd2-desk-t">
-  <div class="pd2-wrap">
-    <div class="pd2-head"><div><p class="pd2-label">Desktop</p><h2 class="pd2-h2" id="pd2-desk-t">데스크탑 <span>3종</span></h2><p class="pd2-desc">책상 위에 두고 쓰는 고정밀 · 연구용 프린터입니다.</p></div></div>
-    <ul class="pd2-cards is-3">
-        <li class="pd2-rv"><a href="/IML-16K"><figure><img src="../img/eq/iml-16k.png" alt="IML-16K" loading="lazy"></figure><div class="tx"><b>IML-16K</b><p>더 작은 픽셀, 책상 위 정밀 출력</p><dl><dt>출력 영역</dt><dd>212 × 119 × 200 mm</dd><dt>픽셀</dt><dd>14 × 19 µm</dd><dt>방식</dt><dd>16K LCD</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-rv"><a href="/IML-16K-Ultra"><figure><img src="../img/eq/iml-16k-ultra.png" alt="IML-16K Ultra" loading="lazy"><em class="pd2-new">NEW</em></figure><div class="tx"><b>IML-16K Ultra</b><p>큰 출력물을 나누지 않고 한 번에</p><dl><dt>출력 영역</dt><dd>302 × 162 × 400 mm</dd><dt>픽셀</dt><dd>20 × 26 µm</dd><dt>기능</dt><dd>레진 자동 공급 · 교반</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-        <li class="pd2-rv"><a href="/IMD-C"><figure><img src="../img/eq/imd-c.png" alt="IMD-C" loading="lazy"></figure><div class="tx"><b>IMD-C</b><p>세라믹·고점도 소재, 조형 영역을 골라서</p><dl><dt>출력 영역</dt><dd>최대 124 × 70 × 140 mm</dd><dt>픽셀</dt><dd>30 · 50 · 65 µm</dd><dt>기능</dt><dd>히팅 · 오픈 소재</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="pd2-sec" id="pd2-bio" aria-labelledby="pd2-bio-t">
-  <div class="pd2-wrap">
-    <div class="pd2-head"><div><p class="pd2-label">Bio</p><h2 class="pd2-h2" id="pd2-bio-t">바이오 <span>1종</span></h2><p class="pd2-desc">세포와 바이오잉크를 다루는 연구용 프린터입니다.</p></div></div>
-    <ul class="pd2-cards is-1">
-        <li class="pd2-rv"><a href="/ZENESIS"><figure><img src="../img/eq/zenesis.png" alt="ZENESIS" loading="lazy"></figure><div class="tx"><b>ZENESIS</b><p>슬라이드 글라스 위에 바로 출력하고 관찰</p><dl><dt>출력 영역</dt><dd>75 × 25 × 100 mm</dd><dt>픽셀</dt><dd>50 µm</dd><dt>방식</dt><dd>On-Slide Glass 흡착식</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 5 후처리 -->
-<section class="pd2-sec is-white" id="pd2-cl" aria-labelledby="pd2-cl-t">
-  <div class="pd2-wrap">
-    <div class="pd2-cl pd2-rv">
-      <div><p class="pd2-label">Post-curing</p><h2 class="pd2-h2" id="pd2-cl-t">CL 후경화기 <span style="color:var(--tint)">4종</span></h2><p class="pd2-desc">UV로 한 번 더 굳혀야 소재 물성이 제대로 나옵니다. 출력물 크기에 맞게 고르세요.</p><a class="pd2-btn" href="/CL300PRO">CL 후경화기 보기 →</a></div>
-      <ul><li><figure><img src="../img/cl/cl300pro.png" alt="" loading="lazy"></figure><b>CL300Pro</b><small>경화 영역 Ø150 × 110 mm</small></li><li><figure><img src="../img/cl/cl300h.png" alt="" loading="lazy"></figure><b>CL300H</b><small>경화 영역 Ø400 × 400 mm</small></li><li><figure><img src="../img/cl/cl800.png" alt="" loading="lazy"></figure><b>CL800</b><small>경화 영역 Ø250 × 250 mm</small></li><li><figure><img src="../img/cl/cl1800.png" alt="" loading="lazy"></figure><b>CL1800</b><small>경화 영역 Ø450 × 600 mm</small></li></ul>
+<!-- 1 한눈에 보기: 분류 탭 + 캐러셀 -->
+<section class="pd2-top" aria-labelledby="pd2-t">
+  <div class="pd2-top-in">
+    <div class="pd2-intro">
+      <div><p class="pd2-label">Products</p><h1 id="pd2-t">캐리마텍 <em>3D 프린터 · 후경화기</em></h1><p class="pd2-desc">산업용 4종, 데스크탑 3종, 바이오 1종 프린터와 후경화기 4종. 옆으로 넘기며 한눈에 보세요.</p></div>
+      <nav class="pd2-links" aria-label="비교 · 기술"><a href="/compare">전체 제품 비교 →</a><a href="/technology">핵심 기술 →</a></nav>
     </div>
+    <div class="pd2-ctrl">
+      <div class="pd2-tabs" role="group" aria-label="장비 분류로 이동"><button type="button" data-k="ind" aria-pressed="true">산업용 <span>4</span></button><button type="button" data-k="desk" aria-pressed="false">데스크탑 <span>3</span></button><button type="button" data-k="bio" aria-pressed="false">바이오 <span>1</span></button><button type="button" data-k="cl" aria-pressed="false">후처리 <span>4</span></button></div>
+      <div class="pd2-arrows"><button type="button" class="pd2-prev" aria-label="이전 장비"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pd2-next" aria-label="다음 장비"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <ul class="pd2-track" tabindex="0" aria-label="장비 목록 (옆으로 넘기기)">
+        <li class="pd2-card" data-k="ind" data-first="1"><a href="/X1"><figure><span class="pd2-cat">산업용</span><img src="../img/eq/x1.png" alt="X1" loading="lazy"></figure><div class="tx"><b>X1</b><p>C-CAT 연속 적층으로 키 큰 대형 부품을 빨리</p><dl><dt>출력 영역</dt><dd>330 × 300 × 500 mm</dd><dt>픽셀</dt><dd>80 µm</dd><dt>속도</dt><dd>최대 40 cm/h</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="ind"><a href="/DM400"><figure><span class="pd2-cat">산업용</span><img src="../img/eq/dm400.png" alt="DM400" loading="lazy"></figure><div class="tx"><b>DM400</b><p>대면적 양산, 자동 후처리 라인까지</p><dl><dt>출력 영역</dt><dd>420 × 380 × 400 mm</dd><dt>픽셀</dt><dd>100 µm</dd><dt>구성</dt><dd>자동 후처리(옵션)</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="ind"><a href="/DM4K"><figure><span class="pd2-cat">산업용</span><img src="../img/eq/dm4k.png" alt="DM4K" loading="lazy"></figure><div class="tx"><b>DM4K</b><p>고기능성 소재로 정밀 부품을 범용 생산</p><dl><dt>출력 영역</dt><dd>250 × 140 × 350 mm</dd><dt>픽셀</dt><dd>65 µm</dd><dt>기능</dt><dd>TFF · 히팅</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="ind"><a href="/DM4K-Ultra"><figure><span class="pd2-cat">산업용</span><img src="../img/eq/dm4k-ultra.png" alt="DM4K Ultra" loading="lazy"></figure><div class="tx"><b>DM4K Ultra</b><p>탄성 소재 부품을 크게, 대량으로</p><dl><dt>출력 영역</dt><dd>384 × 216 × 400 mm</dd><dt>픽셀</dt><dd>100 µm</dd><dt>기능</dt><dd>빌트인 카메라</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="desk" data-first="1"><a href="/IML-16K"><figure><span class="pd2-cat">데스크탑</span><img src="../img/eq/iml-16k.png" alt="IML-16K" loading="lazy"></figure><div class="tx"><b>IML-16K</b><p>더 작은 픽셀, 책상 위 정밀 출력</p><dl><dt>출력 영역</dt><dd>212 × 119 × 200 mm</dd><dt>픽셀</dt><dd>14 × 19 µm</dd><dt>방식</dt><dd>16K LCD</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="desk"><a href="/IML-16K-Ultra"><figure><span class="pd2-cat">데스크탑</span><em class="pd2-new">NEW</em><img src="../img/eq/iml-16k-ultra.png" alt="IML-16K Ultra" loading="lazy"></figure><div class="tx"><b>IML-16K Ultra</b><p>큰 출력물을 나누지 않고 한 번에</p><dl><dt>출력 영역</dt><dd>302 × 162 × 400 mm</dd><dt>픽셀</dt><dd>20 × 26 µm</dd><dt>기능</dt><dd>레진 자동 공급</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="desk"><a href="/IMD-C"><figure><span class="pd2-cat">데스크탑</span><img src="../img/eq/imd-c.png" alt="IMD-C" loading="lazy"></figure><div class="tx"><b>IMD-C</b><p>세라믹·고점도 소재, 조형 영역을 골라서</p><dl><dt>출력 영역</dt><dd>최대 124 × 70 × 140 mm</dd><dt>픽셀</dt><dd>30 · 50 · 65 µm</dd><dt>기능</dt><dd>히팅 · 오픈 소재</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="bio" data-first="1"><a href="/ZENESIS"><figure><span class="pd2-cat">바이오</span><img src="../img/eq/zenesis.png" alt="ZENESIS" loading="lazy"></figure><div class="tx"><b>ZENESIS</b><p>슬라이드 글라스 위에 바로 출력하고 관찰</p><dl><dt>출력 영역</dt><dd>75 × 25 × 100 mm</dd><dt>픽셀</dt><dd>50 µm</dd><dt>방식</dt><dd>On-Slide Glass</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl" data-first="1"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl300pro.png" alt="CL300Pro" loading="lazy"></figure><div class="tx"><b>CL300Pro</b><p>1~10단계 광량 조절, 작은 출력물용</p><dl><dt>경화 영역</dt><dd>Ø150 × 110 mm</dd><dt>광원</dt><dd>300W UV LED</dd><dt>무게</dt><dd>10 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl300h.png" alt="CL300H" loading="lazy"></figure><div class="tx"><b>CL300H</b><p>다양한 크기를 수용하는 다목적 대형 경화기</p><dl><dt>경화 영역</dt><dd>Ø400 × 400 mm</dd><dt>광원</dt><dd>200W UV LED</dd><dt>무게</dt><dd>24 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl800.png" alt="CL800" loading="lazy"></figure><div class="tx"><b>CL800</b><p>중형 산업용 출력물을 위한 고출력 경화기</p><dl><dt>경화 영역</dt><dd>Ø250 × 250 mm</dd><dt>강도</dt><dd>피크 800 mW/cm²</dd><dt>무게</dt><dd>68 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+        <li class="pd2-card" data-k="cl"><a href="/CL300PRO"><figure><span class="pd2-cat">후처리</span><img src="../img/cl/cl1800.png" alt="CL1800" loading="lazy"></figure><div class="tx"><b>CL1800</b><p>가장 넓은 경화 영역, 1~100% 전력 제어</p><dl><dt>경화 영역</dt><dd>Ø450 × 600 mm</dd><dt>강도</dt><dd>피크 800 mW/cm²</dd><dt>무게</dt><dd>89 kg</dd></dl><span class="go">자세히 보기 →</span></div></a></li>
+    </ul>
+    <div class="pd2-prog" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
-<!-- 6 함께 보기 -->
+<!-- 2 함께 보기 -->
 <section class="pd2-sec" id="pd2-more" aria-labelledby="pd2-more-t">
   <div class="pd2-wrap">
-    <div class="pd2-head"><div><p class="pd2-label">More</p><h2 class="pd2-h2" id="pd2-more-t">함께 보면 좋은 페이지</h2></div></div>
+    <div class="pd2-head"><p class="pd2-label">More</p><h2 class="pd2-h2" id="pd2-more-t">함께 보면 좋은 페이지</h2></div>
     <ul class="pd2-more">
       <li><a href="/compare"><small>COMPARE</small><b>전체 제품 비교</b><span>8종 사양을 한 표로</span><i>→</i></a></li>
       <li><a href="/technology"><small>TECHNOLOGY</small><b>핵심 기술</b><span>C-CAT · S-BAT · TFF</span><i>→</i></a></li>
@@ -207,7 +173,7 @@
   </div>
 </section>
 
-<!-- 7 문의 -->
+<!-- 3 문의 -->
 <section class="pd2-cta">
   <div class="pd2-wrap">
     <h2 class="pd2-h2">어떤 장비가 맞을지 고민되시나요?</h2>
@@ -237,11 +203,37 @@
   root.querySelectorAll('a[href^="#pd2-"]').forEach(function(a){
     a.addEventListener('click',function(e){ var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); go(t); });
   });
-  if(location.hash&&/^#pd2-/.test(location.hash)){ var t0=root.querySelector(location.hash); if(t0) setTimeout(function(){ go(t0); },300); }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
-    root.querySelectorAll('.pd2-rv').forEach(function(el){ io.observe(el); });
-  } else root.querySelectorAll('.pd2-rv').forEach(function(el){ el.classList.add('is-in'); });
+  /* 캐러셀 */
+  var tr=root.querySelector('.pd2-track'), cards=[].slice.call(tr.querySelectorAll('.pd2-card')),
+      tabs=[].slice.call(root.querySelectorAll('.pd2-tabs button')), prev=root.querySelector('.pd2-prev'), next=root.querySelector('.pd2-next'),
+      bar2=root.querySelector('.pd2-prog i'), lock=0;
+  function step(){ var c=cards[0]; return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||16):300; }
+  function to(x){ tr.scrollTo({left:x,behavior:'smooth'}); }
+  function setTab(k){ tabs.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false'); }); }
+  function sync(){
+    var max=tr.scrollWidth-tr.clientWidth, x=tr.scrollLeft;
+    if(prev) prev.disabled=x<=2; if(next) next.disabled=x>=max-2;
+    if(bar2){ var w=Math.max(12,tr.clientWidth/tr.scrollWidth*100); bar2.style.width=w+'%'; bar2.style.marginLeft=(max>0?x/max*(100-w):0)+'%'; }
+    if(Date.now()<lock) return;
+    var k=cards[0].dataset.k;
+    if(x>=max-2) k=cards[cards.length-1].dataset.k;
+    else cards.forEach(function(c){ if(c.offsetLeft<=x+step()/2) k=c.dataset.k; });
+    setTab(k);
+  }
+  tr.addEventListener('scroll',sync,{passive:true}); window.addEventListener('resize',sync); sync();
+  if(prev) prev.addEventListener('click',function(){ to(tr.scrollLeft-step()*Math.max(1,Math.floor(tr.clientWidth/step()))); });
+  if(next) next.addEventListener('click',function(){ to(tr.scrollLeft+step()*Math.max(1,Math.floor(tr.clientWidth/step()))); });
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=tr.querySelector('.pd2-card[data-first][data-k="'+b.dataset.k+'"]'); if(!c) return;
+      setTab(b.dataset.k); lock=Date.now()+700; to(c.offsetLeft);
+    });
+  });
+  tr.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){ e.preventDefault(); to(tr.scrollLeft+step()); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); to(tr.scrollLeft-step()); }
+  });
+  var h0=(location.hash||'').replace('#pd2-',''); if(h0){ var b0=tabs.filter(function(b){ return b.dataset.k===h0; })[0]; if(b0) setTimeout(function(){ b0.click(); },300); }
 })();
 </script>
 </div>
