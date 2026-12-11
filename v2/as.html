@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/S 접수 v2 (검토용)</title>
+<style>html,body{margin:0;background:#F5F4F7}</style>
+</head><body>
+<!-- =====================================================================
+     A/S 접수 v2 — 아임웹 코드 위젯용 본문 (주소: /AS)
+     2026-12-11 작성. 문의하기 페이지와 같은 디자인(접두어 "as2-").
+     - [A/S 접수하기]를 누르면 입력 내용이 채워진 메일 창(sales@carima.co.kr)이 열립니다. A/S 전용 메일이 있으면 아래 MAIL 값만 바꾸세요.
+     - 주소 ?eq=DM4K 처럼 붙이면 장비가 미리 골라집니다.
+     ===================================================================== -->
+<div id="as2">
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap");
+#as2{--bg:#F5F4F7;--fg:#14121A;--sub:#5E5A66;--line:#E4E1EA;--or:#6C2D91;--or-dk:#5E2A84;--tint:#C9A2E6;
+  --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--en:"Montserrat","Pretendard",sans-serif;
+  background:var(--bg);color:var(--fg);font-family:var(--kr);font-size:17px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+#as2 *{box-sizing:border-box;margin:0;padding:0}
+#as2 a{color:inherit;text-decoration:none}
+#as2 ul,#as2 ol{list-style:none}
+#as2 button,#as2 input,#as2 select,#as2 textarea{font:inherit;color:inherit}
+#as2 .as2-wrap{max-width:1200px;margin:0 auto;padding:0 40px!important}
+#as2 .as2-label{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:12px!important}
+#as2 .as2-h2{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+#as2 .as2-desc{font-size:16.5px;color:var(--sub);margin-top:10px!important}
+/* 첫 화면 */
+#as2 .as2-hero{background:#0d0e11;color:#fff;position:relative;overflow:hidden}
+#as2 .as2-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 80% at 85% 0%,rgba(122,46,154,.45),transparent 70%)}
+#as2 .as2-hero-in{position:relative;max-width:1200px;margin:0 auto;padding:72px 40px 150px!important}
+#as2 .as2-hero .as2-label{color:var(--tint)}
+#as2 .as2-hero h1{font-size:44px;font-weight:800;line-height:1.25;letter-spacing:-.03em}
+#as2 .as2-hero h1 em{font-style:normal;color:var(--tint)}
+#as2 .as2-hero .as2-desc{color:#B9B4C2;max-width:600px}
+/* 연락처 카드 */
+#as2 .as2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-96px!important;position:relative}
+#as2 .as2-cards li > *{display:flex;gap:16px;align-items:center;height:100%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px!important;box-shadow:0 12px 30px rgba(20,18,26,.06);transition:border-color .2s,transform .2s}
+#as2 .as2-cards a:hover{border-color:var(--or);transform:translateY(-3px)}
+#as2 .as2-ico{flex:none;width:46px;height:46px;border-radius:14px;background:#F1EAF7;display:flex;align-items:center;justify-content:center}
+#as2 .as2-ico svg{width:22px;height:22px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#as2 .as2-cards small{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+#as2 .as2-cards b{display:block;font-family:var(--en);font-size:21px;font-weight:800;margin-top:2px!important;word-break:break-all}
+#as2 .as2-cards li > * > div span{display:block;font-size:13.5px;color:var(--sub);margin-top:4px!important}
+/* 양식 */
+#as2 .as2-main{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;padding:72px 0 96px!important;align-items:start}
+#as2 .as2-form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px!important}
+#as2 .as2-form h2{margin-bottom:6px!important}
+#as2 .as2-req{color:var(--or)}
+#as2 fieldset{border:0;margin-top:26px!important}
+#as2 legend,#as2 .as2-f > span{display:block;font-size:14.5px;font-weight:700;margin-bottom:10px!important}
+#as2 .as2-types{display:flex;flex-wrap:wrap;gap:8px}
+#as2 .as2-types input{position:absolute;opacity:0;pointer-events:none}
+#as2 .as2-types span{display:inline-flex;align-items:center;height:40px;padding:0 16px!important;border-radius:999px;border:1px solid var(--line);font-size:14.5px;font-weight:600;cursor:pointer;transition:all .2s}
+#as2 .as2-types span:hover{border-color:var(--or)}
+#as2 .as2-types input:checked + span{background:var(--or);border-color:var(--or);color:#fff}
+#as2 .as2-types input:focus-visible + span{outline:2px solid var(--or);outline-offset:2px}
+#as2 .as2-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px!important}
+#as2 .as2-f{display:block}
+#as2 .as2-f.is-wide{grid-column:1/-1}
+#as2 .as2-f input,#as2 .as2-f select,#as2 .as2-f textarea{width:100%;height:50px;padding:0 16px!important;border:1px solid var(--line);border-radius:12px;background:#FBFAFC;font-size:16px;transition:border-color .2s,background .2s}
+#as2 .as2-f textarea{height:150px;padding:14px 16px!important;resize:vertical;line-height:1.6}
+#as2 .as2-f input:focus,#as2 .as2-f select,#as2 .as2-f textarea:focus{outline:0}
+#as2 .as2-f input:focus,#as2 .as2-f select:focus,#as2 .as2-f textarea:focus{border-color:var(--or);background:#fff}
+#as2 .as2-f.is-bad input,#as2 .as2-f.is-bad textarea{border-color:#D9534F}
+#as2 .as2-agree{display:flex;gap:10px;align-items:flex-start;margin-top:20px!important;font-size:14px;color:var(--sub);cursor:pointer}
+#as2 .as2-agree input{width:18px;height:18px;margin-top:2px!important;accent-color:var(--or);flex:none}
+#as2 .as2-agree.is-bad{color:#D9534F}
+#as2 .as2-send{margin-top:24px!important;width:100%;height:56px;border:0;border-radius:999px;background:var(--or-dk);color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:background .2s}
+#as2 .as2-send:hover{background:#7A2E9A}
+#as2 .as2-note{font-size:13px;color:var(--sub);margin-top:12px!important;text-align:center}
+#as2 .as2-msg{display:none;margin-top:16px!important;padding:14px 16px!important;border-radius:12px;font-size:14.5px;background:#F1EAF7;color:var(--or-dk)}
+#as2 .as2-msg.is-on{display:block}
+/* 오른쪽 */
+#as2 .as2-side{display:grid;gap:14px}
+#as2 .as2-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px!important}
+#as2 .as2-box h3{font-size:18px;font-weight:700;margin-bottom:16px!important}
+#as2 .as2-steps li{position:relative;padding-left:40px!important;margin-bottom:16px!important}
+#as2 .as2-steps li:last-child{margin-bottom:0!important}
+#as2 .as2-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-family:var(--en);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#as2 .as2-steps{counter-reset:s}
+#as2 .as2-steps b{display:block;font-size:15.5px}
+#as2 .as2-steps span{display:block;font-size:14px;color:var(--sub)}
+#as2 .as2-box.is-dark{background:#14121A;color:#fff;border-color:#14121A}
+#as2 .as2-box.is-dark p{font-size:14.5px;color:#C9C4D2}
+#as2 .as2-addr{font-size:15px;line-height:1.7}
+#as2 .as2-maps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px!important}
+#as2 .as2-maps a{display:inline-flex;align-items:center;height:38px;padding:0 14px!important;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:700}
+#as2 .as2-maps a:hover{border-color:var(--or);color:var(--or)}
+#as2 .as2-box.is-dark .as2-maps a{border-color:rgba(255,255,255,.25);color:#fff}
+#as2 .as2-links{display:grid;gap:8px;margin-top:14px!important}
+#as2 .as2-links a{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;padding:10px 0!important;border-top:1px solid rgba(255,255,255,.12)}
+#as2 .as2-links a:hover{color:var(--tint)}
+/* 반응형: 기본 규칙 뒤에 둠 */
+@media (max-width:1024px){
+  #as2 .as2-main{grid-template-columns:1fr}
+  #as2 .as2-cards{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  #as2 .as2-wrap{padding:0 20px!important}
+  #as2 .as2-hero-in{padding:52px 20px 130px!important}
+  #as2 .as2-hero h1{font-size:32px}
+  #as2 .as2-main{padding:48px 0 72px!important}
+  #as2 .as2-form,#as2 .as2-box{padding:24px 20px!important}
+  #as2 .as2-grid{grid-template-columns:1fr}
+  #as2 .as2-h2{font-size:24px}
+}
+</style>
+<style>
+#as2 .as2-check li{position:relative;padding-left:24px!important;font-size:14.5px;color:var(--sub);margin-bottom:8px!important}
+#as2 .as2-check li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}
+#as2 .as2-check a{color:var(--or);font-weight:700}
+</style>
+<section class="as2-hero">
+  <div class="as2-hero-in">
+    <p class="as2-label">After service</p>
+    <h1>A/S 접수</h1>
+    <p class="as2-desc">사용 중인 장비와 증상을 알려 주세요. 담당 엔지니어가 확인 후 연락드립니다.</p>
+  </div>
+</section>
+<div class="as2-wrap">
+  <ul class="as2-cards">
+    <li><a href="tel:02-3663-8877"><span class="as2-ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>전화 접수</small><b>02-3663-8877</b><span>대표 번호</span></div></a></li>
+    <li><a href="mailto:sales@carima.co.kr"><span class="as2-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>메일 접수</small><b>sales@carima.co.kr</b><span>사진 · 영상 첨부</span></div></a></li>
+    <li><a href="/Support_Manual"><span class="as2-ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><div><small>자료 다운로드</small><b>매뉴얼 · 영상</b><span>설치 가이드 · 사용 매뉴얼</span></div></a></li>
+  </ul>
+  <div class="as2-main">
+    <form class="as2-form" id="as2-form" novalidate>
+      <h2 class="as2-h2">A/S 접수하기</h2>
+      <p class="as2-desc" style="font-size:15px"><span class="as2-req">*</span> 표시는 꼭 적어 주세요.</p>
+      <fieldset><legend>증상 유형</legend><div class="as2-types"><label><input type="radio" name="sym" value="출력 실패 · 품질 불량" checked><span>출력 실패 · 품질 불량</span></label><label><input type="radio" name="sym" value="광원 · 화면(LCD/DLP)"><span>광원 · 화면(LCD/DLP)</span></label><label><input type="radio" name="sym" value="기구 · 소음 · 동작"><span>기구 · 소음 · 동작</span></label><label><input type="radio" name="sym" value="소프트웨어 · 연결"><span>소프트웨어 · 연결</span></label><label><input type="radio" name="sym" value="소모품 · 부품 교체"><span>소모품 · 부품 교체</span></label><label><input type="radio" name="sym" value="기타"><span>기타</span></label></div></fieldset>
+      <div class="as2-grid">
+        <label class="as2-f"><span>장비 모델 <i class="as2-req">*</i></span><select name="eq"><option>X1</option><option>DM400</option><option>DM4K</option><option>DM4K Ultra</option><option>IML-16K</option><option>IML-16K Ultra</option><option>IMD-C</option><option>ZENESIS</option><option>CL 후경화기</option><option>기타 · 모름</option></select></label>
+        <label class="as2-f"><span>시리얼 번호</span><input name="sn" placeholder="장비 뒷면 · 옆면 라벨"></label>
+        <label class="as2-f"><span>이름 <i class="as2-req">*</i></span><input name="name" autocomplete="name" required></label>
+        <label class="as2-f"><span>회사 · 기관 <i class="as2-req">*</i></span><input name="org" autocomplete="organization" required></label>
+        <label class="as2-f"><span>연락처 <i class="as2-req">*</i></span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="as2-f"><span>이메일</span><input name="mail" type="email" autocomplete="email"></label>
+        <label class="as2-f is-wide"><span>설치 장소 (주소)</span><input name="addr" autocomplete="street-address"></label>
+        <label class="as2-f is-wide"><span>증상 설명 <i class="as2-req">*</i></span><textarea name="msg" required placeholder="예) 출력 중 3시간쯤 지나면 모델이 판에서 떨어집니다. 레진은 OOO, 최근 FEP 필름을 교체했습니다."></textarea></label>
+      </div>
+      <label class="as2-agree"><input type="checkbox" name="agree"><span>A/S 처리를 위해 이름 · 연락처 · 이메일 · 주소를 수집하고, 처리 후 보관 기간이 지나면 파기하는 데 동의합니다. <span class="as2-req">*</span></span></label>
+      <button class="as2-send" type="submit">A/S 접수하기</button>
+      <p class="as2-note">버튼을 누르면 입력 내용이 담긴 메일 창이 열립니다. 증상 사진이나 영상은 그 메일에 첨부해 주세요.</p>
+      <p class="as2-msg" role="status" aria-live="polite"></p>
+    </form>
+    <aside class="as2-side">
+      <div class="as2-box">
+        <h3>접수 전에 준비해 주세요</h3>
+        <ul class="as2-check">
+          <li>장비 모델명과 시리얼 번호</li>
+          <li>증상이 보이는 사진 또는 영상</li>
+          <li>사용한 레진 이름과 출력 설정</li>
+          <li>간단한 점검은 <a href="/Support_Manual">사용 매뉴얼</a>에서 먼저 확인할 수 있습니다.</li>
+        </ul>
+      </div>
+      <div class="as2-box">
+        <h3>A/S 진행 순서</h3>
+        <ol class="as2-steps">
+          <li><b>접수</b><span>양식 · 전화 · 메일로 접수합니다.</span></li>
+          <li><b>원격 확인</b><span>엔지니어가 연락해 증상을 확인하고 해결 방법을 안내합니다.</span></li>
+          <li><b>방문 · 입고 수리</b><span>필요하면 방문하거나 장비를 입고해 수리합니다.</span></li>
+        </ol>
+      </div>
+      <div class="as2-box is-dark">
+        <h3>입고 · 방문 주소</h3>
+        <p class="as2-addr">07532 서울특별시 강서구 양천로 551-17,<br>A동 1211호 (가양동, 한화비즈메트로 1차)</p>
+        <nav class="as2-links" aria-label="관련 페이지"><a href="/Support_Manual">설치 가이드 · 매뉴얼 · 영상 <span>→</span></a><a href="/Contact_Us">일반 문의하기 <span>→</span></a></nav>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+(function(){
+  var MAIL='sales@carima.co.kr';
+  var root=document.getElementById('as2'); if(!root) return;
+  var f=root.querySelector('#as2-form'), msg=root.querySelector('.as2-msg');
+  var eq=new URLSearchParams(location.search).get('eq');
+  if(eq){ var s=f.eq; for(var i=0;i<s.options.length;i++) if(s.options[i].text.toLowerCase()===eq.toLowerCase()){ s.selectedIndex=i; break; } }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var bad=null;
+    ['name','org','tel','msg'].forEach(function(n){ var el=f[n], ok=el.value.trim()!==''; el.closest('.as2-f').classList.toggle('is-bad',!ok); if(!ok&&!bad) bad=el; });
+    var ag=f.agree.checked; f.agree.closest('.as2-agree').classList.toggle('is-bad',!ag);
+    if(bad||!ag){ msg.textContent=bad?'표시(*)된 칸을 채워 주세요.':'개인정보 수집에 동의해 주세요.'; msg.classList.add('is-on'); (bad||f.agree).focus(); return; }
+    var t=(f.querySelector('input[name=sym]:checked')||{}).value||'';
+    var sub='[A/S 접수] '+f.eq.value+' - '+t+' / '+f.org.value.trim();
+    var body='장비 모델: '+f.eq.value+'\n시리얼 번호: '+f.sn.value+'\n증상 유형: '+t+'\n이름: '+f.name.value+'\n회사·기관: '+f.org.value+'\n연락처: '+f.tel.value+'\n이메일: '+f.mail.value+'\n설치 장소: '+f.addr.value+'\n\n증상 설명:\n'+f.msg.value+'\n\n(증상 사진·영상을 첨부해 주세요)';
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+    msg.textContent='메일 창을 열었습니다. 사진을 첨부하고 [보내기]를 눌러야 접수됩니다.'; msg.classList.add('is-on');
+  });
+  f.addEventListener('input',function(e){ var w=e.target.closest('.as2-f,.as2-agree'); if(w) w.classList.remove('is-bad'); });
+})();
+</script>
+</div>
+
+<script src="../site/chrome.js"></script>
+</body></html>
