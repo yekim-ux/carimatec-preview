@@ -20,6 +20,31 @@
   var CID = store('cmfb-cid');
   if (!CID) { CID = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); store('cmfb-cid', CID); }
 
+  // 기획 의도 메모는 시트가 아니라 site/memos.txt (원본: 저장소의 의도메모.txt)에서만 읽는다.
+  // 웹에서는 쓰거나 고칠 수 없다.
+  var MEMO = '의도메모';
+  var memoData = [];
+  function parseMemos(txt) {
+    var out = [], page = '', cur = null;
+    txt.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (line) {
+      var m;
+      if (/^\/\//.test(line)) return;
+      if ((m = /^===\s*(\S+)/.exec(line))) { page = m[1]; cur = null; return; }
+      if ((m = /^\[([^\]]+)\]\s*(.*)$/.exec(line))) {
+        cur = { id: 'memo' + out.length, device: MEMO, page: page, sel: m[1] === '페이지' ? '' : m[1], where: m[2] || m[1], text: '', x: 0.98, y: 0, parent: '' };
+        out.push(cur); return;
+      }
+      if (cur) cur.text += line + '\n';
+    });
+    out.forEach(function (c) { c.text = c.text.trim(); });
+    return out.filter(function (c) { return c.page && c.text; });
+  }
+  fetch(new URL('site/memos.txt', root), { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) { memoData = parseMemos(t); if (loaded) render(); })
+    .catch(function () { });
+  var loaded = false;
+
   /* ---------- 저장소 ---------- */
   function local() { try { return JSON.parse(store('cmfb-local') || '[]'); } catch (e) { return []; } }
   function load() {
@@ -57,7 +82,9 @@
     '*{box-sizing:border-box;margin:0;padding:0;font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;letter-spacing:0}' +
     '[hidden]{display:none!important}' +
     'button{cursor:pointer;border:0;background:none;color:inherit;font-size:14px}' +
-    '.fab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:#5E2A84;color:#fff;border-radius:999px;padding:13px 18px;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.28)}' +
+    '.fabs{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px}' +
+    '.fab{background:#5E2A84;color:#fff;border:2px solid #5E2A84;border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.28);white-space:nowrap}' +
+    '.fab.alt{background:#fff;color:#5E2A84}' +
     '.panel{position:fixed;top:0;right:0;bottom:0;width:360px;background:#fff;color:#1d1b20;box-shadow:-6px 0 28px rgba(0,0,0,.2);display:flex;flex-direction:column;font-size:14px;line-height:1.5}' +
     '.head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e6e3ea}' +
     '.head b{font-size:16px}.x{font-size:22px;line-height:1;padding:4px 8px}' +
@@ -82,15 +109,22 @@
     '.form b{display:block;margin-bottom:8px}' +
     '.form input,.form textarea{width:100%;border:1px solid #cfcad6;border-radius:8px;padding:9px 10px;font-size:16px;margin-bottom:8px;background:#fff;color:#1d1b20}' +
     '.form textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px}' +
+    '.hint{color:#6b6670;font-size:12px;margin:-2px 0 8px}' +
     '.err{color:#b3261e;font-size:13px;margin-bottom:8px}' +
     '.bar{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#1d1b20;color:#fff;border-radius:999px;padding:9px 10px 9px 18px;font-size:14px;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}' +
     '.bar button{background:#fff;color:#1d1b20;border-radius:999px;padding:5px 12px;font-weight:700}' +
     '.pin{position:absolute;width:28px;height:28px;margin:-28px 0 0 -14px;border-radius:50% 50% 50% 4px;background:#5E2A84;color:#fff;border:2px solid #fff;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.35)}' +
     '.pin.done{background:#2e7d43}.pin.hold{background:#9a6b00}.pin.on,.pin.draft{background:#e0457b}' +
-    '@media(max-width:640px){.panel{top:auto;left:0;width:auto;height:68vh;border-radius:16px 16px 0 0}.bar{font-size:13px}}' +
+    '.memo{position:absolute;transform:translateX(-100%);margin-top:12px;width:max-content;max-width:min(280px,80vw);background:#fff3a8;color:#2b2600;border-radius:4px 4px 14px 4px;box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:13px;line-height:1.55;text-align:left}' +
+    '.memo.page{position:fixed;transform:none;margin:0;left:12px;max-width:min(280px,calc(100vw - 200px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}' +
+    '.memo>button{display:block;width:100%;text-align:left;padding:7px 12px;font-weight:700;font-size:13px}' +
+    '.memo>div{padding:0 12px 10px;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto}' +
+    '.sticky{background:#fff3a8;border-radius:4px 4px 14px 4px;padding:10px 12px;margin-top:10px;color:#2b2600}' +
+    '.sticky .where{color:#6e6200}.sub{margin-top:16px;font-weight:700}' +
+    '@media(max-width:640px){.fab{font-size:13px;padding:9px 13px}.panel{top:auto;left:0;width:auto;height:68vh;border-radius:16px 16px 0 0}.bar{font-size:13px}}' +
     '</style>' +
     '<div class="pins"></div>' +
-    '<button type="button" class="fab">💬 피드백</button>' +
+    '<div class="fabs"><button type="button" class="fab" data-f="point">📍 위치 찍고 피드백</button><button type="button" class="fab alt" data-f="page">📝 페이지 피드백</button></div>' +
     '<aside class="panel" hidden><div class="head"><b>이 페이지 피드백</b><button type="button" class="x" aria-label="닫기">×</button></div>' +
     '<div class="acts"><button type="button" class="btn p" data-a="point">📍 위치 찍고 댓글</button><button type="button" class="btn" data-a="page">📝 페이지 댓글</button></div>' +
     '<div class="note" hidden></div><div class="list"></div></aside>' +
@@ -98,8 +132,8 @@
     '<form class="form" hidden></form>';
 
   var $ = function (s) { return sh.querySelector(s); };
-  var fab = $('.fab'), panel = $('.panel'), list = $('.list'), bar = $('.bar'), form = $('.form'), note = $('.note'), pins = $('.pins');
-  var items = [], pinned = [], picking = false, draft = null, active = '', loadError = '';
+  var fab = $('.fabs'), pageFab = $('[data-f="page"]'), panel = $('.panel'), list = $('.list'), bar = $('.bar'), form = $('.form'), note = $('.note'), pins = $('.pins');
+  var items = [], pinned = [], opened = {}, picking = false, draft = null, active = '', loadError = '';
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -183,12 +217,15 @@
     return b;
   }
   function render() {
-    var mine = items.filter(function (c) { return c.page === PAGE; });
+    var mine = items.filter(function (c) { return c.page === PAGE && c.device !== MEMO; });
+    var memos = memoData.filter(function (c) { return c.page === PAGE; });
     var tops = mine.filter(function (c) { return !c.parent; });
-    fab.textContent = '💬 피드백' + (tops.length ? ' ' + tops.length : '');
+    pageFab.textContent = '📝 페이지 피드백' + (tops.length ? ' ' + tops.length : '');
 
     pins.textContent = ''; pinned = []; list.textContent = '';
     var n = 0;
+    renderMemos(memos);
+    if (memos.length) list.appendChild(el('div', 'sub', '의견 (' + tops.length + ')'));
     tops.forEach(function (c) {
       var num = '';
       if (c.sel) {
@@ -218,7 +255,7 @@
     if (!tops.length) list.appendChild(el('div', 'empty', loadError ? '' : '아직 댓글이 없습니다.'));
 
     var count = {};
-    items.forEach(function (c) { if (!c.parent && c.page !== PAGE) count[c.page] = (count[c.page] || 0) + 1; });
+    items.forEach(function (c) { if (!c.parent && c.device !== MEMO && c.page !== PAGE) count[c.page] = (count[c.page] || 0) + 1; });
     var keys = Object.keys(count).sort();
     if (keys.length) {
       var others = el('div', 'others');
@@ -235,6 +272,34 @@
     note.hidden = !note.textContent;
     drawPins();
   }
+  // 노란 메모지: 섹션 메모는 해당 섹션 오른쪽 위, 페이지 메모는 화면 왼쪽 아래. 누르면 펼쳐진다.
+  function sticker(cls, label, list_, key) {
+    var box = el('div', cls), head = el('button', '', label), text = el('div');
+    text.textContent = list_.map(function (c) { return c.text; }).join('\n\n');
+    text.hidden = !opened[key];
+    head.onclick = function () { opened[key] = !opened[key]; text.hidden = !opened[key]; };
+    box.appendChild(head); box.appendChild(text);
+    pins.appendChild(box);
+    return box;
+  }
+  function renderMemos(memos) {
+    if (!memos.length) return;
+    var whole = memos.filter(function (c) { return !c.sel; });
+    if (whole.length) sticker('memo page', '🗒 이 페이지의 기획 의도', whole, 'page');
+    var bySel = {};
+    memos.forEach(function (c) { if (c.sel) (bySel[c.sel] = bySel[c.sel] || []).push(c); });
+    Object.keys(bySel).forEach(function (sel) {
+      pinned.push({ c: bySel[sel][0], b: sticker('memo', '🗒 기획 의도', bySel[sel], sel) });
+    });
+    list.appendChild(el('div', 'sub', '🗒 기획 의도'));
+    memos.slice().sort(function (a, b) { return (a.sel ? 1 : 0) - (b.sel ? 1 : 0); }).forEach(function (c) {
+      var card = el('div', 'sticky');
+      card.appendChild(el('div', 'where', c.sel ? '섹션 · ' + c.where : '페이지 전체'));
+      card.appendChild(el('div', 'txt', c.text));
+      if (c.sel) card.onclick = function () { opened[c.sel] = true; focus(c, true); };
+      list.appendChild(card);
+    });
+  }
   function focus(c, scroll) {
     active = c.id;
     var at = scroll && pointOf(c);
@@ -247,8 +312,8 @@
     if (card && !scroll) card.scrollIntoView({ block: 'nearest' });
   }
   function refresh() {
-    return load().then(function (d) { items = d; loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
-      .then(render);
+    return load().then(function (d) { items = d.filter(function (c) { return c.device !== MEMO; }); loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
+      .then(function () { loaded = true; render(); });
   }
 
   /* ---------- 쓰기 ---------- */
@@ -261,13 +326,14 @@
   function showForm(extra, title) {
     endForm();
     form.appendChild(el('b', '', title));
-    var name = el('input'); name.placeholder = '이름 (예: 영업 김OO)'; name.maxLength = 30; name.value = store('cmfb-name');
+    var name = el('input'); name.placeholder = '이름 (선택사항, 예: 영업 김OO)'; name.maxLength = 30; name.value = store('cmfb-name');
     var text = el('textarea'); text.placeholder = '어떻게 바꾸면 좋을지 적어 주세요'; text.maxLength = 2000;
+    var hint = el('div', 'hint', '이름은 선택사항입니다. 비워 두면 "익명"으로 등록됩니다.');
     var err = el('div', 'err'); err.hidden = true;
     var row = el('div', 'row'), cancel = el('button', 'btn', '취소'), ok = el('button', 'btn p', '등록');
     ok.type = 'submit';
     row.appendChild(cancel); row.appendChild(ok);
-    [name, text, err, row].forEach(function (e) { form.appendChild(e); });
+    [name, hint, text, err, row].forEach(function (e) { form.appendChild(e); });
     if (extra.sel) {
       draft = extra;
       draft.pin = el('button', 'pin draft', '+');
@@ -278,11 +344,11 @@
     form.onsubmit = function (e) {
       e.preventDefault();
       var nm = name.value.trim(), tx = text.value.trim();
-      if (!nm || !tx) { err.textContent = '이름과 내용을 모두 적어 주세요.'; err.hidden = false; return; }
+      if (!tx) { err.textContent = '내용을 적어 주세요.'; err.hidden = false; return; }
       store('cmfb-name', nm);
       ok.disabled = true; ok.textContent = '저장 중…'; err.hidden = true;
       var c = {
-        name: nm, text: tx, page: PAGE, title: document.title, url: location.href.split('#')[0], ver: VER,
+        name: nm || '익명', text: tx, page: PAGE, title: document.title, url: location.href.split('#')[0], ver: VER,
         parent: extra.parent || '', sel: extra.sel || '', x: extra.sel ? extra.x : '', y: extra.sel ? extra.y : '', where: extra.where || '',
         device: (innerWidth <= 640 ? '휴대폰' : innerWidth <= 1024 ? '태블릿' : 'PC'), width: innerWidth
       };
@@ -294,7 +360,7 @@
       });
     };
     form.hidden = false;
-    (name.value ? text : name).focus();
+    text.focus();
   }
 
   function setPicking(on) {
@@ -317,7 +383,9 @@
     }, '📍 ' + where);
   }, true);
 
-  fab.onclick = function () { open(); refresh(); };
+  // 위치 찍기는 바로 시작, 페이지 피드백은 목록과 입력창을 함께 연다
+  $('[data-f="point"]').onclick = function () { endForm(); setPicking(true); refresh(); };
+  pageFab.onclick = function () { open(); refresh(); showForm({}, '📝 페이지 전체 의견'); };
   $('.x').onclick = close;
   bar.querySelector('button').onclick = function () { setPicking(false); open(); };
   $('[data-a="point"]').onclick = function () { endForm(); close(); setPicking(true); };

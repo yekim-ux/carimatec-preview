@@ -19,7 +19,8 @@
      - 헤더·푸터는 아임웹 공용 사용. 본문만 들어 있습니다.
      - 모든 클래스는 "cmi-" 접두어, 토큰은 .cmi 범위에만 선언해 아임웹 스타일과 충돌하지 않습니다.
      - 이미지 경로(img/…)는 검토용 임시 사본입니다. 아임웹 적용 시 파일 관리 주소로 교체하세요.
-     - 순서 (is-soft 구조 → 캐리마텍 내용)
+     - 순서 (2026-12-14 1차 피드백으로 변경: 첫 화면 → 도입 기관 → 뉴스 → 소재·후경화기 → 소개 무대 → 무엇을 만드시나요 → 문의)
+       아래 번호는 처음 구성 당시(is-soft 구조 → 캐리마텍 내용) 기준
          1 첫 화면: 장비 8종 슬라이드 + 아래 번호 탭          (is-soft: 사업부 5개 전체 화면 슬라이드 + 아래 탭)
          2 소개 무대: 큰 문장 → 작은 사진 카드 → 화면 가득 → 숫자  (is-soft: 차세대 광학기술 → 우주 사진 확대 → 20 Year…)
          3 응용 분야 확대 격자 + 분야 글자 흐름                  (is-soft: 산업 사진 격자 → 가운데 확대 + 자동차·디스플레이… 흐름)
@@ -48,11 +49,12 @@
   --header:125px;
   --vh:calc(100vh - var(--header));
   --gutter:24px;
+  --sec:120px; /* 섹션 위아래 간격 기준 (1차 피드백: 전 섹션 통일) */
   font-family:var(--ko); font-size:17px; line-height:1.6; color:var(--text-2);
   background:var(--white); word-break:keep-all; -webkit-font-smoothing:antialiased;
 }
 @supports (height:100svh){ .cmi{ --vh:calc(100svh - var(--header)); } }
-@media (max-width:768px){ .cmi{ --header:60px; --gutter:20px; font-size:16px; } }
+@media (max-width:768px){ .cmi{ --header:60px; --gutter:20px; --sec:72px; font-size:16px; } }
 .cmi *,.cmi *::before,.cmi *::after{box-sizing:border-box}
 .cmi h1,.cmi h2,.cmi h3,.cmi p,.cmi ul,.cmi ol,.cmi figure{margin:0;padding:0}
 .cmi ul,.cmi ol{list-style:none}
@@ -129,7 +131,14 @@
 /* 아래 번호 탭 */
 .cmi-tabs{position:absolute;left:0;right:0;bottom:0;z-index:5;padding-bottom:28px}
 .cmi-tabs-in{max-width:1440px;margin:0 auto;padding:0 calc(var(--gutter) + 24px);display:flex;align-items:flex-end;gap:16px}
-.cmi-tablist{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.cmi-tablist{position:relative;flex:1;display:grid;grid-template-columns:4fr 3fr 1.15fr;gap:0}
+/* 묶음(산업용·데스크탑·바이오): 묶음 이름 + 세로 구분선 + 묶음 사이 간격 */
+.cmi-tg{display:flex;flex-direction:column;min-width:0;padding:0 22px;border-left:1px solid rgba(255,255,255,.22)}
+.cmi-tg:first-child{padding-left:0;border-left:0}
+.cmi-tg:last-child{padding-right:0}
+.cmi-tg-h{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.cmi-tg-h i{font-style:normal;font-family:var(--en);font-size:10.5px;letter-spacing:.16em;font-weight:600;color:rgba(255,255,255,.5)}
+.cmi-tg-row{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:12px}
 .cmi-tab{position:relative;display:block;width:100%;text-align:left;padding-top:16px;color:rgba(255,255,255,.45);transition:color .3s}
 .cmi-tab::before,.cmi-tab::after{content:"";position:absolute;left:0;top:0;height:2px;border-radius:2px}
 .cmi-tab::before{right:0;background:rgba(255,255,255,.18)}
@@ -138,7 +147,6 @@
 .cmi-tab[aria-selected="true"]{color:#fff}
 .cmi-tab-n{display:block;font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--c,#fff);opacity:.9}
 .cmi-tab-t{display:block;font-family:var(--en);font-size:14px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmi-tab-g{display:block;font-size:12px;margin-top:2px;opacity:.7}
 .cmi-hero-ctrl{display:flex;gap:8px;flex:none}
 .cmi-icbtn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;transition:background .2s}
 .cmi-icbtn:hover{background:rgba(255,255,255,.12)}
@@ -148,7 +156,9 @@
 @keyframes cmi-drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 @media (max-width:1024px){
-  .cmi-tablist{display:flex;overflow-x:auto;scrollbar-width:none;gap:14px}
+  .cmi-tablist{display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+  .cmi-tg{flex:none}
+  .cmi-tg-row{display:flex;gap:14px}
   .cmi-tablist::-webkit-scrollbar{display:none}
   .cmi-tab{flex:0 0 132px}
   .cmi-hero-ctrl{display:none}
@@ -171,7 +181,8 @@
   .cmi-tabs{padding-bottom:20px}
   .cmi-tabs-in{padding:0 var(--gutter)}
   .cmi-tab{flex-basis:108px}
-  .cmi-tab-g{display:none}
+  .cmi-tg{padding:0 14px}
+  .cmi-tg-h{margin-bottom:8px;font-size:12px}
 }
 
 /* =====================================================================
@@ -184,7 +195,7 @@
 .cmi-intro{height:420vh;background:#fff}
 .cmi-intro .cmi-stage{display:grid;place-items:center}
 .cmi-in-txt{position:absolute;left:0;right:0;text-align:center;padding:0 var(--gutter);will-change:opacity,transform}
-.cmi-in-a{top:50%;transform:translateY(-50%)}
+.cmi-in-a{top:30%;transform:translateY(-50%)}
 .cmi-in-a p{font-family:var(--ko);font-weight:700;font-size:clamp(34px,5.6vw,84px);line-height:1.15;letter-spacing:-.03em;color:var(--black)}
 .cmi-in-a span{display:block;font-family:var(--en);font-size:clamp(13px,1vw,15px);letter-spacing:.2em;color:var(--purple);margin-bottom:24px;font-weight:600}
 .cmi-in-b{top:16%}
@@ -232,9 +243,13 @@
    4. 무엇을 만드시나요?
    ===================================================================== */
 /* ---------- 첫 화면 바로 아래 얇은 띠: 소재·후경화기 ---------- */
-.cmi-ms{background:#fff;padding:24px 0 8px}
+.cmi-ms{background:#fff;padding:var(--sec) 0 0}
 .cmi-ms .cmi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1680px}
-.cmi-ms a{position:relative;display:block;height:340px;border-radius:24px;overflow:hidden;text-align:center;isolation:isolate}
+/* 두 배너 공통 바탕: 레진 제품 사진과 같은 어두운 스튜디오 톤 (1차 피드백: 배경·조명·여백·글 위치 통일) */
+.cmi-ms a{position:relative;display:block;height:340px;border-radius:24px;overflow:hidden;text-align:center;isolation:isolate;background:#0d0e11;color:#fff}
+.cmi-ms i{color:var(--tint)}
+.cmi-ms small{color:rgba(255,255,255,.72)}
+.cmi-ms em{color:#fff}
 .cmi-ms-t{position:relative;z-index:2;display:block;padding:34px 32px 0}
 .cmi-ms i{display:block;font-style:normal;font-family:var(--en);font-size:13px;letter-spacing:.18em;font-weight:600}
 .cmi-ms b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.25;margin-top:10px;white-space:nowrap}
@@ -244,29 +259,22 @@
 .cmi-ms a:hover em::after{transform:translateX(4px)}
 .cmi-ms a:hover em{text-decoration:underline;text-underline-offset:4px}
 /* 레진: 실제 제품 사진 */
-.cmi-ms .is-resin{background:#0d0e11;color:#fff}
-.cmi-ms .is-resin i{color:var(--tint)}
-.cmi-ms .is-resin small{color:rgba(255,255,255,.72)}
-.cmi-ms .is-resin em{color:#fff}
 .cmi-ms-bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;object-fit:cover;object-position:center 48%;transition:transform .8s var(--ease)}
 .cmi-ms .is-resin::after{content:"";position:absolute;left:0;right:0;top:42%;height:60px;background:linear-gradient(#0d0e11,rgba(13,14,17,0));z-index:1}
 .cmi-ms a:hover .cmi-ms-bg{transform:scale(1.03)}
-/* 후경화기: 밝은 바탕에 4종 나란히 */
-.cmi-ms .is-cl{background:#F5F5F7;color:var(--black)}
-.cmi-ms .is-cl i{color:var(--purple)}
-.cmi-ms .is-cl small{color:var(--text-2)}
-.cmi-ms .is-cl em{color:var(--purple)}
-.cmi-ms-cl{position:absolute;left:12%;right:12%;bottom:18px;display:flex;align-items:flex-end;justify-content:center;gap:4%}
+/* 후경화기: 레진 사진과 같은 조명 — 아래쪽 은은한 빛 + 바닥 반사 */
+.cmi-ms .is-cl::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(60% 46% at 50% 88%,rgba(150,165,180,.16),transparent 70%),linear-gradient(180deg,#0d0e11 0%,#14181c 100%)}
+.cmi-ms-cl{position:absolute;z-index:1;left:12%;right:12%;bottom:30px;display:flex;align-items:flex-end;justify-content:center;gap:4%}
 .cmi-ms-cl span{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0}
-.cmi-ms-cl img{display:block;width:100%;height:auto;object-fit:contain;transition:transform .5s var(--ease)}
-.cmi-ms-cl span:nth-child(1) img{max-height:72px}.cmi-ms-cl span:nth-child(2) img{max-height:92px}.cmi-ms-cl span:nth-child(3) img{max-height:80px}.cmi-ms-cl span:nth-child(4) img{max-height:118px}
-.cmi-ms-cl u{text-decoration:none;font-family:var(--en);font-size:12px;font-weight:600;color:var(--text-2);margin-top:6px;white-space:nowrap}
+.cmi-ms-cl img{display:block;width:100%;height:auto;object-fit:contain;transition:transform .5s var(--ease);-webkit-box-reflect:below 2px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
+.cmi-ms-cl span:nth-child(1) img{max-height:82px}.cmi-ms-cl span:nth-child(2) img{max-height:106px}.cmi-ms-cl span:nth-child(3) img{max-height:92px}.cmi-ms-cl span:nth-child(4) img{max-height:134px}
+.cmi-ms-cl u{text-decoration:none;font-family:var(--en);font-size:12px;font-weight:600;color:rgba(255,255,255,.6);margin-top:8px;white-space:nowrap}
 .cmi-ms a.is-cl:hover .cmi-ms-cl img{transform:translateY(-4px)}
 @media (max-width:1200px){.cmi-ms b{font-size:24px}}@media (max-width:1024px){.cmi-ms b{font-size:21px}.cmi-ms small{font-size:14px}}
-@media (max-width:768px){.cmi-ms{padding:16px 0 4px}.cmi-ms .cmi-wrap{grid-template-columns:1fr;gap:12px}.cmi-ms a{height:320px;border-radius:20px}.cmi-ms-t{padding:28px 16px 0}.cmi-ms b{font-size:20px;white-space:normal}.cmi-ms small{font-size:14px}.cmi-ms em{font-size:15px}.cmi-ms-cl{bottom:16px;left:4%;right:4%}.cmi-ms-cl u{font-size:10px}}
-.cmi-award{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 18px;border-radius:999px;background:#F6F0FA;color:var(--purple);font-size:14px;font-weight:600}
+@media (max-width:768px){.cmi-ms .cmi-wrap{grid-template-columns:1fr;gap:12px}.cmi-ms a{height:320px;border-radius:20px}.cmi-ms-t{padding:28px 16px 0}.cmi-ms b{font-size:20px;white-space:normal}.cmi-ms small{font-size:14px}.cmi-ms em{font-size:15px}.cmi-ms-cl{bottom:16px;left:4%;right:4%}.cmi-ms-cl u{font-size:10px}}
+.cmi-award{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:12px 24px;border-radius:999px;background:#F6F0FA;color:var(--purple);font-size:14px;font-weight:600}
 .cmi-award i{font-style:normal;font-family:var(--en);font-size:11px;letter-spacing:.14em}
-.cmi-find{padding:140px 0 120px;background:#fff}
+.cmi-find{padding:var(--sec) 0;background:#fff}
 .cmi-find-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
 .cmi-fd{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:8px}
 .cmi-fd::-webkit-scrollbar{display:none}
@@ -292,12 +300,12 @@
 .cmi-find-foot{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 32px;font-size:15px}
 .cmi-find-foot a{color:var(--purple);font-weight:600;border-bottom:1px solid currentColor}
 @media (max-width:1024px){.cmi-fd>li{flex-basis:calc((100% - 20px) / 2)}}
-@media (max-width:640px){.cmi-find{padding:96px 0 80px}.cmi-fd>li{flex-basis:84%}}
+@media (max-width:640px){.cmi-fd>li{flex-basis:84%}}
 
 /* =====================================================================
    5. NEWS — 겹친 카드
    ===================================================================== */
-.cmi-nw{padding:140px 0;background:var(--surface);overflow:hidden}
+.cmi-nw{padding:var(--sec) 0;background:var(--surface);overflow:hidden}
 .cmi-nw-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
 .cmi-nw-head .cmi-h2{font-size:clamp(28px,3vw,44px)}
 .cmi-nw-head .cmi-pill{margin-top:36px}
@@ -323,29 +331,29 @@
 .cmi-deck-ctrl .cmi-icbtn:hover{background:#fff}
 .cmi-deck-count{font-family:var(--en);font-weight:600;font-size:15px;color:var(--black);margin-left:8px}
 .cmi-deck-count i{font-style:normal;color:#aaa;margin:0 6px}
-@media (max-width:900px){.cmi-nw{padding:96px 0}.cmi-nw-in{grid-template-columns:1fr}.cmi-deck{height:460px}}
+@media (max-width:900px){.cmi-nw-in{grid-template-columns:1fr}.cmi-deck{height:460px}}
 
 /* =====================================================================
    6. Trusted by (v6 그대로, 접두어만 cmi)
    ===================================================================== */
-.cmi-trust{padding:120px 0 100px;background:#fff}
+.cmi-trust{padding:var(--sec) 0;background:#fff}
 .cmi-trust .cmi-head{margin-bottom:48px}
 .cmi-logos{display:grid;gap:16px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .cmi-logos-track{display:flex;gap:16px;width:max-content;animation:cmi-mq 70s linear infinite}
 .cmi-logos-row.is-rev .cmi-logos-track{animation-direction:reverse}
 .cmi-logos:hover .cmi-logos-track{animation-play-state:paused}
-.cmi-logo{flex:none;width:200px;height:96px;border:1px solid #e7e7e7;border-radius:14px;display:grid;place-items:center;background:#fff}
-.cmi-logo img{max-width:140px;max-height:48px;width:auto;height:auto;object-fit:contain}
+.cmi-logo{flex:none;width:232px;height:116px;border:1px solid #e7e7e7;border-radius:14px;display:grid;place-items:center;background:#fff}
+.cmi-logo img{max-width:184px;max-height:72px;width:auto;height:auto;object-fit:contain}
 .cmi-logo:not(.is-loaded)::before{content:"로고";font-size:12px;color:#bbb}
 .cmi-logo:not(.is-loaded) img{display:none}
 .cmi-note{font-size:13px;color:#999;margin-top:24px}
 .cmi-chk{color:#c0392b}
-@media (max-width:768px){.cmi-logo{width:140px;height:72px}.cmi-logo img{max-width:100px;max-height:36px}.cmi-trust{padding:88px 0 72px}}
+@media (max-width:768px){.cmi-logo{width:160px;height:84px}.cmi-logo img{max-width:128px;max-height:52px}}
 
 /* =====================================================================
    7. 문의 — 왼쪽 문장 + 오른쪽 할 일 3가지 (사진 없음)
    ===================================================================== */
-.cmi-ct{position:relative;background:#fff;padding:140px 0}
+.cmi-ct{position:relative;background:#fff;padding:var(--sec) 0}
 .cmi-ct-wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:72px;align-items:center}
 .cmi-ct-in .cmi-eb{color:#C77D16;letter-spacing:.04em;text-transform:none;font-family:var(--ko);font-size:15px}
 .cmi-ct-in h2{font-size:clamp(30px,3.8vw,56px);font-weight:700;line-height:1.25;letter-spacing:-.03em;color:var(--black)}
@@ -370,7 +378,7 @@
 .cmi-ct-act.is-main:hover{background:var(--purple-h);border-color:var(--purple-h)}
 .cmi-ct-act.is-main:hover span{background:#fff;color:var(--purple)}
 @media (max-width:1024px){.cmi-ct-wrap{grid-template-columns:1fr;gap:44px}}
-@media (max-width:768px){.cmi-ct{padding:88px 0}.cmi-ct-act{padding:20px 20px}.cmi-ct-act.is-main{padding:26px 20px}.cmi-ct-act b{font-size:18px}.cmi-ct-act.is-main b{font-size:20px}}
+@media (max-width:768px){.cmi-ct-act{padding:20px 20px}.cmi-ct-act.is-main{padding:26px 20px}.cmi-ct-act b{font-size:18px}.cmi-ct-act.is-main b{font-size:20px}}
 
 /* 떠 있는 원형 CONTACT 버튼 */
 .cmi-fab{position:fixed;right:24px;bottom:28px;z-index:900;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);
@@ -526,14 +534,20 @@
     <div class="cmi-tabs">
       <div class="cmi-tabs-in">
         <div class="cmi-tablist" role="tablist" aria-label="장비 고르기">
-          <button class="cmi-tab" role="tab" aria-selected="true"  aria-controls="cmi-s1" style="--c:#FF6B6B"><span class="cmi-tab-n">01</span><span class="cmi-tab-t">X1</span><span class="cmi-tab-g">산업용</span></button>
-          <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s2" style="--c:#FF5A62"><span class="cmi-tab-n">02</span><span class="cmi-tab-t">DM400</span><span class="cmi-tab-g">산업용</span></button>
-          <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s3" style="--c:#FF6A50"><span class="cmi-tab-n">03</span><span class="cmi-tab-t">DM4K</span><span class="cmi-tab-g">산업용</span></button>
-          <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s4" style="--c:#F0A579"><span class="cmi-tab-n">04</span><span class="cmi-tab-t">DM4K Ultra</span><span class="cmi-tab-g">산업용</span></button>
-          <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s5" style="--c:#F59A5C"><span class="cmi-tab-n">05</span><span class="cmi-tab-t">IML-16K</span><span class="cmi-tab-g">데스크탑</span></button>
-          <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s6" style="--c:#FF6468"><span class="cmi-tab-n">06</span><span class="cmi-tab-t">IML-16K Ultra</span><span class="cmi-tab-g">데스크탑</span></button>
-          <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s7" style="--c:#E777AC"><span class="cmi-tab-n">07</span><span class="cmi-tab-t">IMD-C</span><span class="cmi-tab-g">데스크탑</span></button>
-          <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s8" style="--c:#5FD08B"><span class="cmi-tab-n">08</span><span class="cmi-tab-t">ZENESIS</span><span class="cmi-tab-g">바이오</span></button>
+          <div class="cmi-tg" role="none"><span class="cmi-tg-h" aria-hidden="true">산업용<i>INDUSTRIAL</i></span><div class="cmi-tg-row" role="none" style="--n:4">
+            <button class="cmi-tab" role="tab" aria-selected="true"  aria-controls="cmi-s1" style="--c:#FF6B6B"><span class="cmi-tab-n">01</span><span class="cmi-tab-t">X1</span><span class="cmi-sr"> · 산업용</span></button>
+            <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s2" style="--c:#FF5A62"><span class="cmi-tab-n">02</span><span class="cmi-tab-t">DM400</span><span class="cmi-sr"> · 산업용</span></button>
+            <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s3" style="--c:#FF6A50"><span class="cmi-tab-n">03</span><span class="cmi-tab-t">DM4K</span><span class="cmi-sr"> · 산업용</span></button>
+            <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s4" style="--c:#F0A579"><span class="cmi-tab-n">04</span><span class="cmi-tab-t">DM4K Ultra</span><span class="cmi-sr"> · 산업용</span></button>
+          </div></div>
+          <div class="cmi-tg" role="none"><span class="cmi-tg-h" aria-hidden="true">데스크탑<i>DESKTOP</i></span><div class="cmi-tg-row" role="none" style="--n:3">
+            <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s5" style="--c:#F59A5C"><span class="cmi-tab-n">05</span><span class="cmi-tab-t">IML-16K</span><span class="cmi-sr"> · 데스크탑</span></button>
+            <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s6" style="--c:#FF6468"><span class="cmi-tab-n">06</span><span class="cmi-tab-t">IML-16K Ultra</span><span class="cmi-sr"> · 데스크탑</span></button>
+            <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s7" style="--c:#E777AC"><span class="cmi-tab-n">07</span><span class="cmi-tab-t">IMD-C</span><span class="cmi-sr"> · 데스크탑</span></button>
+          </div></div>
+          <div class="cmi-tg" role="none"><span class="cmi-tg-h" aria-hidden="true">바이오<i>BIO</i></span><div class="cmi-tg-row" role="none" style="--n:1">
+            <button class="cmi-tab" role="tab" aria-selected="false" aria-controls="cmi-s8" style="--c:#5FD08B"><span class="cmi-tab-n">08</span><span class="cmi-tab-t">ZENESIS</span><span class="cmi-sr"> · 바이오</span></button>
+          </div></div>
         </div>
         <div class="cmi-hero-ctrl">
           <button class="cmi-icbtn" type="button" data-hero="toggle" aria-label="자동 넘김 멈춤"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
@@ -542,7 +556,144 @@
     </div>
   </section>
 
-  <!-- 첫 화면 바로 아래 얇은 띠: 소재·후경화기로 이동 -->
+  <!-- =================================================================
+       6. Trusted by — 도입 기관 로고 (v6 그대로)
+       ================================================================= -->
+  <section class="cmi-trust" aria-labelledby="cmi-logos-title">
+    <div class="cmi-wrap">
+      <div class="cmi-head cmi-rv">
+        <span class="cmi-eb">Trusted by</span>
+        <h2 class="cmi-h2" id="cmi-logos-title">5,000곳 이상의 기관이<br>캐리마텍 장비를 씁니다</h2>
+        <p class="cmi-award"><i>AWARD</i>2022 나노코리아 수상 · 캐리마</p>
+      </div>
+    </div>
+    <div class="cmi-logos cmi-rv">
+      <div class="cmi-logos-row">
+        <ul class="cmi-logos-track" data-marquee>
+          <li class="cmi-logo"><img src="img/logos/Samsung.png" alt="삼성" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/KAIST.png" alt="KAIST" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Hyundai_Motor_Group.png" alt="현대자동차그룹" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Osstem_Implant.png" alt="오스템임플란트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/BASF.png" alt="바스프" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Severance_Hospital.png" alt="세브란스병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/FILA.png" alt="휠라" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/KIMM.png" alt="한국기계연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Toyota_Red.png" alt="토요타" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Harvard_University.png" alt="하버드대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Kolon_Industries.png" alt="코오롱인더스트리" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/MegaGen.png" alt="메가젠임플란트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/LG_Nex1.png" alt="LIG넥스원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/ETRI.png" alt="한국전자통신연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Adaptive3D.png" alt="어댑티브3D" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Seoul_National_University.png" alt="서울대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Changshin.png" alt="창신" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Ewha_Mokdong_Hospital.png" alt="이대목동병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Techno_Solutions.png" alt="테크노솔루션즈" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Align_Technology.png" alt="얼라인 테크놀로지" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/MUTOH.png" alt="무토" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/KRISS.png" alt="한국표준과학연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Evonik.png" alt="에보닉" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/CR_Mining.png" alt="CR마이닝" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+        </ul>
+      </div>
+      <div class="cmi-logos-row is-rev">
+        <ul class="cmi-logos-track" data-marquee>
+          <li class="cmi-logo"><img src="img/logos/Hyundai_Mobis.png" alt="현대모비스" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Yonsei_University.png" alt="연세대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Henkel_Loctite.png" alt="헨켈 록타이트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Shofu.png" alt="쇼후" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/K2.png" alt="K2" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/KIMS.png" alt="한국재료연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Honda_Red.png" alt="혼다" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Soonchunhyang_University_Hospital.png" alt="순천향대학교병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/ParaLab.png" alt="파라랩" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Konkuk_University.png" alt="건국대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Mitsui_Chemicals.png" alt="미쓰이화학" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/KEIT.png" alt="한국산업기술기획평가원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Breezm.png" alt="브리즘" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Henry_Schein.png" alt="헨리샤인" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/CSG.png" alt="CSG" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/SeoulTech.png" alt="서울과학기술대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Kia.png" alt="기아" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/KICET.png" alt="한국세라믹기술원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Tethon3D.png" alt="테톤3D" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/Changwon_National_University.png" alt="국립창원대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/DIC.png" alt="DIC" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/TMS_Teines.png" alt="티에네스" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+          <li class="cmi-logo"><img src="img/logos/TS.png" alt="TS" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cmi-wrap">
+      <p class="cmi-note">* 도입 기관 수는 2026년 11월 사내 집계 기준</p>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       5. NEWS — 왼쪽 제목 · 오른쪽 겹친 카드
+       ▶ 아임웹 적용 시 게시판 최신글 위젯으로 바꾸거나, 글이 올라올 때 이 5장을 손으로 고칩니다.
+       - 썸네일: 검토용 임시 사본 img/news-*.jpg
+       ================================================================= -->
+  <section class="cmi-nw" aria-labelledby="cmi-nw-title">
+    <div class="cmi-wrap cmi-nw-in">
+      <div class="cmi-nw-head cmi-rv">
+        <span class="cmi-eb">Carimatec News</span>
+        <h2 class="cmi-h2" id="cmi-nw-title">현장에서 검증한 기술로<br>다음 제조를 준비합니다</h2>
+        <a class="cmi-pill" href="/News">뉴스 더 보기 →</a>
+      </div>
+      <div class="cmi-rv">
+        <div class="cmi-deck" data-deck aria-live="polite">
+          <a class="cmi-card" href="/News">
+            <figure class="cmi-card-pic"><img src="img/news-2026-10-16.jpg" alt="" loading="lazy"></figure>
+            <span class="cmi-card-top">CARIMATEC</span>
+            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
+              <h3>㈜캐리마텍, ON-SLIDE GLASS 기술 적용 바이오 3D프린터 글로벌 시장 선봬</h3>
+              <p class="cmi-card-ex">BioJapan 2026 · ZENESIS · 출력·배양·관찰을 한 장의 슬라이드에서</p>
+              <p class="cmi-card-meta">신소재경제신문 · 2026.10.16</p></div>
+          </a>
+          <a class="cmi-card" href="/News">
+            <figure class="cmi-card-pic"><img src="img/news-2026-10-15.jpg" alt="" loading="lazy"></figure>
+            <span class="cmi-card-top">CARIMATEC</span>
+            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
+              <h3>㈜캐리마텍, 세라믹·엔지니어링 3D프린팅 토털 솔루션 선봬</h3>
+              <p class="cmi-card-ex">세라믹·엔지니어링 소재까지 장비·소재·후처리를 한 번에</p>
+              <p class="cmi-card-meta">신소재경제신문 · 2026.10.15</p></div>
+          </a>
+          <a class="cmi-card" href="/News">
+            <figure class="cmi-card-pic"><img src="img/news-2026-10-14.jpg" alt="" loading="lazy"></figure>
+            <span class="cmi-card-top">CARIMATEC</span>
+            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
+              <h3>캐리마텍, 'On-Slide Glass' 3D프린팅 "바이오재팬 참가"</h3>
+              <p class="cmi-card-ex">BioJapan 2026 참가 소식</p>
+              <p class="cmi-card-meta">바이오스펙테이터 · 2026.10.14</p></div>
+          </a>
+          <a class="cmi-card" href="/News">
+            <figure class="cmi-card-pic"><img src="img/news-2026-10-13.jpg" alt="" loading="lazy"></figure>
+            <span class="cmi-card-top">CARIMATEC</span>
+            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
+              <h3>캐리마텍, 바이오 재팬서 '진공 흡착 온슬라이드' 바이오 3D 프린터 첫 선</h3>
+              <p class="cmi-card-ex">진공 흡착 방식 온슬라이드 출력 첫 공개</p>
+              <p class="cmi-card-meta">약업신문 · 2026.10.13</p></div>
+          </a>
+          <a class="cmi-card" href="/News">
+            <figure class="cmi-card-pic"><img src="img/news-2026-10-07.jpg" alt="" loading="lazy"></figure>
+            <span class="cmi-card-top">CARIMATEC</span>
+            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
+              <h3>[국제첨단소재기술대전] 캐리마텍, 세라믹·엔지니어링 소재 대응 3D 프린팅 솔루션 공개</h3>
+              <p class="cmi-card-ex">국제첨단소재기술대전 전시 소식</p>
+              <p class="cmi-card-meta">산업일보 · 2026.10.07</p></div>
+          </a>
+        </div>
+        <div class="cmi-deck-ctrl">
+          <button class="cmi-icbtn" type="button" data-deck-go="-1" aria-label="이전 뉴스"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="cmi-icbtn" type="button" data-deck-go="1" aria-label="다음 뉴스"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+          <span class="cmi-deck-count"><b data-deck-now>01</b><i>/</i><span data-deck-all>05</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 소재·후경화기 배너 두 개 (같은 배경·조명·배치) -->
   <section class="cmi-ms" aria-label="소재와 후처리">
     <div class="cmi-wrap">
       <a class="is-resin" href="/resin-materials"><span class="cmi-ms-t"><i>MATERIALS</i><b>장비에 맞춰 검증한 전용 레진</b><small>General · Engineering · Dental · Elasto</small><em>소재 보기</em></span><img class="cmi-ms-bg" src="img/resin-bottles.jpg" alt="캐리마텍 전용 레진 병들: Tough Black, HTR Yellow, Non-toxic 6색, Rigid Black, Elasto 70" width="1400" height="677" loading="lazy"></a>
@@ -632,143 +783,6 @@
   </section>
 
   <!-- =================================================================
-       5. NEWS — 왼쪽 제목 · 오른쪽 겹친 카드
-       ▶ 아임웹 적용 시 게시판 최신글 위젯으로 바꾸거나, 글이 올라올 때 이 5장을 손으로 고칩니다.
-       - 썸네일: 검토용 임시 사본 img/news-*.jpg
-       ================================================================= -->
-  <section class="cmi-nw" aria-labelledby="cmi-nw-title">
-    <div class="cmi-wrap cmi-nw-in">
-      <div class="cmi-nw-head cmi-rv">
-        <span class="cmi-eb">Carimatec News</span>
-        <h2 class="cmi-h2" id="cmi-nw-title">현장에서 검증한 기술로<br>다음 제조를 준비합니다</h2>
-        <a class="cmi-pill" href="/News">뉴스 더 보기 →</a>
-      </div>
-      <div class="cmi-rv">
-        <div class="cmi-deck" data-deck aria-live="polite">
-          <a class="cmi-card" href="/News">
-            <figure class="cmi-card-pic"><img src="img/news-2026-10-16.jpg" alt="" loading="lazy"></figure>
-            <span class="cmi-card-top">CARIMATEC</span>
-            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
-              <h3>㈜캐리마텍, ON-SLIDE GLASS 기술 적용 바이오 3D프린터 글로벌 시장 선봬</h3>
-              <p class="cmi-card-ex">BioJapan 2026 · ZENESIS · 출력·배양·관찰을 한 장의 슬라이드에서</p>
-              <p class="cmi-card-meta">신소재경제신문 · 2026.10.16</p></div>
-          </a>
-          <a class="cmi-card" href="/News">
-            <figure class="cmi-card-pic"><img src="img/news-2026-10-15.jpg" alt="" loading="lazy"></figure>
-            <span class="cmi-card-top">CARIMATEC</span>
-            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
-              <h3>㈜캐리마텍, 세라믹·엔지니어링 3D프린팅 토털 솔루션 선봬</h3>
-              <p class="cmi-card-ex">세라믹·엔지니어링 소재까지 장비·소재·후처리를 한 번에</p>
-              <p class="cmi-card-meta">신소재경제신문 · 2026.10.15</p></div>
-          </a>
-          <a class="cmi-card" href="/News">
-            <figure class="cmi-card-pic"><img src="img/news-2026-10-14.jpg" alt="" loading="lazy"></figure>
-            <span class="cmi-card-top">CARIMATEC</span>
-            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
-              <h3>캐리마텍, 'On-Slide Glass' 3D프린팅 "바이오재팬 참가"</h3>
-              <p class="cmi-card-ex">BioJapan 2026 참가 소식</p>
-              <p class="cmi-card-meta">바이오스펙테이터 · 2026.10.14</p></div>
-          </a>
-          <a class="cmi-card" href="/News">
-            <figure class="cmi-card-pic"><img src="img/news-2026-10-13.jpg" alt="" loading="lazy"></figure>
-            <span class="cmi-card-top">CARIMATEC</span>
-            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
-              <h3>캐리마텍, 바이오 재팬서 '진공 흡착 온슬라이드' 바이오 3D 프린터 첫 선</h3>
-              <p class="cmi-card-ex">진공 흡착 방식 온슬라이드 출력 첫 공개</p>
-              <p class="cmi-card-meta">약업신문 · 2026.10.13</p></div>
-          </a>
-          <a class="cmi-card" href="/News">
-            <figure class="cmi-card-pic"><img src="img/news-2026-10-07.jpg" alt="" loading="lazy"></figure>
-            <span class="cmi-card-top">CARIMATEC</span>
-            <div class="cmi-card-body"><span class="cmi-card-tag">보도</span>
-              <h3>[국제첨단소재기술대전] 캐리마텍, 세라믹·엔지니어링 소재 대응 3D 프린팅 솔루션 공개</h3>
-              <p class="cmi-card-ex">국제첨단소재기술대전 전시 소식</p>
-              <p class="cmi-card-meta">산업일보 · 2026.10.07</p></div>
-          </a>
-        </div>
-        <div class="cmi-deck-ctrl">
-          <button class="cmi-icbtn" type="button" data-deck-go="-1" aria-label="이전 뉴스"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button class="cmi-icbtn" type="button" data-deck-go="1" aria-label="다음 뉴스"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-          <span class="cmi-deck-count"><b data-deck-now>01</b><i>/</i><span data-deck-all>05</span></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       6. Trusted by — 도입 기관 로고 (v6 그대로)
-       ================================================================= -->
-  <section class="cmi-trust" aria-labelledby="cmi-logos-title">
-    <div class="cmi-wrap">
-      <div class="cmi-head cmi-rv">
-        <span class="cmi-eb">Trusted by</span>
-        <h2 class="cmi-h2" id="cmi-logos-title">5,000곳 이상의 기관이<br>캐리마텍 장비를 씁니다</h2>
-        <p class="cmi-award"><i>AWARD</i>2022 나노코리아 수상 · 캐리마</p>
-      </div>
-    </div>
-    <div class="cmi-logos cmi-rv">
-      <div class="cmi-logos-row">
-        <ul class="cmi-logos-track" data-marquee>
-          <li class="cmi-logo"><img src="img/logos/Samsung.png" alt="삼성" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/KAIST.png" alt="KAIST" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Hyundai_Motor_Group.png" alt="현대자동차그룹" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Osstem_Implant.png" alt="오스템임플란트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/BASF.png" alt="바스프" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Severance_Hospital.png" alt="세브란스병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/FILA.png" alt="휠라" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/KIMM.png" alt="한국기계연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Toyota_Red.png" alt="토요타" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Harvard_University.png" alt="하버드대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Kolon_Industries.png" alt="코오롱인더스트리" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/MegaGen.png" alt="메가젠임플란트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/LG_Nex1.png" alt="LIG넥스원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/ETRI.png" alt="한국전자통신연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Adaptive3D.png" alt="어댑티브3D" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Seoul_National_University.png" alt="서울대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Changshin.png" alt="창신" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Ewha_Mokdong_Hospital.png" alt="이대목동병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Techno_Solutions.png" alt="테크노솔루션즈" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Align_Technology.png" alt="얼라인 테크놀로지" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/MUTOH.png" alt="무토" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/KRISS.png" alt="한국표준과학연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Evonik.png" alt="에보닉" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/CR_Mining.png" alt="CR마이닝" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-        </ul>
-      </div>
-      <div class="cmi-logos-row is-rev">
-        <ul class="cmi-logos-track" data-marquee>
-          <li class="cmi-logo"><img src="img/logos/Hyundai_Mobis.png" alt="현대모비스" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Yonsei_University.png" alt="연세대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Henkel_Loctite.png" alt="헨켈 록타이트" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Shofu.png" alt="쇼후" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/K2.png" alt="K2" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/KIMS.png" alt="한국재료연구원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Honda_Red.png" alt="혼다" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Soonchunhyang_University_Hospital.png" alt="순천향대학교병원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/ParaLab.png" alt="파라랩" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Konkuk_University.png" alt="건국대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Mitsui_Chemicals.png" alt="미쓰이화학" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/KEIT.png" alt="한국산업기술기획평가원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Breezm.png" alt="브리즘" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Henry_Schein.png" alt="헨리샤인" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/CSG.png" alt="CSG" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/SeoulTech.png" alt="서울과학기술대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Kia.png" alt="기아" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/KICET.png" alt="한국세라믹기술원" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Tethon3D.png" alt="테톤3D" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/Changwon_National_University.png" alt="국립창원대학교" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/DIC.png" alt="DIC" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/TMS_Teines.png" alt="티에네스" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-          <li class="cmi-logo"><img src="img/logos/TS.png" alt="TS" width="420" height="144" loading="lazy" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()"></li>
-        </ul>
-      </div>
-    </div>
-    <div class="cmi-wrap">
-      <p class="cmi-note">* 도입 기관 수는 2026년 11월 사내 집계 기준</p>
-    </div>
-  </section>
-
-  <!-- =================================================================
        7. 문의 — 왼쪽 문장(스크롤하면 차례로 진해짐) + 오른쪽 문의하기 · A/S 접수 · 소재 주문
        ================================================================= -->
   <section class="cmi-ct" aria-labelledby="cmi-ct-title" data-ct>
@@ -822,7 +836,7 @@
     var img = slides[cur].querySelector('img'); if(img && img.loading === 'lazy') img.loading = 'eager';
     var nx = slides[(cur + 1) % slides.length].querySelector('img'); if(nx) nx.loading = 'eager';
     /* 탭 줄이 가로 스크롤일 때 고른 탭이 보이게 */
-    var tl = tabs[cur].parentNode;
+    var tl = tabs[cur].closest('.cmi-tablist');
     if(tl.scrollWidth > tl.clientWidth) tl.scrollTo({left: tabs[cur].offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth'});
     t0 = performance.now();
   }
