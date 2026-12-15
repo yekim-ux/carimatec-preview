@@ -12,8 +12,9 @@
        ② 리플렛: LEAFLET_URL = ../leaflet/CARIMATEC_X1_Leaflet_KR.pdf
        ③ 출력 사례 5칸: 종합브로셔(2026.10) 사진 사용
      - v1에서 살린 것: C-CAT/일반 단계 비교(3~5단계 생략), A4 크기 비교 상자, 출력 사례 수량·시간, 소재 5종, 작업 흐름
-     - 순서: 1 첫 화면 → 2 속도 비교(대표 구간, 높이 계산기) → 3 출력 크기 → 4 출력 사례 → 5 소재
-             → 6 산업용 3종 비교 → 7 우리 작업에 맞나요? → 8 사양 + 실제 크기 + 작업 흐름 → 9 FAQ(설치 포함) → 10 문의
+     - 순서(2026-12-14 1차 피드백 개편): 1 첫 화면(핵심 문구만) → 2 핵심 강점 4 → 3 일반 적층→C-CAT(스크롤 고정)
+             → 4 기술 한눈에(클릭형: 속도·높이·빌드 사이즈·TFF) → 5 출력 사례 → 6 소재 → 7 사양(표) + 실제 크기 비교(장비·출력 영역·빌드 사이즈)
+             → 8 산업용 3종 핵심 차이 → 9 적합성 → 10 FAQ → 11 문의
      ===================================================================== -->
 <div id="x1v2">
 <style>
@@ -175,56 +176,6 @@
 #x1v2 .x1v-hero{background:radial-gradient(ellipse 55% 60% at 75% 45%,rgba(217,58,58,.22),transparent 65%),linear-gradient(180deg,#151515,#0A0A0A)}
 #x1v2 .x1v-svgt{fill:#aaa;font-size:13px;font-family:var(--en);font-weight:600}
 #x1v2 .x1v-svgt-dk{fill:#111;font-size:16px;font-weight:800}
-/* 2 속도 비교 */
-#x1v2 .x1v-race{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-#x1v2 .x1v-lane{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:150px 1fr;grid-template-rows:auto 1fr;gap:18px 24px}
-#x1v2 .x1v-lane.is-me{border-color:rgba(217,58,58,.6);background:radial-gradient(ellipse 80% 60% at 30% 0%,rgba(217,58,58,.14),transparent 70%),var(--card)}
-#x1v2 .x1v-lane-hd{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-#x1v2 .x1v-lane-hd b{font-size:20px;font-weight:700}
-#x1v2 .x1v-lane-hd span{font-size:13px;color:var(--sub)}
-#x1v2 .x1v-lane.is-me .x1v-lane-hd span{color:#fff;background:var(--or);border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px}
-#x1v2 .x1v-tank{position:relative;height:260px;border-radius:14px;background:#0d0d0d;overflow:hidden}
-#x1v2 .x1v-vat{position:absolute;left:12px;right:12px;bottom:10px;height:26px;border-radius:0 0 8px 8px;background:rgba(255,255,255,.06);border-top:3px solid #888}
-#x1v2 .x1v-plate{position:absolute;left:26px;right:26px;height:10px;border-radius:3px;background:#777;bottom:calc(39px + var(--h,0) * 1.9px)}
-#x1v2 .x1v-part{position:absolute;left:40px;right:40px;bottom:39px;height:calc(var(--h,0) * 1.9px);background:linear-gradient(180deg,#666,#444);border-radius:2px 2px 0 0}
-#x1v2 .x1v-lane .x1v-part{transform:translateY(calc(var(--lift,0) * -10px))}
-#x1v2 .x1v-lane .x1v-plate{transform:translateY(calc(var(--lift,0) * -10px))}
-#x1v2 .x1v-lane.is-me .x1v-part{background:linear-gradient(180deg,var(--or),#8a1f1f)}
-#x1v2 .x1v-steps{display:flex;flex-direction:column;gap:8px;align-self:center}
-#x1v2 .x1v-steps li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);padding:6px 10px;border-radius:10px;transition:background .15s,color .15s}
-#x1v2 .x1v-steps i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;border:1px solid #444;display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:11px;font-weight:700}
-#x1v2 .x1v-steps li.is-on{background:#262626;color:#fff}
-#x1v2 .x1v-steps li.is-on i{background:#fff;color:#111;border-color:#fff}
-#x1v2 .x1v-lane.is-me .x1v-steps li.is-on{background:rgba(217,58,58,.18)}
-#x1v2 .x1v-lane.is-me .x1v-steps li.is-on i{background:var(--or);border-color:var(--or);color:#fff}
-#x1v2 .x1v-steps li.is-skip{text-decoration:line-through;text-decoration-color:rgba(217,58,58,.7);color:#555}
-#x1v2 .x1v-steps li.is-skip em{font-style:normal;text-decoration:none;display:inline-block;margin-left:auto;font-size:11px;font-weight:700;color:var(--tint)}
-#x1v2 .x1v-race-foot{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-#x1v2 .x1v-race-foot p{font-size:13px;color:#777}
-#x1v2 .x1v-replay{min-height:40px;padding:0 18px;font-size:14px;cursor:pointer;font-family:inherit;background:none}
-#x1v2 .x1v-gain{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#x1v2 .x1v-gain li{padding:24px 22px}
-#x1v2 .x1v-gain li+li{border-left:1px solid var(--line)}
-#x1v2 .x1v-gain b{display:block;font-family:var(--en);font-size:34px;font-weight:700;color:var(--or);line-height:1.1}
-#x1v2 .x1v-gain b small{font-size:.45em;margin-left:4px;color:var(--tint);font-family:var(--kr)}
-#x1v2 .x1v-gain span{display:block;font-size:14px;color:var(--sub);margin-top:8px}
-#x1v2 .x1v-calc{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;margin-top:36px;padding:30px 34px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
-#x1v2 .x1v-calc label{display:block;font-size:14px;color:var(--sub)}
-#x1v2 .x1v-calc output{display:block;font-family:var(--en);font-size:30px;font-weight:700;margin:4px 0 14px}
-#x1v2 .x1v-calc input{width:100%;accent-color:var(--or);height:28px}
-#x1v2 .x1v-calc-ax{display:flex;justify-content:space-between;font-family:var(--en);font-size:12px;color:#666}
-#x1v2 .x1v-calc-out span{display:block;font-size:14px;color:var(--sub)}
-#x1v2 .x1v-calc-out b{display:block;font-size:44px;font-weight:800;color:var(--or);margin-top:6px;line-height:1.15}
-#x1v2 .x1v-calc-out p{font-size:13px;color:#777;margin-top:10px}
-/* 3 출력 크기 */
-#x1v2 .x1v-vol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-#x1v2 .x1v-vol>*{min-width:0}
-#x1v2 .x1v-dims{display:flex;gap:12px;margin-top:30px}
-#x1v2 .x1v-dims li{flex:1;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-#x1v2 .x1v-dims span{display:block;font-family:var(--en);font-size:13px;font-weight:700;color:var(--or)}
-#x1v2 .x1v-dims b{font-family:var(--en);font-size:32px;font-weight:700}
-#x1v2 .x1v-dims small{font-size:13px;color:var(--sub);margin-left:3px}
-#x1v2 .x1v-box svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
 /* 4 출력 사례 */
 #x1v2 .x1v-cases{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 #x1v2 .x1v-ph{aspect-ratio:1;border-radius:16px;border:1.5px dashed #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:13px;color:#666;background:#0d0d0d}
@@ -251,15 +202,166 @@
 #x1v2 .x1v-flow a{color:var(--tint)}
 @media (max-width:1024px){#x1v2 .x1v-race{grid-template-columns:1fr}#x1v2 .x1v-calc,#x1v2 .x1v-vol{grid-template-columns:1fr;gap:24px}#x1v2 .x1v-cases{grid-template-columns:repeat(3,1fr)}#x1v2 .x1v-mats{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:768px){#x1v2 .x1v-lane{grid-template-columns:110px 1fr;padding:18px;gap:14px}#x1v2 .x1v-steps li{font-size:13px;padding:5px 6px}#x1v2 .x1v-gain{grid-template-columns:1fr}#x1v2 .x1v-gain li+li{border-left:0;border-top:1px solid var(--line)}#x1v2 .x1v-calc{padding:22px 18px}#x1v2 .x1v-calc-out b{font-size:36px}#x1v2 .x1v-cases,#x1v2 .x1v-mats{grid-template-columns:1fr 1fr}#x1v2 .x1v-flow{grid-template-columns:1fr 1fr}#x1v2 .x1v-dims{gap:8px}#x1v2 .x1v-dims li{padding:14px 12px;min-width:0}#x1v2 .x1v-dims b{font-size:22px}#x1v2 .x1v-dims small{font-size:11px}}
-#x1v2 .x1v-top{margin-top:28px;padding:18px 18px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);max-width:420px}
-#x1v2 .x1v-top svg{display:block;width:100%;height:auto}
-#x1v2 .x1v-top figcaption{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sub);text-align:center;margin-top:4px}
 #x1v2 .x1v-cimg{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:#000}
 #x1v2 .x1v-bar-lead{display:flex;align-items:center;gap:14px;min-width:0}
 #x1v2 .x1v-bar-home{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:.85;transition:opacity .2s,background .2s}
 #x1v2 .x1v-bar-home:hover{opacity:1;background:rgba(127,127,127,.18)}
 #x1v2 .x1v-bar-home svg{flex:none}
 @media (max-width:768px){#x1v2 .x1v-bar-lead{gap:10px}#x1v2 .x1v-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
+
+/* ===== 2026-12-14 1차 피드백 개편 ===== */
+#x1v2 .x1v-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* 상단 띠: 장비 색은 포인트로만 */
+#x1v2 .x1v-bar{background:#141414;color:#fff;border-bottom:1px solid var(--line)}
+#x1v2 .x1v-bar-name{color:var(--or)}
+#x1v2 .x1v-bar-btn{background:var(--or);color:#fff}
+/* 첫 화면: 핵심 문구만 */
+#x1v2 .x1v-hero{padding:110px 0 70px}
+/* 핵심 강점 4 */
+#x1v2 .x1v-key{background:#0A0A0A;padding:0 0 110px}
+#x1v2 .x1v-usp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#x1v2 .x1v-usp a{display:flex;flex-direction:column;height:100%;padding:28px 26px 30px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:border-color .25s,transform .25s var(--ease)}
+#x1v2 .x1v-usp a:hover{border-color:rgba(217,58,58,.6);transform:translateY(-3px)}
+#x1v2 .x1v-usp i{font-style:normal;font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
+#x1v2 .x1v-usp b{display:block;font-family:var(--en);font-size:clamp(26px,2.4vw,34px);font-weight:700;line-height:1.1;margin-top:18px;white-space:nowrap}
+#x1v2 .x1v-usp b small{font-size:.5em;font-weight:600;margin-left:4px;color:var(--tint)}
+#x1v2 .x1v-usp h3{font-size:18px;font-weight:700;margin-top:14px}
+#x1v2 .x1v-usp p{font-size:14.5px;color:var(--sub);margin-top:8px;line-height:1.55}
+#x1v2 .x1v-key-btns{margin-top:36px;justify-content:center}
+/* 일반 적층 → C-CAT 스크롤 고정 */
+#x1v2 .x1v-story{padding-bottom:40px}
+#x1v2 .x1v-story .x1v-head{margin-bottom:0}
+#x1v2 .x1v-pin{position:relative;height:330vh}
+#x1v2 .x1v-stage{position:sticky;top:calc(var(--x1v-top,0px) + 56px);height:calc(100vh - var(--x1v-top,0px) - 56px);min-height:520px;display:flex;flex-direction:column;justify-content:center}
+#x1v2 .x1v-stage-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;width:100%}
+#x1v2 .x1v-st-prog{display:flex;gap:8px;margin-bottom:22px}
+#x1v2 .x1v-st-prog li{font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--sub);transition:all .3s}
+#x1v2 .x1v-st-prog li.is-on{background:#fff;border-color:#fff;color:#111}
+#x1v2 .x1v-st-prog li.is-on.is-c{background:var(--or);border-color:var(--or);color:#fff}
+#x1v2 .x1v-st-h{font-size:30px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
+#x1v2 .x1v-st-p{font-size:16px;color:var(--sub);margin-top:12px;min-height:3.2em}
+#x1v2 .x1v-st-steps{margin-top:22px;display:flex;flex-direction:column;gap:6px}
+#x1v2 .x1v-st-steps li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--sub);padding:8px 12px;border-radius:12px;transition:background .2s,color .2s}
+#x1v2 .x1v-st-steps i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #444;display:inline-flex;align-items:center;justify-content:center;font-family:var(--en);font-size:11px;font-weight:700}
+#x1v2 .x1v-st-steps em{display:none;margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--tint)}
+#x1v2 .x1v-st-steps li.is-on{background:#262626;color:#fff}
+#x1v2 .x1v-st-steps li.is-on i{background:#fff;color:#111;border-color:#fff}
+#x1v2 .x1v-stage.is-c .x1v-st-steps li.is-on{background:rgba(217,58,58,.18)}
+#x1v2 .x1v-stage.is-c .x1v-st-steps li.is-on i{background:var(--or);border-color:var(--or);color:#fff}
+#x1v2 .x1v-stage.is-c .x1v-st-steps li.is-skip{color:#555;text-decoration:line-through;text-decoration-color:rgba(217,58,58,.7)}
+#x1v2 .x1v-stage.is-c .x1v-st-steps li.is-skip em{display:inline-block;text-decoration:none}
+#x1v2 .x1v-st-vis{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:20px;align-items:end}
+#x1v2 .x1v-tk{--h:0;--lift:0;--light:0;--wave:0;position:relative;height:min(380px,52vh);border-radius:20px;background:#0d0d0d;border:1px solid var(--line);overflow:hidden}
+#x1v2 .tk-rail{position:absolute;left:50%;top:0;width:10px;margin-left:-5px;bottom:0;background:linear-gradient(90deg,#222,#333,#222)}
+#x1v2 .tk-vat{position:absolute;left:14%;right:14%;bottom:64px;height:34px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,rgba(217,58,58,.18),rgba(217,58,58,.32));border:2px solid #555;border-top:0;overflow:hidden}
+#x1v2 .tk-wave{position:absolute;left:-100%;top:0;width:300%;height:6px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.35) 18px 30px);opacity:var(--wave);transform:translateX(calc(var(--wave) * 33%));transition:opacity .2s}
+#x1v2 .tk-film{position:absolute;left:14%;right:14%;bottom:64px;height:2px;background:#9a9a9a}
+#x1v2 .tk-light{position:absolute;left:24%;right:24%;bottom:10px;height:54px;background:linear-gradient(0deg,rgba(150,120,255,0),rgba(150,120,255,.75));clip-path:polygon(35% 100%,65% 100%,100% 0,0 0);opacity:var(--light);transition:opacity .15s}
+#x1v2 .tk-part{position:absolute;left:30%;right:30%;bottom:calc(66px + var(--lift) * 30px);height:calc(var(--h) * 1px);background:linear-gradient(180deg,#8a8a8a,#555);border-radius:2px}
+#x1v2 .x1v-stage.is-c .tk-part{background:linear-gradient(180deg,var(--or),#8a1f1f)}
+#x1v2 .tk-plate{position:absolute;left:22%;right:22%;height:12px;border-radius:3px;background:#bdbdbd;bottom:calc(66px + var(--lift) * 30px + var(--h) * 1px)}
+#x1v2 .tk-tag{position:absolute;left:16px;top:14px;font-size:12px;font-weight:700;color:#bbb}
+#x1v2 .x1v-meter{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:10px 6px}
+#x1v2 .x1v-meter p{grid-column:1/-1;font-size:12px;color:var(--sub);line-height:1.4;text-align:center}
+#x1v2 .x1v-meter div{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;min-height:0}
+#x1v2 .x1v-meter span{font-size:12px;font-weight:700;color:#bbb}
+#x1v2 .x1v-meter .is-c span{color:var(--tint)}
+#x1v2 .x1v-meter i{flex:1;width:34px;border-radius:8px;background:#1b1b1b;position:relative;overflow:hidden}
+#x1v2 .x1v-meter b{position:absolute;left:0;right:0;bottom:0;height:0;background:#777;border-radius:6px;transition:height .1s}
+#x1v2 .x1v-meter .is-c b{background:var(--or)}
+#x1v2 .x1v-st-note{font-size:12.5px;color:#777;margin-top:18px}
+/* 기술 한눈에 (클릭형) */
+#x1v2 .x1v-tx{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:stretch}
+#x1v2 .x1v-tx-list{display:flex;flex-direction:column;gap:10px}
+#x1v2 .x1v-tx-list button{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:20px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,background .2s}
+#x1v2 .x1v-tx-list button:hover{border-color:rgba(255,255,255,.3)}
+#x1v2 .x1v-tx-list button[aria-selected="true"]{border-color:var(--or);background:rgba(217,58,58,.1)}
+#x1v2 .x1v-tx-list small{display:block;font-size:13px;color:var(--sub);font-weight:600}
+#x1v2 .x1v-tx-list b{display:block;font-family:var(--en);font-size:19px;font-weight:700;margin-top:4px}
+#x1v2 .x1v-tx-stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:32px;align-items:center;padding:30px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+#x1v2 .x1v-tx-fig{position:relative;max-width:230px;margin:34px auto 0;width:100%}
+#x1v2 .x1v-tx-fig img{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+/* 장비 사진 안 조형 공간: 가로 23~78%, 세로 15~52% */
+#x1v2 .x1v-ov{position:absolute;left:23%;right:22%;top:15%;height:37%;opacity:0;transition:opacity .4s}
+#x1v2 .x1v-tx-stage[data-on="speed"] .ov-speed,#x1v2 .x1v-tx-stage[data-on="height"] .ov-height,#x1v2 .x1v-tx-stage[data-on="size"] .ov-size,#x1v2 .x1v-tx-stage[data-on="tff"] .ov-tff{opacity:1}
+#x1v2 .ov-tag{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;color:#fff;background:var(--or);padding:3px 10px;border-radius:999px}
+#x1v2 .ov-part{position:absolute;left:30%;right:30%;bottom:6%;height:0;background:linear-gradient(180deg,var(--or),#8a1f1f);border-top:4px solid #ccc;border-radius:2px}
+#x1v2 .x1v-tx-stage[data-on="speed"] .ov-part{animation:x1vGrow 3.2s var(--ease) infinite}
+@keyframes x1vGrow{0%{height:0}80%,100%{height:82%}}
+#x1v2 .ov-dim{position:absolute;right:-12%;top:0;bottom:0;width:3px;background:#fff}
+#x1v2 .ov-dim::before,#x1v2 .ov-dim::after{content:"";position:absolute;left:-8px;width:19px;height:3px;background:#fff}
+#x1v2 .ov-dim::before{top:0}#x1v2 .ov-dim::after{bottom:0}
+#x1v2 .ov-height::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border-top:2px solid #fff;border-bottom:2px solid #fff}
+#x1v2 .ov-height .ov-tag{left:auto;right:-12%;top:50%;transform:translate(60%,-50%)}
+#x1v2 .ov-box{position:absolute;inset:0;border:2px dashed #fff;background:rgba(255,255,255,.16);border-radius:4px}
+#x1v2 .ov-tff{top:auto;bottom:44%;height:auto}
+#x1v2 .ov-zoom{position:absolute;left:50%;top:0;transform:translate(-50%,-20%);width:210px;padding:14px;border-radius:16px;background:rgba(10,10,10,.92);border:1px solid var(--or);display:flex;flex-direction:column;gap:12px}
+#x1v2 .z-row{position:relative;height:54px;border-radius:8px;background:#161616}
+#x1v2 .z-row em{position:absolute;left:8px;top:4px;font-style:normal;font-size:11px;font-weight:700;color:#bbb}
+#x1v2 .z-row.is-tff em{color:var(--tint)}
+#x1v2 .z-part{position:absolute;left:35%;right:35%;bottom:12px;height:20px;background:#777;animation:x1vLift 2s ease-in-out infinite}
+#x1v2 .z-row.is-tff .z-part{background:var(--or)}
+#x1v2 .z-film{position:absolute;left:8%;right:8%;bottom:10px;height:2px;background:#bbb;border-radius:50%}
+#x1v2 .z-film.is-pull{animation:x1vPull 2s ease-in-out infinite}
+@keyframes x1vLift{0%,30%{transform:none}60%,100%{transform:translateY(-8px)}}
+@keyframes x1vPull{0%,30%{height:2px;transform:none}55%{height:10px;transform:translateY(-6px);border-radius:50% 50% 0 0}60%,100%{height:2px;transform:none}}
+#x1v2 .x1v-tx-txt h3{font-size:24px;font-weight:700;line-height:1.35}
+#x1v2 .x1v-tx-txt p{font-size:16px;color:var(--sub);margin-top:12px}
+#x1v2 .x1v-tx-txt ul{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+#x1v2 .x1v-tx-txt li{font-size:15px;color:#d4d4d4}
+#x1v2 .x1v-tx-txt li b{font-family:var(--en);font-size:20px;color:#fff;margin-right:4px}
+#x1v2 .x1v-tx-txt small{display:block;font-size:13px;color:#888;margin-top:16px}
+#x1v2 .x1v-tx-txt a{display:inline-block;margin-top:18px;color:var(--tint);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){#x1v2 .ov-part,#x1v2 .z-part,#x1v2 .z-film{animation:none!important}#x1v2 .x1v-tx-stage[data-on="speed"] .ov-part{height:82%}}
+/* 사양 표: 비교표와 같은 형식 */
+#x1v2 .x1v-spec-t tbody th{width:38%}
+#x1v2 .x1v-spec-t td{color:#fff;font-weight:600}
+#x1v2 .x1v-spec-t td small{font-weight:400;color:var(--sub)}
+/* 실제 크기 비교: 장비 / 출력 영역 / 빌드 사이즈 */
+.szc-modes{display:flex;gap:8px;margin:0 0 16px!important;flex-wrap:wrap}
+.szc-modes button{font:inherit;font-size:14px;font-weight:700;height:40px;padding:0 20px!important;border-radius:999px;border:1px solid var(--szc-line);background:transparent;color:var(--szc-sub);cursor:pointer}
+.szc-modes button[aria-pressed="true"]{background:var(--szc-fg);border-color:var(--szc-fg);color:#111}
+.szc[data-mode] .szc-row{grid-template-columns:minmax(0,1fr)}
+.szc[data-mode] .szc-card{max-width:640px;width:100%;margin:0 auto!important}
+.szc[data-mode] .szc-card svg{max-height:440px}
+.szc[data-mode] .szc-h,.szc[data-mode] .szc-modes{max-width:640px;margin-left:auto!important;margin-right:auto!important}
+.szc[data-mode] .szc-note{text-align:center}
+.szc[data-mode="area"] .szc-row>.szc-card:first-child,.szc[data-mode="equip"] .szc-row>.szc-card:last-child,.szc[data-mode="build"] .szc-row>.szc-card:last-child{display:none}
+.szc-bvr{fill:var(--szc-acc);fill-opacity:.18;stroke:var(--szc-acc);stroke-width:8;stroke-dasharray:30 18}
+/* 반응형 */
+@media (max-width:1024px){
+  #x1v2 .x1v-usp{grid-template-columns:1fr 1fr}
+  #x1v2 .x1v-stage-in{grid-template-columns:1fr;gap:18px}
+  #x1v2 .x1v-st-vis{order:-1}
+  #x1v2 .x1v-tx{grid-template-columns:1fr}
+  #x1v2 .x1v-tx-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  #x1v2 .x1v-tx-list button{flex:none;padding:12px 16px}
+  #x1v2 .x1v-tx-list b{font-size:15px}
+}
+@media (max-width:768px){
+  #x1v2 .x1v-hero{padding:56px 0 48px}
+  #x1v2 .x1v-key{padding-bottom:72px}
+  #x1v2 .x1v-usp{gap:10px}
+  #x1v2 .x1v-usp a{padding:18px 16px}
+  #x1v2 .x1v-usp h3{font-size:15px}
+  #x1v2 .x1v-usp p{font-size:13px}
+  #x1v2 .x1v-pin{height:300vh}
+  #x1v2 .x1v-stage{min-height:0;justify-content:flex-start;padding-top:12px}
+  #x1v2 .x1v-tk{height:min(260px,34vh)}
+  #x1v2 .x1v-st-vis{grid-template-columns:minmax(0,1fr) 84px;gap:12px}
+  #x1v2 .x1v-meter i{width:26px}
+  #x1v2 .x1v-st-prog{margin-bottom:10px}
+  #x1v2 .x1v-st-prog li{font-size:12px;padding:4px 10px}
+  #x1v2 .x1v-st-h{font-size:20px}
+  #x1v2 .x1v-st-p{display:none}
+  #x1v2 .x1v-st-steps{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  #x1v2 .x1v-st-steps li{font-size:13px;padding:5px 8px;gap:8px}
+  #x1v2 .x1v-st-steps i{width:20px;height:20px}
+  #x1v2 .x1v-st-note{margin-top:8px;font-size:11.5px}
+  #x1v2 .x1v-tx-stage{grid-template-columns:1fr;padding:22px 18px;gap:20px}
+  #x1v2 .x1v-tx-fig{max-width:150px}
+  #x1v2 .x1v-tx-txt h3{font-size:20px}
+}
 
 /* ===== 실제 크기 비교 (사람·장비 + 출력 영역·A4) — 공통 부품 szc ===== */
 .szc{margin-top:56px!important;--szc-fg:#fff;--szc-sub:#A3A3A3;--szc-line:rgba(255,255,255,.14);--szc-card:rgba(255,255,255,.04);margin-top:56px;color:var(--szc-fg)}
@@ -310,13 +412,13 @@
   <div class="x1v-bar-in">
     <span class="x1v-bar-lead"><a class="x1v-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="x1v-bar-name">X1</span></span>
     <nav class="x1v-bar-nav" aria-label="X1 페이지 안 이동">
-      <a href="#x1v-speed">속도</a><a href="#x1v-vol">출력 크기</a><a href="#x1v-case">출력 사례</a><a href="#x1v-mat">소재</a><a href="#x1v-cmp">비교</a><a href="#x1v-fit">적합성</a><a href="#x1v-spec">사양</a><a href="#x1v-faq">FAQ</a>
+      <a href="#x1v-speed">C-CAT</a><a href="#x1v-tech">기술</a><a href="#x1v-case">출력 사례</a><a href="#x1v-mat">소재</a><a href="#x1v-spec">사양</a><a href="#x1v-cmp">비교</a><a href="#x1v-faq">FAQ</a>
     </nav>
     <a class="x1v-bar-btn" href="/Contact_Us">문의하기</a>
   </div>
 </div>
 
-<!-- 1 첫 화면 -->
+<!-- 1 첫 화면: 핵심 문구만 -->
 <section class="x1v-hero" aria-labelledby="x1v-title">
   <div class="x1v-wrap x1v-hero-grid">
     <div>
@@ -324,15 +426,6 @@
       <h1 class="x1v-name x1v-rv" id="x1v-title">X1</h1>
       <p class="x1v-claim x1v-rv">멈추지 않고, 계속 쌓는다.<br><em>큰 부품을 빠르게.</em></p>
       <p class="x1v-sub x1v-rv">C-CAT 연속 적층과 오픈 소재 시스템으로 대형 산업용 부품을 빠르게 만드는 DLP 프린터</p>
-      <ul class="x1v-proof x1v-rv">
-        <li><b>40<small>cm/h</small></b><span>최대 출력 속도<br>(C-CAT 옵션)</span></li>
-        <li><b>330×300<small>×500mm</small></b><span>출력 영역</span></li>
-        <li><b>10–250<small>µm</small></b><span>C-CAT 레이어 두께</span></li>
-      </ul>
-      <div class="x1v-btns x1v-rv">
-        <a class="x1v-btn x1v-btn-or" href="/Contact_Us">문의하기</a>
-        <a class="x1v-btn x1v-btn-line" href="#x1v-spec">사양 보기</a>
-      </div>
     </div>
     <div class="x1v-hero-img x1v-rv">
       <img src="../img/x1/x1-front-v2.png" alt="캐리마텍 X1 대형 고속 DLP 3D 프린터 정면" width="992" height="2000">
@@ -340,106 +433,102 @@
   </div>
 </section>
 
-<!-- 2 속도 비교 (대표 구간) -->
-<section class="x1v-sec" id="x1v-speed" aria-labelledby="x1v-speed-title">
+<!-- 2 핵심 강점 4가지 (누르면 아래 기술 영역의 해당 항목으로) -->
+<section class="x1v-key" aria-label="X1 핵심 강점">
+  <div class="x1v-wrap">
+    <ul class="x1v-usp">
+      <li class="x1v-rv"><a href="#x1v-tech" data-tab="speed"><i>01</i><b>40<small>cm/h</small></b><h3>멈추지 않는 연속 적층</h3><p>C-CAT(옵션)으로 분리·재도포·원위치를 생략하고 계속 쌓습니다.</p></a></li>
+      <li class="x1v-rv"><a href="#x1v-tech" data-tab="height"><i>02</i><b>500<small>mm</small></b><h3>키 큰 부품을 한 번에</h3><p>높이 50 cm까지 나누지 않고 한 번에 출력합니다.</p></a></li>
+      <li class="x1v-rv"><a href="#x1v-tech" data-tab="size"><i>03</i><b>330×300<small>mm</small></b><h3>넓은 조형판</h3><p>A4 용지보다 넓은 면에 여러 개를 함께 올립니다.</p></a></li>
+      <li class="x1v-rv"><a href="#x1v-tech" data-tab="tff"><i>04</i><b>TFF<small>특허</small></b><h3>큰 단면도 안정적으로</h3><p>무장력 필름이 떼어 내는 힘을 줄여 출력이 흔들리지 않습니다.</p></a></li>
+    </ul>
+    <div class="x1v-btns x1v-key-btns x1v-rv">
+      <a class="x1v-btn x1v-btn-or" href="/Contact_Us">문의하기</a>
+      <a class="x1v-btn x1v-btn-line" href="#x1v-spec">사양 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 일반 적층 → C-CAT (스크롤하면 화면이 고정되고 차례로 진행) -->
+<section class="x1v-sec x1v-story" id="x1v-speed" aria-labelledby="x1v-speed-title">
+  <div class="x1v-wrap x1v-head">
+    <p class="x1v-label x1v-rv">Continuous Additive Technology</p>
+    <h2 class="x1v-h2 x1v-rv" id="x1v-speed-title">층마다 멈추는 일반 적층,<br><em>멈추지 않는 C-CAT</em></h2>
+    <p class="x1v-desc x1v-rv">스크롤을 내리면 일반 적층이 먼저, 이어서 C-CAT이 같은 시간 동안 진행됩니다.</p>
+  </div>
+  <div class="x1v-pin" id="x1v-pin">
+    <div class="x1v-stage">
+      <div class="x1v-wrap x1v-stage-in">
+        <div class="x1v-st-txt" aria-live="polite">
+          <ol class="x1v-st-prog" aria-hidden="true"><li class="is-on">1 일반 적층</li><li>2 C-CAT 연속 적층</li></ol>
+          <h3 class="x1v-st-h">층마다 다섯 단계를 반복합니다</h3>
+          <p class="x1v-st-p">한 층을 굳힐 때마다 조형판을 들어 올려 필름에서 떼어 내고, 레진을 다시 채운 뒤 내려옵니다.</p>
+          <ol class="x1v-st-steps">
+            <li><i>1</i>조형판 하강</li>
+            <li><i>2</i>빛 조사·경화</li>
+            <li><i>3</i>분리·상승<em>생략</em></li>
+            <li><i>4</i>레진 재도포·하강<em>생략</em></li>
+            <li><i>5</i>원위치<em>생략</em></li>
+          </ol>
+        </div>
+        <div class="x1v-st-vis">
+          <div class="x1v-tk" aria-hidden="true">
+            <span class="tk-rail"></span>
+            <span class="tk-plate"></span>
+            <span class="tk-part"></span>
+            <span class="tk-vat"><span class="tk-wave"></span></span>
+            <span class="tk-film"></span>
+            <span class="tk-light"></span>
+            <span class="tk-tag"></span>
+          </div>
+          <div class="x1v-meter" aria-hidden="true">
+            <p>같은 시간 동안 쌓인 높이</p>
+            <div><span>일반</span><i><b class="m-n"></b></i></div>
+            <div class="is-c"><span>C-CAT</span><i><b class="m-c"></b></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="x1v-wrap x1v-st-note">개념도입니다. 층 두께와 속도 비율은 이해를 돕기 위해 과장했습니다. C-CAT은 옵션입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 기술 한눈에: 항목을 누르면 장비 그림이 바뀜 -->
+<section class="x1v-sec x1v-alt" id="x1v-tech" aria-labelledby="x1v-tech-title">
   <div class="x1v-wrap">
     <div class="x1v-head">
-      <p class="x1v-label x1v-rv">Continuous Additive Technology</p>
-      <h2 class="x1v-h2 x1v-rv" id="x1v-speed-title">같은 시간, <em>쌓이는 높이가 다릅니다</em></h2>
-      <p class="x1v-desc x1v-rv">일반 적층은 층마다 다섯 단계를 반복합니다. C-CAT은 멈추지 않고 조형판을 계속 올리며 쌓습니다.</p>
+      <p class="x1v-label x1v-rv">Technology</p>
+      <h2 class="x1v-h2 x1v-rv" id="x1v-tech-title">속도·높이·크기·안정성,<br><em>눌러서 확인하세요</em></h2>
     </div>
-    <div class="x1v-race x1v-rv" id="x1v-race">
-      <div class="x1v-lane is-me">
-        <div class="x1v-lane-hd"><b>C-CAT 연속 적층</b><span>옵션</span></div>
-        <div class="x1v-tank" aria-hidden="true"><div class="x1v-plate"></div><div class="x1v-part" data-lane="c"></div><div class="x1v-vat"></div></div>
-        <ol class="x1v-steps" data-steps="c">
-          <li data-s="1"><i>1</i>조형판 하강</li>
-          <li data-s="2"><i>2</i>빛 조사·경화</li>
-          <li class="is-skip"><i>3</i>분리·상승 <em>생략</em></li>
-          <li class="is-skip"><i>4</i>레진 재도포·하강 <em>생략</em></li>
-          <li class="is-skip"><i>5</i>원위치 <em>생략</em></li>
-        </ol>
+    <div class="x1v-tx x1v-rv">
+      <div class="x1v-tx-list" role="tablist" aria-label="X1 기술 항목">
+        <button type="button" role="tab" id="x1v-t-speed" aria-controls="x1v-tx-panel" aria-selected="true" data-tab="speed"><small>출력 속도</small><b>최대 40 cm/h</b></button>
+        <button type="button" role="tab" id="x1v-t-height" aria-controls="x1v-tx-panel" aria-selected="false" tabindex="-1" data-tab="height"><small>출력 높이</small><b>500 mm</b></button>
+        <button type="button" role="tab" id="x1v-t-size" aria-controls="x1v-tx-panel" aria-selected="false" tabindex="-1" data-tab="size"><small>빌드 사이즈</small><b>330 × 300 × 500 mm</b></button>
+        <button type="button" role="tab" id="x1v-t-tff" aria-controls="x1v-tx-panel" aria-selected="false" tabindex="-1" data-tab="tff"><small>TFF 무장력 필름</small><b>특허 기술</b></button>
       </div>
-      <div class="x1v-lane">
-        <div class="x1v-lane-hd"><b>일반 적층</b><span>층마다 5단계 반복</span></div>
-        <div class="x1v-tank" aria-hidden="true"><div class="x1v-plate"></div><div class="x1v-part" data-lane="n"></div><div class="x1v-vat"></div></div>
-        <ol class="x1v-steps" data-steps="n">
-          <li data-s="1"><i>1</i>조형판 하강</li>
-          <li data-s="2"><i>2</i>빛 조사·경화</li>
-          <li data-s="3"><i>3</i>분리·상승</li>
-          <li data-s="4"><i>4</i>레진 재도포·하강</li>
-          <li data-s="5"><i>5</i>원위치</li>
-        </ol>
-      </div>
-      <div class="x1v-race-foot">
-        <button type="button" class="x1v-btn x1v-btn-line x1v-replay">다시 보기 ↻</button>
-        <p>개념도입니다. 실제 장비 구조·속도 비율과 다를 수 있습니다.</p>
-      </div>
-    </div>
-    <ul class="x1v-gain">
-      <li class="x1v-rv"><b>3~5<small>단계 생략</small></b><span>분리·재도포·원위치 없이 계속 쌓습니다.</span></li>
-      <li class="x1v-rv"><b>최대 20<small>배</small></b><span>일반 DLP 대비 같은 면적 생산성</span></li>
-      <li class="x1v-rv"><b>TFF<small>특허</small></b><span>무장력 필름이 떼어 내는 힘을 줄여 출력이 안정됩니다.</span></li>
-    </ul>
-    <div class="x1v-calc x1v-rv">
-      <div>
-        <label for="x1v-h">만들 부품 높이</label>
-        <output id="x1v-hv" for="x1v-h">210 mm</output>
-        <input type="range" id="x1v-h" min="50" max="500" step="10" value="210" aria-describedby="x1v-calc-note">
-        <div class="x1v-calc-ax" aria-hidden="true"><span>50</span><span>500 mm</span></div>
-      </div>
-      <div class="x1v-calc-out" aria-live="polite">
-        <span>C-CAT 최대 속도(40 cm/h)로 계산하면</span>
-        <b id="x1v-t">약 32분</b>
-        <p id="x1v-calc-note">계산값입니다. 실제 시간은 소재와 형상에 따라 다릅니다. 실제 사례: 높이 21 cm 부목 30분.</p>
+      <div class="x1v-tx-stage" id="x1v-tx-panel" role="tabpanel" aria-labelledby="x1v-t-speed" data-on="speed">
+        <figure class="x1v-tx-fig">
+          <img src="../img/x1/x1-front-v2.png" alt="" width="992" height="2000" loading="lazy">
+          <div class="x1v-ov ov-speed" aria-hidden="true"><span class="ov-part"></span><span class="ov-tag">C-CAT · 계속 쌓는 중</span></div>
+          <div class="x1v-ov ov-height" aria-hidden="true"><span class="ov-dim"></span><span class="ov-tag">H 500 mm</span></div>
+          <div class="x1v-ov ov-size" aria-hidden="true"><span class="ov-box"></span><span class="ov-tag">330 × 300 × 500 mm</span></div>
+          <div class="x1v-ov ov-tff" aria-hidden="true">
+            <span class="ov-zoom"><span class="z-row"><em>일반 필름</em><span class="z-part"></span><span class="z-film is-pull"></span></span><span class="z-row is-tff"><em>TFF</em><span class="z-part"></span><span class="z-film"></span></span></span>
+          </div>
+        </figure>
+        <div class="x1v-tx-txt">
+          <div data-p="speed"><h3>층마다 멈추지 않고 쌓습니다</h3><p>C-CAT은 분리·재도포·원위치 단계 없이 조형판을 계속 올립니다. 일반 DLP 대비 같은 면적 생산성이 최대 20배입니다.</p><ul><li><b>21 cm</b> 부목 · 30분</li><li><b>80개</b> USB 케이스 · 15분</li></ul><small>C-CAT은 옵션이며, 속도는 소재·형상에 따라 다릅니다.</small></div>
+          <div data-p="height" hidden><h3>높이 50 cm까지 한 번에</h3><p>큰 부품을 여러 조각으로 나눠 출력하고 붙이는 일을 줄입니다.</p><ul><li><b>39 cm</b> 대형 파이프 · 9시간 (일반 모드)</li></ul><small>A4 용지 세로(297 mm)의 약 1.7배 높이입니다.</small></div>
+          <div data-p="size" hidden><h3>넓은 조형판에 여러 개를 함께</h3><p>조형판 330 × 300 mm는 A4 용지(297 × 210 mm)보다 넓습니다. 작은 부품은 한 번에 여러 개를 올려 출력합니다.</p><ul><li><b>572개</b> 파이프 피팅 · 10시간</li></ul><a href="#x1v-size">사람·A4와 크기 비교 →</a></div>
+          <div data-p="tff" hidden><h3>떼어 내는 힘을 줄여 안정적으로</h3><p>굳은 층을 필름에서 떼어 낼 때 힘이 크면 출력물이 흔들리거나 떨어집니다. TFF(무장력 필름, 특허)는 이 힘을 줄여 단면이 큰 부품도 안정적으로 출력합니다.</p><a href="/technology">C-CAT · TFF 기술 자세히 →</a></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3 출력 크기 -->
-<section class="x1v-sec x1v-alt" id="x1v-vol" aria-labelledby="x1v-vol-title">
-  <div class="x1v-wrap x1v-vol">
-    <div>
-      <p class="x1v-label x1v-rv">Build Volume</p>
-      <h2 class="x1v-h2 x1v-rv" id="x1v-vol-title">이 크기까지, <em>한 번에.</em></h2>
-      <p class="x1v-desc x1v-rv">높이는 50 cm까지 올라갑니다. 아래는 위에서 본 조형판에 A4 용지를 올려 본 모습입니다.</p>
-      <ul class="x1v-dims x1v-rv">
-        <li><span>W</span><b>330</b><small>mm</small></li>
-        <li><span>D</span><b>300</b><small>mm</small></li>
-        <li><span>H</span><b>500</b><small>mm</small></li>
-      </ul>
-      <figure class="x1v-top x1v-rv">
-        <svg viewBox="0 0 300 250" role="img" aria-labelledby="x1v-topt">
-          <title id="x1v-topt">위에서 본 X1 조형판(330 × 300 mm)과 A4 용지(297 × 210 mm) 크기 비교</title>
-          <rect x="52" y="16" width="198" height="180" rx="3" fill="rgba(217,58,58,.08)" stroke="#D93A3A" stroke-width="1.5"/>
-          <rect x="61.9" y="43" width="178.2" height="126" fill="#f5f5f7" opacity=".92"/>
-          <text x="151" y="104" text-anchor="middle" class="x1v-svgt x1v-svgt-dk">A4</text>
-          <text x="151" y="124" text-anchor="middle" class="x1v-svgt" style="fill:#666">297 × 210 mm</text>
-          <text x="151" y="218" text-anchor="middle" class="x1v-svgt">W 330 mm</text>
-          <text x="34" y="106" text-anchor="middle" class="x1v-svgt" transform="rotate(-90 34 106)">D 300 mm</text>
-        </svg>
-        <figcaption>TOP VIEW · 위에서 본 조형판</figcaption>
-      </figure>
-    </div>
-    <figure class="x1v-box x1v-rv">
-      <svg viewBox="0 0 360 380" role="img" aria-labelledby="x1v-boxt">
-        <title id="x1v-boxt">X1 출력 영역 330 × 300 × 500 mm 상자</title>
-        <g fill="none" stroke-width="1.5">
-          <path d="M60 340 L241 340 L312 299 L131 299 Z" fill="rgba(217,58,58,.08)" stroke="#555"/>
-          <path d="M131 299 V24 M131 24 H312 V299" stroke="#444" stroke-dasharray="4 4"/>
-          <path d="M60 340 V65 H241 V340 M241 65 L312 24 M60 65 L131 24" stroke="#D93A3A"/>
-          <path d="M241 340 L312 299 V24" stroke="#D93A3A"/>
-        </g>
-        <text x="150" y="362" text-anchor="middle" class="x1v-svgt">W 330</text>
-        <text x="296" y="335" class="x1v-svgt">D 300</text>
-        <text x="40" y="205" text-anchor="middle" class="x1v-svgt" transform="rotate(-90 40 205)">H 500 mm</text>
-      </svg>
-    </figure>
-  </div>
-</section>
-
-<!-- 4 출력 사례 -->
+<!-- 5 출력 사례 -->
 <section class="x1v-sec" id="x1v-case" aria-labelledby="x1v-case-title">
   <div class="x1v-wrap">
     <div class="x1v-head">
@@ -457,7 +546,7 @@
   </div>
 </section>
 
-<!-- 5 소재 -->
+<!-- 6 소재 -->
 <section class="x1v-sec x1v-alt" id="x1v-mat" aria-labelledby="x1v-mat-title">
   <div class="x1v-wrap">
     <div class="x1v-head">
@@ -476,8 +565,59 @@
   </div>
 </section>
 
-<!-- 6 산업용 장비 비교 -->
-<section class="x1v-sec" id="x1v-cmp" aria-labelledby="x1v-cmp-title">
+<!-- 7 사양 (세부 데이터) + 실제 크기 비교 + 작업 흐름 -->
+<section class="x1v-sec" id="x1v-spec" aria-labelledby="x1v-spec-title">
+  <div class="x1v-wrap">
+    <div class="x1v-head">
+      <p class="x1v-label x1v-rv">Specification</p>
+      <h2 class="x1v-h2 x1v-rv" id="x1v-spec-title">X1 제품 사양</h2>
+    </div>
+    <div class="x1v-spec">
+      <div class="x1v-scroll x1v-rv">
+        <table class="x1v-cmp x1v-spec-t">
+          <caption class="x1v-sr">X1 상세 사양</caption>
+          <tbody>
+            <tr><th scope="row">출력 영역 (W×D×H)</th><td>330 × 300 × 500 mm</td></tr>
+            <tr><th scope="row">해상도 · 픽셀 크기</th><td>Dual 4K DLP · 80 µm</td></tr>
+            <tr><th scope="row">레이어 두께</th><td>일반 30 – 150 µm · C-CAT 10 – 250 µm</td></tr>
+            <tr><th scope="row">엔진 광원</th><td>385 or 405 nm UV LED</td></tr>
+            <tr><th scope="row">출력 속도</th><td>최대 40 cm/h<br><small>C-CAT 옵션 모드, 소재·형상에 따라 다름</small></td></tr>
+            <tr><th scope="row">핵심 기술</th><td>C-CAT 연속 적층(옵션) · TFF 무장력 필름</td></tr>
+            <tr><th scope="row">소재</th><td>오픈 소재 시스템</td></tr>
+            <tr><th scope="row">크기</th><td>1,050 × 710 × 1,975 mm</td></tr>
+            <tr><th scope="row">무게</th><td>500 kg</td></tr>
+            <tr><th scope="row">전기 사양</th><td>AC100-240V 50-60Hz 20A</td></tr>
+            <tr><th scope="row">소프트웨어</th><td>CARIMA Slicer V2 · CHITUBOX Pro(옵션)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="x1v-rv">
+        <ol class="x1v-flow" aria-label="작업 흐름">
+          <li><i>01</i><b>슬라이싱</b><a href="/Carimatec_Slicer_V2">CARIMA Slicer V2 →</a></li>
+          <li><i>02</i><b>출력</b><span>X1 · 오픈 소재</span></li>
+          <li><i>03</i><b>세척</b><span>IPA 세척·건조</span></li>
+          <li><i>04</i><b>UV 경화</b><a href="/CL300PRO">CL 경화기 →</a></li>
+        </ol>
+        <div class="x1v-btns" style="margin-top:20px">
+          <a class="x1v-btn x1v-btn-line" href="#" data-x1v-leaflet>리플렛 다운로드</a>
+          <a class="x1v-btn x1v-btn-line" href="/technology">C-CAT · TFF 기술 보기 →</a>
+        </div>
+      </div>
+    </div>
+    <div class="szc" id="x1v-size" data-szc="x1" data-mode="equip" style="--szc-acc:#D93A3A">
+      <h3 class="szc-h">실제 크기 비교</h3>
+      <div class="szc-modes" role="group" aria-label="무엇을 비교할지"><button type="button" data-m="equip" aria-pressed="true">장비</button><button type="button" data-m="area" aria-pressed="false">출력 영역</button><button type="button" data-m="build" aria-pressed="false">빌드 사이즈</button></div>
+      <div class="szc-row">
+        <div class="szc-card"><p class="szc-k">사람과 같은 축척</p><svg class="szc-man" viewBox="0 0 2500 2380" role="img"><title></title></svg><div class="szc-chips" role="group" aria-label="비교할 장비"></div><dl class="szc-dl"><dt>크기 (W×D×H)</dt><dd data-k="size"></dd><dt>무게</dt><dd data-k="kg"></dd><dt>놓는 곳</dt><dd data-k="on"></dd></dl></div>
+        <div class="szc-card"><p class="szc-k">출력 영역 · A4 용지 (위에서 본 모습)</p><svg class="szc-a4" role="img"><title></title></svg><div class="szc-chips szc-achips" role="group" aria-label="출력 영역 선택"></div><p class="szc-sum"></p></div>
+      </div>
+      <p class="szc-note">장비·빌드 사이즈는 사람(170 cm)과, 출력 영역은 A4 용지와 같은 축척으로 그렸습니다. 장비 사진은 비스듬히 찍은 사진이 있어 보이는 폭이 실제와 조금 다를 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 산업용 장비 비교 (고를 때 보는 핵심 차이만) -->
+<section class="x1v-sec x1v-alt" id="x1v-cmp" aria-labelledby="x1v-cmp-title">
   <div class="x1v-wrap">
     <div class="x1v-head">
       <p class="x1v-label x1v-rv">Compare</p>
@@ -485,14 +625,12 @@
     </div>
     <div class="x1v-scroll x1v-rv">
       <table class="x1v-cmp">
-        <thead><tr><th scope="col">항목</th><th scope="col" class="is-me">X1</th><th scope="col">DM400</th><th scope="col">DM4K</th></tr></thead>
+        <thead><tr><th scope="col">핵심 차이</th><th scope="col" class="is-me">X1</th><th scope="col">DM400</th><th scope="col">DM4K</th></tr></thead>
         <tbody>
+          <tr><th scope="row">이럴 때</th><td class="is-me">키 큰 대형 부품을 빨리</td><td>크고 무거운 부품, 작은 부품을 하루에 많이</td><td>여러 소재로 정밀 부품을</td></tr>
+          <tr><th scope="row">강점</th><td class="is-me">C-CAT 연속 적층 최대 40 cm/h</td><td>넓은 조형판으로 대량 생산</td><td>고기능성 소재, 정밀 부품</td></tr>
           <tr><th scope="row">출력 영역</th><td class="is-me">330 × 300 × 500 mm</td><td>420 × 380 × 400 mm</td><td>250 × 140 × 350 mm</td></tr>
           <tr><th scope="row">픽셀 크기</th><td class="is-me">80 µm (Dual 4K)</td><td>100 µm (Dual 4K)</td><td>65 µm (4K)</td></tr>
-          <tr><th scope="row">레이어 두께</th><td class="is-me">일반 30–150 µm<br>C-CAT 10–250 µm</td><td>30 – 150 µm</td><td>30 – 150 µm</td></tr>
-          <tr><th scope="row">강점</th><td class="is-me">C-CAT 연속 적층 최대 40 cm/h</td><td>넓은 조형판으로 대량 생산</td><td>고기능성 소재, 정밀 부품</td></tr>
-          <tr><th scope="row">크기 · 무게</th><td class="is-me">1,050 × 710 × 1,975 mm / 500 kg</td><td>1,010 × 1,134 × 1,930 mm / 1,000 kg</td><td>650 × 620 × 1,735 mm / 150 kg</td></tr>
-          <tr><th scope="row">이럴 때</th><td class="is-me">키 큰 대형 부품을 빨리</td><td>작은 부품을 하루에 많이</td><td>여러 소재로 정밀 부품을</td></tr>
         </tbody>
       </table>
     </div>
@@ -503,8 +641,8 @@
   </div>
 </section>
 
-<!-- 7 우리 작업에 맞나요? -->
-<section class="x1v-sec x1v-alt" id="x1v-fit" aria-labelledby="x1v-fit-title">
+<!-- 9 우리 작업에 맞나요? -->
+<section class="x1v-sec" id="x1v-fit" aria-labelledby="x1v-fit-title">
   <div class="x1v-wrap">
     <div class="x1v-head x1v-center">
       <p class="x1v-label x1v-rv">Is it for you?</p>
@@ -525,6 +663,7 @@
           <li>C-CAT은 옵션입니다. 40 cm/h는 C-CAT 모드 기준이며 소재·형상에 따라 다릅니다.</li>
           <li>무게 500 kg입니다. 반입 경로(출입문 폭·엘리베이터)와 바닥 하중을 확인해 주세요.</li>
           <li>작은 부품을 많이 만든다면 <a href="/DM400">DM400</a>이 맞습니다.</li>
+          <li>C-CAT은 형상에 따라 출력이 어려울 수 있으니 먼저 문의 후 결정해 주세요.</li>
         </ul>
       </div>
       <div class="x1v-fit-col x1v-fit-ask x1v-rv">
@@ -539,52 +678,7 @@
   </div>
 </section>
 
-<!-- 8 사양 + 실제 크기 + 작업 흐름 -->
-<section class="x1v-sec" id="x1v-spec" aria-labelledby="x1v-spec-title">
-  <div class="x1v-wrap">
-    <div class="x1v-head">
-      <p class="x1v-label x1v-rv">Specification</p>
-      <h2 class="x1v-h2 x1v-rv" id="x1v-spec-title">X1 제품 사양</h2>
-    </div>
-    <div class="x1v-spec">
-      <dl class="x1v-rv">
-        <dt>출력 영역 (W×D×H)</dt><dd>330 × 300 × 500 mm</dd>
-        <dt>해상도 · 픽셀 크기</dt><dd>Dual 4K DLP · 80 µm</dd>
-        <dt>레이어 두께</dt><dd>일반 30 – 150 µm · C-CAT 10 – 250 µm</dd>
-        <dt>엔진 광원</dt><dd>385 or 405 nm UV LED</dd>
-        <dt>출력 속도</dt><dd>최대 40 cm/h<br><small>C-CAT 옵션 모드, 소재·형상에 따라 다름</small></dd>
-        <dt>핵심 기술</dt><dd>C-CAT 연속 적층(옵션) · TFF 무장력 필름</dd>
-        <dt>소재</dt><dd>오픈 소재 시스템</dd>
-        <dt>크기</dt><dd>1,050 × 710 × 1,975 mm</dd>
-        <dt>무게</dt><dd>500 kg</dd>
-        <dt>전기 사양</dt><dd>AC100-240V 50-60Hz 20A</dd>
-        <dt>소프트웨어</dt><dd>CARIMA Slicer V2 · CHITUBOX Pro(옵션)</dd>
-      </dl>
-      <div class="x1v-rv">
-        <ol class="x1v-flow" aria-label="작업 흐름">
-          <li><i>01</i><b>슬라이싱</b><a href="/Carimatec_Slicer_V2">CARIMA Slicer V2 →</a></li>
-          <li><i>02</i><b>출력</b><span>X1 · 오픈 소재</span></li>
-          <li><i>03</i><b>세척</b><span>IPA 세척·건조</span></li>
-          <li><i>04</i><b>UV 경화</b><a href="/CL300PRO">CL 경화기 →</a></li>
-        </ol>
-        <div class="x1v-btns" style="margin-top:20px">
-          <a class="x1v-btn x1v-btn-line" href="#" data-x1v-leaflet>리플렛 다운로드</a>
-          <a class="x1v-btn x1v-btn-line" href="/technology">C-CAT · TFF 기술 보기 →</a>
-        </div>
-      </div>
-    </div>
-    <div class="szc" data-szc="x1" style="--szc-acc:#D93A3A">
-      <h3 class="szc-h">실제 크기 비교</h3>
-      <div class="szc-row">
-        <div class="szc-card"><p class="szc-k">사람 · 장비 크기</p><svg class="szc-man" viewBox="0 0 2500 2380" role="img"><title></title></svg><div class="szc-chips" role="group" aria-label="비교할 장비"></div><dl class="szc-dl"><dt>크기 (W×D×H)</dt><dd data-k="size"></dd><dt>무게</dt><dd data-k="kg"></dd><dt>놓는 곳</dt><dd data-k="on"></dd></dl></div>
-        <div class="szc-card"><p class="szc-k">출력 영역 · A4 용지 (위에서 본 모습)</p><svg class="szc-a4" role="img"><title></title></svg><div class="szc-chips szc-achips" role="group" aria-label="출력 영역 선택"></div><p class="szc-sum"></p></div>
-      </div>
-      <p class="szc-note">사람·책상·장비, 출력 영역·A4 용지를 각각 같은 축척으로 그렸습니다. 장비 사진은 비스듬히 찍은 사진이 있어 보이는 폭이 실제와 조금 다를 수 있습니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 9 자주 묻는 질문 -->
+<!-- 10 자주 묻는 질문 -->
 <section class="x1v-sec x1v-alt" id="x1v-faq" aria-labelledby="x1v-faq-title">
   <div class="x1v-wrap">
     <div class="x1v-head x1v-center">
@@ -595,15 +689,15 @@
       <details><summary>C-CAT은 일반 출력과 무엇이 다른가요?</summary><p>일반 적층은 층마다 조형판 하강 → 빛 조사·경화 → 분리·상승 → 레진 재도포·하강 → 원위치를 반복합니다. C-CAT은 분리·재도포·원위치를 생략하고 조형판을 계속 올리며 쌓아, 일반 DLP 대비 같은 면적 생산성이 최대 20배입니다.</p></details>
       <details><summary>얼마나 빨리 출력하나요?</summary><p>C-CAT(옵션) 모드는 최대 40 cm/h입니다. 예: 높이 21 cm 부목 30분, USB 케이스 80개 15분. 실제 시간은 소재와 형상에 따라 다릅니다.</p></details>
       <details><summary>C-CAT은 기본으로 들어 있나요?</summary><p>C-CAT은 옵션입니다. 구성은 상담 때 안내해 드립니다.</p></details>
-      <details><summary>어떤 소재를 쓸 수 있나요?</summary><p>오픈 소재 시스템으로 고강도(Hard 21 Yellowish, Tough V2_I), 고내열(Pro HTR), 탄성(Elasto85, Elastic Soft) 등을 쓸 수 있습니다.</p></details>
+      <details><summary>어떤 소재를 쓸 수 있나요?</summary><p>오픈 소재 시스템으로 고강도(Hard 21 Yellowish, Tough V2_I), 고내열(Pro HTR), 탄성(Elasto85, Elastic Soft) 등을 쓸 수 있습니다. 일부 소재는 출력이 어려울 수 있으니 사용 전 문의해 주세요.</p></details>
       <details><summary>설치하려면 무엇이 필요한가요?</summary><p>장비 크기 1,050 × 710 × 1,975 mm, 무게 500 kg, 전기 AC100-240V 50-60Hz 20A입니다. 무거운 산업용 장비라 반입 경로(출입문 폭·엘리베이터)와 바닥 하중을 먼저 확인해 주세요. 설치 조건은 상담해 드립니다.</p></details>
       <details><summary>장비만 들이면 바로 쓸 수 있나요?</summary><p>슬라이싱(CARIMA Slicer V2) → 출력 → IPA 세척·건조 → UV 경화 순서로 씁니다. 세척·경화 장비가 없다면 CL 경화기와 함께 안내해 드립니다.</p></details>
-      <details><summary>DM400과 무엇이 다른가요?</summary><p>X1은 아래에서 빛을 비추는 상향식(Bottom-up) 구조에 C-CAT을 더해 키 큰 대형 부품(높이 500 mm)을 빠르게 만드는 장비이고, DM400은 위에서 빛을 비추는 하향식(Top-down) 구조로 넓은 조형판(420 × 380 mm)에서 작은 부품을 하루에 많이 만드는 장비입니다.</p></details>
+      <details><summary>DM400과 무엇이 다른가요?</summary><p>X1은 아래에서 빛을 비추는 상향식(Bottom-up) 구조에 C-CAT을 더해 대형 부품(높이 500 mm)을 빠르게 만드는 장비이고, DM400은 위에서 빛을 비추는 하향식(Top-down) 구조로 넓은 조형판(420 × 380 mm)에서 크고 무거운 부품이나 작은 부품을 하루에 많이 만드는 장비입니다.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 10 문의 -->
+<!-- 11 문의 -->
 <section class="x1v-cta" aria-labelledby="x1v-cta-title">
   <div class="x1v-wrap">
     <p class="x1v-label x1v-rv">Contact</p>
@@ -649,39 +743,74 @@
       window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'});
     });
   });
-  /* 속도 비교: 같은 시간 동안 C-CAT은 계속, 일반은 5단계를 반복 (개념 애니메이션) */
-  var race=root.querySelector('#x1v-race');
-  if(race){
-    var pc=race.querySelector('[data-lane="c"]').parentNode, pn=race.querySelector('[data-lane="n"]').parentNode;
-    var sc=[].slice.call(race.querySelectorAll('[data-steps="c"] li[data-s]')), sn=[].slice.call(race.querySelectorAll('[data-steps="n"] li'));
-    var T=9000, CYC=6, NMAX=24, raf=0, t0=0;
-    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function draw(p){
-      pc.style.setProperty('--h',p*100); pc.style.setProperty('--lift',0);
-      var cyc=Math.min(p*CYC,CYC), k=Math.floor(cyc), f=cyc-k, ph=Math.min(Math.floor(f*5),4);
-      if(p>=1){k=CYC;ph=-1;}
-      var h=(k+(ph>=2?1:0))*(NMAX/CYC);
-      pn.style.setProperty('--h',Math.min(h,NMAX));
-      pn.style.setProperty('--lift',(ph===2||ph===3)?1:0);
-      sn.forEach(function(li,i){li.classList.toggle('is-on',i===ph);});
-      sc.forEach(function(li,i){li.classList.toggle('is-on',p<1&&(i===1||(i===0&&p<0.04)));});
+  /* 일반 적층 → C-CAT: 스크롤에 따라 진행 (화면 고정). 앞 절반은 일반 적층 3층, 뒤 절반은 같은 시간 동안 C-CAT */
+  var pin=root.querySelector('#x1v-pin');
+  if(pin){
+    var stg=pin.querySelector('.x1v-stage'), tk=pin.querySelector('.x1v-tk'), tag=pin.querySelector('.tk-tag');
+    var stH=pin.querySelector('.x1v-st-h'), stP=pin.querySelector('.x1v-st-p'), prog=pin.querySelectorAll('.x1v-st-prog li');
+    var steps=[].slice.call(pin.querySelectorAll('.x1v-st-steps li')), mN=pin.querySelector('.m-n'), mC=pin.querySelector('.m-c');
+    var LAYER=12, NCYC=3, CMAX=0, mode='';
+    var TXT={n:['층마다 다섯 단계를 반복합니다','한 층을 굳힐 때마다 조형판을 들어 올려 필름에서 떼어 내고, 레진을 다시 채운 뒤 내려옵니다.'],
+             c:['1·2단계만으로, 멈추지 않고 쌓습니다','조형판 하강과 빛 조사는 같습니다. C-CAT은 분리·재도포·원위치 없이 조형판을 계속 올리며 쌓습니다.']};
+    function setMode(m){
+      if(m===mode) return; mode=m;
+      stg.classList.toggle('is-c',m==='c'); stH.textContent=TXT[m][0]; stP.textContent=TXT[m][1];
+      prog[0].classList.toggle('is-on',m==='n'); prog[1].classList.toggle('is-on',m==='c'); prog[1].classList.toggle('is-c',m==='c');
+      steps.forEach(function(li,i){ li.classList.toggle('is-skip',m==='c'&&i>=2); });
     }
-    function frame(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/T,1); draw(p); if(p<1) raf=requestAnimationFrame(frame); }
-    function play(){ cancelAnimationFrame(raf); t0=0; if(reduce){ draw(1); return; } raf=requestAnimationFrame(frame); }
-    draw(0);
-    race.querySelector('.x1v-replay').addEventListener('click',play);
-    if('IntersectionObserver' in window){
-      var ro=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ play(); ro.disconnect(); } },{threshold:.4}); ro.observe(race);
-    } else play();
+    function lerp(a,b,t){ return a+(b-a)*Math.max(0,Math.min(1,t)); }
+    function render(){
+      var top=stg.getBoundingClientRect().top, r=pin.getBoundingClientRect(), span=pin.offsetHeight-stg.offsetHeight;
+      var p=span>0?Math.max(0,Math.min(1,(top-r.top)/span)):1;
+      CMAX=Math.max(120,tk.clientHeight-130);
+      var h=0,lift=0,light=0,wave=0,on=-1,txt='';
+      var nFinal=NCYC*LAYER;
+      if(p<.5){
+        setMode('n');
+        var q=Math.max(0,Math.min(1,(p-.03)/.44)), cyc=q*NCYC, k=Math.min(Math.floor(cyc),NCYC-1), f=q>=1?1:cyc-k, ph=Math.min(Math.floor(f*5),4), pf=f*5-ph;
+        if(q>=1){ k=NCYC; ph=-1; }
+        h=(k+(ph>=2?1:0))*LAYER;
+        if(ph===0){ lift=lerp(.35,0,pf); }
+        else if(ph===1){ light=1; }
+        else if(ph===2){ lift=lerp(0,1,pf); }
+        else if(ph===3){ lift=lerp(1,.6,pf); wave=pf<.85?1:0; }
+        else if(ph===4){ lift=lerp(.6,.35,pf); }
+        else { lift=0; }
+        on=ph; txt=q>=1?'일반 적층 · 3층 완료':('일반 적층 · '+(k+1)+'층째');
+        mN.style.height=(h/ (CMAX) *100)+'%'; mC.style.height='0%';
+      } else {
+        setMode('c');
+        var q2=Math.max(0,Math.min(1,(p-.53)/.44));
+        if(q2<.08){ lift=lerp(.35,0,q2/.08); on=0; h=0; }
+        else { light=1; on=1; h=(q2-.08)/.92*CMAX; }
+        if(q2>=1){ on=-1; }
+        txt=q2>=1?'C-CAT · 같은 시간 동안 완료':'C-CAT · 계속 쌓는 중';
+        mN.style.height=(nFinal/CMAX*100)+'%'; mC.style.height=(h/CMAX*100)+'%';
+      }
+      tk.style.setProperty('--h',h.toFixed(1)); tk.style.setProperty('--lift',lift.toFixed(3));
+      tk.style.setProperty('--light',light); tk.style.setProperty('--wave',wave);
+      steps.forEach(function(li,i){ li.classList.toggle('is-on',i===on); });
+      tag.textContent=txt;
+    }
+    var tick=0;
+    window.addEventListener('scroll',function(){ if(tick) return; tick=requestAnimationFrame(function(){ tick=0; render(); }); },{passive:true});
+    window.addEventListener('resize',render); render();
   }
-  /* 높이 계산기: C-CAT 최대 40 cm/h 기준 */
-  var hr=root.querySelector('#x1v-h'), hv=root.querySelector('#x1v-hv'), ht=root.querySelector('#x1v-t');
-  function calc(){
-    var mm=+hr.value, min=Math.round(mm/400*60), txt;
-    if(min<60) txt='약 '+min+'분'; else { var hh=Math.floor(min/60), mm2=min%60; txt='약 '+hh+'시간'+(mm2?' '+mm2+'분':''); }
-    hv.textContent=mm+' mm'; ht.textContent=txt;
+  /* 기술 한눈에: 항목을 누르면 장비 그림·설명이 바뀜 */
+  var txl=root.querySelector('.x1v-tx-list'), txs=root.querySelector('.x1v-tx-stage');
+  if(txl&&txs){
+    var tbtn=[].slice.call(txl.querySelectorAll('[role=tab]'));
+    function pick(key,focus){
+      tbtn.forEach(function(b){ var on=b.dataset.tab===key; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; if(on){ txs.setAttribute('aria-labelledby',b.id); if(focus) b.focus(); if(txl.scrollWidth>txl.clientWidth) txl.scrollTo({left:b.offsetLeft-txl.offsetLeft-16,behavior:'smooth'}); } });
+      txs.setAttribute('data-on',key);
+      txs.querySelectorAll('[data-p]').forEach(function(d){ d.hidden=d.getAttribute('data-p')!==key; });
+    }
+    tbtn.forEach(function(b,i){
+      b.addEventListener('click',function(){ pick(b.dataset.tab); });
+      b.addEventListener('keydown',function(e){ var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0; if(!d) return; e.preventDefault(); pick(tbtn[(i+d+tbtn.length)%tbtn.length].dataset.tab,true); });
+    });
+    root.querySelectorAll('.x1v-usp a[data-tab]').forEach(function(a){ a.addEventListener('click',function(){ pick(a.dataset.tab); }); });
   }
-  if(hr){ hr.addEventListener('input',calc); calc(); }
 
   /* 나타나기 */
   var rv=root.querySelectorAll('.x1v-rv');
@@ -756,6 +885,8 @@
     el('rect',{'class':'szc-desk',x:1986,y:G-DESK+44,width:44,height:DESK-44},desk);
     tx(desk,{'class':'szc-lbl',x:1480,y:G-30},'책상 높이 720 mm');
     var eq=el('image',{'class':'szc-eq',preserveAspectRatio:'xMidYMax meet'},svg);
+    var bvr=el('rect',{'class':'szc-bvr'},svg), bvt=el('text',{'class':'szc-lbl'},svg), modes=box.querySelector('.szc-modes'), curK=cur;
+    bvr.style.display='none'; bvt.style.display='none';
     var dim=el('g',{},svg), dimL=el('line',{'class':'szc-dim'},dim), dimT1=el('line',{'class':'szc-dim'},dim), dimT2=el('line',{'class':'szc-dim'},dim), dimTx=el('text',{'class':'szc-dimt'},dim);
     function drawA4(e,i){
       while(a4.lastChild && a4.lastChild.tagName!=='title') a4.removeChild(a4.lastChild);
@@ -776,17 +907,20 @@
       achips.querySelectorAll('button').forEach(function(b,j){ b.setAttribute('aria-pressed',j===i); });
     }
     function draw(k){
-      var e=EQ[k], base=e.on==='desk'?G-DESK:G, h=e.h, w=h*e.ar, cx=1480, x=cx-w/2, top=base-h;
-      desk.style.display=e.on==='desk'?'':'none';
+      curK=k;
+      var md=box.getAttribute('data-mode'), e=EQ[k], bld=md==='build'&&e.area, base=bld?G:(e.on==='desk'?G-DESK:G), h=bld?e.area[0][2]:e.h, w=bld?e.area[0][0]:h*e.ar, cx=1480, x=cx-w/2, top=base-h;
+      desk.style.display=(!bld&&e.on==='desk')?'':'none';
       eq.classList.add('is-out');
       setTimeout(function(){
         eq.setAttribute('href',IMG+e.img); eq.setAttribute('x',x); eq.setAttribute('y',top); eq.setAttribute('width',w); eq.setAttribute('height',h);
+        bvr.style.display=bvt.style.display=bld?'':'none';
+        if(bld){ bvr.setAttribute('x',x); bvr.setAttribute('y',top); bvr.setAttribute('width',w); bvr.setAttribute('height',h); bvt.setAttribute('x',cx); bvt.setAttribute('y',top-50); bvt.textContent='출력 영역 '+f(e.area[0][0])+' × '+f(e.area[0][1])+' × '+f(e.area[0][2])+' mm'; }
         var dx=x+w+70; dimL.setAttribute('x1',dx); dimL.setAttribute('x2',dx); dimL.setAttribute('y1',top); dimL.setAttribute('y2',base);
         [[dimT1,top],[dimT2,base]].forEach(function(a){ a[0].setAttribute('x1',dx-34); a[0].setAttribute('x2',dx+34); a[0].setAttribute('y1',a[1]); a[0].setAttribute('y2',a[1]); });
         dimTx.setAttribute('x',dx+50); dimTx.setAttribute('y',top+(base-top)/2+24); dimTx.textContent=f(h);
-        eq.classList.remove('is-out');
+        if(!bld) eq.classList.remove('is-out');
       },180);
-      svg.querySelector('title').textContent='사람 170 cm와 '+e.n+'(높이 '+f(h)+' mm)을 같은 축척으로 비교한 그림';
+      svg.querySelector('title').textContent='사람 170 cm와 '+e.n+(bld?' 출력 영역':'')+'(높이 '+f(h)+' mm)을 같은 축척으로 비교한 그림';
       box.querySelector('[data-k=size]').textContent=f(e.w)+' × '+f(e.d)+' × '+f(e.h)+' mm';
       box.querySelector('[data-k=kg]').textContent=e.kg;
       box.querySelector('[data-k=on]').textContent=e.on==='desk'?'책상 위':'바닥 (독립형)';
@@ -798,9 +932,10 @@
       drawA4(e,0);
     }
     set.forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.textContent=EQ[k].n+(k===cur&&box.getAttribute('data-set')!=='cl'?' (이 장비)':''); b.addEventListener('click',function(){ draw(k); }); chips.appendChild(b); });
+    if(modes) modes.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ box.setAttribute('data-mode',b.dataset.m); modes.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',x===b); }); draw(curK); }); });
     draw(cur);
   });
 })();
 </script>
-<script src="../site/feedback.js?977F993" data-ver="D7EF27D" defer></script>
+<script src="../site/feedback.js?977F993" data-ver="67D6E7A" defer></script>
 </body></html>

@@ -248,6 +248,39 @@
 #dm4ku2 .du2-bar-home svg{flex:none}
 @media (max-width:768px){#dm4ku2 .du2-bar-lead{gap:10px}#dm4ku2 .du2-bar-home{height:30px;padding:0 10px 0 8px;font-size:12px}}
 
+/* ===== 2026-12-14 1차 피드백 ===== */
+#dm4ku2 .du2-bar{background:#141414;color:#fff;border-bottom:1px solid var(--line)}
+#dm4ku2 .du2-bar-name{color:var(--or)}
+#dm4ku2 .du2-bar-btn{background:var(--or);color:#fff}
+/* 문제와 해결: 층이 떨어지는 순간 비교 애니메이션 */
+#dm4ku2 .du2-stretch{animation:none}
+#dm4ku2 .pk{animation:du2Up 3.2s ease-in-out infinite}
+#dm4ku2 .pk-n .pk-part{transform-origin:160px 42px;animation:du2Pull 3.2s ease-in-out infinite}
+#dm4ku2 .pk-u .pk-part{transform-origin:160px 42px;animation:du2Ease 3.2s ease-in-out infinite}
+#dm4ku2 .du2-force{animation:du2Arrow 3.2s ease-in-out infinite}
+@keyframes du2Up{0%,10%{transform:none}45%,60%{transform:translateY(-22px)}90%,100%{transform:none}}
+@keyframes du2Pull{0%,10%{transform:scaleY(1)}44%{transform:scaleY(1.16)}50%{transform:scaleY(.96)}56%,100%{transform:scaleY(1)}}
+@keyframes du2Ease{0%,10%{transform:scaleY(1)}40%{transform:scaleY(1.03)}48%,100%{transform:scaleY(1)}}
+@keyframes du2Arrow{0%,10%{opacity:.25}40%{opacity:1}55%,100%{opacity:.25}}
+#dm4ku2 .du2-why-cap{text-align:center;font-size:13px;color:var(--sub);margin-top:16px}
+@media (prefers-reduced-motion:reduce){#dm4ku2 .pk,#dm4ku2 .pk-part,#dm4ku2 .du2-force{animation:none}}
+/* 소재: 색 견본 + 눌러 보기 + 출력 사례 */
+#dm4ku2 .du2-md-hd{display:flex;align-items:center;gap:14px}
+#dm4ku2 .du2-sw{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.2);background:var(--sw,#555)}
+#dm4ku2 .du2-sw img{width:100%;height:100%;object-fit:cover}
+#dm4ku2 .du2-press{display:flex;align-items:flex-end;gap:16px;margin-top:20px!important;padding:14px 16px!important;border-radius:16px;border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.03);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;width:100%;text-align:left}
+#dm4ku2 .du2-blk{flex:none;display:block;width:92px;height:70px;border-radius:14px 14px 6px 6px;background:var(--sw,#D27D4B);box-shadow:inset 0 -8px 0 rgba(0,0,0,.18);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#dm4ku2 .du2-press.is-down .du2-blk{transform:scale(calc(1.5 - var(--sq,1) / 2),var(--sq,1));transition:transform .25s ease-out}
+#dm4ku2 .du2-press small{font-size:13px;color:var(--sub);line-height:1.5}
+#dm4ku2 .du2-press small b{display:block;color:#fff;font-size:14px}
+#dm4ku2 .du2-md-case{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px!important}
+#dm4ku2 .du2-md-case>p{font-size:13px;font-weight:700;color:var(--sub)}
+#dm4ku2 .du2-md-case ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px!important;align-items:start}
+#dm4ku2 .du2-md-case li img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:14px;background:#000}
+#dm4ku2 .du2-md-case li b{display:block;font-size:14px;margin-top:8px}
+#dm4ku2 .du2-md-case li.is-ph{aspect-ratio:4/3;border-radius:14px;border:1.5px dashed #3a3a3a;background:#0d0d0d;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:#777;text-align:center}
+@media (max-width:768px){#dm4ku2 .du2-md-case ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* ===== 실제 크기 비교 (사람·장비 + 출력 영역·A4) — 공통 부품 szc ===== */
 .szc{margin-top:56px!important;--szc-fg:#fff;--szc-sub:#A3A3A3;--szc-line:rgba(255,255,255,.14);--szc-card:rgba(255,255,255,.04);margin-top:56px;color:var(--szc-fg)}
 .szc.is-light{--szc-fg:#111;--szc-sub:#5F6B66;--szc-line:#DDE2E0;--szc-card:#F7F8F8}
@@ -298,7 +331,7 @@
   <div class="du2-bar-in">
     <span class="du2-bar-lead"><a class="du2-bar-home" href="/" aria-label="메인 페이지로 가기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>메인</a><span class="du2-bar-name">DM4K Ultra</span></span>
     <nav class="du2-bar-nav" aria-label="DM4K Ultra 페이지 안 이동">
-      <a href="#du2-why">문제와 해결</a><a href="#du2-mat">탄성 소재</a><a href="#du2-case">출력 사례</a><a href="#du2-cmp">비교</a><a href="#du2-fit">적합성</a><a href="#du2-spec">사양</a><a href="#du2-faq">FAQ</a>
+      <a href="#du2-why">문제와 해결</a><a href="#du2-mat">소재·사례</a><a href="#du2-cmp">비교</a><a href="#du2-fit">적합성</a><a href="#du2-spec">사양</a><a href="#du2-faq">FAQ</a>
     </nav>
     <a class="du2-bar-btn" href="/Contact_Us">문의하기</a>
   </div>
@@ -340,9 +373,9 @@
       <figure class="du2-why-card du2-rv">
         <svg viewBox="0 0 320 250" role="img" aria-labelledby="du2-w1t">
           <title id="du2-w1t">일반 출력: 층이 필름에서 떨어질 때 부드러운 출력물이 아래로 끌려 늘어나는 모습</title>
-          <rect x="70" y="26" width="180" height="16" rx="4" fill="#555"/>
           <text x="160" y="18" text-anchor="middle" class="du2-svgt">조형판</text>
-          <path class="du2-stretch" d="M110 42 H210 V120 C210 150 186 168 172 196 H148 C134 168 110 150 110 120 Z" fill="rgba(210,125,75,.35)" stroke="#D27D4B" stroke-width="2"/>
+          <g class="pk pk-n"><rect x="70" y="26" width="180" height="16" rx="4" fill="#555"/>
+          <path class="pk-part" d="M110 42 H210 V120 C210 150 186 168 172 196 H148 C134 168 110 150 110 120 Z" fill="rgba(210,125,75,.35)" stroke="#D27D4B" stroke-width="2"/></g>
           <rect x="40" y="196" width="240" height="6" fill="#888"/>
           <rect x="40" y="202" width="240" height="30" fill="rgba(255,255,255,.06)"/>
           <text x="290" y="200" text-anchor="end" class="du2-svgt">필름</text>
@@ -356,9 +389,9 @@
       <figure class="du2-why-card is-me du2-rv">
         <svg viewBox="0 0 320 250" role="img" aria-labelledby="du2-w2t">
           <title id="du2-w2t">DM4K Ultra: 이형력을 낮춰 출력물이 덜 끌려오며 필름에서 떨어지는 모습</title>
-          <rect x="70" y="26" width="180" height="16" rx="4" fill="#555"/>
           <text x="160" y="18" text-anchor="middle" class="du2-svgt">조형판</text>
-          <rect x="110" y="42" width="100" height="136" rx="4" fill="rgba(210,125,75,.55)" stroke="#D27D4B" stroke-width="2"/>
+          <g class="pk pk-u"><rect x="70" y="26" width="180" height="16" rx="4" fill="#555"/>
+          <rect class="pk-part" x="110" y="42" width="100" height="154" rx="4" fill="rgba(210,125,75,.55)" stroke="#D27D4B" stroke-width="2"/></g>
           <rect x="40" y="196" width="240" height="6" fill="#888"/>
           <rect x="40" y="202" width="240" height="30" fill="rgba(255,255,255,.06)"/>
           <g class="du2-force is-small"><path d="M250 150 V176" stroke="#D27D4B" stroke-width="4"/><path d="M243 168 L250 180 L257 168" fill="none" stroke="#D27D4B" stroke-width="4"/></g>
@@ -370,16 +403,17 @@
         </figcaption>
       </figure>
     </div>
+    <p class="du2-why-cap du2-rv">조형판이 올라가며 한 층이 필름에서 떨어지는 순간을 반복해서 보여 줍니다. 개념도입니다.</p>
   </div>
 </section>
 
-<!-- 3 탄성 소재 경도 (Shore A) -->
+<!-- 3 탄성 소재 + 출력 사례 (경도 순, 고르면 물성·출력물·사례가 함께 바뀜) -->
 <section class="du2-sec du2-alt" id="du2-mat" aria-labelledby="du2-mat-title">
   <div class="du2-wrap">
     <div class="du2-head">
-      <p class="du2-label du2-rv">Elastomer line-up</p>
+      <p class="du2-label du2-rv">Materials &amp; Application</p>
       <h2 class="du2-h2 du2-rv" id="du2-mat-title">부드러움부터 <em>단단함까지</em></h2>
-      <p class="du2-desc du2-rv">캐리마텍이 자체 개발한 탄성 소재 5종입니다. 눈금 위 소재를 눌러 물성을 보세요.</p>
+      <p class="du2-desc du2-rv">캐리마텍이 자체 개발한 탄성 소재 5종을 경도 순(부드러움 → 단단함)으로 놓았습니다. 소재를 고르면 물성과 출력 사례가 함께 바뀌고, 아래 블록을 누르면 탄성 차이를 느낄 수 있습니다.</p>
     </div>
     <div class="du2-scale-wrap du2-rv">
       <div class="du2-shore" role="tablist" aria-label="탄성 소재 선택">
@@ -393,13 +427,14 @@
         <div class="du2-shore-end" aria-hidden="true"><span>← 부드러움</span><span>SHORE A</span><span>단단함 →</span></div>
       </div>
       <div class="du2-md" id="du2-md" role="tabpanel" aria-live="polite">
-        <div><h3 data-m="name">Elastic Soft</h3><p class="du2-md-feel" data-m="feel">실리콘 같은 촉감</p><p class="du2-md-desc" data-m="desc">실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성</p></div>
+        <div><div class="du2-md-hd"><h3 data-m="name">Elastic Soft</h3><span class="du2-sw" aria-hidden="true"><img data-m-img src="../img/mt/dot-elastic-soft.png" alt=""></span></div><p class="du2-md-feel" data-m="feel">실리콘 같은 촉감</p><p class="du2-md-desc" data-m="desc">실리콘 유사 촉감, 높은 연신성·탄성률, 내피로성</p><button type="button" class="du2-press" aria-label="블록을 눌러 탄성 느끼기"><span class="du2-blk" aria-hidden="true"></span><small><b>꾹 눌러 보세요</b>부드러운 소재일수록 많이 눌립니다. (경도 비례 개념 그림)</small></button></div>
         <ul class="du2-md-stats">
           <li><b data-m="ts">1.3</b><span>인장강도 MPa</span></li>
           <li><b data-m="el">190</b><span>연신율 %</span></li>
           <li><b data-m="hd">33A</b><span>경도 Shore A</span></li>
           <li><b data-m="vs">800</b><span>점도 cP</span></li>
         </ul>
+        <div class="du2-md-case"><p>이 소재로 만든 출력물 · 사례</p><ul data-m-case></ul></div>
       </div>
       <details class="du2-tbl">
         <summary>탄성 소재 물성표 전체 보기 (종합브로셔 기준)</summary>
@@ -415,22 +450,7 @@
           </table>
         </div>
       </details>
-      <p class="du2-note">탄성 소재 외에 고강도·경질 수지도 쓸 수 있습니다. 장비별 권장 소재는 문의해 주세요. <a href="/resin-materials">전체 소재 보기 →</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 4 출력 사례 -->
-<section class="du2-sec" id="du2-case" aria-labelledby="du2-case-title">
-  <div class="du2-wrap">
-    <div class="du2-head">
-      <p class="du2-label du2-rv">Applications</p>
-      <h2 class="du2-h2 du2-rv" id="du2-case-title">몸에 닿고, 충격을 받는 <em>부품</em></h2>
-    </div>
-    <div class="du2-cases">
-      <div class="du2-case du2-rv"><img class="du2-cimg" src="../img/dm4k-ultra/case-insole3.png" alt="DM4K Ultra로 탄성 소재 신발 3족을 동시에 출력한 모습" loading="lazy"><b>신발 3족 동시 출력</b><span>DM4K Ultra · Elasto</span></div>
-      <div class="du2-case du2-rv"><img class="du2-cimg" src="../img/dm4k-ultra/case-saddle.png" alt="DM4K Ultra로 탄성 소재로 출력한 자전거 안장" loading="lazy"><b>자전거 안장</b><span>DM4K Ultra · Elasto</span></div>
-      <div class="du2-case du2-case-list du2-rv"><p class="du2-op-k">또 이런 부품</p><ul><li>신발 미드솔</li><li>인솔</li><li>충격 흡수 패드</li></ul></div>
+      <p class="du2-note">이런 부품에 씁니다: 신발 미드솔, 인솔, 자전거 안장, 충격 흡수 패드. 탄성 소재 외에 고강도·경질 수지도 쓸 수 있습니다. 장비별 권장 소재는 문의해 주세요. <a href="/resin-materials">전체 소재 보기 →</a></p>
     </div>
   </div>
 </section>
@@ -616,11 +636,23 @@
     e70:{name:'Elasto70',feel:'고무 같은 탄성',desc:'고무 유사 탄성, 충격 흡수·미끄럼 방지',ts:'6.6',el:'222.7',hd:'78A',vs:'5,000'},
     e85:{name:'Elasto85',feel:'TPU 같은 단단함',desc:'TPU 유사, 높은 경도·인열강도, 신율',ts:'8.0',el:'287.0',hd:'85.5A',vs:'5,000'}
   };
+  /* 색 견본 · 눌림 정도(경도) · 출력 사례 */
+  var MX={soft:{img:'../img/mt/dot-elastic-soft.png',sw:'#F2EAD5',h:33},clear:{img:'../img/mt/dot-elastic.png',sw:'#CCD8DC',h:46},beige:{img:'',sw:'#E3CFAE',h:50},e70:{img:'../img/mt/dot-elasto70.png',sw:'#2A2B30',h:78},e85:{img:'../img/mt/dot-elasto85.png',sw:'#3A3B40',h:85.5}};
+  var CASES=[['../img/dm4k-ultra/case-insole3.png','신발 3족 동시 출력','DM4K Ultra로 탄성 소재 신발 3족을 동시에 출력한 모습'],['../img/dm4k-ultra/case-saddle.png','자전거 안장','DM4K Ultra로 탄성 소재로 출력한 자전거 안장']];
+  var press=root.querySelector('.du2-press');
+  if(press){ var dn=function(e){ press.classList.add('is-down'); if(e&&e.type==='pointerdown'&&press.setPointerCapture) press.setPointerCapture(e.pointerId); }, up=function(){ press.classList.remove('is-down'); };
+    press.addEventListener('pointerdown',dn); press.addEventListener('pointerup',up); press.addEventListener('pointercancel',up); press.addEventListener('pointerleave',up);
+    press.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); dn(); } }); press.addEventListener('keyup',up); press.addEventListener('blur',up); }
   var pins=[].slice.call(root.querySelectorAll('.du2-pin')), md=root.querySelector('#du2-md');
   function sel(p){
     pins.forEach(function(x){ var on=x===p; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; });
     var d=M[p.getAttribute('data-k')]; md.setAttribute('aria-labelledby',p.id);
     Object.keys(d).forEach(function(k){ var el=md.querySelector('[data-m="'+k+'"]'); if(el) el.textContent=d[k]; });
+    var k=p.getAttribute('data-k'), x=MX[k], im=md.querySelector('[data-m-img]');
+    md.style.setProperty('--sw',x.sw); md.style.setProperty('--sq',(1-(100-x.h)/100*.75).toFixed(2));
+    if(im){ im.style.display=x.img?'':'none'; if(x.img) im.src=x.img; }
+    var cl=md.querySelector('[data-m-case]');
+    if(cl){ cl.innerHTML=(k==='e70'||k==='e85')?CASES.map(function(c){ return '<li><img src="'+c[0]+'" alt="'+c[2]+'" loading="lazy"><b>'+c[1]+'</b></li>'; }).join('')+'<li class="is-ph">사례 사진 준비 중</li>':'<li class="is-ph">출력물 사진 준비 중</li><li class="is-ph">사례 사진 준비 중</li><li class="is-ph">사례 사진 준비 중</li>'; }
   }
   pins.forEach(function(p,i){
     p.addEventListener('click',function(){sel(p);});
@@ -745,5 +777,5 @@
   });
 })();
 </script>
-<script src="../site/feedback.js?977F993" data-ver="9DDDCCC" defer></script>
+<script src="../site/feedback.js?977F993" data-ver="45B3742" defer></script>
 </body></html>
