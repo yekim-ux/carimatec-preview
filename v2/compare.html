@@ -57,8 +57,9 @@
 #pc2 .pc2-line{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:56px!important;align-items:end}
 #pc2 .pc2-line a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 6px 18px!important;border-radius:16px 16px 0 0;transition:background .2s}
 #pc2 .pc2-line a:hover{background:rgba(255,255,255,.07)}
-#pc2 .pc2-line figure{height:150px;display:flex;align-items:flex-end;justify-content:center}
-#pc2 .pc2-line img{max-height:100%;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+#pc2 .pc2-line figure{height:230px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+#pc2 .pc2-line img{height:calc(var(--h,1)*100%);max-height:none;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+#pc2 .pc2-scale{margin-top:14px!important;font-size:12.5px;color:#8E8999;text-align:right}
 #pc2 .pc2-line small{font-size:11.5px;color:var(--tint);margin-top:12px!important}
 #pc2 .pc2-line b{font-family:var(--en);font-size:14px;font-weight:700;white-space:nowrap}
 /* 용도로 고르기 */
@@ -125,7 +126,7 @@
 @media (max-width:1024px){
   #pc2 .pc2-bar-nav{display:none}
   #pc2 .pc2-line{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0}
-  #pc2 .pc2-line figure{height:120px}
+  #pc2 .pc2-line figure{height:170px}
   #pc2 .pc2-need,#pc2 .pc2-cl{grid-template-columns:repeat(2,minmax(0,1fr))}
   #pc2 .pc2-hint{display:block}
 }
@@ -136,7 +137,7 @@
   #pc2 .pc2-hero h1{font-size:32px}
   #pc2 .pc2-h2{font-size:26px}
   #pc2 .pc2-line{margin-top:36px!important;gap:4px}
-  #pc2 .pc2-line figure{height:84px}
+  #pc2 .pc2-line figure{height:120px}
   #pc2 .pc2-line b{font-size:12px;white-space:normal}
   #pc2 .pc2-line small{font-size:10.5px;margin-top:8px!important}
   #pc2 .pc2-need{grid-template-columns:1fr}
@@ -169,15 +170,16 @@
     <h1>3D 프린터 8종,<br><em>한눈에 비교</em></h1>
     <p class="pc2-desc">대형 산업용부터 책상 위 데스크탑, 바이오까지. 출력 크기와 정밀도, 핵심 기능을 나란히 놓고 고르세요.</p>
     <nav class="pc2-line" aria-label="장비 바로 가기">
-      <a href="/X1"><figure><img src="../img/eq/x1.png" alt="X1"></figure><small>산업용</small><b>X1</b></a>
-      <a href="/DM400"><figure><img src="../img/eq/dm400.png" alt="DM400"></figure><small>산업용</small><b>DM400</b></a>
-      <a href="/DM4K"><figure><img src="../img/eq/dm4k.png" alt="DM4K"></figure><small>산업용</small><b>DM4K</b></a>
-      <a href="/DM4K-Ultra"><figure><img src="../img/eq/dm4k-ultra.png" alt="DM4K Ultra"></figure><small>산업용</small><b>DM4K Ultra</b></a>
-      <a href="/IML-16K"><figure><img src="../img/eq/iml-16k.png" alt="IML-16K"></figure><small>데스크탑</small><b>IML-16K</b></a>
-      <a href="/IML-16K-Ultra"><figure><img src="../img/eq/iml-16k-ultra.png" alt="IML-16K Ultra"></figure><small>데스크탑</small><b>IML-16K Ultra</b></a>
-      <a href="/IMD-C"><figure><img src="../img/eq/imd-c.png" alt="IMD-C"></figure><small>데스크탑</small><b>IMD-C</b></a>
-      <a href="/ZENESIS"><figure><img src="../img/eq/zenesis.png" alt="ZENESIS"></figure><small>바이오</small><b>ZENESIS</b></a>
+      <a href="/X1"><figure><img style="--h:1.000" src="../img/eq/x1.png" alt="X1"></figure><small>산업용</small><b>X1</b></a>
+      <a href="/DM400"><figure><img style="--h:0.977" src="../img/eq/dm400-front.png" alt="DM400"></figure><small>산업용</small><b>DM400</b></a>
+      <a href="/DM4K"><figure><img style="--h:0.878" src="../img/eq/dm4k.png" alt="DM4K"></figure><small>산업용</small><b>DM4K</b></a>
+      <a href="/DM4K-Ultra"><figure><img style="--h:0.861" src="../img/eq/dm4k-ultra.png" alt="DM4K Ultra"></figure><small>산업용</small><b>DM4K Ultra</b></a>
+      <a href="/IML-16K"><figure><img style="--h:0.274" src="../img/eq/iml-16k.png" alt="IML-16K"></figure><small>데스크탑</small><b>IML-16K</b></a>
+      <a href="/IML-16K-Ultra"><figure><img style="--h:0.411" src="../img/eq/iml-16k-ultra.png" alt="IML-16K Ultra"></figure><small>데스크탑</small><b>IML-16K Ultra</b></a>
+      <a href="/IMD-C"><figure><img style="--h:0.298" src="../img/eq/imd-c.png" alt="IMD-C"></figure><small>데스크탑</small><b>IMD-C</b></a>
+      <a href="/ZENESIS"><figure><img style="--h:0.298" src="../img/eq/zenesis.png" alt="ZENESIS"></figure><small>바이오</small><b>ZENESIS</b></a>
     </nav>
+    <p class="pc2-scale">장비 사진은 실제 높이 비율로 맞췄습니다.</p>
   </div>
 </section>
 
@@ -190,7 +192,7 @@
         <li><button type="button" data-hl="dm400"><b>치과 모델·몰드를 라인으로 양산</b><span>DM400</span></button></li>
         <li><button type="button" data-hl="dm4k"><b>엔지니어링 소재로 정밀 부품</b><span>DM4K</span></button></li>
         <li><button type="button" data-hl="dm4ku"><b>신발·그립 같은 탄성 부품</b><span>DM4K Ultra</span></button></li>
-        <li><button type="button" data-hl="iml imlu"><b>책상 위에서 작은 부품을 정밀하게</b><span>IML-16K · IML-16K Ultra</span></button></li>
+        <li><button type="button" data-hl="iml imlu"><b>책상 위에서 부품을 정밀하게</b><span>IML-16K · IML-16K Ultra</span></button></li>
         <li><button type="button" data-hl="imdc"><b>세라믹·신소재 연구</b><span>IMD-C</span></button></li>
         <li><button type="button" data-hl="zen"><b>오가노이드·바이오 연구</b><span>ZENESIS</span></button></li>
         <li><a href="/Contact_Us"><b>아직 잘 모르겠어요</b><span>만들 물건을 알려 주시면 골라 드립니다</span></a></li>
