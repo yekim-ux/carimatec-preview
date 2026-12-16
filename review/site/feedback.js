@@ -312,7 +312,7 @@
     if (card && !scroll) card.scrollIntoView({ block: 'nearest' });
   }
   function refresh() {
-    return load().then(function (d) { items = d.filter(function (c) { return c.device !== MEMO; }); loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
+    return load().then(function (d) { items = d.filter(function (c) { return c.device !== MEMO; }); items.forEach(function (c) { if (c.page === 'main-v7.html') c.page = 'main-v8.html'; });  /* 메인 주소를 v8로 바꾸기 전(2026-12-16) 댓글 */ loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
       .then(function () { loaded = true; render(); });
   }
 
