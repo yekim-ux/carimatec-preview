@@ -330,10 +330,10 @@
   }
   function renderSummary() {
     if (!summary[PAGE]) return;
-    var box = sticker('memo fbsum', '✅ 1차 피드백 반영 요약', [{ text: summary[PAGE] }], 'fbsum');
+    var box = sticker('memo fbsum', '✅ 1차 피드백', [{ text: summary[PAGE] }], 'fbsum');
     box.lastChild.appendChild(el('br')); box.lastChild.appendChild(v7Link());
     dock.appendChild(box);
-    list.appendChild(el('div', 'sub', '✅ 1차 피드백 반영 요약'));
+    list.appendChild(el('div', 'sub', '✅ 1차 피드백'));
     var card = el('div', 'sumcard');
     card.appendChild(el('div', 'txt', summary[PAGE])); card.appendChild(v7Link());
     list.appendChild(card);
