@@ -19,7 +19,7 @@
      - 헤더·푸터는 아임웹 공용 사용. 본문만 들어 있습니다.
      - 모든 클래스는 "cmi-" 접두어, 토큰은 .cmi 범위에만 선언해 아임웹 스타일과 충돌하지 않습니다.
      - 이미지 경로(img/…)는 검토용 임시 사본입니다. 아임웹 적용 시 파일 관리 주소로 교체하세요.
-     - 순서 (2026-12-14 1차 피드백으로 변경: 첫 화면 → 도입 기관 → 뉴스 → 소재·후경화기 → 소개 무대 → 무엇을 만드시나요 → 문의)
+     - 순서 (2026-12-16 변경: 첫 화면 → 소재·후경화기 → 무엇을 만드시나요 → 도입 기관 → 소개 무대 → 뉴스 → 문의)
        아래 번호는 처음 구성 당시(is-soft 구조 → 캐리마텍 내용) 기준
          1 첫 화면: 장비 8종 슬라이드 + 아래 번호 탭          (is-soft: 사업부 5개 전체 화면 슬라이드 + 아래 탭)
          2 소개 무대: 큰 문장 → 작은 사진 카드 → 화면 가득 → 숫자  (is-soft: 차세대 광학기술 → 우주 사진 확대 → 20 Year…)
@@ -192,7 +192,7 @@
 .cmi-stage{position:sticky;top:var(--header);height:var(--vh);min-height:560px;overflow:hidden}
 
 /* 2. 소개 무대 */
-.cmi-intro{height:420vh;background:#fff}
+.cmi-intro{height:220vh;background:#fff}
 .cmi-intro .cmi-stage{display:grid;place-items:center}
 .cmi-in-txt{position:absolute;left:0;right:0;text-align:center;padding:0 var(--gutter);will-change:opacity,transform}
 .cmi-in-a{top:30%;transform:translateY(-50%)}
@@ -212,16 +212,18 @@
 .cmi-in-final h2{font-family:var(--en);font-weight:700;font-size:clamp(34px,5.4vw,82px);line-height:1;letter-spacing:-.03em;color:#fff}
 .cmi-in-final h2 em{font-style:normal;color:var(--tint)}
 .cmi-in-final .cmi-in-sub{margin-top:16px;font-size:clamp(15px,1.3vw,19px);color:rgba(255,255,255,.8);max-width:560px}
-.cmi-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;pointer-events:auto}
+.cmi-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;pointer-events:auto}
 .cmi-stat{padding:22px 24px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .cmi-stat b{display:block;font-family:var(--en);font-weight:700;font-size:clamp(28px,3.2vw,46px);line-height:1;color:#fff;letter-spacing:-.02em}
 .cmi-stat b small{font-family:var(--ko);font-size:.45em;font-weight:600;margin-left:4px}
 .cmi-stat span{display:block;font-family:var(--en);font-size:12px;letter-spacing:.14em;color:var(--tint);margin-top:10px;font-weight:600}
 .cmi-stat p{font-size:14px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.5}
 @media (max-width:768px){
-  .cmi-intro{height:360vh}
-  .cmi-stats{grid-template-columns:repeat(2,1fr);gap:10px}
-  .cmi-stat{padding:14px 16px;border-radius:14px}
+  .cmi-intro{height:200vh}
+  .cmi-in-final{padding-bottom:156px} /* 떠 있는 문의·맨 위로 버튼과 겹치지 않게 */
+  .cmi-stats{gap:8px}
+  .cmi-stat{padding:14px 12px;border-radius:14px}
+  .cmi-stat span{font-size:10px;letter-spacing:.06em}
   .cmi-stat p{display:none}
   .cmi-in-b{top:12%}
 }
@@ -297,8 +299,6 @@
 .cmi-chip:hover{background:var(--purple);border-color:var(--purple);color:#fff}
 .cmi-pill{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--black);color:var(--black);font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
 .cmi-pill:hover{background:var(--black);color:#fff}
-.cmi-find-foot{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 32px;font-size:15px}
-.cmi-find-foot a{color:var(--purple);font-weight:600;border-bottom:1px solid currentColor}
 @media (max-width:1024px){.cmi-fd>li{flex-basis:calc((100% - 20px) / 2)}}
 @media (max-width:640px){.cmi-fd>li{flex-basis:84%}}
 
@@ -618,10 +618,6 @@
         <button class="cmi-icbtn" type="button" data-fd-go="1" aria-label="다음 분야"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
         <span class="cmi-fd-bar" aria-hidden="true"><i></i></span>
       </div>
-      <div class="cmi-find-foot cmi-rv">
-        <a href="/CL300PRO">후처리 · 후경화기 CL 라인 4종 (CL300Pro · CL300H · CL800 · CL1800) →</a>
-        <a href="/resin-materials">장비에 맞춰 검증한 전용 레진 →</a>
-      </div>
     </div>
   </section>
 
@@ -700,7 +696,7 @@
 
   <!-- =================================================================
        2. 소개 무대 (스크롤 연출)
-       ① 큰 문장 → ② "광중합 3D 프린팅 국내 제조사" + 작은 사진 카드 → ③ 카드가 화면 가득 → ④ 숫자 4칸
+       ① 큰 문장 → ② "광중합 3D 프린팅 국내 제조사" + 작은 사진 카드 → ③ 카드가 화면 가득 → ④ 숫자 3칸
        - 사진: 처음 img/outputs-stage.jpg (출력물 모음, 젠스파크 Nano Banana 2.1 생성 · 실제 캐리마 출력물 사진 6장 참조, 2026-12-08) → 커지면서 img/eq/lineup-stage.webp (원형 무대 위 장비 6종, 사용자 제공 2026-12-08)
        ================================================================= -->
   <section class="cmi-pin cmi-intro" aria-labelledby="cmi-in-title" data-pin="intro">
@@ -726,7 +722,6 @@
               <li class="cmi-stat"><b data-count="2000">2000</b><span>SINCE</span><p>캐리마부터 이어 온 3D 프린팅 기술</p></li>
               <li class="cmi-stat"><b><i data-count="8">8</i><small>종</small></b><span>LINEUP</span><p>3D 프린터 8종 + 후경화기 4종</p></li>
               <li class="cmi-stat"><b><i data-count="9">9</i><small>대</small></b><span>DENTAL LINE</span><p>치과기공소 투명교정 몰드 양산 라인 납품</p></li>
-              <li class="cmi-stat"><b><i data-count="5000">5000</i><small>+</small></b><span>INSTITUTIONS</span><p>장비를 쓰는 기업·대학·연구기관</p></li>
             </ul>
           </div>
         </div>
@@ -911,11 +906,11 @@
   var counted = false;
   function drawIntro(){
     var p = prog(intro);
-    var a = 1 - seg(p,.08,.16);
+    var a = 1 - seg(p,.04,.14);
     A.style.opacity = a; A.style.transform = 'translateY(calc(-50% - ' + (1 - a) * 40 + 'px))';
-    var bIn = seg(p,.14,.22), bOut = seg(p,.36,.46);
+    var bIn = seg(p,.12,.22), bOut = seg(p,.36,.44);
     B.style.opacity = bIn * (1 - bOut); B.style.transform = 'translateY(' + (lerp(30,0,bIn) - bOut * 60) + 'px)';
-    var cIn = seg(p,.18,.28), g = ease(seg(p,.34,.66));
+    var cIn = seg(p,.12,.22), g = ease(seg(p,.36,.68));
     var st = card.parentNode, W = st.clientWidth, H = st.clientHeight;
     var w0 = Math.min(W * .44, 640), h0 = w0 * .56;
     var top0 = H * .5 - h0 * .5 + H * .1 + (1 - cIn) * 40;
@@ -923,13 +918,13 @@
     card.style.clipPath = 'inset(' + it + 'px ' + ix + 'px ' + ib + 'px ' + ix + 'px round ' + rr + 'px)';
     card.style.opacity = cIn;
     cimg.style.setProperty('--s', lerp(1.25, 1, g));
-    card.style.setProperty('--dk', seg(p,.66,.78));
-    var out = card.querySelector('.cmi-in-out'); out.style.opacity = 1 - seg(p,.42,.58);
+    card.style.setProperty('--dk', seg(p,.64,.76));
+    var out = card.querySelector('.cmi-in-out'); out.style.opacity = 1 - seg(p,.44,.6);
     /* 출력물 사진은 작은 카드 안에 사진 전체가 들어가게 줄였다가 카드와 함께 커짐 */
     var k0 = Math.max(w0 / W, h0 / H);
     out.style.setProperty('--os', lerp(k0, 1, g));
     out.style.setProperty('--oy', (top0 + h0 / 2 - H / 2) * (1 - g) + 'px');
-    var f = seg(p,.7,.8);
+    var f = seg(p,.68,.78);
     fin.style.opacity = f; fin.style.transform = 'translateY(' + (1 - f) * 30 + 'px)';
     if(f > .5 && !counted){ counted = true; countUp(); }
     /* 아임웹이 sticky 를 막았는지 확인: 무대 한가운데인데 무대가 화면 위로 밀려 올라가 있으면 정지 화면으로 */
@@ -1305,6 +1300,6 @@
 <!-- ▲▲▲ 아임웹 코드 위젯에 붙여 넣을 부분 끝 ▲▲▲ -->
 
 <script src="site/chrome.js"></script>
-<script src="site/feedback.js?A3A5FC8" data-ver="3F48163" defer></script>
+<script src="site/feedback.js?A3A5FC8" data-ver="C4B8642" defer></script>
 </body>
 </html>
