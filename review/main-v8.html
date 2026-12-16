@@ -345,7 +345,7 @@
 .cmi-logo{flex:none;width:232px;height:116px;border:1px solid #e7e7e7;border-radius:14px;display:grid;place-items:center;background:#fff}
 .cmi-logo img{max-width:184px;max-height:72px;width:auto;height:auto;object-fit:contain}
 .cmi-logo:not(.is-loaded)::before{content:"로고";font-size:12px;color:#bbb}
-.cmi-logo:not(.is-loaded) img{display:none}
+.cmi-logo:not(.is-loaded) img{position:absolute;opacity:0} /* display:none이면 lazy 이미지가 불러와지지 않음 */
 .cmi-note{font-size:13px;color:#999;margin-top:24px}
 .cmi-chk{color:#c0392b}
 @media (max-width:768px){.cmi-logo{width:160px;height:84px}.cmi-logo img{max-width:128px;max-height:52px}}
@@ -1305,6 +1305,6 @@
 <!-- ▲▲▲ 아임웹 코드 위젯에 붙여 넣을 부분 끝 ▲▲▲ -->
 
 <script src="site/chrome.js"></script>
-<script src="site/feedback.js?A3A5FC8" data-ver="60B70EC" defer></script>
+<script src="site/feedback.js?A3A5FC8" data-ver="3F48163" defer></script>
 </body>
 </html>
