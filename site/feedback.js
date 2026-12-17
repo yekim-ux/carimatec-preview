@@ -14,6 +14,13 @@
   var VER = script.getAttribute('data-ver') || '';
   var PAGE = decodeURIComponent(location.pathname.slice(root.pathname.length)) || 'index.html';
 
+  // 1차 피드백 원본은 v7 보관본(review-v7/)에서만 보이고, 지금 시안(v8)에는 요약과 새 댓글만 보인다.
+  var ROUND2 = Date.parse('2026-12-16T00:00:00Z');   // 이 시각 전 댓글 = 1차(v7)
+  var ARCHIVE = /\/review-v7\/$/.test(root.pathname);  // 보관본은 읽기 전용
+  var V7 = new URL('../review-v7/', root);
+  var firstRound = function (c) { return Date.parse(c.time) < ROUND2; };
+  var v7Page = function (page) { return new URL(page === 'main-v8.html' ? 'main-v7.html' : page, V7).href; };
+
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; }
   }
@@ -44,6 +51,21 @@
     .then(function (t) { memoData = parseMemos(t); if (loaded) render(); })
     .catch(function () { });
   var loaded = false;
+  var summary = {};                                  // 페이지별 1차 피드백 반영 요약 (원본: 저장소의 피드백요약.txt)
+  if (!ARCHIVE) fetch(new URL('site/feedback-summary.txt', root), { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      var page = '';
+      t.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (line) {
+        var m;
+        if (/^\/\//.test(line)) return;
+        if ((m = /^===\s*(\S+)/.exec(line))) { page = m[1]; summary[page] = ''; return; }
+        if (page) summary[page] += line + '\n';
+      });
+      Object.keys(summary).forEach(function (k) { summary[k] = summary[k].trim(); });
+      if (loaded) render();
+    })
+    .catch(function () { });
 
   /* ---------- 저장소 ---------- */
   function local() { try { return JSON.parse(store('cmfb-local') || '[]'); } catch (e) { return []; } }
@@ -119,9 +141,14 @@
     '.memo.page{position:fixed;transform:none;margin:0;left:12px;max-width:min(280px,calc(100vw - 200px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}' +
     '.memo>button{display:block;width:100%;text-align:left;padding:7px 12px;font-weight:700;font-size:13px}' +
     '.memo>div{padding:0 12px 10px;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto}' +
+    '.dock{position:fixed;left:12px;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:min(300px,calc(100vw - 200px))}' +
+    '.dock .memo{position:static;transform:none;margin:0;max-width:100%}' +
+    '.memo.fbsum,.sumcard{background:#e3f4e8;color:#12351d}.sumcard{border-radius:10px;padding:10px 12px;margin-top:10px}' +
+    '.memo a,.sumcard a{color:#17632c;font-weight:700;display:inline-block;margin-top:6px}' +
+    '.old{position:fixed;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:#1d1b20;color:#fff;border-radius:12px;padding:9px 16px;font-size:13px;line-height:1.5;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}.old a{color:#E2C8F5;font-weight:700;margin-left:8px}' +
     '.sticky{background:#fff3a8;border-radius:4px 4px 14px 4px;padding:10px 12px;margin-top:10px;color:#2b2600}' +
     '.sticky .where{color:#6e6200}.sub{margin-top:16px;font-weight:700}' +
-    '@media(max-width:640px){.fab{font-size:13px;padding:9px 13px}.panel{top:auto;left:0;width:auto;height:68vh;border-radius:16px 16px 0 0}.bar{font-size:13px}}' +
+    '@media(max-width:640px){.old{top:130px;font-size:12px}.fab{font-size:13px;padding:9px 13px}.panel{top:auto;left:0;width:auto;height:68vh;border-radius:16px 16px 0 0}.bar{font-size:13px}}' +
     '</style>' +
     '<div class="pins"></div>' +
     '<div class="fabs"><button type="button" class="fab" data-f="point">📍 위치 찍고 피드백</button><button type="button" class="fab alt" data-f="page">📝 페이지 피드백</button></div>' +
@@ -133,7 +160,17 @@
 
   var $ = function (s) { return sh.querySelector(s); };
   var fab = $('.fabs'), pageFab = $('[data-f="page"]'), panel = $('.panel'), list = $('.list'), bar = $('.bar'), form = $('.form'), note = $('.note'), pins = $('.pins');
-  var items = [], pinned = [], opened = {}, picking = false, draft = null, active = '', loadError = '';
+  var all = [], items = [], pinned = [], opened = {}, picking = false, draft = null, active = '', loadError = '';
+
+  if (ARCHIVE) {
+    $('[data-f="point"]').hidden = true; $('.acts').hidden = true;
+    $('.head b').textContent = '1차 피드백 원본 (v7)';
+    var old = document.createElement('div'); old.className = 'old';
+    old.textContent = '이전 버전(v7) · 1차 피드백 원본 보관용';
+    var go = document.createElement('a');
+    go.href = new URL('../review/' + (PAGE === 'main-v7.html' ? 'main-v8.html' : PAGE), root).href; go.textContent = '최신 시안(v8) 보기 →';
+    old.appendChild(go); sh.appendChild(old);
+  }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -220,12 +257,14 @@
     var mine = items.filter(function (c) { return c.page === PAGE && c.device !== MEMO; });
     var memos = memoData.filter(function (c) { return c.page === PAGE; });
     var tops = mine.filter(function (c) { return !c.parent; });
-    pageFab.textContent = '📝 페이지 피드백' + (tops.length ? ' ' + tops.length : '');
+    pageFab.textContent = (ARCHIVE ? '📝 1차 피드백 원본' : '📝 페이지 피드백') + (tops.length ? ' ' + tops.length : '');
 
     pins.textContent = ''; pinned = []; list.textContent = '';
     var n = 0;
+    dock = el('div', 'dock'); pins.appendChild(dock);
+    renderSummary();
     renderMemos(memos);
-    if (memos.length) list.appendChild(el('div', 'sub', '의견 (' + tops.length + ')'));
+    if (memos.length || summary[PAGE]) list.appendChild(el('div', 'sub', '의견 (' + tops.length + ')'));
     tops.forEach(function (c) {
       var num = '';
       if (c.sel) {
@@ -242,13 +281,13 @@
       card.appendChild(el('div', 'where', c.sel ? '📍 ' + c.where + (pointOf(c) ? '' : ' (지금 화면에는 안 보임)') : '📝 페이지 전체'));
       mine.filter(function (r) { return r.parent === c.id; }).forEach(function (r) {
         var rb = body(r); rb.className = 'reply';
-        if (r.mine) rb.appendChild(delButton(r));
+        if (r.mine && !ARCHIVE) rb.appendChild(delButton(r));
         card.appendChild(rb);
       });
       var rep = el('button', 'small', '답글');
       rep.onclick = function (e) { e.stopPropagation(); showForm({ parent: c.id }, c.name + '님에게 답글'); };
-      card.appendChild(rep);
-      if (c.mine) card.appendChild(delButton(c));
+      if (!ARCHIVE) card.appendChild(rep);
+      if (c.mine && !ARCHIVE) card.appendChild(delButton(c));
       if (c.sel) card.onclick = function () { focus(c, true); };
       list.appendChild(card);
     });
@@ -282,10 +321,27 @@
     pins.appendChild(box);
     return box;
   }
+  // 1차 피드백은 짧은 요약만 보여 주고, 원본은 v7 보관본으로 연결한다
+  var dock;
+  function v7Link() {
+    var a = el('a', '', '원본 댓글 보기 (v7) →');
+    a.href = v7Page(PAGE); a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  function renderSummary() {
+    if (!summary[PAGE]) return;
+    var box = sticker('memo fbsum', '✅ 1차 피드백', [{ text: summary[PAGE] }], 'fbsum');
+    box.lastChild.appendChild(el('br')); box.lastChild.appendChild(v7Link());
+    dock.appendChild(box);
+    list.appendChild(el('div', 'sub', '✅ 1차 피드백'));
+    var card = el('div', 'sumcard');
+    card.appendChild(el('div', 'txt', summary[PAGE])); card.appendChild(v7Link());
+    list.appendChild(card);
+  }
   function renderMemos(memos) {
     if (!memos.length) return;
     var whole = memos.filter(function (c) { return !c.sel; });
-    if (whole.length) sticker('memo page', '🗒 이 페이지의 기획 의도', whole, 'page');
+    if (whole.length) dock.appendChild(sticker('memo', '🗒 이 페이지의 기획 의도', whole, 'page'));
     var bySel = {};
     memos.forEach(function (c) { if (c.sel) (bySel[c.sel] = bySel[c.sel] || []).push(c); });
     Object.keys(bySel).forEach(function (sel) {
@@ -312,7 +368,7 @@
     if (card && !scroll) card.scrollIntoView({ block: 'nearest' });
   }
   function refresh() {
-    return load().then(function (d) { items = d.filter(function (c) { return c.device !== MEMO; }); loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
+    return load().then(function (d) { all = d.filter(function (c) { return c.device !== MEMO; }); items = all.filter(function (c) { return firstRound(c) === ARCHIVE; }); loadError = ''; }, function () { loadError = '댓글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; })
       .then(function () { loaded = true; render(); });
   }
 
@@ -385,7 +441,7 @@
 
   // 위치 찍기는 바로 시작, 페이지 피드백은 목록과 입력창을 함께 연다
   $('[data-f="point"]').onclick = function () { endForm(); setPicking(true); refresh(); };
-  pageFab.onclick = function () { open(); refresh(); showForm({}, '📝 페이지 전체 의견'); };
+  pageFab.onclick = function () { open(); refresh(); if (!ARCHIVE) showForm({}, '📝 페이지 전체 의견'); };
   $('.x').onclick = close;
   bar.querySelector('button').onclick = function () { setPicking(false); open(); };
   $('[data-a="point"]').onclick = function () { endForm(); close(); setPicking(true); };
@@ -406,6 +462,9 @@
     // 시트의 '바로가기' 링크(#fb=번호)로 들어오면 그 댓글을 바로 보여 준다
     var m = /^#fb=([\w-]+)$/.exec(location.hash);
     var c = m && items.filter(function (i) { return i.id === m[1]; })[0];
+    // 1차 댓글의 예전 바로가기는 v7 보관본으로 보낸다
+    var was = m && !c && !ARCHIVE && all.filter(function (i) { return i.id === m[1]; })[0];
+    if (was) { location.replace(v7Page(was.page) + location.hash); return; }
     if (c) { open(); setTimeout(function () { focus(c, true); }, 600); }
   });
 })();

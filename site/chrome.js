@@ -1,7 +1,7 @@
 /* 검토용 미리보기 전용: 아임웹이 그리는 상단 헤더·하단 푸터를 흉내 낸다.
    아임웹에 올릴 때는 쓰지 않는다(아임웹 헤더·푸터 편집에서 만든다). */
 (function () {
-  var here = location.pathname.split('/').slice(-2).join('/');  // 예: v2/x1.html, carimatec-preview/main-v7.html
+  var here = location.pathname.split('/').slice(-2).join('/');  // 예: v2/x1.html, carimatec-preview/main-v8.html
   // 하위 폴더(v2/ 등)에서도 열리도록, 이 스크립트 위치를 기준으로 경로를 붙인다
   var ME = document.currentScript && document.currentScript.getAttribute('src') || 'site/chrome.js';
   var B = ME.replace(/site\/chrome\.js.*$/, '');
@@ -17,7 +17,7 @@
     '/IMD-C': 'v2/imd-c.html', '/ZENESIS': 'v2/zenesis.html', '/bioprinting': 'v2/zenesis.html',
     '/Curing_Machine': 'v2/cl.html', '/CL300Pro': 'v2/cl.html', '/CL-Series': 'v2/cl.html', '/CL300PRO': 'v2/cl.html', '/software': 'v2/software.html', '/Carimatec_Slicer_V2': 'v2/software.html', '/110': 'v2/software.html', '/compare': 'v2/compare.html', '/technology': 'v2/technology.html', '/3d-printers': 'v2/products.html', '/products': 'v2/products.html', '/resin-materials': 'v2/materials.html', '/company': 'v2/company.html', '/applications': 'v2/applications.html', '/resources': 'v2/resources.html', '/Support': 'v2/resources.html', '/Newsletter': 'v2/resources.html#rs2-news', '/Application': 'v2/applications.html#ap2-dental', '/45864': 'v2/applications.html#ap2-dental', '/Medical': 'v2/applications.html#ap2-medical', '/Jewelry': 'v2/applications.html#ap2-jewelry', '/CaseStudy': 'v2/applications.html#ap2-case', '/CARIMATEC': 'v2/company.html', '/company-intro': 'v2/company.html', '/CompanyOverview': 'v2/company.html', '/General': 'v2/materials.html#general', '/Functional': 'v2/materials.html#functional', '/DentalResin': 'v2/materials.html', '/Enginnering': 'v2/materials.html#engineering', '/ceramic': 'v2/materials.html',
     '/Contact_Us': 'v2/contact.html', '/AS': 'v2/as.html', '/Support_Manual': 'v2/support.html', '/support': 'v2/support.html', '/contact': 'v2/contact.html',
-    '/': 'main-v7.html'
+    '/': 'main-v8.html'
   };
   function route() {
     document.querySelectorAll('a[href^="/"]').forEach(function (a) {
@@ -60,7 +60,7 @@
   var header =
     '<header class="pvh" role="banner">' +
       '<div class="pvh-in">' +
-        '<a class="pvh-logo" href="' + P('main-v7.html') + '" aria-label="캐리마텍 홈"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="150" height="31"></a>' +
+        '<a class="pvh-logo" href="' + P('main-v8.html') + '" aria-label="캐리마텍 홈"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="150" height="31"></a>' +
         '<nav class="pvh-nav" aria-label="주 메뉴"><ul>' + nav + '</ul></nav>' +
         '<div class="pvh-btns"><a class="pvh-btn" href="' + SOON + '" data-soon="1">A/S 접수</a><a class="pvh-btn is-fill" href="' + P('v2/contact.html') + '">문의하기</a></div>' +
         '<button type="button" class="pvh-burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +
