@@ -27,19 +27,19 @@
     });
   }
 
-  // 2026-12-17 개편: 소프트웨어는 제품으로, 핵심 기술·뉴스는 회사소개로, 사례는 응용 분야 한곳으로, 리소스 → 고객지원
+  // 2026-12-17 개편: 소프트웨어는 단독 메뉴, 핵심 기술·뉴스는 회사소개로, 사례는 응용 분야 한곳으로, 리소스 → 고객지원
   var MENU = [
     { label: '제품', href: P('v2/products.html'), cols: [
       { title: '산업용', items: [['X1', 'v2/x1.html'], ['DM400', 'v2/dm400.html'], ['DM4K', 'v2/dm4k.html'], ['DM4K Ultra', 'v2/dm4k-ultra.html']] },
       { title: '데스크탑', items: [['IML-16K', 'v2/iml-16k.html'], ['IML-16K Ultra', 'v2/iml-16k-ultra.html'], ['IMD-C', 'v2/imd-c.html']] },
       { title: '바이오', items: [['ZENESIS', 'v2/zenesis.html']] },
-      { title: '후처리', items: [['CL 후경화기', 'v2/cl.html']] },
-      { title: '소프트웨어', items: [['CARIMA Slicer V2', 'v2/software.html#sw2-slicer'], ['CHITUBOX Pro', 'v2/software.html#sw2-chitu']] }
+      { title: '후처리', items: [['CL 후경화기', 'v2/cl.html']] }
     ], foot: [['전체 제품 보기', 'v2/products.html'], ['전체 제품 비교', 'v2/compare.html']] },
     { label: '소재', href: P('v2/materials.html'), cols: [
       { title: '소재 분류', items: [['General', 'v2/materials.html#general'], ['Engineering', 'v2/materials.html#engineering'], ['Elastomer', 'v2/materials.html#elastomer'], ['Functional', 'v2/materials.html#functional']] },
       { title: '찾기 · 주문', items: [['용도로 고르기', 'v2/materials.html#mt2-need'], ['전체 물성표', 'v2/materials.html#mt2-list'], ['주문 · MSDS 요청', 'v2/materials.html#mt2-info']] }
     ] },
+    { label: '소프트웨어', href: P('v2/software.html'), cols: [{ items: [['CARIMA Slicer V2', 'v2/software.html#sw2-slicer'], ['CHITUBOX Pro', 'v2/software.html#sw2-chitu']] }] },
     { label: '응용 분야', href: P('v2/applications.html'), cols: [
       { title: '의료 · 바이오', items: [['치과', 'v2/applications.html#ap2-dental'], ['의료기기', 'v2/applications.html#ap2-medical'], ['의료 모형', 'v2/applications.html#ap2-model'], ['바이오', 'v2/applications.html#ap2-bio']] },
       { title: '산업 · 제조', items: [['정밀 부품 · 지그', 'v2/applications.html#ap2-parts'], ['대량 생산 · 자동화', 'v2/applications.html#ap2-mass'], ['소비재 · 스포츠', 'v2/applications.html#ap2-consumer'], ['주얼리 · 피규어', 'v2/applications.html#ap2-jewelry'], ['세라믹 · 소재 연구', 'v2/applications.html#ap2-ceramic']] },
