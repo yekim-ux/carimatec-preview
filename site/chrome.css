@@ -16,8 +16,12 @@
 .pvh-tog { display: none; }
 .pvh-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 200px; padding: 20px 24px; gap: 32px;
   background: #fff; border: 1px solid #E3E5EA; border-radius: 12px; box-shadow: 0 16px 40px rgba(17,17,17,.10); }
-.pvh-drop.is-wide { min-width: 640px; }
+.pvh-drop.is-wide { width: max-content; flex-wrap: wrap; }
+.pvh-foot { flex-basis: 100%; display: flex; gap: 24px; padding-top: 16px; border-top: 1px solid #E3E5EA; }
+.pvh-foot a { font-size: 15px; font-weight: 600; color: #333; text-decoration: none; white-space: nowrap; }
+.pvh-foot a:hover, .pvh-foot a[aria-current] { color: #5E2A84; }
 .pvh-item:hover .pvh-drop, .pvh-item.is-open .pvh-drop, .pvh-item:focus-within .pvh-drop { display: flex; }
+.pvh-item.is-shut .pvh-drop { display: none; }
 .pvh-col { display: flex; flex-direction: column; gap: 10px; min-width: 120px; }
 .pvh-col b { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5E2A84; }
 .pvh-col a { font-size: 15px; color: #333; text-decoration: none; white-space: nowrap; }
@@ -62,8 +66,7 @@
   .pvh-tog { all: unset; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: pointer; }
   .pvh-tog::before { content: ""; width: 8px; height: 8px; border-right: 2px solid #555; border-bottom: 2px solid #555; transform: rotate(45deg) translateY(-2px); transition: .2s; }
   .pvh-item.is-open .pvh-tog::before { transform: rotate(-135deg) translateY(-2px); }
-  .pvh-drop, .pvh-drop.is-wide { flex-basis: 100%; }
-  .pvh-drop, .pvh-drop.is-wide { position: static; min-width: 0; box-shadow: none; border: 0; padding: 12px 0 16px; flex-wrap: wrap; gap: 20px; }
+  .pvh-drop, .pvh-drop.is-wide { position: static; flex-basis: 100%; width: auto; min-width: 0; box-shadow: none; border: 0; padding: 12px 0 16px; flex-wrap: wrap; gap: 20px; }
   .pvh-item:hover .pvh-drop { display: none; }
   .pvh-item.is-open .pvh-drop { display: flex; }
   .pvf-in { padding: 36px 20px 44px; }

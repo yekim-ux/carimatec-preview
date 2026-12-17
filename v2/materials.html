@@ -220,15 +220,20 @@
     });
     h=Math.round(h); if(h!==last){ last=h; root.style.setProperty('--mt2-top',h+'px'); } return h;
   }
-  function go(t){ window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:'smooth'}); }
+  function go(t,b){ window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-headerH()-(bar?bar.offsetHeight:0)+1,behavior:b||'smooth'}); }
   root.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.go); go(root.querySelector('#mt2-list')); }); });
   function onScroll(){ var h=headerH(); if(bar) bar.classList.toggle('is-stuck',bar.getBoundingClientRect().top<=h+1&&window.pageYOffset>0); }
   window.addEventListener('resize',onScroll); window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   root.querySelectorAll('a[href^="#mt2-"]').forEach(function(a){
     a.addEventListener('click',function(e){ var t=root.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault(); go(t); });
   });
-  /* 주소 끝 #general 등으로 들어오면 그 분류를 보여 줌 (기존 /General 등 연결용) */
-  var hsh=(location.hash||'').slice(1).toLowerCase(); if(['general','engineering','elastomer','functional'].indexOf(hsh)>-1) show(hsh);
+  /* 주소 끝 #general 등으로 들어오면 그 분류를 보여 주고 물성표로 이동 (기존 /General 등 연결용) */
+  function byHash(){
+    var f=(location.hash||'').slice(1).toLowerCase();
+    if(['general','engineering','elastomer','functional'].indexOf(f)<0) return;
+    show(f); go(root.querySelector('#mt2-list'),'instant');
+  }
+  byHash(); window.addEventListener('load',byHash); window.addEventListener('hashchange',byHash);
 })();
 </script>
 </div>

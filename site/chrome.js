@@ -27,18 +27,26 @@
     });
   }
 
+  // 2026-12-17 개편: 소프트웨어는 제품으로, 핵심 기술·뉴스는 회사소개로, 사례는 응용 분야 한곳으로, 리소스 → 고객지원
   var MENU = [
     { label: '제품', href: P('v2/products.html'), cols: [
       { title: '산업용', items: [['X1', 'v2/x1.html'], ['DM400', 'v2/dm400.html'], ['DM4K', 'v2/dm4k.html'], ['DM4K Ultra', 'v2/dm4k-ultra.html']] },
       { title: '데스크탑', items: [['IML-16K', 'v2/iml-16k.html'], ['IML-16K Ultra', 'v2/iml-16k-ultra.html'], ['IMD-C', 'v2/imd-c.html']] },
       { title: '바이오', items: [['ZENESIS', 'v2/zenesis.html']] },
-      { title: '후처리 · 기타', items: [['CL 후경화기', 'v2/cl.html'], ['전체 제품 비교', 'v2/compare.html'], ['핵심 기술', 'v2/technology.html']] }
+      { title: '후처리', items: [['CL 후경화기', 'v2/cl.html']] },
+      { title: '소프트웨어', items: [['CARIMA Slicer V2', 'v2/software.html#sw2-slicer'], ['CHITUBOX Pro', 'v2/software.html#sw2-chitu']] }
+    ], foot: [['전체 제품 보기', 'v2/products.html'], ['전체 제품 비교', 'v2/compare.html']] },
+    { label: '소재', href: P('v2/materials.html'), cols: [
+      { title: '소재 분류', items: [['General', 'v2/materials.html#general'], ['Engineering', 'v2/materials.html#engineering'], ['Elastomer', 'v2/materials.html#elastomer'], ['Functional', 'v2/materials.html#functional']] },
+      { title: '찾기 · 주문', items: [['용도로 고르기', 'v2/materials.html#mt2-need'], ['전체 물성표', 'v2/materials.html#mt2-list'], ['주문 · MSDS 요청', 'v2/materials.html#mt2-info']] }
     ] },
-    { label: '소재', href: P('v2/materials.html'), cols: [{ items: [['용도로 고르기', 'v2/materials.html#mt2-need'], ['전체 물성표', 'v2/materials.html#mt2-list'], ['구매 · 자료', 'v2/materials.html#mt2-info']] }] },
-    { label: '소프트웨어', href: P('v2/software.html'), cols: [{ items: [['CARIMA Slicer V2', 'v2/software.html#sw2-slicer'], ['CHITUBOX Pro', 'v2/software.html#sw2-chitu']] }] },
-    { label: '응용 분야', href: P('v2/applications.html'), cols: [{ items: [['분야별 장비 · 소재', 'v2/applications.html#ap2-list'], ['도입 사례', 'v2/applications.html#ap2-case'], ['자주 묻는 질문', 'v2/applications.html#ap2-faq']] }] },
-    { label: '리소스', href: P('v2/resources.html'), cols: [{ items: [['실적 · 사례', 'v2/resources.html#rs2-case'], ['기술 가이드 · 자료', 'v2/resources.html#rs2-guide'], ['설치 가이드 · 매뉴얼 · 영상', 'v2/support.html'], ['A/S 접수', 'v2/as.html'], ['뉴스 · 뉴스레터', 'v2/resources.html#rs2-news'], ['용어 사전', 'v2/resources.html#rs2-glossary']] }] },
-    { label: '회사소개', href: P('v2/company.html'), cols: [{ items: [['회사소개', 'v2/company.html'], ['연혁', 'v2/company.html#co2-history'], ['CI · 로고', 'v2/company.html#co2-ci'], ['오시는 길', 'v2/company.html#co2-loc']] }] }
+    { label: '응용 분야', href: P('v2/applications.html'), cols: [
+      { title: '의료 · 바이오', items: [['치과', 'v2/applications.html#ap2-dental'], ['의료기기', 'v2/applications.html#ap2-medical'], ['의료 모형', 'v2/applications.html#ap2-model'], ['바이오', 'v2/applications.html#ap2-bio']] },
+      { title: '산업 · 제조', items: [['정밀 부품 · 지그', 'v2/applications.html#ap2-parts'], ['대량 생산 · 자동화', 'v2/applications.html#ap2-mass'], ['소비재 · 스포츠', 'v2/applications.html#ap2-consumer'], ['주얼리 · 피규어', 'v2/applications.html#ap2-jewelry'], ['세라믹 · 소재 연구', 'v2/applications.html#ap2-ceramic']] },
+      { title: '사례', items: [['도입 사례', 'v2/applications.html#ap2-case']] }
+    ] },
+    { label: '고객지원', href: P('v2/support.html'), cols: [{ items: [['문의하기', 'v2/contact.html'], ['A/S 접수', 'v2/as.html'], ['자료 다운로드', 'v2/support.html'], ['출력 가이드', 'v2/resources.html#rs2-guide'], ['자주 묻는 질문', 'v2/applications.html#ap2-faq'], ['용어 사전', 'v2/resources.html#rs2-glossary']] }] },
+    { label: '회사소개', href: P('v2/company.html'), cols: [{ items: [['회사 개요', 'v2/company.html'], ['핵심 기술', 'v2/technology.html'], ['연혁', 'v2/company.html#co2-history'], ['뉴스', 'v2/resources.html#rs2-news'], ['CI · 로고', 'v2/company.html#co2-ci'], ['오시는 길', 'v2/company.html#co2-loc']] }] }
   ];
 
   function link(t, h) {
@@ -51,7 +59,7 @@
     var cols = m.cols.map(function (c) {
       return '<div class="pvh-col">' + (c.title ? '<b>' + c.title + '</b>' : '') +
         c.items.map(function (it) { return link(it[0], it[1]); }).join('') + '</div>';
-    }).join('');
+    }).join('') + (m.foot ? '<div class="pvh-foot">' + m.foot.map(function (it) { return link(it[0], it[1]); }).join('') + '</div>' : '');
     var cur = m.href.slice(-(here.length)) === here ? ' aria-current="page"' : '';
     return '<li class="pvh-item"><a class="pvh-top" href="' + m.href + '"' + cur + '>' + m.label + '</a>' +
       '<button type="button" class="pvh-tog" aria-label="' + m.label + ' 하위 메뉴" aria-expanded="false"></button><div class="pvh-drop' + (m.cols.length > 1 ? ' is-wide' : '') + '">' + cols + '</div></li>';
@@ -62,7 +70,7 @@
       '<div class="pvh-in">' +
         '<a class="pvh-logo" href="' + P('main-v8.html') + '" aria-label="캐리마텍 홈"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="150" height="31"></a>' +
         '<nav class="pvh-nav" aria-label="주 메뉴"><ul>' + nav + '</ul></nav>' +
-        '<div class="pvh-btns"><a class="pvh-btn" href="' + SOON + '" data-soon="1">A/S 접수</a><a class="pvh-btn is-fill" href="' + P('v2/contact.html') + '">문의하기</a></div>' +
+        '<div class="pvh-btns"><a class="pvh-btn" href="' + P('v2/as.html') + '">A/S 접수</a><a class="pvh-btn is-fill" href="' + P('v2/contact.html') + '">문의하기</a></div>' +
         '<button type="button" class="pvh-burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>' +
       '</div>' +
     '</header>';
@@ -70,7 +78,7 @@
   var footer =
     '<footer class="pvf" role="contentinfo"><div class="pvf-in">' +
       '<div class="pvf-top"><img src="' + P('site/logo.png') + '" alt="CARIMATEC" width="130" height="27">' +
-        '<nav class="pvf-links"><a href="' + SOON + '" data-soon="1">개인정보처리방침</a><a href="' + SOON + '" data-soon="1">이용약관</a><a href="' + SOON + '" data-soon="1">A/S 접수</a><a href="' + P('v2/contact.html') + '">문의하기</a></nav></div>' +
+        '<nav class="pvf-links"><a href="' + SOON + '" data-soon="1">개인정보처리방침</a><a href="' + SOON + '" data-soon="1">이용약관</a><a href="' + P('v2/as.html') + '">A/S 접수</a><a href="' + P('v2/contact.html') + '">문의하기</a></nav></div>' +
       '<p>상호명: ㈜캐리마텍 <i>|</i> 대표자: 이광민 <i>|</i> 사업자등록번호: 505-86-03049</p>' +
       '<p>주소: 서울 강서구 양천로 551-17 (가양동, 한화비즈메트로1차) 1211호</p>' +
       '<p>Tel. 02-3663-8877 <i>|</i> Fax. 02-3283-4466 <i>|</i> 이메일: sales@carima.co.kr</p>' +
@@ -96,7 +104,19 @@
       b.addEventListener('click', function () {
         var li = b.parentNode, open = !li.classList.contains('is-open');
         h.querySelectorAll('.pvh-item').forEach(function (x) { x.classList.remove('is-open'); x.querySelector('.pvh-tog').setAttribute('aria-expanded', 'false'); });
+        li.classList.remove('is-shut');
         if (open) { li.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+    h.querySelectorAll('.pvh-item').forEach(function (li) {
+      ['mouseleave', 'focusin'].forEach(function (ev) { li.addEventListener(ev, function () { li.classList.remove('is-shut'); }); });
+    });
+    // 같은 페이지 안 위치로 가는 항목을 눌러도 펼침 메뉴가 닫히게 (PC에서는 마우스가 나갈 때까지 잠시 숨김)
+    h.querySelectorAll('.pvh-drop a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var li = a.closest('.pvh-item'); a.blur();
+        h.classList.remove('is-open'); li.classList.remove('is-open'); li.classList.add('is-shut');
+        burger.setAttribute('aria-expanded', 'false');
       });
     });
     document.addEventListener('click', function (e) {
