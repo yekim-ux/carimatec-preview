@@ -9,7 +9,9 @@
      - 연락처 출처: 사이트 하단 정보(Tel 02-3663-8877 / Fax 02-3283-4466 / sales@carima.co.kr / 1211호 주소).
      - 문의 양식: 서버가 없는 코드 위젯이라 [문의 보내기]를 누르면 입력 내용이 채워진 메일 창(sales@carima.co.kr)이 열립니다.
        아임웹 "폼" 위젯으로 접수 받기를 원하면 #ct2-form 자리를 아임웹 폼 위젯으로 바꾸면 됩니다(항목은 아래와 같게).
-     - 주소 ?eq=X1 처럼 붙이면 관심 장비가 미리 골라집니다. ?type=demo / as 는 문의 유형.
+     - 2026-12-17 팀 피드백: 문의 유형마다 항목·예시가 바뀌고 모든 문의에 파일 첨부. 유형별 항목은 초안이며 담당 부서 확인 후 확정.
+       메일 창 방식은 파일이 자동으로 붙지 않음 → 실제 적용은 아임웹 입력폼(파일 업로드 50MB) 또는 별도 접수 서버가 필요.
+     - 주소 ?eq=X1 처럼 붙이면 관심 장비가 미리 골라집니다. ?type=demo / as / material / etc 는 문의 유형.
      - 모든 클래스는 "ct2-" 접두어.
      ===================================================================== -->
 <div id="ct2">
@@ -73,6 +75,31 @@
 #ct2 .ct2-note{font-size:13px;color:var(--sub);margin-top:12px!important;text-align:center}
 #ct2 .ct2-msg{display:none;margin-top:16px!important;padding:14px 16px!important;border-radius:12px;font-size:14.5px;background:#F1EAF7;color:var(--or-dk)}
 #ct2 .ct2-msg.is-on{display:block}
+/* 파일 첨부 */
+#ct2 .ct2-att{grid-column:1/-1}
+#ct2 .ct2-att > b{display:block;font-size:14.5px;font-weight:700;margin-bottom:10px!important}
+#ct2 .ct2-drop{position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px!important;border:1.5px dashed #BDB4CB;border-radius:14px;background:#FBFAFC;cursor:pointer;transition:border-color .2s,background .2s}
+#ct2 .ct2-drop:hover,#ct2 .ct2-drop.is-over,#ct2 .ct2-drop:focus-within{border-color:var(--or);background:#F6F0FB}
+#ct2 .ct2-drop svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ct2 .ct2-drop strong{display:block;font-size:15px}
+#ct2 .ct2-drop small{display:block;font-size:13.5px;color:var(--sub)}
+#ct2 .ct2-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#ct2 .ct2-files{display:grid;gap:6px}
+#ct2 .ct2-files:not(:empty){margin-top:10px!important}
+#ct2 .ct2-files li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px!important;border-radius:10px;background:#F1EAF7;font-size:14px}
+#ct2 .ct2-files span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ct2 .ct2-files i{flex:none;font-style:normal;color:var(--sub);font-size:13px}
+#ct2 .ct2-files li.is-big{background:#FBE9E8;color:#B3322E}
+#ct2 .ct2-files button{flex:none;border:0;background:transparent;color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;padding:4px 8px!important;border-radius:8px}
+#ct2 .ct2-files button:hover{background:#fff;color:var(--fg)}
+/* 문의 유형별 항목 */
+#ct2 [data-for][hidden]{display:none}
+#ct2 .ct2-f .ct2-types span,#ct2 .ct2-fs .ct2-types span{margin:0!important}
+#ct2 .ct2-fs{grid-column:1/-1}
+#ct2 .ct2-fs > b{display:block;font-size:14.5px;font-weight:700;margin-bottom:10px!important}
+#ct2 .ct2-tip{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px!important;border-radius:14px;background:#F1EAF7;font-size:14.5px;line-height:1.55}
+#ct2 .ct2-tip a{flex:none;font-weight:700;color:#fff;background:var(--or-dk);border-radius:999px;padding:9px 16px!important}
+#ct2 .ct2-tip a:hover{background:#7A2E9A}
 /* 오른쪽 */
 #ct2 .ct2-side{display:grid;gap:14px}
 #ct2 .ct2-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px!important}
@@ -106,6 +133,7 @@
   #ct2 .ct2-form,#ct2 .ct2-box{padding:24px 20px!important}
   #ct2 .ct2-grid{grid-template-columns:1fr}
   #ct2 .ct2-h2{font-size:24px}
+  #ct2 .ct2-tip{flex-direction:column;align-items:flex-start}
 }
 </style>
 
@@ -130,16 +158,32 @@
       <p class="ct2-desc" style="font-size:15px"><span class="ct2-req">*</span> 표시는 꼭 적어 주세요.</p>
       <fieldset><legend>문의 유형</legend><div class="ct2-types"><label><input type="radio" name="type" value="장비 구매 · 견적" checked><span>장비 구매 · 견적</span></label><label><input type="radio" name="type" value="소재 · 레진"><span>소재 · 레진</span></label><label><input type="radio" name="type" value="데모 · 샘플 출력"><span>데모 · 샘플 출력</span></label><label><input type="radio" name="type" value="A/S · 기술 지원"><span>A/S · 기술 지원</span></label><label><input type="radio" name="type" value="기타"><span>기타</span></label></div></fieldset>
       <div class="ct2-grid">
-        <label class="ct2-f is-wide"><span>관심 장비 · 제품</span><select name="eq"><option>아직 모름 · 추천 원함</option><option>X1</option><option>DM400</option><option>DM4K</option><option>DM4K Ultra</option><option>IML-16K</option><option>IML-16K Ultra</option><option>IMD-C</option><option>ZENESIS</option><option>CL 후경화기</option><option>CARIMA Slicer V2 · CHITUBOX Pro</option></select></label>
+        <div class="ct2-tip" data-for="A/S · 기술 지원" hidden><span>고장 · 출력 불량이면 A/S 접수 페이지가 더 빠릅니다. 증상 항목이 자세해 바로 확인할 수 있습니다.</span><a href="/AS">A/S 접수하기 →</a></div>
+        <div class="ct2-fs" data-for="데모 · 샘플 출력" hidden><b>원하시는 것</b><div class="ct2-types"><label><input type="checkbox" name="want" value="장비 데모 보기"><span>장비 데모 보기</span></label><label><input type="checkbox" name="want" value="샘플 출력 요청"><span>샘플 출력 요청</span></label></div></div>
+        <label class="ct2-f is-wide" data-for="장비 구매 · 견적|데모 · 샘플 출력|A/S · 기술 지원"><span data-eq-label>관심 장비 · 제품</span><select name="eq"><option>아직 모름 · 추천 원함</option><option>X1</option><option>DM400</option><option>DM4K</option><option>DM4K Ultra</option><option>IML-16K</option><option>IML-16K Ultra</option><option>IMD-C</option><option>ZENESIS</option><option>CL 후경화기</option><option>CARIMA Slicer V2 · CHITUBOX Pro</option></select></label>
+        <div class="ct2-fs" data-for="소재 · 레진" hidden><b>필요한 것</b><div class="ct2-types"><label><input type="checkbox" name="need" value="견적"><span>견적</span></label><label><input type="checkbox" name="need" value="물성 자료 (TDS)"><span>물성 자료 (TDS)</span></label><label><input type="checkbox" name="need" value="MSDS"><span>MSDS</span></label><label><input type="checkbox" name="need" value="소재 추천"><span>소재 추천</span></label><label><input type="checkbox" name="need" value="샘플"><span>샘플</span></label></div></div>
+        <label class="ct2-f" data-for="소재 · 레진" hidden><span>관심 소재</span><select name="resin"><option>아직 모름 · 추천 원함</option><option>무독성 CMYK</option><option>Standard Black</option><option>Figure Gray / Beige</option><option>Matt White</option><option>Tough V2_E</option><option>Tough V2_I</option><option>Rigid V2</option><option>Hard 21 Yellowish</option><option>Elastic Clear / Beige</option><option>Elastic Soft</option><option>Elasto70</option><option>Elasto85</option><option>Flame Retardant</option><option>Professional Gray</option><option>Pro HTR</option><option>Micro 150</option><option>치과 · 세라믹 · 기타</option></select></label>
+        <label class="ct2-f" data-for="소재 · 레진" hidden><span>사용 중인 장비</span><input name="using" placeholder="예) IML-16K, 타사 장비 모델명"></label>
+        <label class="ct2-f is-wide" data-for="소재 · 레진" hidden><span>필요한 양</span><input name="amount" placeholder="예) 우선 1 kg, 이후 매달 10 kg"></label>
+        <label class="ct2-f" data-for="데모 · 샘플 출력" hidden><span>부품 크기</span><input name="size" placeholder="예) 80 × 60 × 40 mm"></label>
+        <label class="ct2-f" data-for="데모 · 샘플 출력" hidden><span>희망 날짜</span><input name="date" type="date"></label>
+        <label class="ct2-f" data-for="A/S · 기술 지원" hidden><span>시리얼 번호</span><input name="sn" placeholder="장비 뒷면 라벨"></label>
+        <label class="ct2-f" data-for="A/S · 기술 지원" hidden><span>현재 장비 상태</span><select name="state"><option>사용 가능</option><option>제한적으로 사용 가능</option><option>사용 불가</option></select></label>
+        <label class="ct2-f is-wide" data-for="A/S · 기술 지원" hidden><span>문제가 생긴 때</span><input name="when" placeholder="예) 어제 오전 출력 중 / 2주 전부터"></label>
+        <label class="ct2-f is-wide" data-for="기타" hidden><span>문의 주제</span><select name="topic"><option>대리점 · 파트너</option><option>시제품 제작 의뢰</option><option>제휴 · 언론</option><option>기타</option></select></label>
         <label class="ct2-f"><span>이름 <i class="ct2-req">*</i></span><input name="name" autocomplete="name" required></label>
         <label class="ct2-f"><span>회사 · 기관</span><input name="org" autocomplete="organization"></label>
         <label class="ct2-f"><span>연락처 <i class="ct2-req">*</i></span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
         <label class="ct2-f"><span>이메일</span><input name="mail" type="email" autocomplete="email"></label>
         <label class="ct2-f is-wide"><span>문의 내용 <i class="ct2-req">*</i></span><textarea name="msg" required placeholder="예) 치과 모델을 하루 50개 정도 출력하려고 합니다. 맞는 장비와 견적이 궁금합니다."></textarea></label>
+        <div class="ct2-att"><b id="ct2-att-t">파일 첨부</b>
+          <div class="ct2-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div><strong>파일을 끌어다 놓거나 눌러서 고르세요</strong><small data-att-hint></small></div><input type="file" multiple aria-labelledby="ct2-att-t"></div>
+          <ul class="ct2-files" aria-live="polite"></ul>
+        </div>
       </div>
       <label class="ct2-agree"><input type="checkbox" name="agree"><span>문의 답변을 위해 이름 · 연락처 · 이메일을 수집하고, 답변 후 보관 기간이 지나면 파기하는 데 동의합니다. <span class="ct2-req">*</span></span></label>
       <button class="ct2-send" type="submit">문의 보내기</button>
-      <p class="ct2-note">버튼을 누르면 입력하신 내용이 담긴 메일 창이 열립니다. 메일 프로그램이 없으면 sales@carima.co.kr 로 보내 주세요.</p>
+      <p class="ct2-note">버튼을 누르면 입력하신 내용이 담긴 메일 창이 열립니다. 고른 파일은 그 메일에 직접 첨부해 주세요. 메일 프로그램이 없으면 sales@carima.co.kr 로 보내 주세요.</p>
       <p class="ct2-msg" role="status" aria-live="polite"></p>
     </form>
 
@@ -168,18 +212,59 @@
   var f=root.querySelector('#ct2-form'), msg=root.querySelector('.ct2-msg');
   var q=new URLSearchParams(location.search), eq=q.get('eq'), ty=q.get('type');
   if(eq){ var s=f.eq; for(var i=0;i<s.options.length;i++) if(s.options[i].text.toLowerCase().indexOf(eq.toLowerCase())===0){ s.selectedIndex=i; break; } }
-  var tmap={demo:'데모 · 샘플 출력',as:'A/S · 기술 지원',material:'소재 · 레진'};
+  /* 파일 첨부: 여러 개, 1개당 50MB (아임웹 입력폼 한도와 같음). 메일 창에는 파일이 자동으로 붙지 않아 목록만 적고 첨부를 안내 */
+  var fin=root.querySelector('.ct2-drop input'), drop=root.querySelector('.ct2-drop'), flist=root.querySelector('.ct2-files'), files=[], MAX=50*1048576;
+  function size(n){ return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
+  function drawFiles(){
+    flist.innerHTML='';
+    files.forEach(function(x,i){
+      var li=document.createElement('li'), n=document.createElement('span'), z=document.createElement('i'), b=document.createElement('button'), big=x.size>MAX;
+      n.textContent=x.name; z.textContent=big?'50MB 초과 · 링크로 보내 주세요':size(x.size); b.type='button'; b.textContent='빼기'; b.setAttribute('aria-label',x.name+' 빼기');
+      b.addEventListener('click',function(){ files.splice(i,1); drawFiles(); }); li.classList.toggle('is-big',big); li.appendChild(n); li.appendChild(z); li.appendChild(b); flist.appendChild(li);
+    });
+  }
+  fin.addEventListener('change',function(){ [].forEach.call(fin.files,function(x){ if(!files.some(function(y){ return y.name===x.name&&y.size===x.size; })) files.push(x); }); fin.value=''; drawFiles(); });
+  ['dragenter','dragover'].forEach(function(n){ drop.addEventListener(n,function(){ drop.classList.add('is-over'); }); });
+  ['dragleave','drop'].forEach(function(n){ drop.addEventListener(n,function(){ drop.classList.remove('is-over'); }); });
+  function okFiles(){ return files.filter(function(x){ return x.size<=MAX; }); }
+  function fileText(){ var a=okFiles(); return a.length?'\n\n첨부할 파일 '+a.length+'개:\n'+a.map(function(x){ return '- '+x.name; }).join('\n'):''; }
+  /* 문의 유형별로 보이는 항목·안내가 바뀜. 항목을 바꾸려면 HTML의 data-for(유형 이름, 여러 개는 | 로 구분)와 아래 KIND만 고치면 됨 */
+  var KIND={
+    '장비 구매 · 견적':{eq:'관심 장비 · 제품',ph:'예) 치과 모델을 하루 50개 정도 출력하려고 합니다. 맞는 장비와 견적이 궁금합니다.',file:'도면, 부품 사진, 요구 사양서 등 · 1개당 50MB까지'},
+    '소재 · 레진':{ph:'예) 스냅핏 하우징에 쓸 소재를 찾습니다. 내열 80℃ 이상, 검은색이면 좋겠습니다.',file:'필요한 물성표, 지금 쓰는 소재 자료, 부품 사진 등 · 1개당 50MB까지'},
+    '데모 · 샘플 출력':{eq:'보고 싶은 장비',ph:'예) 첨부한 STL 파일을 2개 출력해 표면과 치수를 확인하고 싶습니다.',file:'3D 파일(STL, STEP, OBJ), 도면 등 · 1개당 50MB까지'},
+    'A/S · 기술 지원':{eq:'사용 중인 장비',ph:'예) 출력 중 3시간쯤 지나면 모델이 판에서 떨어집니다. 최근 필름을 교체했습니다.',file:'증상 사진, 짧은 영상, 로그 파일 등 · 1개당 50MB까지'},
+    '기타':{ph:'문의하실 내용을 적어 주세요.',file:'소개서, 제안서 등 · 1개당 50MB까지'}
+  };
+  function kind(){ return (f.querySelector('input[name=type]:checked')||{}).value||'기타'; }
+  function shape(){
+    var k=kind(), o=KIND[k];
+    root.querySelectorAll('[data-for]').forEach(function(el){ el.hidden=el.getAttribute('data-for').split('|').indexOf(k)<0; });
+    if(o.eq) { root.querySelector('[data-eq-label]').textContent=o.eq; f.eq.options[0].text=k==='A/S · 기술 지원'?'모름 · 목록에 없음':'아직 모름 · 추천 원함'; }
+    f.msg.placeholder=o.ph; root.querySelector('[data-att-hint]').textContent=o.file;
+  }
+  var tmap={demo:'데모 · 샘플 출력',as:'A/S · 기술 지원',material:'소재 · 레진',etc:'기타'};
   if(ty&&tmap[ty]) [].forEach.call(f.type,function(r){ r.checked=r.value===tmap[ty]; });
+  [].forEach.call(f.type,function(r){ r.addEventListener('change',shape); }); shape();
   f.addEventListener('submit',function(e){
     e.preventDefault(); var bad=null;
     ['name','tel','msg'].forEach(function(n){ var el=f[n], ok=el.value.trim()!==''; el.closest('.ct2-f').classList.toggle('is-bad',!ok); if(!ok&&!bad) bad=el; });
     var ag=f.agree.checked; f.agree.closest('.ct2-agree').classList.toggle('is-bad',!ag);
     if(bad||!ag){ msg.textContent=bad?'표시(*)된 칸을 채워 주세요.':'개인정보 수집에 동의해 주세요.'; msg.classList.add('is-on'); (bad||f.agree).focus(); return; }
-    var t=(f.querySelector('input[name=type]:checked')||{}).value||'';
-    var sub='[홈페이지 문의] '+t+' - '+f.eq.value+(f.org.value.trim()?' / '+f.org.value.trim():'');
-    var body='문의 유형: '+t+'\n관심 장비: '+f.eq.value+'\n이름: '+f.name.value+'\n회사·기관: '+f.org.value+'\n연락처: '+f.tel.value+'\n이메일: '+f.mail.value+'\n\n'+f.msg.value;
+    var t=kind(), org=f.org.value.trim(), eqOn=!f.eq.closest('[data-for]').hidden;
+    var main=eqOn?f.eq.value:t==='소재 · 레진'?f.resin.value:f.topic.value;
+    var sub='[홈페이지 문의] '+t+' - '+main+(org?' / '+org:'');
+    /* 지금 유형에서 보이는 항목만 순서대로 적음 */
+    var rows=['문의 유형: '+t];
+    root.querySelectorAll('.ct2-grid [data-for]').forEach(function(el){
+      if(el.hidden||el.classList.contains('ct2-tip')) return;
+      var v, name=el.querySelector('span,b').textContent; if(el.classList.contains('ct2-fs')){ name=el.querySelector('b').textContent; v=[].map.call(el.querySelectorAll('input:checked'),function(x){ return x.value; }).join(', '); } else v=el.querySelector('input,select').value;
+      if(v) rows.push(name+': '+v);
+    });
+    rows.push('이름: '+f.name.value,'회사·기관: '+org,'연락처: '+f.tel.value,'이메일: '+f.mail.value);
+    var body=rows.join('\n')+'\n\n'+f.msg.value+fileText();
     location.href='mailto:sales@carima.co.kr?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-    msg.textContent='메일 창을 열었습니다. 메일에서 [보내기]를 눌러야 접수됩니다.'; msg.classList.add('is-on');
+    msg.textContent='메일 창을 열었습니다. '+(okFiles().length?'고른 파일 '+okFiles().length+'개를 메일에 첨부한 뒤 ':'메일에서 ')+'[보내기]를 눌러야 접수됩니다.'; msg.classList.add('is-on');
   });
   f.addEventListener('input',function(e){ var w=e.target.closest('.ct2-f,.ct2-agree'); if(w) w.classList.remove('is-bad'); });
 })();
