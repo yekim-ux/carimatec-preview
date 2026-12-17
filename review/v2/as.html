@@ -70,6 +70,23 @@
 #as2 .as2-note{font-size:13px;color:var(--sub);margin-top:12px!important;text-align:center}
 #as2 .as2-msg{display:none;margin-top:16px!important;padding:14px 16px!important;border-radius:12px;font-size:14.5px;background:#F1EAF7;color:var(--or-dk)}
 #as2 .as2-msg.is-on{display:block}
+/* 파일 첨부 */
+#as2 .as2-att{grid-column:1/-1}
+#as2 .as2-att > b{display:block;font-size:14.5px;font-weight:700;margin-bottom:10px!important}
+#as2 .as2-drop{position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px!important;border:1.5px dashed #BDB4CB;border-radius:14px;background:#FBFAFC;cursor:pointer;transition:border-color .2s,background .2s}
+#as2 .as2-drop:hover,#as2 .as2-drop.is-over,#as2 .as2-drop:focus-within{border-color:var(--or);background:#F6F0FB}
+#as2 .as2-drop svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#as2 .as2-drop strong{display:block;font-size:15px}
+#as2 .as2-drop small{display:block;font-size:13.5px;color:var(--sub)}
+#as2 .as2-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#as2 .as2-files{display:grid;gap:6px}
+#as2 .as2-files:not(:empty){margin-top:10px!important}
+#as2 .as2-files li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px!important;border-radius:10px;background:#F1EAF7;font-size:14px}
+#as2 .as2-files span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#as2 .as2-files i{flex:none;font-style:normal;color:var(--sub);font-size:13px}
+#as2 .as2-files li.is-big{background:#FBE9E8;color:#B3322E}
+#as2 .as2-files button{flex:none;border:0;background:transparent;color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;padding:4px 8px!important;border-radius:8px}
+#as2 .as2-files button:hover{background:#fff;color:var(--fg)}
 /* 오른쪽 */
 #as2 .as2-side{display:grid;gap:14px}
 #as2 .as2-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px!important}
@@ -137,10 +154,14 @@
         <label class="as2-f"><span>이메일</span><input name="mail" type="email" autocomplete="email"></label>
         <label class="as2-f is-wide"><span>설치 장소 (주소)</span><input name="addr" autocomplete="street-address"></label>
         <label class="as2-f is-wide"><span>증상 설명 <i class="as2-req">*</i></span><textarea name="msg" required placeholder="예) 출력 중 3시간쯤 지나면 모델이 판에서 떨어집니다. 레진은 OOO, 최근 FEP 필름을 교체했습니다."></textarea></label>
+        <div class="as2-att"><b id="as2-att-t">파일 첨부</b>
+          <div class="as2-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div><strong>파일을 끌어다 놓거나 눌러서 고르세요</strong><small data-att-hint>증상 사진, 짧은 영상, 로그 파일 등 · 1개당 50MB까지</small></div><input type="file" multiple aria-labelledby="as2-att-t"></div>
+          <ul class="as2-files" aria-live="polite"></ul>
+        </div>
       </div>
       <label class="as2-agree"><input type="checkbox" name="agree"><span>A/S 처리를 위해 이름 · 연락처 · 이메일 · 주소를 수집하고, 처리 후 보관 기간이 지나면 파기하는 데 동의합니다. <span class="as2-req">*</span></span></label>
       <button class="as2-send" type="submit">A/S 접수하기</button>
-      <p class="as2-note">버튼을 누르면 입력 내용이 담긴 메일 창이 열립니다. 증상 사진이나 영상은 그 메일에 첨부해 주세요.</p>
+      <p class="as2-note">버튼을 누르면 입력 내용이 담긴 메일 창이 열립니다. 고른 사진·영상은 그 메일에 직접 첨부해 주세요.</p>
       <p class="as2-msg" role="status" aria-live="polite"></p>
     </form>
     <aside class="as2-side">
@@ -176,6 +197,22 @@
   var f=root.querySelector('#as2-form'), msg=root.querySelector('.as2-msg');
   var eq=new URLSearchParams(location.search).get('eq');
   if(eq){ var s=f.eq; for(var i=0;i<s.options.length;i++) if(s.options[i].text.toLowerCase()===eq.toLowerCase()){ s.selectedIndex=i; break; } }
+  /* 파일 첨부: 여러 개, 1개당 50MB (아임웹 입력폼 한도와 같음). 메일 창에는 파일이 자동으로 붙지 않아 목록만 적고 첨부를 안내 */
+  var fin=root.querySelector('.as2-drop input'), drop=root.querySelector('.as2-drop'), flist=root.querySelector('.as2-files'), files=[], MAX=50*1048576;
+  function size(n){ return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
+  function drawFiles(){
+    flist.innerHTML='';
+    files.forEach(function(x,i){
+      var li=document.createElement('li'), n=document.createElement('span'), z=document.createElement('i'), b=document.createElement('button'), big=x.size>MAX;
+      n.textContent=x.name; z.textContent=big?'50MB 초과 · 링크로 보내 주세요':size(x.size); b.type='button'; b.textContent='빼기'; b.setAttribute('aria-label',x.name+' 빼기');
+      b.addEventListener('click',function(){ files.splice(i,1); drawFiles(); }); li.classList.toggle('is-big',big); li.appendChild(n); li.appendChild(z); li.appendChild(b); flist.appendChild(li);
+    });
+  }
+  fin.addEventListener('change',function(){ [].forEach.call(fin.files,function(x){ if(!files.some(function(y){ return y.name===x.name&&y.size===x.size; })) files.push(x); }); fin.value=''; drawFiles(); });
+  ['dragenter','dragover'].forEach(function(n){ drop.addEventListener(n,function(){ drop.classList.add('is-over'); }); });
+  ['dragleave','drop'].forEach(function(n){ drop.addEventListener(n,function(){ drop.classList.remove('is-over'); }); });
+  function okFiles(){ return files.filter(function(x){ return x.size<=MAX; }); }
+  function fileText(){ var a=okFiles(); return a.length?'\n\n첨부할 파일 '+a.length+'개:\n'+a.map(function(x){ return '- '+x.name; }).join('\n'):''; }
   f.addEventListener('submit',function(e){
     e.preventDefault(); var bad=null;
     ['name','org','tel','msg'].forEach(function(n){ var el=f[n], ok=el.value.trim()!==''; el.closest('.as2-f').classList.toggle('is-bad',!ok); if(!ok&&!bad) bad=el; });
@@ -183,7 +220,7 @@
     if(bad||!ag){ msg.textContent=bad?'표시(*)된 칸을 채워 주세요.':'개인정보 수집에 동의해 주세요.'; msg.classList.add('is-on'); (bad||f.agree).focus(); return; }
     var t=(f.querySelector('input[name=sym]:checked')||{}).value||'';
     var sub='[A/S 접수] '+f.eq.value+' - '+t+' / '+f.org.value.trim();
-    var body='장비 모델: '+f.eq.value+'\n시리얼 번호: '+f.sn.value+'\n증상 유형: '+t+'\n이름: '+f.name.value+'\n회사·기관: '+f.org.value+'\n연락처: '+f.tel.value+'\n이메일: '+f.mail.value+'\n설치 장소: '+f.addr.value+'\n\n증상 설명:\n'+f.msg.value+'\n\n(증상 사진·영상을 첨부해 주세요)';
+    var body='장비 모델: '+f.eq.value+'\n시리얼 번호: '+f.sn.value+'\n증상 유형: '+t+'\n이름: '+f.name.value+'\n회사·기관: '+f.org.value+'\n연락처: '+f.tel.value+'\n이메일: '+f.mail.value+'\n설치 장소: '+f.addr.value+'\n\n증상 설명:\n'+f.msg.value+(fileText()||'\n\n(증상 사진·영상을 첨부해 주세요)');
     location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
     msg.textContent='메일 창을 열었습니다. 사진을 첨부하고 [보내기]를 눌러야 접수됩니다.'; msg.classList.add('is-on');
   });
@@ -193,5 +230,5 @@
 </div>
 
 <script src="../site/chrome.js"></script>
-<script src="../site/feedback.js?E1AA0AB" data-ver="25157C1" defer></script>
+<script src="../site/feedback.js?E1AA0AB" data-ver="D437025" defer></script>
 </body></html>
